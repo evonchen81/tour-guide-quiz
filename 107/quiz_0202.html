@@ -193,9 +193,13 @@ const QUESTIONS = [
   {q:`下列何者屬於「海峽兩岸經濟合作架構協議」後續預定處理之相關協議？`, opts:[`海峽兩岸醫藥衛生協議`, `海峽兩岸金融合作協議`, `海峽兩岸標準計量檢驗認證合作協議`, `海峽兩岸服務貿易協議`], ans:3, exp:`解析製作中`}
 ];
 const KEYS=['A','B','C','D'];
-const ansArr=q=>[].concat(q.ans);
-const isOk=(q,a)=>a!==-1&&ansArr(q).includes(a);
+// ans：數字＝單一答案；陣列＝考選部更正後列出的選項皆給分；-1＝考選部更正一律給分
+const isAll=q=>q.ans===-1;
+const ansArr=q=>isAll(q)?[]:[].concat(q.ans);
+const isMulti=q=>ansArr(q).length>1;
+const isOk=(q,a)=>isAll(q)||(a!==-1&&ansArr(q).includes(a));
 const ansText=q=>ansArr(q).map(k=>KEYS[k]+'：'+q.opts[k]).join('；或 ');
+const fixNote=q=>isAll(q)?'本題一律給分（考選部更正）':isMulti(q)?'依考選部更正答案，'+ansArr(q).map(k=>KEYS[k]).join('、')+' 皆給分':'';
 const TOTAL_TIME=3600;
 let timeLeft=TOTAL_TIME,timerInterval,userAnswers=new Array(QUESTIONS.length).fill(-1),submitted=false,startTime=Date.now();
 function buildQuiz(){
@@ -246,12 +250,14 @@ function submitQuiz(forced=false){
     const card=document.getElementById(`q${i}`);
     if(isOk(q,userAnswers[i])){
       correct++;card.className='q-card result-correct';
-      const b=document.createElement('div');b.className='result-badge ok';b.innerHTML='✅ 答對';card.querySelector('.options').after(b);
-      if(q.exp){const ep=document.createElement('div');ep.className='explanation-panel';ep.textContent=q.exp;const bt=document.createElement('button');bt.className='btn-explain';bt.type='button';bt.textContent='查看解析';bt.onclick=function(){ep.classList.toggle('visible');bt.textContent=ep.classList.contains('visible')?'收起解析':'查看解析';};b.after(bt);bt.after(ep);}
+      const b=document.createElement('div');b.className='result-badge ok';b.textContent=isAll(q)?'✅ 本題一律給分（考選部更正）':'✅ 答對';card.querySelector('.options').after(b);
+      let last=b;
+      if(isMulti(q)){const n=document.createElement('div');n.className='correct-note';n.textContent='✔ '+fixNote(q);b.after(n);last=n;}
+      if(q.exp){const ep=document.createElement('div');ep.className='explanation-panel';ep.textContent=q.exp;const bt=document.createElement('button');bt.className='btn-explain';bt.type='button';bt.textContent='查看解析';bt.onclick=function(){ep.classList.toggle('visible');bt.textContent=ep.classList.contains('visible')?'收起解析':'查看解析';};last.after(bt);bt.after(ep);}
     }else{
       card.className='q-card result-wrong';
       const b=document.createElement('div');b.className='result-badge err';b.innerHTML='❌ 答錯';card.querySelector('.options').after(b);
-      const n=document.createElement('div');n.className='correct-note';n.innerHTML=`✔ 正確答案：<strong>${ansText(q)}</strong>`;b.after(n);
+      const n=document.createElement('div');n.className='correct-note';n.innerHTML=`✔ 正確答案：<strong>${ansText(q)}</strong>`+(isMulti(q)?`<br>（${fixNote(q)}）`:'');b.after(n);
       if(q.exp){const ep=document.createElement('div');ep.className='explanation-panel';ep.textContent=q.exp;const bt=document.createElement('button');bt.className='btn-explain';bt.type='button';bt.textContent='查看解析';bt.onclick=function(){ep.classList.toggle('visible');bt.textContent=ep.classList.contains('visible')?'收起解析':'查看解析';};n.after(bt);bt.after(ep);}
     }
     for(let j=0;j<4;j++){
@@ -262,8 +268,8 @@ function submitQuiz(forced=false){
     }
   });
   const score=Math.round(correct*100/QUESTIONS.length);
-  const wrong=QUESTIONS.length-correct-userAnswers.filter(a=>a===-1).length;
-  const skip=userAnswers.filter(a=>a===-1).length;
+  const skip=QUESTIONS.filter((q,i)=>userAnswers[i]===-1&&!isAll(q)).length;
+  const wrong=QUESTIONS.length-correct-skip;
   let grade,gc;
   if(score>=80){grade='🏆 優秀';gc='#276749';}else if(score>=60){grade='✅ 及格';gc='#2b6cb0';}else{grade='❌ 未及格';gc='#c53030';}
   document.getElementById('scoreVal').textContent=score+' 分';

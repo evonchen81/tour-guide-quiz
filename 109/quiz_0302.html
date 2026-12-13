@@ -3,226 +3,507 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>109年 華語領隊 領隊觀光資源概要</title>
+<title>109年 領隊觀光資源概要 線上測驗</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Microsoft JhengHei",Arial,sans-serif;background:#f0f4f8;color:#333}
-.header{background:linear-gradient(135deg deg,#1a4a70,#2c5f8a);color:#fff;padding:16px 20px}
-.header h1{font-size:1.2rem;font-weight:700}
-.header .meta{font-size:.85rem;opacity:.9;margin-top:4px}
-.timer-bar{background:#fff;border-bottom:2px solid #e0e0e0;padding:8px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100}
-.timer{font-size:1.4rem;font-weight:700;color:#1a4a70;font-variant-numeric:tabular-nums}
-.timer.warning{color:#e74c3c}
-.progress-text{font-size:.85rem;color:#666}
-.container{max-width:860px;margin:0 auto;padding:20px 16px}
-.question-card{background:#fff;border-radius:12px;padding:20px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.question-card.answered-correct{border-left:4px solid #27ae60}
-.question-card.answered-wrong{border-left:4px solid #e74c3c}
-.question-card.invalid{border-left:4px solid #95a5a6;opacity:.7}
-.q-num{font-size:.8rem;color:#888;margin-bottom:6px}
-.q-text{font-size:1rem;line-height:1.6;margin-bottom:14px}
-.q-blank{display:inline-block;border-bottom:2px solid #333;min-width:60px;margin:0 2px}
+body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8;min-height:100vh}
+.fixed-top{position:sticky;top:0;z-index:100}
+@media(max-width:600px){.progress-area{padding:6px 12px}.dot-grid{max-height:56px;overflow-y:auto}}
+.sticky-header{position:relative;background:linear-gradient(135deg,#1a365d,#2b6cb0);color:#fff;padding:12px 20px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.header-top{display:flex;justify-content:space-between;align-items:flex-start}
+.exam-title{font-size:1.2rem;font-weight:700}
+.exam-sub{font-size:.8rem;opacity:.85;margin-top:2px}
+.timer-box{text-align:center;background:rgba(255,255,255,.15);border-radius:10px;padding:6px 14px;min-width:100px}
+.timer-box.warning{background:rgba(255,200,0,.3)}
+.timer-box.danger{background:rgba(255,80,80,.4)}
+.timer-label{font-size:.65rem;opacity:.8}
+.timer-value{font-size:1.5rem;font-weight:700;letter-spacing:2px}
+.timer-bar-wrap{height:4px;background:rgba(255,255,255,.2);border-radius:2px;margin-top:4px}
+.timer-bar{height:100%;background:#68d391;border-radius:2px;transition:width .5s}
+.progress-area{background:#fff;padding:10px 20px;border-bottom:1px solid #e2e8f0}
+.progress-info{font-size:.85rem;color:#4a5568;margin-bottom:6px}
+.dot-grid{display:flex;flex-wrap:wrap;gap:4px}
+.dot{width:22px;height:22px;border-radius:50%;background:#e2e8f0;border:1.5px solid #cbd5e0;font-size:.65rem;display:flex;align-items:center;justify-content:center;color:#718096;cursor:pointer;transition:all .2s}
+.dot.done{background:#3182ce;border-color:#2b6cb0;color:#fff}
+.main{max-width:800px;margin:0 auto;padding:16px}
+.q-card{background:#fff;border-radius:12px;padding:20px;margin-bottom:16px;border:2px solid #e2e8f0;transition:border-color .2s}
+.q-card.answered{border-color:#90cdf4}
+.q-card.result-correct{border-color:#68d391;background:#f0fff4}
+.q-card.result-wrong{border-color:#fc8181;background:#fff5f5}
+.q-num{font-size:.8rem;color:#718096;margin-bottom:6px;font-weight:600}
+.q-text{font-size:1rem;color:#2d3748;margin-bottom:14px;line-height:1.6}
 .options{display:flex;flex-direction:column;gap:8px}
-.option-btn{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border:2px solid #e0e0e0;border-radius:8px;cursor:pointer;text-align:left;background:#fff;font-size:.95rem;line-height:1.5;transition:.15s}
-.option-btn:hover:not(:disabled){border-color:#2c5f8a;background:#f0f4f8}
-.option-btn.selected{border-color:#2c5f8a;background:#e8f0f8}
-.option-btn.correct{border-color:#27ae60;background:#e8f8ed;color:#1a6b3d}
-.option-btn.wrong{border-color:#e74c3c;background:#fdecea;color:#c0392b}
-.option-btn:disabled{cursor:default}
-.opt-label{font-weight:700;min-width:20px}
-.result-box{margin-top:10px;padding:8px 12px;border-radius:6px;font-size:.9rem;display:none}
-.result-box.correct{background:#e8f8ed;color:#1a6b3d;display:block}
-.result-box.wrong{background:#fdecea;color:#c0392b;display:block}
-.submit-area{text-align:center;padding:20px 0 40px}
-.submit-btn{background:#2c5f8a;color:#fff;border:none;padding:14px 40px;border-radius:10px;font-size:1.1rem;font-weight:700;cursor:pointer}
-.submit-btn:hover{background:#1a4a70}
-.score-bar{background:#fff;border-top:2px solid #e0e0e0;padding:16px 20px;text-align:center;display:none;position:sticky;bottom:0}
-.score-num{font-size:1.6rem;font-weight:700;color:#1a4a70}
-.back-btn{display:inline-block;margin-top:8px;color:#2c5f8a;text-decoration:none;font-size:.9rem}
-.filter-bar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
-.filter-btn{padding:6px 14px;border:2px solid #e0e0e0;border-radius:20px;cursor:pointer;font-size:.85rem;background:#fff}
-.filter-btn.active{border-color:#2c5f8a;background:#2c5f8a;color:#fff}
+.option-label{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:8px;border:1.5px solid #e2e8f0;cursor:pointer;transition:all .2s;line-height:1.5}
+.option-label:hover{background:#ebf8ff;border-color:#90cdf4}
+.option-label.selected{background:#ebf8ff;border-color:#3182ce}
+.option-label.correct-ans{background:#f0fff4;border-color:#38a169!important}
+.option-label.wrong-ans{background:#fff5f5;border-color:#e53e3e!important}
+.option-key{font-weight:700;color:#3182ce;min-width:20px}
+.option-label input{display:none}
+.result-badge{padding:6px 12px;border-radius:6px;font-weight:700;margin-top:8px;font-size:.9rem}
+.result-badge.ok{background:#f0fff4;color:#276749}
+.result-badge.err{background:#fff5f5;color:#c53030}
+.correct-note{margin-top:6px;padding:8px 12px;background:#ebf8ff;border-radius:6px;color:#2b6cb0;font-size:.9rem}
+.bottom-bar{position:sticky;bottom:0;background:#fff;border-top:1px solid #e2e8f0;padding:12px 20px;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:50}
+.btn-submit{background:#3182ce;color:#fff;border:none;border-radius:8px;padding:12px 40px;font-size:1rem;font-weight:700;cursor:pointer}
+.btn-submit:hover{background:#2b6cb0}
+#resetBtn{display:none;background:#805ad5;color:#fff;border:none;border-radius:8px;padding:10px 30px;font-size:.95rem;font-weight:700;cursor:pointer}
+.score-panel{display:none;background:#fff;border-radius:12px;padding:24px;margin-bottom:16px;border:2px solid #90cdf4;text-align:center}
+.score-val{font-size:3rem;font-weight:900;color:#2b6cb0}
+.score-grade{display:inline-block;padding:4px 16px;border-radius:20px;font-size:1rem;font-weight:700;margin:8px 0}
+.score-detail{color:#718096;font-size:.85rem}
+.stats{display:flex;justify-content:center;gap:20px;margin-top:12px;flex-wrap:wrap}
+.stat-item{text-align:center}
+.stat-num{font-size:1.4rem;font-weight:700}
+.stat-label{font-size:.75rem;color:#718096}
+.filter-bar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.filter-btn{padding:6px 14px;border-radius:20px;border:1.5px solid #cbd5e0;background:#fff;cursor:pointer;font-size:.85rem}
+.filter-btn.active{background:#3182ce;border-color:#3182ce;color:#fff}
+@media(max-width:600px){
+  .exam-title{font-size:1rem}
+  .timer-value{font-size:1.2rem}
+  .dot{width:18px;height:18px;font-size:.55rem}
+}
+
+/* Explanation panel */
+.explanation-panel {
+  display: none;
+  margin-top: 12px;
+  background: #EBF8FF;
+  border-left: 4px solid #3182CE;
+  border-radius: 0 8px 8px 0;
+  padding: 14px 16px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #2D3748;
+  white-space: pre-wrap;
+}
+.explanation-panel.visible { display: block; }
+.explanation-panel strong { color: #1a365d; }
+.btn-explain {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 14px;
+  background: #3182CE;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.2s;
+}
+.btn-explain:hover { background: #2b6cb0; }
 </style>
 </head>
 <body>
-<div class="header">
-  <h1>109年 華語領隊｜領隊觀光資源概要</h1>
-  <div class="meta">共50題｜60分鐘</div>
-</div>
-<div class="timer-bar">
-  <div class="timer" id="timer">60:00</div>
-  <div class="progress-text" id="progress">已答 0 / 50 題</div>
-</div>
-<div class="container">
-  <div class="filter-bar" id="filterBar" style="display:none">
-    <button class="filter-btn active" onclick="filterQ('all')">全部</button>
-    <button class="filter-btn" onclick="filterQ('wrong')">答錯</button>
-    <button class="filter-btn" onclick="filterQ('correct')">答對</button>
-    <button class="filter-btn" onclick="filterQ('unanswered')">未答</button>
-  </div>
-  <div id="quizContainer"></div>
-  <div class="submit-area" id="submitArea">
-    <button class="submit-btn" onclick="submitQuiz()">交卷</button>
+<div class="fixed-top">
+<div class="sticky-header">
+  <div class="header-top">
+    <div>
+      <div class="exam-title">109年 領隊觀光資源概要 模擬測驗</div>
+      <div class="exam-sub">外語領隊人員 ／ 共50題・每題2分・總分100分</div>
+    </div>
+    <div class="timer-box" id="timerBox">
+      <div class="timer-label">剩餘時間</div>
+      <div class="timer-value" id="timerValue">60:00</div>
+      <div class="timer-bar-wrap"><div class="timer-bar" id="timerBar" style="width:100%"></div></div>
+    </div>
   </div>
 </div>
-<div class="score-bar" id="scoreBar">
-  <div class="score-num" id="scoreNum"></div>
-  <div id="scoreDetail"></div>
-  <a href="../index.html" class="back-btn">← 回首頁</a>
+<div class="progress-area">
+  <div class="progress-info">已作答：<strong id="answeredCount">0</strong> / 50 題</div>
+  <div class="dot-grid" id="dotGrid"></div>
+</div>
+</div>
+<div class="main">
+  <div id="score-panel" class="score-panel">
+    <div class="score-val" id="scoreVal"></div>
+    <div class="score-grade" id="scoreGrade"></div>
+    <div class="score-detail" id="scoreDetail"></div>
+    <div class="stats">
+      <div class="stat-item"><div class="stat-num" id="statCorrect" style="color:#38a169"></div><div class="stat-label">答對</div></div>
+      <div class="stat-item"><div class="stat-num" id="statWrong" style="color:#e53e3e"></div><div class="stat-label">答錯</div></div>
+      <div class="stat-item"><div class="stat-num" id="statSkip" style="color:#718096"></div><div class="stat-label">未作答</div></div>
+      <div class="stat-item"><div class="stat-num" id="statTime" style="color:#805ad5"></div><div class="stat-label">用時</div></div>
+    </div>
+    <div class="filter-bar" style="justify-content:center;margin-top:16px">
+      <button class="filter-btn active" onclick="filterQ('all')">全部題目</button>
+      <button class="filter-btn" onclick="filterQ('wrong')">只看錯題</button>
+      <button class="filter-btn" onclick="filterQ('correct')">只看對題</button>
+    </div>
+  </div>
+  <form id="quizForm"></form>
+  <div id="unansMsg"></div>
+</div>
+<div class="bottom-bar">
+  <button class="btn-submit" onclick="submitQuiz()">交卷對答案</button>
+  <button id="resetBtn" onclick="resetQuiz()">🔄 重新作答</button>
 </div>
 <script>
-const QUESTIONS = [{"num": 1, "text": "西元 1941 年，臺灣人林阿生受臺灣殖民政府徵召，前往海南島。他的身分最可能是下列那一項？", "opts": ["少年工", "志願兵", "義勇隊隊員", "軍伕"], "ans": 3}, {"num": 2, "text": "西元 1990 年代以前，臺灣海峽兩岸關係的演變包括①民間交流、②軍事衝突、③政治對峙等三個階段。 這三個階段依時序排列應為：", "opts": ["①②③", "②③①", "③①②", "③②①"], "ans": 1}, {"num": 3, "text": "名著《孤雛淚》描述英國工業革命後社會的狀況，這本書的作者應是：", "opts": ["洪堡德", "馬克吐恩", "格林兄弟", "狄更斯"], "ans": 3}, {"num": 4, "text": "日耳曼教士馬丁路德批評天主教會，於那一年揭開宗教改革的序幕？", "opts": ["西元 1317 年", "西元 1417 年", "西元 1517 年", "西元 1617 年"], "ans": 2}, {"num": 5, "text": "第二次世界大戰期間，日本占領新加坡後，將新加坡更名為下列那一個名稱？", "opts": ["石叻", "馬來半島", "北島", "昭南島"], "ans": 3}, {"num": 6, "text": "第二次世界大戰以前，德國在希特勒主政期間進行許多重要變革，最重要的內容是：", "opts": ["強調凡爾賽和約", "解散日耳曼邦聯", "管制私營企業", "推動與共黨合作"], "ans": 2}, {"num": 7, "text": "古埃及早期統治範圍可以區分為「上埃及」與「下埃及」兩個不同的政權。「下埃及」的範圍大約應在 現今那個區域？", "opts": ["西奈半島一帶", "尼羅河三角洲一帶", "埃及南邊一帶", "蘇丹一帶"], "ans": 1}, {"num": 8, "text": "19 世紀有學者以「絲路」稱呼歷史上歐、亞之間長期存在的陸路貿易路線，這條貿易路線從中國西安一 直到東地中海。下列何處是「絲路」必經之地：", "opts": ["突尼西亞", "中亞草原", "白令海峽", "千島群島"], "ans": 1}, {"num": 9, "text": "羅馬教廷受到宗教改革的衝擊，開始革新教會，以對抗新教。下列何人自組傳教團體，對外宣教？", "opts": ["奧古斯丁（ AugustineofHippo ）", "方濟（ FrancisofAssisi ）", "羅耀拉（ IgnatiusofLoyola ）", "本篤（ BenedictofNursia ）"], "ans": 2}, {"num": 10, "text": "某位史家曾指出：「羅馬帝國的衰亡，乃是過度的擴張帶來的自然、不可避免的結果。」這位十八世紀 啟蒙時代的英國史家指的是：", "opts": ["伯克（ EdmundBurke ）", "羅伯森（ WilliamRobertson ）", "休莫（ DavidHume ）", "吉朋（ EdwardGibbon ）"], "ans": 3}, {"num": 11, "text": "西元 19 世紀初，中南美洲獨立運動各地要求獨立時，爭相脫離何國的統治？", "opts": ["美國", "英國", "西班牙", "法國"], "ans": 2}, {"num": 12, "text": "下列那一位政治人物曾參與美國開國初期憲法的制定，並發表一系列有關聯邦憲法理念的文章？", "opts": ["洛克（ JohnLocke ）", "林肯（ AbrahamLincoln ）", "潘恩（ ThomasPaine ）", "漢彌爾頓（ AlexanderHamilton ）"], "ans": 3}, {"num": 13, "text": "1963 年美國的民權運動領袖馬丁．路德．金恩（ Martin Luther King ）發起華府大遊行，為黑人爭取權利。 金恩在數十萬人前發表著名的演講，演講標題是：", "opts": ["〈我們絕不投降〉", "〈我們這個時代的和平〉", "〈不自由，毋寧死〉", "〈我有一個夢〉"], "ans": 3}, {"num": 14, "text": "1967 年，美國青年為表達反戰思想，成立「抵抗」（ The Resistance ）組織。他們鼓勵青年將徵兵卡交還 兵役機關，寧願被法律制裁，也拒絕被徵召服役。他們反對的是那一場戰爭？", "opts": ["韓戰", "越戰", "波斯灣戰爭", "巴拿馬戰爭"], "ans": 1}, {"num": 15, "text": "美國建國後採行新的政治學理制定憲法，其最重要的精神是：", "opts": ["責任內閣", "權力制衡", "神權立國", "中央集權"], "ans": 1}, {"num": 16, "text": "南美洲的最大國家巴西，使用葡萄牙語，與南美其他各國的語言不同，主要原因是：", "opts": ["1494 年教宗協調該地歸葡萄牙人經營", "拿破崙戰爭期間，法軍占領此地，禁止西班牙語", "該地脫離西班牙獨立，選擇葡萄牙文為國語", "二次大戰後，聯合國託管委員會辦理公投之結果"], "ans": 0}, {"num": 17, "text": "西元前六世紀，一個強權興起，不斷向外擴張並征服埃及等地，這個強權是：", "opts": ["波斯帝國", "馬其頓王國", "羅馬帝國", "土耳其帝國"], "ans": 0}, {"num": 18, "text": "西元 1830 年慘烈的瓜哇戰爭（ Java War ；或稱狄波‧內哥羅起義 [Dipo Negoro Revolt] ）結束後，荷蘭殖 民政府為應付戰後經濟衰蔽，在印尼推行強迫種植制度，使荷蘭經濟迅速復甦。推動此一種植制度的是：", "opts": ["赫曼‧丹德爾（ HermannDaendells ）", "湯瑪斯‧萊佛士（ ThomasStamfordRaffles ）", "約翰‧波須（ JohannesVandenBosch ）", "霍維爾（ BaronHoevell ）"], "ans": 2}, {"num": 19, "text": "西元 1922 年，某人創立香港第一間電影製片公司－民新影片公司，畢生致力於以電影啟導民智，發揚文 化與藝術，被稱為「香港電影之父」，這人應是：", "opts": ["黎民偉", "張善琨", "邵逸夫", "鄒文懷"], "ans": 0}, {"num": 20, "text": "西元 8 世紀中期，唐朝高仙芝的軍隊在某戰爭中，被穆斯林打敗，軍中的造紙工匠被俘虜後，技術乃逐 漸西傳。這場戰爭是：", "opts": ["發生於中亞地區的怛羅斯之役", "發生於北非地區的迦太基戰爭", "發生於蒙古地區的準噶爾之役", "發生於烏克蘭的克里米亞戰爭"], "ans": 0}, {"num": 21, "text": "明代初期，道教正式由官方劃分為兩大派，它們分別是：", "opts": ["正一道與全真道", "五斗米道與太平道", "太平道與全真道", "一貫道與全真道"], "ans": 0}, {"num": 22, "text": "西魏北周時期，宇文泰為了與東魏北齊爭霸，組建一支新軍，此稱之為：", "opts": ["綠營兵制", "北府兵制", "府兵制", "八旗兵制"], "ans": 2}, {"num": 23, "text": "好望角（ Cape of Good Hope ）位於南非西南端，其附近海域終年狂風巨浪而航行困難，在大航海時代曾 被葡萄牙航海家迪亞士（ B. Dias ）稱為「風暴角」。由好望角的位置判斷，海相惡劣除受洋流影響外， 還與該地位居那一個行星風帶有關？", "opts": ["西風", "極地東風", "東南信風", "東北信風"], "ans": 0}, {"num": 24, "text": "東非肯亞的馬賽馬拉（ Masai Mara ）國家公園是著名的野生動物保護區，每年都有數以萬計的角馬、羚羊、 斑馬、水牛、牛羚與長頸鹿等動物從南方的賽倫蓋提（ Serengeti ）地區來到這裡，經過一到二個月的停留， 再循原路踏上歸程，形成世界知名的動物大遷徙景觀。動物大遷徙的景觀和下列何者關係最密切？", "opts": ["火山活動頻繁", "地形平坦單調", "行星風帶季移", "草原植被單純"], "ans": 2}, {"num": 25, "text": "《印度的微光中》一書寫道：「種姓的價值之一，正是它的抗拒改變。種姓制度的中心是具宗教性的純 潔觀念。而純潔則依賴對『業』的信念：我們要對自己的前世負責。」種姓制度受到下列那一個宗教的 影響，而在印度社會中更加根深蒂固？", "opts": ["佛教", "印度教", "耆那教", "錫克教"], "ans": 1}, {"num": 26, "text": "東南亞為東西往來的十字路口，也是海上絲路必經之處。在帆船貿易時代，每年五月到九月，來自印度 或阿拉伯的商旅便順風揚帆，而中國客商則飄送回航，此時吹送的風主要為下列何者？", "opts": ["東北信風", "西北季風", "東南信風", "西南季風"], "ans": 3}, {"num": 27, "text": "曼谷市中心的四面佛是泰國居民信仰中的神祇梵天，常吸引臺灣、中國、港、澳等地旅客前往膜拜。此 一神祇顯示泰國信仰深受下列那國的影響？", "opts": ["中國", "印度", "越南", "印尼"], "ans": 1}, {"num": 28, "text": "下列所述四個世界遺產位處於同一個國家 世界遺產 甲 此地發現包括遠古 巨人、猿人和直立人 描述 等化石。", "opts": ["越南", "印尼", "", ""], "ans": 1}, {"num": 29, "text": "下列澳洲的野生動物中，那些是歐洲白人殖民時由外地引進的 尾熊", "opts": ["①②③", "①③④", "", ""], "ans": 0}, {"num": 30, "text": "某段旅遊簡介寫到：「這裡被喻為 位置和嚴格的保護，讓它完整保留了原始自然環境 它有火山、峽灣、冰河、平原、 可能為下列何者？", "opts": ["冰島", "帛琉", "", ""], "ans": 2}, {"num": 31, "text": "日本廣島縣向來以「雙世界遺產 神社 ③原爆紀念館 ④ 大和博物館", "opts": ["①②", "①③", "", ""], "ans": 2}, {"num": 32, "text": "日本國土南北狹長，許多地理現象的發生時序會隨著緯度高低而呈現南北漸次變化 那些現象開始的時間是由南向北發生", "opts": ["①②③", "①②⑤", "", ""], "ans": 1}, {"num": 33, "text": "下圖是位於日本山口縣的秋芳洞 者？", "opts": ["安山岩", "玄武岩", "石灰岩", "大理岩"], "ans": 2}, {"num": 34, "text": "下文為旅行社某行程的注意事項 1. 採糧票制，每家餐廳菜色及菜量有限 2. 行程皆由政府核備，欲調整或取消 3. 禁止攜帶專業攝影機和長焦照相機 4. 攜手機及 3C 產品入境需申報， 5. 旅遊期間，要聽從導遊安排， 6. 該國國民非常敬仰領袖，民族自尊心強 該行程最可能前往何處？", "opts": ["平壤", "哈瓦那", "", ""], "ans": 0}, {"num": 35, "text": "達爾文在下列那一個島上，因觀察到不同小鳥的喙各有不同的長度", "opts": ["大溪地島", "復活節島", "", ""], "ans": 3}, {"num": 36, "text": "北美洲的森林資源豐富，該洲的森林分布以下列何地最為豐富", "opts": ["東北部大西洋沿岸", "西北部太平洋沿岸", "", ""], "ans": 2}, {"num": 37, "text": "從自然環境與歷史背景的角度判斷", "opts": ["柑橘、菸草", " 下列所述四個世界遺產位處於同一個國家，請判斷其最可能為那一個國家？ 乙 丙 此地發現包括遠古 由 猿人和直立人 甜菜 5 處水稻梯田與水 神廟組成。水神廟是 當地農民重要的信 仰中心，其建立的時 間可追溯至 9 境內有火山以及大 面積的雨林，擁有包 括犀牛在內的 世紀。 57 稀有動植物種。 印尼 [C] 泰國 那些是歐洲白人殖民時由外地引進的 ？①狗 ② 駱駝 ①③④ [C] ②④⑤ 這裡被喻為『世上最後的人間淨土』，是太平洋上純淨的島國 讓它完整保留了原始自然環境，國土有 30% 列入國家保護區 、瀑布、湖泊等自然景觀，來到此處彷彿世外桃源 帛琉 [C] 紐西蘭 雙世界遺產」吸引觀光客。下列那二處景點為該縣的世界遺產 大和博物館 ①③ [C] ②③ 許多地理現象的發生時序會隨著緯度高低而呈現南北漸次變化 那些現象開始的時間是由南向北發生 ？①梅雨 ②櫻花開花 ③楓葉變紅 ④ ①②⑤ [C] ②③⑤ 下圖是位於日本山口縣的秋芳洞，當地稱為「百枚皿」的地形景觀。構成此地形的岩層最可能為下列何 下文為旅行社某行程的注意事項： 每家餐廳菜色及菜量有限，當場無法變更菜色或菜量。 調整或取消，則由當地辦理人員決定。 禁止攜帶專業攝影機和長焦照相機、高倍望遠鏡，可攜帶常規攝影機、照相機 ，但無電信及網路訊號。 ，勿擅自脫團行動，不允許拍照處，請勿拍照。 民族自尊心強；勿對政府政策品頭論足。 哈瓦那 [C] 德黑蘭 因觀察到不同小鳥的喙各有不同的長度，而得到有關 復活節島 [C] 帛琉群島 該洲的森林分布以下列何地最為豐富？", "東南部墨西哥灣沿岸", "西南部加利福尼亞灣沿岸 從自然環境與歷史背景的角度判斷，中美洲種植最普遍的經濟作物為何？ 甜菜、蘋果 [C] 丁 境內有火山以及大 擁有包 咖啡、香蕉 57 由 種 30 座島嶼組成， 多為疏林草原景觀， 主要保護科摩多巨 蜥，以及多樣的海洋 生物。", "柬埔寨 駱駝 ③兔子 ④袋鼠 ⑤無", "③④⑤ 是太平洋上純淨的島國，因其遙遠的地理 列入國家保護區，地形樣貌多元豐富， 來到此處彷彿世外桃源、身處仙境。」該國最", "馬爾地夫 下列那二處景點為該縣的世界遺產 ？①廣島城 ②宮島", "③④ 許多地理現象的發生時序會隨著緯度高低而呈現南北漸次變化。下列五種地理現象， ④初雪 ⑤水稻收割", "③④⑤ 構成此地形的岩層最可能為下列何 照相機、手提電腦。 。", "大馬士革 而得到有關「生物演化」之啟示？", "加拉巴哥群島 西南部加利福尼亞灣沿岸", "橄欖、葡萄"], "ans": 2}, {"num": 38, "text": "歐洲各地的觀光業相當發達，其中那一個地區以日照充足和文化遺產眾多為吸引遊客的主要賣點？", "opts": ["東歐", "西歐", "南歐", "北歐"], "ans": 2}, {"num": 39, "text": "地中海因半島或島嶼分隔， 而擁有許多海域。其中那一個海域內的大小島嶼星羅棋布，因而有「多島海」 之稱？", "opts": ["愛琴海", "亞得里亞海", "愛奧尼亞海", "第勒尼安海"], "ans": 0}, {"num": 40, "text": "北歐斯堪地那維亞半島位於北極圈附近，緯度極高，但冬溫卻比其他地區高，沿海冬不結冰。此一事實 和下列那一因素關係最密切？", "opts": ["洋流", "風速", "地勢", "距海遠近"], "ans": 0}, {"num": 41, "text": "「末日種子庫」為現代的糧食「諾亞方舟」，保存兩百多萬種全球的農作物種子。為確保發生氣候變化、 自然災害、核子戰爭等災難時，人們還可重新播種、種植穀物，種子庫建在海拔 130 公尺高的地方，即 使冰原溶化，海平面上升 7 公尺，也不會威脅到種子的安全。種子庫位在凍岩的最深處，利用天然條件 將種子保存在低於冰點的環境，不耗電力。考慮種子的保存與運送條件，此種子庫最可能位於那一緯線 附近？", "opts": ["北極圈", "北緯 45 度", "南回歸線", "南緯 60 度"], "ans": 0}, {"num": 42, "text": "中國常有一些順口溜，呈現了某一時期環境生態的特性，例如：「天津市有一怪，地下水可以醃鹹菜」。 此順口溜可反映當時天津的何種環境問題？", "opts": ["沙漠化", "海河斷流", "海水入侵", "鹽湖乾涸"], "ans": 2}, {"num": 43, "text": "依《山海經校注》一書的記載，瑤池金母的「瑤池」主要是位於下列那一座高山中？", "opts": ["泰山", "太行山", "崑崙山", "阿爾泰山"], "ans": 2}, {"num": 44, "text": "圖為臺灣農產品銷售網站的內容，產品標榜來自臺灣最後淨土的好米，強調當地具有得天獨厚的環境， 符合下列五個好米生產條件，故能產出天生地養好米質。此網站販售的米最可能是下列何者？", "opts": ["蘭陽平原稻鴨米", "花東縱谷富麗米", "臺東平原埤南米", "東部海岸長濱米"], "ans": 1}, {"num": 45, "text": "黃牛拉著二輪牛車、載著蚵農，前往位於潮間帶蚵田工作的「耕海牛車」景象，最可能出現在下列那個 海岸聚落？", "opts": ["新北市石門區老梅", "屏東縣枋山鄉楓港", "臺東縣成功鎮都歷", "彰化縣芳苑鄉王功"], "ans": 3}, {"num": 46, "text": "水域活動管理辦法規定帶客從事水域遊憩活動具營利性質者，應投保旅行責任保險及附加醫療險。下列 那個給付項目不屬於該辦法所訂傷害保險之給付項目？", "opts": ["財物損失給付", "傷害醫療費用給付", "死亡給付", "失能給付"], "ans": 0}, {"num": 47, "text": "下列那一項違反無痕山林（ LNT ）之概念？", "opts": ["儘量減少行動電話的使用", "在野生動物繁殖期時，避免進入棲息地", "果皮是自然物，可以遺留於當地做為養分", "避免並排行走"], "ans": 2}, {"num": 48, "text": "可接受改變限度（ LimitsofAcceptableChange ）的規劃架構有九個程序，請問下列那一項不是該規劃架構 程序之一？", "opts": ["找出遊憩區需重視及考慮的議題", "界定與描述遊憩機會類別", "選定資源及社會狀況之評估指標", "進行 SWOT 分析"], "ans": 3}, {"num": 49, "text": "有效的生態旅遊衝擊管理策略與下列那項措施較無關係？", "opts": ["生態保育", "環境監測", "地方社區參與", "郵輪產業"], "ans": 3}, {"num": 50, "text": "許多不當之遊憩行為常造成遊憩衝突，下列那項遊憩行為可減少衝突之發生？", "opts": ["帶團時使用小蜜蜂，大聲解說以讓遊客可以完全接受到相關訊息", "快速騎乘自行車穿梭於人行步道間", "在山上或露營地區架設 KTV ，享受在山中高歌一曲之感覺", " 沒有工業區的無汙染農村 山脈擋出適時的日光浴 不長不熱時間溫度將將好 滋養好米 純淨好水 來自秀姑巒溪源頭水 中央山脈群樹 隔絕汙染 養出後山的好空氣 黑褐黏土質 好米 僅在動力船泊活動區域範圍內進行相關需要動力器具之水上活動 Q 彈營養的秘密武器"], "ans": 3}];
-const TOTAL_TIME = 3600;
-const KEYS = ['A','B','C','D'];
-let timeLeft = TOTAL_TIME;
-let timerInterval = null;
-let userAnswers = {};
-let submitted = false;
-
-function isCorrect(q, sel) {
-  if (q.ans === -1) return true;
-  if (Array.isArray(q.ans)) return q.ans.includes(sel);
-  return q.ans === sel;
-}
-
-function getCorrectLabel(q) {
-  if (q.ans === -1) return '本題一律給分';
-  if (Array.isArray(q.ans)) return '正確答案：' + q.ans.map(i => KEYS[i]).join(' 或 ');
-  return KEYS[q.ans] + '：' + q.opts[q.ans];
-}
-
-function renderQuestions() {
-  const container = document.getElementById('quizContainer');
-  container.innerHTML = '';
-  QUESTIONS.forEach((q, qi) => {
-    const card = document.createElement('div');
-    card.className = 'question-card' + (q.ans === -1 ? ' invalid' : '');
-    card.id = 'card-' + qi;
-    const opts = q.opts.map((opt, i) => {
-      const blank_rendered = q.text.includes('______');
-      return `<button class="option-btn" id="opt-${qi}-${i}" onclick="selectAnswer(${qi}, ${i})" data-qi="${qi}" data-i="${i}">
-        <span class="opt-label">${KEYS[i]}</span>
-        <span>${opt}</span>
-      </button>`;
-    }).join('');
-    const qtext = q.text.replace(/______/g, '<span class="q-blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>');
-    card.innerHTML = `
-      <div class="q-num">第 ${q.num} 題${q.ans === -1 ? '（本題無效）' : ''}</div>
-      <div class="q-text">${qtext}</div>
-      <div class="options">${opts}</div>
-      <div class="result-box" id="result-${qi}"></div>
-    `;
-    container.appendChild(card);
+const QUESTIONS = [
+  {q:`西元 1941 年，臺灣人林阿生受臺灣殖民政府徵召，前往海南島。他的身分最可能是下列那一項？`, opts:[`少年工`, `志願兵`, `義勇隊隊員`, `軍伕`], ans:3, exp:`【資料依據】國家圖書館:海南臺人返鄉(總督府徵調海南島人力,多為軍屬)；國家臺灣文學館資料庫:軍夫時期1937.07–1941.02、志願兵時期1941.12–1944.09；客家委員會:太平洋戰爭紀念(1942年實施陸軍特別志願兵)
+【說明】1937年起臺灣總督府徵調臺灣人赴海南島等地擔任軍屬、軍夫;陸軍特別志願兵制度則於1942年才實施,1941年赴海南島者在官方答案下為「軍伕」。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://ntl.edu.tw/public/Attachment/7111714182111.pdf
+https://db.nmtl.gov.tw/site6/download?atype=1&id=14139&type=F`},
+  {q:`西元 1990 年代以前，臺灣海峽兩岸關係的演變包括①民間交流、②軍事衝突、③政治對峙等三個階段。 這三個階段依時序排列應為：`, opts:[`①②③`, `②③①`, `③①②`, `③②①`], ans:1, exp:`【資料依據】陸委會:1987年7月15日解嚴、11月2日開放探親；國防部:1949年起軍事衝突、1979年起三不政策、1987年開放探親；黃昭能論文:第一期1949–1978軍事對峙、第二期1979–1993；高素蘭:軍事對峙1949–78、和平對峙1979–86、1987起民間交流
+【說明】1949年起兩岸軍事衝突/對峙(2),1979年起轉為政治(和平)對峙(3),1987年解嚴並開放探親後進入民間交流(1),故順序為231。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://mnd.gov.tw/File/11555`},
+  {q:`名著《孤雛淚》描述英國工業革命後社會的狀況，這本書的作者應是：`, opts:[`洪堡德`, `馬克吐恩`, `格林兄弟`, `狄更斯`], ans:3, exp:`【資料依據】Britannica:Oliver Twist；Britannica Kids:Oliver Twist
+【說明】《孤雛淚》(Oliver Twist)為狄更斯作品,1837–39年連載、1838年成書,批判1834年新濟貧法後的英國社會。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://britannica.com/topic/Oliver-Twist-novel-by-Dickens
+https://kids.britannica.com/students/article/Oliver-Twist/331949`},
+  {q:`日耳曼教士馬丁路德批評天主教會，於那一年揭開宗教改革的序幕？`, opts:[`西元 1317 年`, `西元 1417 年`, `西元 1517 年`, `西元 1617 年`], ans:2, exp:`【資料依據】Britannica:Ninety-five Theses；Britannica:Reformation
+【說明】馬丁路德1517年10月31日發表《九十五條論綱》,揭開宗教改革序幕。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://britannica.com/event/Ninety-five-Theses
+https://britannica.com/event/Reformation`},
+  {q:`第二次世界大戰期間，日本占領新加坡後，將新加坡更名為下列那一個名稱？`, opts:[`石叻`, `馬來半島`, `北島`, `昭南島`], ans:3, exp:`【資料依據】新加坡國家圖書館 BiblioAsia:Syonan Shimbun；新加坡 Roots:二戰遺產步道
+【說明】日軍1942年2月15日攻占新加坡後改名「昭南島」(Syonan-to),沿用至1945年9月。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://biblioasia.nlb.gov.sg/vol-11/issue-4/jan-mar-2016/syonan-shimbun
+https://roots.gov.sg/places/places-landing/trails/world-war-2-heritage-trail`},
+  {q:`第二次世界大戰以前，德國在希特勒主政期間進行許多重要變革，最重要的內容是：`, opts:[`強調凡爾賽和約`, `解散日耳曼邦聯`, `管制私營企業`, `推動與共黨合作`], ans:2, exp:`【資料依據】Britannica:Third Reich—totalitarian police state；美國大屠殺紀念館:Hermann Göring(四年計畫)；美國大屠殺紀念館:Nazi rule
+【說明】希特勒1936年推行四年計畫,由戈林全權掌理,管制原料、進出口與生產,使私營企業受國家控制;選項A的推翻凡爾賽和約屬外交軍事政策,非經濟變革。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://britannica.com/place/Third-Reich/The-totalitarian-police-state
+https://encyclopedia.ushmm.org/content/en/article/hermann-goering
+https://encyclopedia.ushmm.org/content/en/article/nazi-rule`},
+  {q:`古埃及早期統治範圍可以區分為「上埃及」與「下埃及」兩個不同的政權。「下埃及」的範圍大約應在 現今那個區域？`, opts:[`西奈半島一帶`, `尼羅河三角洲一帶`, `埃及南邊一帶`, `蘇丹一帶`], ans:1, exp:`【資料依據】Britannica:ancient Egypt；Britannica Kids:ancient Egypt
+【說明】下埃及指尼羅河三角洲(北),上埃及指其南的河谷地帶。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://britannica.com/place/ancient-Egypt
+https://kids.britannica.com/students/article/ancient-Egypt/274132`},
+  {q:`19 世紀有學者以「絲路」稱呼歷史上歐、亞之間長期存在的陸路貿易路線，這條貿易路線從中國西安一 直到東地中海。下列何處是「絲路」必經之地：`, opts:[`突尼西亞`, `中亞草原`, `白令海峽`, `千島群島`], ans:1, exp:`【資料依據】Britannica:Silk Road；聯合國教科文組織:About the Silk Roads；Britannica Kids:Silk Road
+【說明】絲路由長安出發,越帕米爾高原經中亞,往西達地中海;李希霍芬於19世紀命名。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://britannica.com/topic/Silk-Road-trade-route
+https://unesco.org/en/silk-roads/about-silk-roads
+https://kids.britannica.com/kids/article/Silk-Road/599029`},
+  {q:`羅馬教廷受到宗教改革的衝擊，開始革新教會，以對抗新教。下列何人自組傳教團體，對外宣教？`, opts:[`奧古斯丁（ AugustineofHippo ）`, `方濟（ FrancisofAssisi ）`, `羅耀拉（ IgnatiusofLoyola ）`, `本篤（ BenedictofNursia ）`], ans:2, exp:`【資料依據】Britannica:St. Ignatius of Loyola；Britannica:Jesuits；Britannica:Counter-Reformation
+【說明】羅耀拉1534年創立耶穌會,1540年獲教皇批准,是天主教對抗宗教改革的主力並向外傳教。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://britannica.com/biography/St-Ignatius-of-Loyola
+https://britannica.com/topic/Jesuits
+https://britannica.com/event/Counter-Reformation/Inquisition`},
+  {q:`某位史家曾指出：「羅馬帝國的衰亡，乃是過度的擴張帶來的自然、不可避免的結果。」這位十八世紀 啟蒙時代的英國史家指的是：`, opts:[`伯克（ EdmundBurke ）`, `羅伯森（ WilliamRobertson ）`, `休莫（ DavidHume ）`, `吉朋（ EdwardGibbon ）`], ans:3, exp:`【資料依據】Britannica:The Decline and Fall of the Roman Empire；Britannica:Edward Gibbon
+【說明】吉朋《羅馬帝國衰亡史》(1776–88)為18世紀啟蒙時代名著。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://britannica.com/topic/The-Decline-and-Fall-of-the-Roman-Empire
+https://britannica.com/biography/Edward-Gibbon/The-Decline-and-Fall`},
+  {q:`西元 19 世紀初，中南美洲獨立運動各地要求獨立時，爭相脫離何國的統治？`, opts:[`美國`, `英國`, `西班牙`, `法國`], ans:2, exp:`【資料依據】Britannica:Latin America—independence；Britannica:independence culmination
+【說明】19世紀初(1808–1826)拿破崙囚禁西班牙王後,拉丁美洲各地紛紛脫離西班牙(及葡萄牙)統治。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://britannica.com/place/Latin-America/The-independence-of-Latin-America
+https://britannica.com/place/Latin-America/The-north-and-the-culmination-of-independence`},
+  {q:`下列那一位政治人物曾參與美國開國初期憲法的制定，並發表一系列有關聯邦憲法理念的文章？`, opts:[`洛克（ JohnLocke ）`, `林肯（ AbrahamLincoln ）`, `潘恩（ ThomasPaine ）`, `漢彌爾頓（ AlexanderHamilton ）`], ans:3, exp:`【資料依據】Britannica:Federalist papers；美國國會圖書館:Federalist Papers；美國國家檔案:Federalist No.1
+【說明】《聯邦論》共85篇(1787–88),作者為漢彌爾頓、麥迪遜與傑伊,漢彌爾頓為主要詮釋憲法者。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://britannica.com/topic/Federalist-papers
+https://guides.loc.gov/federalist-papers/
+https://founders.archives.gov/documents/Hamilton/01-04-02-0152`},
+  {q:`1963 年美國的民權運動領袖馬丁．路德．金恩（ Martin Luther King ）發起華府大遊行，為黑人爭取權利。 金恩在數十萬人前發表著名的演講，演講標題是：`, opts:[`〈我們絕不投降〉`, `〈我們這個時代的和平〉`, `〈不自由，毋寧死〉`, `〈我有一個夢〉`], ans:3, exp:`【資料依據】Britannica:I Have a Dream；美國國家檔案館:MLK exhibit；美國國家公園署:林肯紀念堂標記
+【說明】1963年8月28日華盛頓大遊行,金恩在林肯紀念堂前發表〈我有一個夢〉。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://britannica.com/topic/I-Have-A-Dream
+https://archives.gov/press/exhibits/mlk.html`},
+  {q:`1967 年，美國青年為表達反戰思想，成立「抵抗」（ The Resistance ）組織。他們鼓勵青年將徵兵卡交還 兵役機關，寧願被法律制裁，也拒絕被徵召服役。他們反對的是那一場戰爭？`, opts:[`韓戰`, `越戰`, `波斯灣戰爭`, `巴拿馬戰爭`], ans:1, exp:`【資料依據】History.com:Vietnam War draft avoiding；Britannica:Military Selective Service Act；Britannica Kids:Vietnam War
+【說明】1967年徵兵法下,美國青年以交還或燒毀徵兵卡反對越戰。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://history.com/articles/vietnam-war-draft-avoiding
+https://britannica.com/topic/Military-Selective-Service-Act
+https://kids.britannica.com/students/article/Vietnam-War/277599`},
+  {q:`美國建國後採行新的政治學理制定憲法，其最重要的精神是：`, opts:[`責任內閣`, `權力制衡`, `神權立國`, `中央集權`], ans:1, exp:`【資料依據】美國國家憲法中心:孟德斯鳩《論法的精神》；Britannica:三權分立
+【說明】美國憲法受孟德斯鳩三權分立與制衡思想影響,最重要精神為權力制衡。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://constitutioncenter.org/the-constitution/historic-document-library/detail/montesquieuthe-spirit-of-the-laws-1748
+https://britannica.com/topic/What-are-the-3-branches-of-the-US-government`},
+  {q:`南美洲的最大國家巴西，使用葡萄牙語，與南美其他各國的語言不同，主要原因是：`, opts:[`1494 年教宗協調該地歸葡萄牙人經營`, `拿破崙戰爭期間，法軍占領此地，禁止西班牙語`, `該地脫離西班牙獨立，選擇葡萄牙文為國語`, `二次大戰後，聯合國託管委員會辦理公投之結果`], ans:0, exp:`【資料依據】Britannica:Treaty of Tordesillas；Britannica:Brazil History；Britannica:Brazil
+【說明】1494年《托德西利亞斯條約》劃定西葡勢力範圍,巴西落入葡萄牙界內,故巴西說葡語。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://britannica.com/event/Treaty-of-Tordesillas
+https://britannica.com/place/Brazil/History
+https://britannica.com/place/Brazil`},
+  {q:`西元前六世紀，一個強權興起，不斷向外擴張並征服埃及等地，這個強權是：`, opts:[`波斯帝國`, `馬其頓王國`, `羅馬帝國`, `土耳其帝國`], ans:0, exp:`【資料依據】Britannica:Cambyses II；Britannica:Achaemenian Empire；Britannica:Persian Egypt
+【說明】阿契美尼德波斯(前559–330)居魯士之子岡比西斯二世前525年征服埃及。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://britannica.com/biography/Cambyses-II
+https://britannica.com/topic/Achaemenian-Empire
+https://britannica.com/topic/Persian-Egypt`},
+  {q:`西元 1830 年慘烈的瓜哇戰爭（ Java War ；或稱狄波‧內哥羅起義 [Dipo Negoro Revolt] ）結束後，荷蘭殖 民政府為應付戰後經濟衰蔽，在印尼推行強迫種植制度，使荷蘭經濟迅速復甦。推動此一種植制度的是：`, opts:[`赫曼‧丹德爾（ HermannDaendells ）`, `湯瑪斯‧萊佛士（ ThomasStamfordRaffles ）`, `約翰‧波須（ JohannesVandenBosch ）`, `霍維爾（ BaronHoevell ）`], ans:2, exp:`【資料依據】Britannica:Culture System；Britannica:Johannes van den Bosch；Britannica:Indonesia—Culture System
+【說明】荷屬東印度1830年由范登博世引入強制種植制(Culture System)。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://britannica.com/event/Culture-System
+https://britannica.com/biography/Johannes-graaf-van-den-Bosch
+https://britannica.com/place/Indonesia/The-Culture-System`},
+  {q:`西元 1922 年，某人創立香港第一間電影製片公司－民新影片公司，畢生致力於以電影啟導民智，發揚文 化與藝術，被稱為「香港電影之父」，這人應是：`, opts:[`黎民偉`, `張善琨`, `邵逸夫`, `鄒文懷`], ans:0, exp:`【資料依據】香港政府新聞:黎民偉；香港記憶:黎民偉；香港電影資料館通訊
+【說明】黎民偉為「香港電影之父」,創辦民新影片公司。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://info.gov.hk/gia/general/200309/08/0908201.htm
+https://hkmemory.hk/collections/ECExperience/pioneers/lai_man_wai`},
+  {q:`西元 8 世紀中期，唐朝高仙芝的軍隊在某戰爭中，被穆斯林打敗，軍中的造紙工匠被俘虜後，技術乃逐 漸西傳。這場戰爭是：`, opts:[`發生於中亞地區的怛羅斯之役`, `發生於北非地區的迦太基戰爭`, `發生於蒙古地區的準噶爾之役`, `發生於烏克蘭的克里米亞戰爭`], ans:0, exp:`【資料依據】Britannica:information processing；Britannica:Islamic world；UNESCO《中亞文明史》第4卷
+【說明】751年唐軍與阿拉伯(阿拔斯)軍隊於怛羅斯交戰,被俘工匠中有造紙匠,使造紙術西傳。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://britannica.com/technology/information-processing
+https://britannica.com/topic/Islamic-world/Sunnis-and-Shiites`},
+  {q:`明代初期，道教正式由官方劃分為兩大派，它們分別是：`, opts:[`正一道與全真道`, `五斗米道與太平道`, `太平道與全真道`, `一貫道與全真道`], ans:0, exp:`【資料依據】教育部《國語辭典》:全真道；《明史·職官志》僧道錄司(國立暨南大學明史網Pp13.pdf)；內政部宗教資訊:道教
+【說明】明代官方道錄司將道教分為正一、全真兩大派。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://ming.cnhis.ncnu.edu.tw/wp-content/uploads/2007/10/Pp13.pdf
+https://religion.moi.gov.tw/Knowledge/Content?ci=2&cid=364`},
+  {q:`西魏北周時期，宇文泰為了與東魏北齊爭霸，組建一支新軍，此稱之為：`, opts:[`綠營兵制`, `北府兵制`, `府兵制`, `八旗兵制`], ans:2, exp:`【資料依據】教育部《國語辭典》:府兵；教育部教學資源:宇文泰創府兵制；臺灣大學開放課程:112S202_CT10L01；中華百科
+【說明】府兵制始於西魏宇文泰,北周、隋唐沿用。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://market.cloud.edu.tw/resources/web/1660923`},
+  {q:`好望角（ Cape of Good Hope ）位於南非西南端，其附近海域終年狂風巨浪而航行困難，在大航海時代曾 被葡萄牙航海家迪亞士（ B. Dias ）稱為「風暴角」。由好望角的位置判斷，海相惡劣除受洋流影響外， 還與該地位居那一個行星風帶有關？`, opts:[`西風`, `極地東風`, `東南信風`, `東北信風`], ans:0, exp:`【資料依據】Britannica:Cape of Good Hope；NASA地球觀測站:149677；Britannica:westerlies
+【說明】好望角南方緯度常年盛行強西風,形成「咆哮四十度」,故海況惡劣。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://britannica.com/place/Cape-of-Good-Hope
+https://earthobservatory.nasa.gov/images/149677
+https://britannica.com/science/westerlies`},
+  {q:`東非肯亞的馬賽馬拉（ Masai Mara ）國家公園是著名的野生動物保護區，每年都有數以萬計的角馬、羚羊、 斑馬、水牛、牛羚與長頸鹿等動物從南方的賽倫蓋提（ Serengeti ）地區來到這裡，經過一到二個月的停留， 再循原路踏上歸程，形成世界知名的動物大遷徙景觀。動物大遷徙的景觀和下列何者關係最密切？`, opts:[`火山活動頻繁`, `地形平坦單調`, `行星風帶季移`, `草原植被單純`], ans:2, exp:`【資料依據】UNESCO世界遺產:Serengeti；NASA:遷徙與雨季；Britannica:Serengeti
+【說明】馬賽馬拉角馬遷徙隨雨季乾季追逐牧草與水,與降雨帶(行星風帶)季節移動有關。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://whc.unesco.org/en/list/156
+https://earthobservatory.nasa.gov/images/145568
+https://britannica.com/place/Serengeti-National-Park`},
+  {q:`《印度的微光中》一書寫道：「種姓的價值之一，正是它的抗拒改變。種姓制度的中心是具宗教性的純 潔觀念。而純潔則依賴對『業』的信念：我們要對自己的前世負責。」種姓制度受到下列那一個宗教的 影響，而在印度社會中更加根深蒂固？`, opts:[`佛教`, `印度教`, `耆那教`, `錫克教`], ans:1, exp:`【資料依據】Britannica:Hinduism—Castes；Britannica:caste；Britannica:India—Caste
+【說明】種姓制度(varna/jati)以達摩、業、輪迴與潔淨觀念為宗教基礎,婆羅門居儀式潔淨頂端,屬印度教社會制度。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://britannica.com/topic/Hinduism/Castes
+https://britannica.com/topic/caste-social-differentiation
+https://britannica.com/place/India/Caste`},
+  {q:`東南亞為東西往來的十字路口，也是海上絲路必經之處。在帆船貿易時代，每年五月到九月，來自印度 或阿拉伯的商旅便順風揚帆，而中國客商則飄送回航，此時吹送的風主要為下列何者？`, opts:[`東北信風`, `西北季風`, `東南信風`, `西南季風`], ans:3, exp:`【資料依據】Britannica:Southeast Asia drainage；Britannica Kids:East Indies；Britannica:Malaysia climate
+【說明】東南亞約5–9月盛行西南季風,帆船商人藉季風往返印度、阿拉伯與中國之間。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://britannica.com/place/Southeast-Asia/Drainage
+https://kids.britannica.com/students/article/East-Indies/274111
+https://britannica.com/place/Malaysia/Climate`},
+  {q:`曼谷市中心的四面佛是泰國居民信仰中的神祇梵天，常吸引臺灣、中國、港、澳等地旅客前往膜拜。此 一神祇顯示泰國信仰深受下列那國的影響？`, opts:[`中國`, `印度`, `越南`, `印尼`], ans:1, exp:`【資料依據】泰國觀光局:Erawan Shrine；泰國觀光局圖書館 SU0175
+【說明】曼谷四面佛(Erawan Shrine)供奉梵天(Brahma),為源自印度教的神祇。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://tourismthailand.org/Articles/spiritural-places-to-visit-for-blessing-in-2025
+https://tourismlibrary.tat.or.th/medias/SU0175`},
+  {q:`下列所述四個世界遺產位處於同一個國家 世界遺產 甲 此地發現包括遠古 巨人、猿人和直立人 描述 等化石。`, opts:[`越南`, `印尼`, ``, ``], ans:1, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2020&e=109040`},
+  {q:`下列澳洲的野生動物中，那些是歐洲白人殖民時由外地引進的 尾熊`, opts:[`①②③`, `①③④`, ``, ``], ans:0, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2020&e=109040`},
+  {q:`某段旅遊簡介寫到：「這裡被喻為 位置和嚴格的保護，讓它完整保留了原始自然環境 它有火山、峽灣、冰河、平原、 可能為下列何者？`, opts:[`冰島`, `帛琉`, ``, ``], ans:2, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2020&e=109040`},
+  {q:`日本廣島縣向來以「雙世界遺產 神社 ③原爆紀念館 ④ 大和博物館`, opts:[`①②`, `①③`, ``, ``], ans:2, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2020&e=109040`},
+  {q:`日本國土南北狹長，許多地理現象的發生時序會隨著緯度高低而呈現南北漸次變化 那些現象開始的時間是由南向北發生`, opts:[`①②③`, `①②⑤`, ``, ``], ans:1, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2020&e=109040`},
+  {q:`下圖是位於日本山口縣的秋芳洞 者？`, opts:[`安山岩`, `玄武岩`, `石灰岩`, `大理岩`], ans:2, exp:`【資料依據】環境省:里山資料619；文化遺產線上:173085；美祢市；山口縣立山口博物館
+【說明】山口縣秋吉台為日本最大石灰岩喀斯特台地,秋芳洞為其鐘乳石洞,成因為石灰岩溶蝕。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://online.bunka.go.jp/heritages/detail/173085`},
+  {q:`下文為旅行社某行程的注意事項 1. 採糧票制，每家餐廳菜色及菜量有限 2. 行程皆由政府核備，欲調整或取消 3. 禁止攜帶專業攝影機和長焦照相機 4. 攜手機及 3C 產品入境需申報， 5. 旅遊期間，要聽從導遊安排， 6. 該國國民非常敬仰領袖，民族自尊心強 該行程最可能前往何處？`, opts:[`平壤`, `哈瓦那`, ``, ``], ans:0, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2020&e=109040`},
+  {q:`達爾文在下列那一個島上，因觀察到不同小鳥的喙各有不同的長度`, opts:[`大溪地島`, `復活節島`, ``, ``], ans:3, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2020&e=109040`},
+  {q:`北美洲的森林資源豐富，該洲的森林分布以下列何地最為豐富`, opts:[`東北部大西洋沿岸`, `西北部太平洋沿岸`, ``, ``], ans:2, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2020&e=109040`},
+  {q:`從自然環境與歷史背景的角度判斷`, opts:[`柑橘、菸草`, ` 下列所述四個世界遺產位處於同一個國家，請判斷其最可能為那一個國家？ 乙 丙 此地發現包括遠古 由 猿人和直立人 甜菜 5 處水稻梯田與水 神廟組成。水神廟是 當地農民重要的信 仰中心，其建立的時 間可追溯至 9 境內有火山以及大 面積的雨林，擁有包 括犀牛在內的 世紀。 57 稀有動植物種。 印尼 [C] 泰國 那些是歐洲白人殖民時由外地引進的 ？①狗 ② 駱駝 ①③④ [C] ②④⑤ 這裡被喻為『世上最後的人間淨土』，是太平洋上純淨的島國 讓它完整保留了原始自然環境，國土有 30% 列入國家保護區 、瀑布、湖泊等自然景觀，來到此處彷彿世外桃源 帛琉 [C] 紐西蘭 雙世界遺產」吸引觀光客。下列那二處景點為該縣的世界遺產 大和博物館 ①③ [C] ②③ 許多地理現象的發生時序會隨著緯度高低而呈現南北漸次變化 那些現象開始的時間是由南向北發生 ？①梅雨 ②櫻花開花 ③楓葉變紅 ④ ①②⑤ [C] ②③⑤ 下圖是位於日本山口縣的秋芳洞，當地稱為「百枚皿」的地形景觀。構成此地形的岩層最可能為下列何 下文為旅行社某行程的注意事項： 每家餐廳菜色及菜量有限，當場無法變更菜色或菜量。 調整或取消，則由當地辦理人員決定。 禁止攜帶專業攝影機和長焦照相機、高倍望遠鏡，可攜帶常規攝影機、照相機 ，但無電信及網路訊號。 ，勿擅自脫團行動，不允許拍照處，請勿拍照。 民族自尊心強；勿對政府政策品頭論足。 哈瓦那 [C] 德黑蘭 因觀察到不同小鳥的喙各有不同的長度，而得到有關 復活節島 [C] 帛琉群島 該洲的森林分布以下列何地最為豐富？`, `東南部墨西哥灣沿岸`, `西南部加利福尼亞灣沿岸 從自然環境與歷史背景的角度判斷，中美洲種植最普遍的經濟作物為何？ 甜菜、蘋果 [C] 丁 境內有火山以及大 擁有包 咖啡、香蕉 57 由 種 30 座島嶼組成， 多為疏林草原景觀， 主要保護科摩多巨 蜥，以及多樣的海洋 生物。`, `柬埔寨 駱駝 ③兔子 ④袋鼠 ⑤無`, `③④⑤ 是太平洋上純淨的島國，因其遙遠的地理 列入國家保護區，地形樣貌多元豐富， 來到此處彷彿世外桃源、身處仙境。」該國最`, `馬爾地夫 下列那二處景點為該縣的世界遺產 ？①廣島城 ②宮島`, `③④ 許多地理現象的發生時序會隨著緯度高低而呈現南北漸次變化。下列五種地理現象， ④初雪 ⑤水稻收割`, `③④⑤ 構成此地形的岩層最可能為下列何 照相機、手提電腦。 。`, `大馬士革 而得到有關「生物演化」之啟示？`, `加拉巴哥群島 西南部加利福尼亞灣沿岸`, `橄欖、葡萄`], ans:2, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2020&e=109040`},
+  {q:`歐洲各地的觀光業相當發達，其中那一個地區以日照充足和文化遺產眾多為吸引遊客的主要賣點？`, opts:[`東歐`, `西歐`, `南歐`, `北歐`], ans:2, exp:`【資料依據】Britannica:Andalusia；Britannica Kids:Europe；歐盟JRC:旅遊流動研究
+【說明】南歐(如西班牙安達魯西亞沿岸年約3000小時日照)氣候夏乾熱,且有義大利、希臘等大量文化遺產,吸引北歐遊客南下。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://britannica.com/place/Andalusia-region-Spain
+https://kids.britannica.com/students/article/Europe/274228`},
+  {q:`地中海因半島或島嶼分隔， 而擁有許多海域。其中那一個海域內的大小島嶼星羅棋布，因而有「多島海」 之稱？`, opts:[`愛琴海`, `亞得里亞海`, `愛奧尼亞海`, `第勒尼安海`], ans:0, exp:`【資料依據】Britannica:Aegean Sea；Britannica:Cyclades
+【說明】愛琴海島嶼眾多,舊稱即為「Archipelago」(多島海),分基克拉澤斯、斯波拉澤斯、多德卡尼斯等群島。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://britannica.com/place/Aegean-Sea
+https://britannica.com/place/Cyclades`},
+  {q:`北歐斯堪地那維亞半島位於北極圈附近，緯度極高，但冬溫卻比其他地區高，沿海冬不結冰。此一事實 和下列那一因素關係最密切？`, opts:[`洋流`, `風速`, `地勢`, `距海遠近`], ans:0, exp:`【資料依據】Britannica:Norway climate；NOAA:Ocean circulations；Britannica:Norwegian Sea
+【說明】挪威洋流(北大西洋暖流延伸)使挪威沿海冬季較同緯度暖且峽灣不結冰。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://britannica.com/place/Norway/Climate
+https://noaa.gov/jetstream/ocean/circulations
+https://britannica.com/place/Norwegian-Sea`},
+  {q:`「末日種子庫」為現代的糧食「諾亞方舟」，保存兩百多萬種全球的農作物種子。為確保發生氣候變化、 自然災害、核子戰爭等災難時，人們還可重新播種、種植穀物，種子庫建在海拔 130 公尺高的地方，即 使冰原溶化，海平面上升 7 公尺，也不會威脅到種子的安全。種子庫位在凍岩的最深處，利用天然條件 將種子保存在低於冰點的環境，不耗電力。考慮種子的保存與運送條件，此種子庫最可能位於那一緯線 附近？`, opts:[`北極圈`, `北緯 45 度`, `南回歸線`, `南緯 60 度`], ans:0, exp:`【資料依據】Svalbard Global Seed Vault；挪威政府；全球作物多樣性信託；Britannica:Svalbard Global Seed Vault
+【說明】末日種子庫位於挪威斯瓦巴北緯78度、海拔130公尺,位於北極圈內,高於海平面可避免暖化海平面上升。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://seedvault.no/about/the-facility
+https://britannica.com/topic/Svalbard-Global-Seed-Vault`},
+  {q:`中國常有一些順口溜，呈現了某一時期環境生態的特性，例如：「天津市有一怪，地下水可以醃鹹菜」。 此順口溜可反映當時天津的何種環境問題？`, opts:[`沙漠化`, `海河斷流`, `海水入侵`, `鹽湖乾涸`], ans:2, exp:`【資料依據】中國氣象局；生態環境部:華北超採地下水；中國氣候變化網:天津地下水超採
+【說明】天津因超採地下水,導致地面沉降與海水入侵/倒灌,地下水變鹹。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://hwcc.gov.cn/`},
+  {q:`依《山海經校注》一書的記載，瑤池金母的「瑤池」主要是位於下列那一座高山中？`, opts:[`泰山`, `太行山`, `崑崙山`, `阿爾泰山`], ans:2, exp:`【資料依據】教育部《國語辭典》:西王母；內政部宗教資訊:瑤池金母；國立故宮博物院:山海經
+【說明】瑤池為西王母所居,位於崑崙山。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://religion.moi.gov.tw/Knowledge/Content?ci=2&cid=270
+https://digitalarchive.npm.gov.tw/Collection/Detail/417`},
+  {q:`圖為臺灣農產品銷售網站的內容，產品標榜來自臺灣最後淨土的好米，強調當地具有得天獨厚的環境， 符合下列五個好米生產條件，故能產出天生地養好米質。此網站販售的米最可能是下列何者？`, opts:[`蘭陽平原稻鴨米`, `花東縱谷富麗米`, `臺東平原埤南米`, `東部海岸長濱米`], ans:1, exp:`【資料依據】農業部:花東稻米產銷策略聯盟「縱谷好米」；交通部觀光署:富里鄉；農業知識入口網:藏富於米的縱谷生活；農業易遊網:富里鄉農會
+【說明】花東縱谷位於中央山脈與海岸山脈間,無工業廢水與重金屬污染;富里鄉「富麗米」為縱谷好米品牌,秀姑巒溪由南而北流經富里。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://moa.gov.tw/ws.php?id=4221
+https://tad.gov.tw/m1.aspx?sno=0042291&uid=50&keystring=&page=4
+https://kmweb.moa.gov.tw/theme_data.php?theme=news&sub_theme=agri_life&id=60739
+https://ezgo.coa.gov.tw/zh-TW/Front/Agri/Detail/1241`},
+  {q:`黃牛拉著二輪牛車、載著蚵農，前往位於潮間帶蚵田工作的「耕海牛車」景象，最可能出現在下列那個 海岸聚落？`, opts:[`新北市石門區老梅`, `屏東縣枋山鄉楓港`, `臺東縣成功鎮都歷`, `彰化縣芳苑鄉王功`], ans:3, exp:`【資料依據】彰化縣政府:牛車採蚵；農業易遊網:芳苑；彰化縣觀光
+【說明】彰化芳苑潮間帶以海牛(牛車)採蚵,2016年登錄無形文化資產。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://chcg.gov.tw/ch2/newsdetail.aspx?bull_id=432112
+https://ezgo.ardswc.gov.tw/zh-tw/column/3860`},
+  {q:`水域活動管理辦法規定帶客從事水域遊憩活動具營利性質者，應投保旅行責任保險及附加醫療險。下列 那個給付項目不屬於該辦法所訂傷害保險之給付項目？`, opts:[`財物損失給付`, `傷害醫療費用給付`, `死亡給付`, `失能給付`], ans:0, exp:`【法條依據】全國法規資料庫:旅行業履約保證保險 k0110024 第10條；行政院公報:105年修正版
+【說明】旅行業責任保險的傷害險給付項目為傷害醫療、失能、死亡;財物損失屬責任保險範圍,非傷害險給付項目。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=k0110024&flno=10`},
+  {q:`下列那一項違反無痕山林（ LNT ）之概念？`, opts:[`儘量減少行動電話的使用`, `在野生動物繁殖期時，避免進入棲息地`, `果皮是自然物，可以遺留於當地做為養分`, `避免並排行走`], ans:2, exp:`【資料依據】林業及自然保育署:無痕山林；臺灣國家公園:無痕運動LNT；臺灣國家公園:細思「糧」；林務局花蓮林管處研究報告
+【說明】林業及自然保育署與國家公園署均要求把垃圾與廚餘(含果皮)帶走,不可留在山上或掩埋,故遺留果皮違反無痕山林。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://recreation.forest.gov.tw/Topic/LNT
+https://np.cpami.gov.tw/知識學習/無痕運動-lnt.html`},
+  {q:`可接受改變限度（ LimitsofAcceptableChange ）的規劃架構有九個程序，請問下列那一項不是該規劃架構 程序之一？`, opts:[`找出遊憩區需重視及考慮的議題`, `界定與描述遊憩機會類別`, `選定資源及社會狀況之評估指標`, `進行 SWOT 分析`], ans:3, exp:`【資料依據】美國林務署:LAC and related planning processes (GTR-371)；IUCN:Tourism, ecotourism and protected areas
+【說明】LAC九步驟:釐清議題、界定機會類別、選指標、盤點現況、訂標準、替選方案、管理行動、評估選定、執行與監測,無SWOT分析。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://fs.usda.gov/rm/pubs_int/int_gtr371/int_gtr371_049_057.pdf
+https://portals.iucn.org/docs/library/html/Tourism/section9.html`},
+  {q:`有效的生態旅遊衝擊管理策略與下列那項措施較無關係？`, opts:[`生態保育`, `環境監測`, `地方社區參與`, `郵輪產業`], ans:3, exp:`【資料依據】IUCN:Issues Paper No.7；IUCN:Sustainable Tourism in Protected Areas；IUCN:WCC-2016-Res-060
+【說明】IUCN與相關文獻指出有效生態旅遊衝擊管理包含保育、監測與社區參與;來源未將郵輪產業列為管理策略。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://iucn.org/sites/default/files/2025-07/issues-paper-no.-7-strengthening-sustainable-tourisms-role-in-biodiversity-conservation-and-community-resilience.pdf
+https://portals.iucn.org/library/sites/library/files/documents/pag-008.pdf
+https://portals.iucn.org/library/sites/library/files/resrecfiles/WCC_2016_RES_060_EN.pdf`},
+  {q:`許多不當之遊憩行為常造成遊憩衝突，下列那項遊憩行為可減少衝突之發生？`, opts:[`帶團時使用小蜜蜂，大聲解說以讓遊客可以完全接受到相關訊息`, `快速騎乘自行車穿梭於人行步道間`, `在山上或露營地區架設 KTV ，享受在山中高歌一曲之感覺`, ` 沒有工業區的無汙染農村 山脈擋出適時的日光浴 不長不熱時間溫度將將好 滋養好米 純淨好水 來自秀姑巒溪源頭水 中央山脈群樹 隔絕汙染 養出後山的好空氣 黑褐黏土質 好米 僅在動力船泊活動區域範圍內進行相關需要動力器具之水上活動 Q 彈營養的秘密武器`], ans:3, exp:`【資料依據】林業及自然保育署:無痕山林；臺灣國家公園:無痕運動LNT；林務局:遊憩衝突管理(拉拉山)
+【說明】另三項(小蜜蜂大聲解說、快騎自行車穿梭人行道、山中架設KTV)都會製造噪音或危險而引發衝突,與無痕山林第7準則「考量其他使用者、避免吵雜音量」相衝突;頁面D殘留「僅在動力船泊活動區域範圍內進行...水上活動」,屬以分區減少衝突。
+部分敘述本解析未逐一取得來源。
+【官方連結】https://recreation.forest.gov.tw/Topic/LNT
+https://forest.gov.tw/file/62680`}
+];
+const KEYS=['A','B','C','D'];
+// ans：數字＝單一答案；陣列＝考選部更正後列出的選項皆給分；-1＝考選部更正一律給分
+const isAll=q=>q.ans===-1;
+const ansArr=q=>isAll(q)?[]:[].concat(q.ans);
+const isMulti=q=>ansArr(q).length>1;
+const isOk=(q,a)=>isAll(q)||(a!==-1&&ansArr(q).includes(a));
+const ansText=q=>ansArr(q).map(k=>KEYS[k]+'：'+q.opts[k]).join('；或 ');
+const fixNote=q=>isAll(q)?'本題一律給分（考選部更正）':isMulti(q)?'依考選部更正答案，'+ansArr(q).map(k=>KEYS[k]).join('、')+' 皆給分':'';
+const TOTAL_TIME=3600;
+let timeLeft=TOTAL_TIME,timerInterval,userAnswers=new Array(QUESTIONS.length).fill(-1),submitted=false,startTime=Date.now();
+function buildQuiz(){
+  const form=document.getElementById('quizForm'),dg=document.getElementById('dotGrid');
+  form.innerHTML='';dg.innerHTML='';
+  QUESTIONS.forEach((q,i)=>{
+    const dot=document.createElement('div');
+    dot.className='dot';dot.id=`dot${i}`;dot.textContent=i+1;
+    dot.onclick=()=>document.getElementById(`q${i}`).scrollIntoView({behavior:'smooth',block:'center'});
+    dg.appendChild(dot);
+    const card=document.createElement('div');
+    card.className='q-card';card.id=`q${i}`;
+    card.innerHTML=`<div class="q-num">第 ${i+1} 題</div><div class="q-text">${q.q}</div><div class="options" id="opts${i}">${q.opts.map((opt,j)=>`<label class="option-label" id="lbl${i}_${j}" onclick="selectOption(${i},${j})"><input type="radio" name="q${i}" value="${j}"><span class="option-key">${KEYS[j]}</span><span>${opt}</span></label>`).join('')}</div>`;
+    form.appendChild(card);
   });
 }
-
-function selectAnswer(qi, i) {
-  if (submitted) return;
-  const q = QUESTIONS[qi];
-  userAnswers[qi] = i;
-  // Update UI
-  for (let k = 0; k < 4; k++) {
-    const btn = document.getElementById(`opt-${qi}-${k}`);
-    if (btn) btn.classList.remove('selected');
-  }
-  const selBtn = document.getElementById(`opt-${qi}-${i}`);
-  if (selBtn) selBtn.classList.add('selected');
-  updateProgress();
+function selectOption(qi,oi){
+  if(submitted)return;
+  userAnswers[qi]=oi;
+  for(let j=0;j<4;j++)document.getElementById(`lbl${qi}_${j}`).classList.toggle('selected',j===oi);
+  document.getElementById(`q${qi}`).classList.add('answered');
+  document.getElementById(`dot${qi}`).classList.add('done');
+  document.getElementById('answeredCount').textContent=userAnswers.filter(a=>a!==-1).length;
 }
-
-function updateProgress() {
-  const answered = Object.keys(userAnswers).length;
-  document.getElementById('progress').textContent = `已答 ${answered} / ${QUESTIONS.length} 題`;
-}
-
-function submitQuiz() {
-  if (submitted) return;
-  submitted = true;
-  clearInterval(timerInterval);
-
-  let correct = 0, invalid = 0;
-  QUESTIONS.forEach((q, qi) => {
-    const sel = userAnswers[qi];
-    const card = document.getElementById('card-' + qi);
-    const result = document.getElementById('result-' + qi);
-
-    if (q.ans === -1) {
-      invalid++;
-      result.className = 'result-box correct';
-      result.textContent = '本題無效，一律給分';
-      card.classList.add('answered-correct');
-      correct++;
-    } else if (sel === undefined) {
-      result.className = 'result-box wrong';
-      result.textContent = '未作答。' + getCorrectLabel(q);
-      card.classList.add('answered-wrong');
-    } else if (isCorrect(q, sel)) {
-      correct++;
-      card.classList.add('answered-correct');
-      result.className = 'result-box correct';
-      result.textContent = '✓ 答對了！';
-    } else {
-      card.classList.add('answered-wrong');
-      result.className = 'result-box wrong';
-      result.textContent = '✗ 答錯了。' + getCorrectLabel(q);
-    }
-
-    // Disable all options & show correct
-    for (let k = 0; k < 4; k++) {
-      const btn = document.getElementById(`opt-${qi}-${k}`);
-      if (!btn) continue;
-      btn.disabled = true;
-      if (q.ans !== -1 && (Array.isArray(q.ans) ? q.ans.includes(k) : q.ans === k)) {
-        btn.classList.add('correct');
-      } else if (sel === k && !isCorrect(q, k)) {
-        btn.classList.add('wrong');
-      }
-    }
-  });
-
-  const total = QUESTIONS.length;
-  const pct = Math.round(correct / total * 100);
-  document.getElementById('scoreNum').textContent = `得分：${correct} / ${total} 題（${pct}%）`;
-  document.getElementById('scoreDetail').textContent = `（無效題：${invalid} 題）`;
-  document.getElementById('scoreBar').style.display = 'block';
-  document.getElementById('submitArea').style.display = 'none';
-  document.getElementById('filterBar').style.display = 'flex';
-}
-
-function filterQ(mode) {
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  event.target.classList.add('active');
-  QUESTIONS.forEach((q, qi) => {
-    const card = document.getElementById('card-' + qi);
-    const sel = userAnswers[qi];
-    let show = true;
-    if (mode === 'wrong') {
-      show = card.classList.contains('answered-wrong') || (!submitted && sel === undefined);
-      if (!submitted) show = false;
-      show = card.classList.contains('answered-wrong');
-    } else if (mode === 'correct') {
-      show = card.classList.contains('answered-correct');
-    } else if (mode === 'unanswered') {
-      show = sel === undefined;
-    }
-    card.style.display = show ? '' : 'none';
-  });
-}
-
-function startTimer() {
-  timerInterval = setInterval(() => {
+function startTimer(){
+  timerInterval=setInterval(()=>{
     timeLeft--;
-    const m = Math.floor(timeLeft / 60);
-    const s = timeLeft % 60;
-    const el = document.getElementById('timer');
-    el.textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
-    if (timeLeft <= 300) el.classList.add('warning');
-    if (timeLeft <= 0) { clearInterval(timerInterval); submitQuiz(); }
-  }, 1000);
+    const m=Math.floor(timeLeft/60),s=timeLeft%60;
+    document.getElementById('timerValue').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    document.getElementById('timerBar').style.width=(timeLeft/TOTAL_TIME*100)+'%';
+    const box=document.getElementById('timerBox');
+    if(timeLeft<=300)box.className='timer-box danger';
+    else if(timeLeft<=600)box.className='timer-box warning';
+    if(timeLeft<=0){clearInterval(timerInterval);if(!submitted){alert('⏰ 時間到！自動交卷。');submitQuiz(true);}}
+  },1000);
 }
-
-renderQuestions();
-startTimer();
+function submitQuiz(forced=false){
+  const unanswered=userAnswers.filter(a=>a===-1).length;
+  if(!forced){
+    document.getElementById('unansMsg').innerHTML=`<div style="background:#fff3cd;border:1.5px solid #ffc107;border-radius:8px;padding:12px;text-align:center;margin:8px 0">${unanswered>0?`⚠️ 尚有 <strong>${unanswered}</strong> 題未作答，確定要交卷嗎？`:'✅ 已全部作答，確定要交卷嗎？'}<br><button style="margin-top:8px;padding:6px 16px;background:#e53e3e;color:white;border:none;border-radius:6px;cursor:pointer;font-weight:700" onclick="submitQuiz(true)">確定交卷</button><button style="margin-top:8px;margin-left:8px;padding:6px 16px;background:white;border:1.5px solid #cbd5e0;border-radius:6px;cursor:pointer" onclick="document.getElementById('unansMsg').innerHTML=''">繼續作答</button></div>`;
+    const box=document.getElementById('unansMsg');box.style.scrollMarginBottom='90px';box.scrollIntoView({behavior:'smooth',block:'end'});
+    return;
+  }
+  submitted=true;document.getElementById('unansMsg').innerHTML='';clearInterval(timerInterval);
+  const elapsed=Math.round((Date.now()-startTime)/1000),em=Math.floor(elapsed/60),es=elapsed%60;
+  let correct=0;
+  QUESTIONS.forEach((q,i)=>{
+    const card=document.getElementById(`q${i}`);
+    if(isOk(q,userAnswers[i])){
+      correct++;card.className='q-card result-correct';
+      const b=document.createElement('div');b.className='result-badge ok';b.textContent=isAll(q)?'✅ 本題一律給分（考選部更正）':'✅ 答對';card.querySelector('.options').after(b);
+      let last=b;
+      if(isMulti(q)){const n=document.createElement('div');n.className='correct-note';n.textContent='✔ '+fixNote(q);b.after(n);last=n;}
+      if(q.exp){const ep=document.createElement('div');ep.className='explanation-panel';ep.textContent=q.exp;const bt=document.createElement('button');bt.className='btn-explain';bt.type='button';bt.textContent='查看解析';bt.onclick=function(){ep.classList.toggle('visible');bt.textContent=ep.classList.contains('visible')?'收起解析':'查看解析';};last.after(bt);bt.after(ep);}
+    }else{
+      card.className='q-card result-wrong';
+      const b=document.createElement('div');b.className='result-badge err';b.innerHTML='❌ 答錯';card.querySelector('.options').after(b);
+      const n=document.createElement('div');n.className='correct-note';n.innerHTML=`✔ 正確答案：<strong>${ansText(q)}</strong>`+(isMulti(q)?`<br>（${fixNote(q)}）`:'');b.after(n);
+      if(q.exp){const ep=document.createElement('div');ep.className='explanation-panel';ep.textContent=q.exp;const bt=document.createElement('button');bt.className='btn-explain';bt.type='button';bt.textContent='查看解析';bt.onclick=function(){ep.classList.toggle('visible');bt.textContent=ep.classList.contains('visible')?'收起解析':'查看解析';};n.after(bt);bt.after(ep);}
+    }
+    for(let j=0;j<4;j++){
+      const lbl=document.getElementById(`lbl${i}_${j}`);
+      lbl.style.cursor='default';
+      if(ansArr(q).includes(j))lbl.classList.add('correct-ans');
+      else if(j===userAnswers[i]&&!isOk(q,userAnswers[i]))lbl.classList.add('wrong-ans');
+    }
+  });
+  const score=Math.round(correct*100/QUESTIONS.length);
+  const skip=QUESTIONS.filter((q,i)=>userAnswers[i]===-1&&!isAll(q)).length;
+  const wrong=QUESTIONS.length-correct-skip;
+  let grade,gc;
+  if(score>=80){grade='🏆 優秀';gc='#276749';}else if(score>=60){grade='✅ 及格';gc='#2b6cb0';}else{grade='❌ 未及格';gc='#c53030';}
+  document.getElementById('scoreVal').textContent=score+' 分';
+  document.getElementById('scoreDetail').textContent=`共 ${QUESTIONS.length} 題・每題 ${(100/QUESTIONS.length).toFixed(1)} 分`;
+  const ge=document.getElementById('scoreGrade');ge.textContent=grade;ge.style.background=gc+'22';ge.style.color=gc;
+  document.getElementById('statCorrect').textContent=correct;
+  document.getElementById('statWrong').textContent=wrong;
+  document.getElementById('statSkip').textContent=skip;
+  document.getElementById('statTime').textContent=String(em).padStart(2,'0')+':'+String(es).padStart(2,'0');
+  document.getElementById('score-panel').style.display='block';
+  document.getElementById('unansMsg').innerHTML='';
+  document.querySelector('.btn-submit').style.display='none';
+  document.getElementById('resetBtn').style.display='inline-block';
+  document.getElementById('score-panel').scrollIntoView({behavior:'smooth'});
+}
+function filterQ(mode){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+  QUESTIONS.forEach((q,i)=>{
+    const card=document.getElementById(`q${i}`);
+    if(mode==='all')card.style.display='';
+    else if(mode==='wrong')card.style.display=(!isOk(q,userAnswers[i]))?'':'none';
+    else card.style.display=(isOk(q,userAnswers[i]))?'':'none';
+  });
+}
+function resetQuiz(){
+  submitted=false;userAnswers=new Array(QUESTIONS.length).fill(-1);
+  timeLeft=TOTAL_TIME;startTime=Date.now();clearInterval(timerInterval);
+  document.getElementById('timerBox').className='timer-box';
+  document.getElementById('timerValue').textContent='60:00';
+  document.getElementById('timerBar').style.width='100%';
+  document.getElementById('score-panel').style.display='none';
+  document.querySelector('.btn-submit').style.display='inline-block';
+  document.getElementById('resetBtn').style.display='none';
+  document.getElementById('unansMsg').innerHTML='';
+  document.getElementById('answeredCount').textContent='0';
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector('.filter-btn').classList.add('active');
+  buildQuiz();startTimer();window.scrollTo({top:0,behavior:'smooth'});
+}
+buildQuiz();startTimer();
 </script>
 </body>
 </html>

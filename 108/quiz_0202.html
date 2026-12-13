@@ -174,7 +174,10 @@ const QUESTIONS = [
   {q:`大陸地區人民符合下列何種情形，得申請在臺灣地區定居？`, opts:[`臺灣地區人民之直系血親及配偶，年齡在 70 歲以上， 12 歲以下者`, `取得依親居留之大陸配偶`, `大陸配偶須在臺照顧未成年之親生子女者`, `我國開放民眾赴大陸探親前，因經商關係滯留大陸地區並設有戶籍之臺籍人士及配偶`], ans:0, exp:`解析製作中`},
   {q:`在大陸地區製作的文書，經過下列那個行政院設立之機構或委託之民間團體驗證者，推定為真正？`, opts:[`行政院消費者保護委員會`, `財團法人海峽交流基金會`, `中華民國紅十字總會`, `臺北市航空運輸商業同業公會`], ans:1, exp:`解析製作中`},
   {q:`旅行業辦理大陸地區人民來臺觀光業務，應與大陸地區組團旅行社簽訂契約，下列那一項不是大陸地區組團旅行社應處理的事項？`, opts:[`在大陸地區組成旅遊團`, `協助確認大陸地區人民身分`, `如有大陸旅客需強制出境，應協助處理其強制出境事宜`, `擔任大陸旅遊團來臺觀光期間之保證人`], ans:3, exp:`解析製作中`},
-  {q:`大陸地區人民申請來臺個人旅遊者，應投保旅遊相關保險，投保內容下列何者正確？`, opts:[`投保內容應包含人身醫療及死亡保險`, `投保期間應包含旅遊行程全程期間`, `每人最低投保金額新臺幣 100 萬元`, `投保內容應包含證件遺失之損害賠償費用`], ans:[0,1,2,3], exp:`解析製作中`},
+  {q:`大陸地區人民申請來臺個人旅遊者，應投保旅遊相關保險，投保內容下列何者正確？`, opts:[`投保內容應包含人身醫療及死亡保險`, `投保期間應包含旅遊行程全程期間`, `每人最低投保金額新臺幣 100 萬元`, `投保內容應包含證件遺失之損害賠償費用`], ans:[0,1], exp:`【資料依據】考選部「測驗題標準答案更正」：108年專門職業及技術人員普通考試導遊人員、領隊人員考試，華語導遊人員類科（本頁科目：導遊執業法規）
+【說明】考選部的更正答案公告註明本題答A或B者均給分，所以選A、B都算對，選C、D不給分。公告沒有寫更正原因，本解析不另作推論。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040
+（更正答案檔：https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=M&code=108040&c=301&s=0202&q=1）`},
   {q:`大陸觀光團來臺旅遊途中，如有緊急事故而需離團之大陸觀光客，旅行業及導遊人員應如何處理？`, opts:[`協助辦理返國手續並立即向交通部觀光局通報`, `申請經內政部移民署核准後始得離團`, `依團進團出原則，應整團離境`, `不得單獨離團`], ans:0, exp:`解析製作中`},
   {q:`財團法人海峽交流基金會與海峽兩岸關係協會民國 99 年 6 月 29 日簽署的「海峽兩岸經濟合作架構協議（ ECFA ）」，雙方同意對於貨品貿易早期收穫計畫，於協議生效後多久開始實施？`, opts:[`3 個月內`, `6 個月內`, `9 個月內`, `1 年內`], ans:1, exp:`解析製作中`},
   {q:`亞洲基礎設施投資銀行是由中國大陸倡議建立的區域多邊開發機構，下列敘述那一個正確？`, opts:[`中國大陸國家主席習近平於民國 102 年 10 月 2 日在新加坡與時任總理李顯龍舉行會談時，首次倡議籌建亞洲基礎設施投資銀行`, `104 年 3 月 12 日，英國表達加入亞洲基礎設施投資銀行創始會員國的意願，隨後法國、義大利、德國等國也表態跟進`, `臺灣於 104 年 2 月 15 日申請加入亞洲基礎設施投資銀行，並順利成為創始會員，大幅提升臺灣的國際參與空間`, `考量國際許多重要國家均已加入亞洲基礎設施投資銀行，所以美國及日本也在 104 年 6 月提出申請為創始會員國`], ans:1, exp:`解析製作中`},
@@ -193,9 +196,13 @@ const QUESTIONS = [
   {q:`非居住民可逕向銀行業辦理每筆新臺幣結匯之限額為何？`, opts:[`10 萬美元`, `15 萬美元`, `20 萬美元`, `25 萬美元`], ans:0, exp:`解析製作中`}
 ];
 const KEYS=['A','B','C','D'];
-const ansArr=q=>[].concat(q.ans);
-const isOk=(q,a)=>a!==-1&&ansArr(q).includes(a);
+// ans：數字＝單一答案；陣列＝考選部更正後列出的選項皆給分；-1＝考選部更正一律給分
+const isAll=q=>q.ans===-1;
+const ansArr=q=>isAll(q)?[]:[].concat(q.ans);
+const isMulti=q=>ansArr(q).length>1;
+const isOk=(q,a)=>isAll(q)||(a!==-1&&ansArr(q).includes(a));
 const ansText=q=>ansArr(q).map(k=>KEYS[k]+'：'+q.opts[k]).join('；或 ');
+const fixNote=q=>isAll(q)?'本題一律給分（考選部更正）':isMulti(q)?'依考選部更正答案，'+ansArr(q).map(k=>KEYS[k]).join('、')+' 皆給分':'';
 const TOTAL_TIME=3600;
 let timeLeft=TOTAL_TIME,timerInterval,userAnswers=new Array(QUESTIONS.length).fill(-1),submitted=false,startTime=Date.now();
 function buildQuiz(){
@@ -246,12 +253,14 @@ function submitQuiz(forced=false){
     const card=document.getElementById(`q${i}`);
     if(isOk(q,userAnswers[i])){
       correct++;card.className='q-card result-correct';
-      const b=document.createElement('div');b.className='result-badge ok';b.innerHTML='✅ 答對';card.querySelector('.options').after(b);
-      if(q.exp){const ep=document.createElement('div');ep.className='explanation-panel';ep.textContent=q.exp;const bt=document.createElement('button');bt.className='btn-explain';bt.type='button';bt.textContent='查看解析';bt.onclick=function(){ep.classList.toggle('visible');bt.textContent=ep.classList.contains('visible')?'收起解析':'查看解析';};b.after(bt);bt.after(ep);}
+      const b=document.createElement('div');b.className='result-badge ok';b.textContent=isAll(q)?'✅ 本題一律給分（考選部更正）':'✅ 答對';card.querySelector('.options').after(b);
+      let last=b;
+      if(isMulti(q)){const n=document.createElement('div');n.className='correct-note';n.textContent='✔ '+fixNote(q);b.after(n);last=n;}
+      if(q.exp){const ep=document.createElement('div');ep.className='explanation-panel';ep.textContent=q.exp;const bt=document.createElement('button');bt.className='btn-explain';bt.type='button';bt.textContent='查看解析';bt.onclick=function(){ep.classList.toggle('visible');bt.textContent=ep.classList.contains('visible')?'收起解析':'查看解析';};last.after(bt);bt.after(ep);}
     }else{
       card.className='q-card result-wrong';
       const b=document.createElement('div');b.className='result-badge err';b.innerHTML='❌ 答錯';card.querySelector('.options').after(b);
-      const n=document.createElement('div');n.className='correct-note';n.innerHTML=`✔ 正確答案：<strong>${ansText(q)}</strong>`;b.after(n);
+      const n=document.createElement('div');n.className='correct-note';n.innerHTML=`✔ 正確答案：<strong>${ansText(q)}</strong>`+(isMulti(q)?`<br>（${fixNote(q)}）`:'');b.after(n);
       if(q.exp){const ep=document.createElement('div');ep.className='explanation-panel';ep.textContent=q.exp;const bt=document.createElement('button');bt.className='btn-explain';bt.type='button';bt.textContent='查看解析';bt.onclick=function(){ep.classList.toggle('visible');bt.textContent=ep.classList.contains('visible')?'收起解析':'查看解析';};n.after(bt);bt.after(ep);}
     }
     for(let j=0;j<4;j++){
@@ -262,8 +271,8 @@ function submitQuiz(forced=false){
     }
   });
   const score=Math.round(correct*100/QUESTIONS.length);
-  const wrong=QUESTIONS.length-correct-userAnswers.filter(a=>a===-1).length;
-  const skip=userAnswers.filter(a=>a===-1).length;
+  const skip=QUESTIONS.filter((q,i)=>userAnswers[i]===-1&&!isAll(q)).length;
+  const wrong=QUESTIONS.length-correct-skip;
   let grade,gc;
   if(score>=80){grade='🏆 優秀';gc='#276749';}else if(score>=60){grade='✅ 及格';gc='#2b6cb0';}else{grade='❌ 未及格';gc='#c53030';}
   document.getElementById('scoreVal').textContent=score+' 分';

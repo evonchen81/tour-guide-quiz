@@ -7,7 +7,9 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8;min-height:100vh}
-.sticky-header{position:sticky;top:0;z-index:100;background:linear-gradient(135deg,#1a365d,#2b6cb0);color:#fff;padding:12px 20px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.fixed-top{position:sticky;top:0;z-index:100}
+@media(max-width:600px){.progress-area{padding:6px 12px}.dot-grid{max-height:56px;overflow-y:auto}}
+.sticky-header{position:relative;background:linear-gradient(135deg,#1a365d,#2b6cb0);color:#fff;padding:12px 20px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .header-top{display:flex;justify-content:space-between;align-items:flex-start}
 .exam-title{font-size:1.2rem;font-weight:700}
 .exam-sub{font-size:.8rem;opacity:.85;margin-top:2px}
@@ -62,9 +64,39 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
   .timer-value{font-size:1.2rem}
   .dot{width:18px;height:18px;font-size:.55rem}
 }
+
+/* Explanation panel */
+.explanation-panel {
+  display: none;
+  margin-top: 12px;
+  background: #EBF8FF;
+  border-left: 4px solid #3182CE;
+  border-radius: 0 8px 8px 0;
+  padding: 14px 16px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #2D3748;
+  white-space: pre-wrap;
+}
+.explanation-panel.visible { display: block; }
+.explanation-panel strong { color: #1a365d; }
+.btn-explain {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 14px;
+  background: #3182CE;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.2s;
+}
+.btn-explain:hover { background: #2b6cb0; }
 </style>
 </head>
 <body>
+<div class="fixed-top">
 <div class="sticky-header">
   <div class="header-top">
     <div>
@@ -81,6 +113,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
 <div class="progress-area">
   <div class="progress-info">已作答：<strong id="answeredCount">0</strong> / 50 題</div>
   <div class="dot-grid" id="dotGrid"></div>
+</div>
 </div>
 <div class="main">
   <div id="score-panel" class="score-panel">
@@ -160,6 +193,13 @@ const QUESTIONS = [
   {q:`有關筷子禮儀，下列何者被視為不禮貌？`, opts:[`筷子並排放在筷架上`, `將筷子直插入飯中`, `將筷子放在碗邊`, `團膳用餐時使用公筷`], ans:1}
 ];
 const KEYS=['A','B','C','D'];
+// ans：數字＝單一答案；陣列＝考選部更正後列出的選項皆給分；-1＝考選部更正一律給分
+const isAll=q=>q.ans===-1;
+const ansArr=q=>isAll(q)?[]:[].concat(q.ans);
+const isMulti=q=>ansArr(q).length>1;
+const isOk=(q,a)=>isAll(q)||(a!==-1&&ansArr(q).includes(a));
+const ansText=q=>ansArr(q).map(k=>KEYS[k]+'：'+q.opts[k]).join('；或 ');
+const fixNote=q=>isAll(q)?'本題一律給分（考選部更正）':isMulti(q)?'依考選部更正答案，'+ansArr(q).map(k=>KEYS[k]).join('、')+' 皆給分':'';
 const TOTAL_TIME=3600;
 let timeLeft=TOTAL_TIME,timerInterval,userAnswers=new Array(QUESTIONS.length).fill(-1),submitted=false,startTime=Date.now();
 function buildQuiz(){
@@ -198,33 +238,38 @@ function startTimer(){
 }
 function submitQuiz(forced=false){
   const unanswered=userAnswers.filter(a=>a===-1).length;
-  if(!forced&&unanswered>0){
-    document.getElementById('unansMsg').innerHTML=`<div style="background:#fff3cd;border:1.5px solid #ffc107;border-radius:8px;padding:12px;text-align:center;margin:8px 0">⚠️ 尚有 <strong>${unanswered}</strong> 題未作答，確定要交卷嗎？<br><button style="margin-top:8px;padding:6px 16px;background:#e53e3e;color:white;border:none;border-radius:6px;cursor:pointer;font-weight:700" onclick="submitQuiz(true)">確定交卷</button><button style="margin-top:8px;margin-left:8px;padding:6px 16px;background:white;border:1.5px solid #cbd5e0;border-radius:6px;cursor:pointer" onclick="document.getElementById('unansMsg').innerHTML=''">繼續作答</button></div>`;
+  if(!forced){
+    document.getElementById('unansMsg').innerHTML=`<div style="background:#fff3cd;border:1.5px solid #ffc107;border-radius:8px;padding:12px;text-align:center;margin:8px 0">${unanswered>0?`⚠️ 尚有 <strong>${unanswered}</strong> 題未作答，確定要交卷嗎？`:'✅ 已全部作答，確定要交卷嗎？'}<br><button style="margin-top:8px;padding:6px 16px;background:#e53e3e;color:white;border:none;border-radius:6px;cursor:pointer;font-weight:700" onclick="submitQuiz(true)">確定交卷</button><button style="margin-top:8px;margin-left:8px;padding:6px 16px;background:white;border:1.5px solid #cbd5e0;border-radius:6px;cursor:pointer" onclick="document.getElementById('unansMsg').innerHTML=''">繼續作答</button></div>`;
+    const box=document.getElementById('unansMsg');box.style.scrollMarginBottom='90px';box.scrollIntoView({behavior:'smooth',block:'end'});
     return;
   }
-  submitted=true;clearInterval(timerInterval);
+  submitted=true;document.getElementById('unansMsg').innerHTML='';clearInterval(timerInterval);
   const elapsed=Math.round((Date.now()-startTime)/1000),em=Math.floor(elapsed/60),es=elapsed%60;
   let correct=0;
   QUESTIONS.forEach((q,i)=>{
     const card=document.getElementById(`q${i}`);
-    if(userAnswers[i]===q.ans){
+    if(isOk(q,userAnswers[i])){
       correct++;card.className='q-card result-correct';
-      const b=document.createElement('div');b.className='result-badge ok';b.innerHTML='✅ 答對';card.querySelector('.options').after(b);
+      const b=document.createElement('div');b.className='result-badge ok';b.textContent=isAll(q)?'✅ 本題一律給分（考選部更正）':'✅ 答對';card.querySelector('.options').after(b);
+      let last=b;
+      if(isMulti(q)){const n=document.createElement('div');n.className='correct-note';n.textContent='✔ '+fixNote(q);b.after(n);last=n;}
+      if(q.exp){const ep=document.createElement('div');ep.className='explanation-panel';ep.textContent=q.exp;const bt=document.createElement('button');bt.className='btn-explain';bt.type='button';bt.textContent='查看解析';bt.onclick=function(){ep.classList.toggle('visible');bt.textContent=ep.classList.contains('visible')?'收起解析':'查看解析';};last.after(bt);bt.after(ep);}
     }else{
       card.className='q-card result-wrong';
       const b=document.createElement('div');b.className='result-badge err';b.innerHTML='❌ 答錯';card.querySelector('.options').after(b);
-      const n=document.createElement('div');n.className='correct-note';n.innerHTML=`✔ 正確答案：<strong>${KEYS[q.ans]}：${q.opts[q.ans]}</strong>`;b.after(n);
+      const n=document.createElement('div');n.className='correct-note';n.innerHTML=`✔ 正確答案：<strong>${ansText(q)}</strong>`+(isMulti(q)?`<br>（${fixNote(q)}）`:'');b.after(n);
+      if(q.exp){const ep=document.createElement('div');ep.className='explanation-panel';ep.textContent=q.exp;const bt=document.createElement('button');bt.className='btn-explain';bt.type='button';bt.textContent='查看解析';bt.onclick=function(){ep.classList.toggle('visible');bt.textContent=ep.classList.contains('visible')?'收起解析':'查看解析';};n.after(bt);bt.after(ep);}
     }
     for(let j=0;j<4;j++){
       const lbl=document.getElementById(`lbl${i}_${j}`);
       lbl.style.cursor='default';
-      if(j===q.ans)lbl.classList.add('correct-ans');
-      else if(j===userAnswers[i]&&userAnswers[i]!==q.ans)lbl.classList.add('wrong-ans');
+      if(ansArr(q).includes(j))lbl.classList.add('correct-ans');
+      else if(j===userAnswers[i]&&!isOk(q,userAnswers[i]))lbl.classList.add('wrong-ans');
     }
   });
   const score=Math.round(correct*100/QUESTIONS.length);
-  const wrong=QUESTIONS.length-correct-userAnswers.filter(a=>a===-1).length;
-  const skip=userAnswers.filter(a=>a===-1).length;
+  const skip=QUESTIONS.filter((q,i)=>userAnswers[i]===-1&&!isAll(q)).length;
+  const wrong=QUESTIONS.length-correct-skip;
   let grade,gc;
   if(score>=80){grade='🏆 優秀';gc='#276749';}else if(score>=60){grade='✅ 及格';gc='#2b6cb0';}else{grade='❌ 未及格';gc='#c53030';}
   document.getElementById('scoreVal').textContent=score+' 分';
@@ -246,8 +291,8 @@ function filterQ(mode){
   QUESTIONS.forEach((q,i)=>{
     const card=document.getElementById(`q${i}`);
     if(mode==='all')card.style.display='';
-    else if(mode==='wrong')card.style.display=(userAnswers[i]!==q.ans)?'':'none';
-    else card.style.display=(userAnswers[i]===q.ans)?'':'none';
+    else if(mode==='wrong')card.style.display=(!isOk(q,userAnswers[i]))?'':'none';
+    else card.style.display=(isOk(q,userAnswers[i]))?'':'none';
   });
 }
 function resetQuiz(){

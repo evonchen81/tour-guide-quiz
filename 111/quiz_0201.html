@@ -2,292 +2,415 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>111年 華語領隊 領隊執業法規</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>111年 領隊執業法規（華語、外語共用試卷） 線上測驗</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Microsoft JhengHei",Arial,sans-serif;background:#f0f4f8;color:#333;min-height:100vh}
-.header{position:sticky;top:0;z-index:100;background:linear-gradient(135deg,#1a4a70,#2c5f8a);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:0 2px 8px rgba(0,0,0,.2)}
-.header .badge{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:10px;background:#e3f2fd;color:#1a4a70}
-.header h1{font-size:1rem;font-weight:700;flex:1}
-.timer{background:rgba(255,255,255,.2);border-radius:8px;padding:4px 10px;font-size:.85rem;font-weight:700;min-width:70px;text-align:center}
-.timer.warn{background:rgba(255,180,0,.4)}
-.timer.danger{background:rgba(220,50,50,.5);animation:pulse 1s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
-.progress-wrap{background:#fff;border-bottom:1px solid #e0e0e0;padding:10px 16px}
+body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8;min-height:100vh}
+.fixed-top{position:sticky;top:0;z-index:100}
+@media(max-width:600px){.progress-area{padding:6px 12px}.dot-grid{max-height:56px;overflow-y:auto}}
+.sticky-header{position:relative;background:linear-gradient(135deg,#1a365d,#2b6cb0);color:#fff;padding:12px 20px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.header-top{display:flex;justify-content:space-between;align-items:flex-start}
+.exam-title{font-size:1.2rem;font-weight:700}
+.exam-sub{font-size:.8rem;opacity:.85;margin-top:2px}
+.timer-box{text-align:center;background:rgba(255,255,255,.15);border-radius:10px;padding:6px 14px;min-width:100px}
+.timer-box.warning{background:rgba(255,200,0,.3)}
+.timer-box.danger{background:rgba(255,80,80,.4)}
+.timer-label{font-size:.65rem;opacity:.8}
+.timer-value{font-size:1.5rem;font-weight:700;letter-spacing:2px}
+.timer-bar-wrap{height:4px;background:rgba(255,255,255,.2);border-radius:2px;margin-top:4px}
+.timer-bar{height:100%;background:#68d391;border-radius:2px;transition:width .5s}
+.progress-area{background:#fff;padding:10px 20px;border-bottom:1px solid #e2e8f0}
+.progress-info{font-size:.85rem;color:#4a5568;margin-bottom:6px}
 .dot-grid{display:flex;flex-wrap:wrap;gap:4px}
-.dot{width:18px;height:18px;border-radius:50%;background:#ddd;display:flex;align-items:center;justify-content:center;font-size:.55rem;color:#666;cursor:pointer;transition:.15s}
-.dot.answered{background:#2c5f8a;color:#fff}
-.dot.correct{background:#27ae60;color:#fff}
-.dot.wrong{background:#e74c3c;color:#fff}
-.container{max-width:820px;margin:0 auto;padding:16px}
-.q-card{background:#fff;border-radius:10px;padding:16px;margin-bottom:14px;box-shadow:0 2px 6px rgba(0,0,0,.08)}
-.q-num{font-size:.75rem;color:#888;margin-bottom:6px}
-.q-text{font-size:.95rem;line-height:1.6;margin-bottom:10px;font-weight:500}
-.options{display:flex;flex-direction:column;gap:7px}
-.opt{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border-radius:8px;border:2px solid #e0e0e0;cursor:pointer;transition:.15s;font-size:.88rem;line-height:1.4}
-.opt:hover{border-color:#2c5f8a;background:#f0f6ff}
-.opt.selected{border-color:#2c5f8a;background:#e3f2fd}
-.opt.correct-ans{border-color:#27ae60;background:#e8f5e9!important}
-.opt.wrong-ans{border-color:#e74c3c;background:#fdecea!important}
-.opt-label{font-weight:700;min-width:18px;color:#2c5f8a}
-.result-msg{margin-top:8px;font-size:.82rem;padding:6px 10px;border-radius:6px}
-.result-msg.correct{background:#e8f5e9;color:#1e6b3d}
-.result-msg.wrong{background:#fdecea;color:#c0392b}
-.result-msg.special{background:#fff3cd;color:#856404}
-.submit-bar{text-align:center;padding:20px 0 40px}
-.btn-submit{background:#2c5f8a;color:#fff;border:none;border-radius:10px;padding:14px 40px;font-size:1rem;font-weight:700;cursor:pointer;transition:.2s}
-.btn-submit:hover{background:#1a4a70}
-.score-panel{display:none;background:#fff;border-radius:14px;padding:24px;margin-bottom:24px;box-shadow:0 4px 16px rgba(0,0,0,.12);text-align:center}
-.score-panel.show{display:block}
-.score-big{font-size:3rem;font-weight:900;color:#2c5f8a}
-.grade{font-size:1.2rem;font-weight:700;margin:8px 0}
-.grade.pass{color:#27ae60}.grade.fail{color:#e74c3c}
-.stats{display:flex;justify-content:center;gap:24px;margin:12px 0;font-size:.85rem;color:#666}
-.filter-bar{display:flex;gap:8px;justify-content:center;margin:12px 0;flex-wrap:wrap}
-.filter-btn{padding:6px 16px;border-radius:20px;border:2px solid #ddd;background:#fff;cursor:pointer;font-size:.82rem;font-weight:600;transition:.15s}
-.filter-btn.active{border-color:#2c5f8a;background:#2c5f8a;color:#fff}
-.btn-reset{background:#fff;color:#2c5f8a;border:2px solid #2c5f8a;border-radius:10px;padding:10px 30px;font-size:.9rem;font-weight:700;cursor:pointer;margin-top:12px;transition:.2s}
-.btn-reset:hover{background:#2c5f8a;color:#fff}
-.hidden{display:none!important}
-.year-label{font-size:.7rem;opacity:.8;margin-left:4px}
+.dot{width:22px;height:22px;border-radius:50%;background:#e2e8f0;border:1.5px solid #cbd5e0;font-size:.65rem;display:flex;align-items:center;justify-content:center;color:#718096;cursor:pointer;transition:all .2s}
+.dot.done{background:#3182ce;border-color:#2b6cb0;color:#fff}
+.main{max-width:800px;margin:0 auto;padding:16px}
+.q-card{background:#fff;border-radius:12px;padding:20px;margin-bottom:16px;border:2px solid #e2e8f0;transition:border-color .2s}
+.q-card.answered{border-color:#90cdf4}
+.q-card.result-correct{border-color:#68d391;background:#f0fff4}
+.q-card.result-wrong{border-color:#fc8181;background:#fff5f5}
+.q-num{font-size:.8rem;color:#718096;margin-bottom:6px;font-weight:600}
+.q-text{font-size:1rem;color:#2d3748;margin-bottom:14px;line-height:1.6}
+.options{display:flex;flex-direction:column;gap:8px}
+.option-label{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:8px;border:1.5px solid #e2e8f0;cursor:pointer;transition:all .2s;line-height:1.5}
+.option-label:hover{background:#ebf8ff;border-color:#90cdf4}
+.option-label.selected{background:#ebf8ff;border-color:#3182ce}
+.option-label.correct-ans{background:#f0fff4;border-color:#38a169!important}
+.option-label.wrong-ans{background:#fff5f5;border-color:#e53e3e!important}
+.option-key{font-weight:700;color:#3182ce;min-width:20px}
+.option-label input{display:none}
+.result-badge{padding:6px 12px;border-radius:6px;font-weight:700;margin-top:8px;font-size:.9rem}
+.result-badge.ok{background:#f0fff4;color:#276749}
+.result-badge.err{background:#fff5f5;color:#c53030}
+.correct-note{margin-top:6px;padding:8px 12px;background:#ebf8ff;border-radius:6px;color:#2b6cb0;font-size:.9rem}
+.bottom-bar{position:sticky;bottom:0;background:#fff;border-top:1px solid #e2e8f0;padding:12px 20px;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:50}
+.btn-submit{background:#3182ce;color:#fff;border:none;border-radius:8px;padding:12px 40px;font-size:1rem;font-weight:700;cursor:pointer}
+.btn-submit:hover{background:#2b6cb0}
+#resetBtn{display:none;background:#805ad5;color:#fff;border:none;border-radius:8px;padding:10px 30px;font-size:.95rem;font-weight:700;cursor:pointer}
+.score-panel{display:none;background:#fff;border-radius:12px;padding:24px;margin-bottom:16px;border:2px solid #90cdf4;text-align:center}
+.score-val{font-size:3rem;font-weight:900;color:#2b6cb0}
+.score-grade{display:inline-block;padding:4px 16px;border-radius:20px;font-size:1rem;font-weight:700;margin:8px 0}
+.score-detail{color:#718096;font-size:.85rem}
+.stats{display:flex;justify-content:center;gap:20px;margin-top:12px;flex-wrap:wrap}
+.stat-item{text-align:center}
+.stat-num{font-size:1.4rem;font-weight:700}
+.stat-label{font-size:.75rem;color:#718096}
+.filter-bar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.filter-btn{padding:6px 14px;border-radius:20px;border:1.5px solid #cbd5e0;background:#fff;cursor:pointer;font-size:.85rem}
+.filter-btn.active{background:#3182ce;border-color:#3182ce;color:#fff}
+@media(max-width:600px){
+  .exam-title{font-size:1rem}
+  .timer-value{font-size:1.2rem}
+  .dot{width:18px;height:18px;font-size:.55rem}
+}
+
+/* Explanation panel */
+.explanation-panel {
+  display: none;
+  margin-top: 12px;
+  background: #EBF8FF;
+  border-left: 4px solid #3182CE;
+  border-radius: 0 8px 8px 0;
+  padding: 14px 16px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #2D3748;
+  white-space: pre-wrap;
+}
+.explanation-panel.visible { display: block; }
+.explanation-panel strong { color: #1a365d; }
+.btn-explain {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 14px;
+  background: #3182CE;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.2s;
+}
+.btn-explain:hover { background: #2b6cb0; }
 </style>
 </head>
 <body>
-<div class="header">
-  <span class="badge">華語領隊</span>
-  <h1>領隊執業法規<span class="year-label">111年</span></h1>
-  <div class="timer" id="timer">60:00</div>
+<div class="fixed-top">
+<div class="sticky-header">
+  <div class="header-top">
+    <div>
+      <div class="exam-title">111年 領隊執業法規 模擬測驗（華語、外語共用試卷）</div>
+      <div class="exam-sub">領隊人員 ／ 共50題・每題2分・總分100分</div>
+    </div>
+    <div class="timer-box" id="timerBox">
+      <div class="timer-label">剩餘時間</div>
+      <div class="timer-value" id="timerValue">60:00</div>
+      <div class="timer-bar-wrap"><div class="timer-bar" id="timerBar" style="width:100%"></div></div>
+    </div>
+  </div>
 </div>
-<div class="progress-wrap">
+<div class="progress-area">
+  <div class="progress-info">已作答：<strong id="answeredCount">0</strong> / 50 題</div>
   <div class="dot-grid" id="dotGrid"></div>
 </div>
-<div class="container">
-  <div class="score-panel" id="scorePanel">
-    <div class="score-big" id="scoreBig"></div>
-    <div class="grade" id="gradeLabel"></div>
-    <div class="stats" id="statsRow"></div>
-    <div class="filter-bar">
-      <button class="filter-btn active" onclick="filterCards('all')">全部</button>
-      <button class="filter-btn" onclick="filterCards('wrong')">只看錯題</button>
-      <button class="filter-btn" onclick="filterCards('correct')">只看對題</button>
+</div>
+<div class="main">
+  <div id="score-panel" class="score-panel">
+    <div class="score-val" id="scoreVal"></div>
+    <div class="score-grade" id="scoreGrade"></div>
+    <div class="score-detail" id="scoreDetail"></div>
+    <div class="stats">
+      <div class="stat-item"><div class="stat-num" id="statCorrect" style="color:#38a169"></div><div class="stat-label">答對</div></div>
+      <div class="stat-item"><div class="stat-num" id="statWrong" style="color:#e53e3e"></div><div class="stat-label">答錯</div></div>
+      <div class="stat-item"><div class="stat-num" id="statSkip" style="color:#718096"></div><div class="stat-label">未作答</div></div>
+      <div class="stat-item"><div class="stat-num" id="statTime" style="color:#805ad5"></div><div class="stat-label">用時</div></div>
     </div>
-    <button class="btn-reset" onclick="resetQuiz()">🔄 重新作答</button>
+    <div class="filter-bar" style="justify-content:center;margin-top:16px">
+      <button class="filter-btn active" onclick="filterQ('all')">全部題目</button>
+      <button class="filter-btn" onclick="filterQ('wrong')">只看錯題</button>
+      <button class="filter-btn" onclick="filterQ('correct')">只看對題</button>
+    </div>
   </div>
-  <div id="quizArea"></div>
-  <div class="submit-bar" id="submitBar">
-    <button class="btn-submit" onclick="submitQuiz()">📋 交卷批改</button>
-  </div>
+  <form id="quizForm"></form>
+  <div id="unansMsg"></div>
+</div>
+<div class="bottom-bar">
+  <button class="btn-submit" onclick="submitQuiz()">交卷對答案</button>
+  <button id="resetBtn" onclick="resetQuiz()">🔄 重新作答</button>
 </div>
 <script>
 const QUESTIONS = [
-  {q:`依發展觀光條例規定，經營旅行業，應向那一個機關申請旅行業執照？`,opts:[`地方觀光主管機關`,`中央觀光主管機關`,`公司主管機關`,`工商主管機關`],ans:1},
-  {q:`依發展觀光條例規定，因配合政府辦理國際觀光宣傳推廣而同意之投資抵減，除最後年度外，其每一年度 得抵減總額，以不超過該公司當年度應納營利事業所得稅額多少為限？`,opts:[`百分之二十`,`百分之三十`,`百分之五十`,`百分之八十`],ans:2},
-  {q:`依發展觀光條例「自然人文生態景觀區」之定義，在國家公園法所訂使用分區中，下列何者未列入劃設自 然人文生態景觀區之範圍？`,opts:[`史蹟保存區`,`特別景觀區`,`生態保護區`,`一般管制區`],ans:3},
-  {q:`依發展觀光條例第19條規定，為保存、維護及解說國內特有自然生態資源，各目的事業主管機關應於自 然人文生態景觀區，設置何種稱謂之人員？`,opts:[`專業導覽人員`,`專業解說人員`,`文史解說員`,`生態講解員`],ans:0},
-  {q:`依發展觀光條例規定，未領取登記證而經營民宿者，應處罰鍰之範圍為何？`,opts:[`新臺幣3萬元以上，15萬元以下`,`新臺幣5萬元以上，25萬元以下`,`新臺幣6萬元以上，30萬元以下`,`新臺幣10萬元以上，50萬元以下`],ans:2},
-  {q:`依發展觀光條例規定，經營民宿者應向何機關申請登記，並領取登記證及專用標識後，始得經營？`,opts:[`直轄市或縣（市）政府`,`經濟部`,`交通部`,`交通部觀光局`],ans:0},
-  {q:`依旅行業管理規則規定，旅行業代客辦理出國簽證手續，如遺失證照應檢具報告書及相關文件向有關機關 報備，下列那個單位非屬報備單位之一？`,opts:[`交通部觀光局`,`外交部領事事務局`,`內政部移民署`,`警察機關`],ans:2},
-  {q:`旅行業舉辦團體旅遊、個別旅遊及辦理接待國外、香港、澳門或大陸地區觀光團體、個別旅客業務，應投保 責任保險，依旅行業管理規則之規定，每一旅客及隨團服務人員意外死亡，其最低保險金額為新臺幣多少元？`,opts:[`500萬元`,`400萬元`,`300萬元`,`200萬元`],ans:3},
-  {q:`綜合旅行業經營旅客出國觀光團體旅遊業務，依旅行業管理規則規定，下列敘述那些正確？①於團體成行 前，應以書面向旅客作旅遊安全及其他必要之狀況說明或舉辦說明會 ②成行時每團均應派遣領隊全程 隨團服務 ③對指派或僱用之領隊人員應嚴加督導與管理，經旅客同意，得為非旅行業執行領隊業務 ④應慎選國外當地政府登記合格之旅行業，並應取得其承諾書或保證文件，始可委託其接待或導遊`,opts:[`①②③`,`①③④`,`①②④`,`②③④`],ans:2},
-  {q:`小明已取得華語領隊人員執業證，倘若後來再次參加外語領隊人員考試及格。小明至少必須參加多少職前 訓練節數，方能取得外語領隊人員執業資格？`,opts:[`免再參加`,`14節課`,`28節課`,`56節課`],ans:2},
-  {q:`小維領有華語領隊人員執業證，下列何者為他可帶國人出團前往的國家？`,opts:[`越南、泰國`,`中國大陸、港澳、印尼`,`中國大陸、香港、澳門`,`日本、韓國`],ans:2},
-  {q:`依領隊人員管理規則規定，領隊受訓人員於職前訓練期間，其缺課節數不得逾訓練節次之比例為下列何 者，否則應予退訓？`,opts:[`三分之一`,`四分之一`,`八分之一`,`十分之一`],ans:3},
-  {q:`依領隊人員管理規則規定，領隊人員職前訓練測驗成績不及格者，應於幾日內補行測驗？`,opts:[`3日`,`5日`,`10日`,`7日`],ans:3},
-  {q:`依民法之規定，旅遊開始前，旅客要求變更由第三人參加旅遊時，下列敘述何者錯誤？`,opts:[`變更後如因而減少費用，旅客得請求退還該減少之費用`,`變更後如因而增加費用，旅遊營業人得請求給付`,`旅遊營業人有正當理由時得拒絕之`,`變更後如因而增加費用，應由變更後之第三人支付該增加之費用`],ans:0},
-  {q:`依民法規定之增加、減少或退還費用請求權，損害賠償請求權及墊付費用償還請求權，均自旅遊終了或應 終了時起，多久期間不行使而消滅？`,opts:[`5年`,`3年`,`1年`,`6個月`],ans:2},
-  {q:`旅客參加赴國外旅行團，旅行社因旅遊當地發生群眾抗議事件致變更遊程時，下列敘述何者錯誤？`,opts:[`因不可歸責旅行社之事由，旅行社得變更之`,`旅行社因此變更旅遊行程時，所增加之費用得要求旅客負擔，所節省之經費應退還於旅客`,`旅客如不同意旅行社之變更，得終止契約`,`旅客如終止契約，旅行社須應旅客要求將其送回原出發地，並先墊付所需費用`],ans:1},
-  {q:`旅行社推出全程五星級飯店頂級旅遊團，旅遊第 2 日預定下榻飯店因突遭火災無法入住，當地又無其他 同等級飯店，而安排次級飯店，就品質及價值差異，旅客依民法規定不得向旅行社主張：`,opts:[`減少費用`,`請求損害賠償`,`終止契約`,`請求送回原出發地並負擔其所生費用`],ans:1},
-  {q:`依據消費者保護法規定，旅行社對於旅客之申訴，應於申訴之日起幾日內妥適處理之？`,opts:[`15日`,`20日`,`25日`,`30日`],ans:0},
-  {q:`旅客在旅遊途中發生身體或財產上之事故，且係可歸責於旅遊營業人者，旅遊營業人為必要之協助及處 理，所生之費用，依民法規定，應由下列何人負擔？`,opts:[`旅客`,`旅遊營業人`,`旅客與旅遊營業人各負擔一半`,`領隊`],ans:1},
-  {q:`旅遊途中因不可抗力或不可歸責於旅遊營業人之事由，致無法依預定之旅程、食宿或遊覽項目等履行時， 為維護契約旅遊團之安全及利益，旅遊營業人得變更旅程、遊覽項目或更換食宿、旅程，如因此超過原定 費用時，依民法規定，旅遊營業人應如何處理？`,opts:[`不得向旅客收取`,`得向旅客收取百分之三十增加費用`,`得向旅客收取百分之五十增加費用`,`得向旅客收取全部增加費用`],ans:0},
-  {q:`王小姐與甲旅行社簽訂契約參加團費38,900元（內含機票款18,000元）的北海道五日遊，後因油價上漲， 開票時航空公司機票費用由原報價的18,000元調漲到21,000元，請問旅行社依雙方所簽訂定型化契約範 本第8條應如何處理？`,opts:[`調漲部分由旅行社全數吸收`,`請旅客付1,000元差價`,`請旅客付1,500元差價`,`請旅客付3,000元補足差價`],ans:3},
-  {q:`依國外旅遊定型化契約範本規定，契約審閱期間至少為何？`,opts:[`1日`,`3日`,`7日`,`10日`],ans:0},
-  {q:`旅客參加某旅行社國外度假島嶼旅行團，與旅行社簽訂國外旅遊定型化契約並繳付全部團費，惟因臨時有 事而於出發 3 週前通知旅行社取消行程，旅行社告知此團係包機行程，下列敘述何者正確？`,opts:[`包機行程因機票等相關費用均已支付，故已繳費用無法退還`,`包機行程解約原則上仍應適用國外旅遊定型化契約範本規定，按比例賠償旅遊費用百分之三十`,`旅客應依國外旅遊定型化契約範本規定賠償旅行社旅遊費用百分之二十，旅行社實際所受損害超出部 分，得檢具相關證明文件要求旅客賠償`,`旅客依契約所訂標準按比例賠償旅遊費用予旅行社時，旅行社須提出相關證明文件`],ans:2},
-  {q:`依國外旅遊定型化契約範本規定，旅遊期間因不可歸責於旅行社之事由，致旅客所受之損害，下列敘述何 者錯誤？`,opts:[`搭乘飛機發生空難，應由航空公司直接對旅客負責，但旅行社應盡善良管理人協助之義務`,`搭乘輪船發生海難，應由輪船公司直接對旅客負責，但旅行社應盡善良管理人協助之義務`,`搭乘火車發生出軌，應由鐵路局（公司）直接對旅客負責，但旅行社應盡善良管理人協助之義務`,`搭乘遊覽車發生車禍，應由遊覽車公司直接對旅客負責，但旅行社應盡善良管理人協助之義務`],ans:3},
-  {q:`蔡小姐參加旅行社赴國外旅行團，出發前 3 天因家庭因素與旅行社解約，依國外旅遊定型化契約範本規 定，蔡小姐應賠償旅行社多少比例之團費？`,opts:[`百分之五十`,`百分之三十`,`百分之二十`,`百分之十五`],ans:1},
-  {q:`甲在泰國普吉島度假時遺失護照，在申請補發前應向何機關報失？`,opts:[`當地海關`,`當地警察機關`,`當地移民單位`,`當地觀光局`],ans:1},
-  {q:`有關役男申請護照之相關規定，下列敘述何者錯誤？`,opts:[`役男護照效期與一般民眾相同，均為10年`,`役男護照不必加蓋兵役管制章戳`,`役男申請短期出國應至內政部役政署網站申請核准後，再行出國`,`役男服役期間不得申請護照`],ans:3},
-  {q:`下列何者不是電子簽證之優點？`,opts:[`可節省親赴駐外館處申辦的時間`,`可免去簽證審核`,`可透過網路申請、付款、領件，操作較為簡便`,`可於任何時間及地點提出申請`],ans:1},
-  {q:`關於我國國民以免簽證方式赴歐洲申根區國家應注意事項，下列何者正確？`,opts:[`任180天內在申根區國家停留天數總計至多不可超過90天，但羅馬尼亞、保加利亞、賽普勒斯、克羅 埃西亞等4國除外`,`以免簽證方式在申根區國家旅遊，倘途經教廷、摩納哥、聖馬利諾、安道爾等非申根公約國，則須事先 備妥該國簽證（或入境許可）`,`以免簽證方式入境申根區國家後倘擬於當地工作，除90天以下之短期工作外，均須事先向當地國政府 申請工作許可`,`英國脫歐後，我國國民不得以免簽證方式進入該國`],ans:0},
-  {q:`有戶籍國民入國，應備有效護照，經內政部移民署查驗相符，於其護照內加蓋入國查驗章戳後入國，主要 是由主管機關訂定下列那一個法規命令為之？`,opts:[`入出國及移民法`,`入出國及移民法施行細則`,`入出國查驗及資料蒐集利用辦法`,`入出國及移民許可證件規費收費標準`],ans:2},
-  {q:`大陸地區人民來臺觀光，符合下列情形之一者，得申請1年多次入出境許可證，下列何者錯誤？`,opts:[`最近12個月曾來臺從事個人旅遊2次以上，且無違規情形`,`大陸地區帶團領隊`,`持有經主管機關公告之其他國家有效簽證`,`持有經大陸地區核發往來臺灣之個人旅遊多次簽`],ans:2},
-  {q:`臺灣地區人民在大陸地區遺失護照，下列敘述何者正確？`,opts:[`可持憑臺胞證搭機返臺`,`至香港的臺北經濟文化辦事處申請入國許可證返臺`,`檢具相關證明文件，洽請大陸地區出發地機場之航空公司協助，向內政部移民署申請返臺`,`檢具相關證明文件，洽請財團法人海峽交流基金會申請補發護照`],ans:2},
-  {q:`有關役男申請出境就學，下列敘述何者正確？`,opts:[`在國外就讀經當地國教育主管機關立案之高中以上學歷學校`,`有就學最高年齡的限制，研究所碩士班可就讀至28歲`,`臺商之子在大陸僅限就讀教育部所採認之大陸地區大學校院`,`經核准出境至國外就學期間，每次返臺均須重新辦理出境申請，始可再出境`],ans:0},
-  {q:`僑民役男依法尚不須辦理徵兵處理者，應憑相關證明文件，向何機關申請出境核准？`,opts:[`外交部領事事務局`,`僑務委員會`,`鄉（鎮、市、區）公所`,`內政部移民署`],ans:3},
-  {q:`外籍旅客須在一定期間內攜帶特定貨物出境，才能申請退還該等特定貨物之營業稅，其一定期間之起算日 為何？`,opts:[`入境之日`,`入境之翌日`,`購買之日`,`購買之翌日`],ans:2},
-  {q:`旅客個人攜帶活動物入境，下列何者雖經申報檢疫合格，惟旅客仍不得隨身攜入？`,opts:[`寵物鼠`,`波斯貓`,`小白兔`,`貴賓犬`],ans:0},
-  {q:`違反禁止自疫區輸入規定，擅自輸入禁止輸入之檢疫物（如來自口蹄疫區之牛肉）者，將會被處多少年以 下有期徒刑？`,opts:[`7年`,`8年`,`9年`,`10年`],ans:0},
-  {q:`出境旅客隨身攜帶之水銀溫度計或氣壓計，須裝置於堅固盒匣內避免滲漏破損，每人最多不可超過幾個？`,opts:[`1個`,`2個`,`3個`,`不得攜帶`],ans:3},
-  {q:`銀行經收顧客持兌之外國幣券發現有偽（變）造幣券時，當面向持兌人說明是偽（變）造幣券後，如果持 兌人不同意經辦機構截留致無法處理，下列敘述何者正確？`,opts:[`直接退還給顧客不予兌換`,`立即報請警察機關到場處理`,`只有當持兌之偽（變）造外國幣券總值在等值美金貳佰元以上，銀行應立刻記明持兌人之真實姓名、國 籍、職業及住址，並報請警察機關偵辦`,`雖然持兌之偽（變）造外國幣券總值未達等值美金貳佰元，銀行亦應立刻記明持兌人之真實姓名、國 籍、職業及住址，並報請警察機關偵辦`],ans:3},
-  {q:`旅客攜帶人民幣現鈔入境，每人最高限額為：`,opts:[`1萬元`,`2萬元`,`5萬元`,`6萬元`],ans:1},
-  {q:`依據臺灣地區與大陸地區人民關係條例之規定，在臺灣地區從事廣告之播映、刊登或其他促銷推廣活動， 下列何者為不得出現的廣告活動或內容？`,opts:[`為中共從事具有任何政治性目的之宣傳`,`已依法取得臺灣播映許可之大陸地區電影宣傳短片`,`已依法取得許可從事兩岸海上客、貨運輸業務者委託臺灣地區船務代理刊登招攬宣傳`,`依法准許輸入臺灣之大陸地區物品之推銷短片`],ans:0},
-  {q:`依據試辦金門馬祖澎湖與大陸地區通航實施辦法之規定，大陸地區廈門、福州等城市民眾組團至金門旅 遊，最低人數限制為多少人？`,opts:[`10人`,`7人`,`5人`,`3人`],ans:3},
-  {q:`大陸地區人民為臺灣地區人民配偶，得申請在臺灣地區長期居留之條件為何？`,opts:[`取得定居資格`,`依親居留滿4年且每年居住逾183日`,`團聚滿4年`,`結婚已滿2年且生產子女`],ans:1},
-  {q:`甲旅行業擬向交通部觀光局申請，辦理大陸地區人民來臺從事觀光活動業務，下列那一項並非核准的必要 條件？`,opts:[`成立5年以上之綜合或甲種旅行業`,`最近2年未曾變更代表人`,`最近3年未曾發生依發展觀光條例規定繳納之保證金被依法強制執行`,`最近3年未曾受停業處分`],ans:0},
-  {q:`旅行業辦理大陸地區人民來臺從事觀光活動業務，有大陸地區人民逾期停留且行方不明者，應如何處分？`,opts:[`每逾期停留一人，記點3點`,`每逾期停留一人，罰鍰新臺幣2萬元`,`每一人扣繳保證金新臺幣5萬元`,`每一人扣繳保證金新臺幣20萬元`],ans:2},
-  {q:`大陸民眾甲來臺自由行，到了菜市場問攤販「西紅柿」一斤多少錢。甲說的「西紅柿」指的是？`,opts:[`柿子餅`,`火龍果`,`番茄`,`番石榴`],ans:2},
-  {q:`兩岸目前參加國際運動賽事，依照中華奧林匹克委員會與國際奧林匹克委員會簽署之協議，是採取何種 模式？`,opts:[`兩岸模式`,`兩德模式`,`奧會模式`,`兩會模式`],ans:2},
-  {q:`大陸地區學生依據大陸地區人民來臺就讀專科以上學校辦法之規定來臺就學入境後，其向內政部移民署 申請在臺入出境的證明文件為何？`,opts:[`免簽證入境停留`,`定居證`,`多次入出境許可證`,`外籍人士工作證`],ans:2},
-  {q:`蔡總統在109年8月向國際社會說明，香港的遭遇印證了臺灣站在民主及自由的最前線。在未來4年中， 我國政府責無旁貸，須更審慎處理兩岸政策，以維繫和平穩定並捍衛我們的民主自由。並重申她在109年 5月20日就職演說中，提到兩岸關係互動的四項原則。下列那項並不是四項原則之一？`,opts:[`和平`,`民主`,`人權`,`對話`],ans:2},
-  {q:`為因應及反制中共提出的「兩制臺灣方案」及所謂「民主協商」，我政府已完成「國安五法」修正及「反 滲透法」，相關修法不包含下列那一項？`,opts:[`刑法`,`國家機密保護法`,`臺灣地區與大陸地區人民關係條例`,`國家安全會議組織法`],ans:3}
+  {q:`依發展觀光條例規定，經營旅行業，應向那一個機關申請旅行業執照？`, opts:[`地方觀光主管機關`, `中央觀光主管機關`, `公司主管機關`, `工商主管機關`], ans:1, exp:`【法條依據】發展觀光條例第26條
+【說明】發展觀光條例第26條:經營旅行業者,應先向中央主管機關申請核准,並依法辦妥公司登記後,領取旅行業執照,始得營業。
+【官方連結】https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0110001&flno=26`},
+  {q:`依發展觀光條例規定，因配合政府辦理國際觀光宣傳推廣而同意之投資抵減，除最後年度外，其每一年度 得抵減總額，以不超過該公司當年度應納營利事業所得稅額多少為限？`, opts:[`百分之二十`, `百分之三十`, `百分之五十`, `百分之八十`], ans:2, exp:`【法條依據】發展觀光條例第50條
+【說明】發展觀光條例第50條第2項:配合政府辦理國際觀光宣傳推廣的投資抵減,每一年度得抵減總額,以不超過該公司當年度應納營利事業所得稅額百分之五十為限;最後年度不在此限。
+【官方連結】https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0110001&flno=50`},
+  {q:`依發展觀光條例「自然人文生態景觀區」之定義，在國家公園法所訂使用分區中，下列何者未列入劃設自 然人文生態景觀區之範圍？`, opts:[`史蹟保存區`, `特別景觀區`, `生態保護區`, `一般管制區`], ans:3, exp:`【法條依據】發展觀光條例第2條第5款
+【說明】發展觀光條例第2條第5款:自然人文生態景觀區在國家公園內劃設的範圍為史蹟保存區、特別景觀區、生態保護區等;一般管制區未列入。
+【官方連結】https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0110001&flno=2`},
+  {q:`依發展觀光條例第19條規定，為保存、維護及解說國內特有自然生態資源，各目的事業主管機關應於自 然人文生態景觀區，設置何種稱謂之人員？`, opts:[`專業導覽人員`, `專業解說人員`, `文史解說員`, `生態講解員`], ans:0, exp:`【法條依據】發展觀光條例第2條第14款(第19條為設置依據)
+【說明】發展觀光條例第2條第14款:專業導覽人員指為保存、維護及解說國內特有自然生態及人文景觀資源,由各目的事業主管機關在自然人文生態景觀區所設置之專業人員。
+【官方連結】https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0110001&flno=2`},
+  {q:`依發展觀光條例規定，未領取登記證而經營民宿者，應處罰鍰之範圍為何？`, opts:[`新臺幣3萬元以上，15萬元以下`, `新臺幣5萬元以上，25萬元以下`, `新臺幣6萬元以上，30萬元以下`, `新臺幣10萬元以上，50萬元以下`], ans:2, exp:`【法條依據】發展觀光條例第55條(考試時版本)
+【說明】發展觀光條例第55條(考試當時,現行已修正):未依本條例領取登記證而經營民宿者,處新臺幣6萬元以上30萬元以下罰鍰,並勒令歇業,所以C正確。現行條文已提高為10萬元以上100萬元以下,不能用現行條文判斷。
+【官方連結】https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0110001&flno=55`},
+  {q:`依發展觀光條例規定，經營民宿者應向何機關申請登記，並領取登記證及專用標識後，始得經營？`, opts:[`直轄市或縣（市）政府`, `經濟部`, `交通部`, `交通部觀光局`], ans:0, exp:`【法條依據】發展觀光條例第25條
+【說明】發展觀光條例第25條:民宿經營者,應向地方主管機關申請登記,領取登記證及專用標識後,始得經營;地方主管機關即直轄市、縣(市)政府。
+【官方連結】https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0110001&flno=25`},
+  {q:`依旅行業管理規則規定，旅行業代客辦理出國簽證手續，如遺失證照應檢具報告書及相關文件向有關機關 報備，下列那個單位非屬報備單位之一？`, opts:[`交通部觀光局`, `外交部領事事務局`, `內政部移民署`, `警察機關`], ans:2, exp:`【法條依據】旅行業管理規則第44條(現行第57條);考試時版本
+【說明】旅行業管理規則第44條(現行第57條):代客辦理出入國或簽證手續的證照如有遺失,應於24小時內檢具報告書及相關文件向外交部領事事務局、警察機關或交通部觀光署報備;內政部移民署不在其中。
+【官方連結】https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0110002&flno=57`},
+  {q:`旅行業舉辦團體旅遊、個別旅遊及辦理接待國外、香港、澳門或大陸地區觀光團體、個別旅客業務，應投保 責任保險，依旅行業管理規則之規定，每一旅客及隨團服務人員意外死亡，其最低保險金額為新臺幣多少元？`, opts:[`500萬元`, `400萬元`, `300萬元`, `200萬元`], ans:3, exp:`【法條依據】旅行業管理規則第53條第1項第1款(現行第66條);考試時版本
+【說明】旅行業管理規則第53條第1項第1款(現行第66條):責任保險,每一旅客及隨團服務人員意外死亡最低投保金額為新臺幣200萬元。112年7月26日修正後才改為最低250萬元、最高500萬元,考試當時(111年)為200萬元。
+【官方連結】https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0110002&flno=66`},
+  {q:`綜合旅行業經營旅客出國觀光團體旅遊業務，依旅行業管理規則規定，下列敘述那些正確？①於團體成行 前，應以書面向旅客作旅遊安全及其他必要之狀況說明或舉辦說明會 ②成行時每團均應派遣領隊全程 隨團服務 ③對指派或僱用之領隊人員應嚴加督導與管理，經旅客同意，得為非旅行業執行領隊業務 ④應慎選國外當地政府登記合格之旅行業，並應取得其承諾書或保證文件，始可委託其接待或導遊`, opts:[`①②③`, `①③④`, `①②④`, `②③④`], ans:2, exp:`【法條依據】旅行業管理規則第36條(現行第48條)、第51條;考試時版本
+【說明】旅行業管理規則第36條(現行第48條):成行前應以書面向旅客作旅遊安全等狀況說明或舉辦說明會(1對),成行時每團均應派遣領隊全程隨團服務(2對),對領隊應嚴加督導管理,不得允許其為非旅行業執行領隊業務(3「經旅客同意」錯誤);第51條:應慎選國外當地政府登記合格的旅行業,並取得其承諾書或保證文件(4對)。
+【官方連結】https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0110002&flno=48`},
+  {q:`小明已取得華語領隊人員執業證，倘若後來再次參加外語領隊人員考試及格。小明至少必須參加多少職前 訓練節數，方能取得外語領隊人員執業資格？`, opts:[`免再參加`, `14節課`, `28節課`, `56節課`], ans:2, exp:`【法條依據】領隊人員管理規則第6條、第8條(現行第25條、第27條);考試時版本
+【說明】領隊人員管理規則第6條(現行第25條):經華語領隊人員考試及訓練合格,參加外語領隊人員考試及格者,於參加職前訓練時,訓練節次減半;第8條(現行第27條):職前訓練節次為56節課,所以須參加28節。
+【官方連結】https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0110022&flno=25`},
+  {q:`小維領有華語領隊人員執業證，下列何者為他可帶國人出團前往的國家？`, opts:[`越南、泰國`, `中國大陸、港澳、印尼`, `中國大陸、香港、澳門`, `日本、韓國`], ans:2, exp:`【法條依據】領隊人員管理規則第15條(現行第4條);考試時版本
+【說明】領隊人員管理規則第15條(現行第4條):領取華語領隊人員執業證者,得執行引導國人赴香港、澳門、大陸旅行團體旅遊業務,不得引導出國旅行團體。
+【官方連結】https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0110022&flno=4`},
+  {q:`依領隊人員管理規則規定，領隊受訓人員於職前訓練期間，其缺課節數不得逾訓練節次之比例為下列何 者，否則應予退訓？`, opts:[`三分之一`, `四分之一`, `八分之一`, `十分之一`], ans:3, exp:`【法條依據】領隊人員管理規則第8條、第10條(現行第27條、第29條);考試時版本
+【說明】領隊人員管理規則第8條、第10條第1款(現行第27條、第29條):受訓人員於職前訓練期間,缺課節數不得逾訓練節次十分之一,逾者應予退訓。
+【官方連結】https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0110022&flno=27`},
+  {q:`依領隊人員管理規則規定，領隊人員職前訓練測驗成績不及格者，應於幾日內補行測驗？`, opts:[`3日`, `5日`, `10日`, `7日`], ans:3, exp:`【法條依據】領隊人員管理規則第9條(現行第28條);考試時版本
+【說明】領隊人員管理規則第9條(現行第28條):職前訓練測驗成績不及格者,應於七日內補行測驗一次。
+【官方連結】https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=K0110022&flno=28`},
+  {q:`依民法之規定，旅遊開始前，旅客要求變更由第三人參加旅遊時，下列敘述何者錯誤？`, opts:[`變更後如因而減少費用，旅客得請求退還該減少之費用`, `變更後如因而增加費用，旅遊營業人得請求給付`, `旅遊營業人有正當理由時得拒絕之`, `變更後如因而增加費用，應由變更後之第三人支付該增加之費用`], ans:0, exp:`【法條依據】民法第514條之4
+【說明】民法第514條之4:旅遊開始前,旅客得變更由第三人參加,旅遊營業人非有正當理由不得拒絕(C對);因而增加費用,旅遊營業人得請求第三人給付(B、D對);如減少費用,旅客「不得」請求退還,所以A錯誤。
+【官方連結】https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=514-4`},
+  {q:`依民法規定之增加、減少或退還費用請求權，損害賠償請求權及墊付費用償還請求權，均自旅遊終了或應 終了時起，多久期間不行使而消滅？`, opts:[`5年`, `3年`, `1年`, `6個月`], ans:2, exp:`【法條依據】民法第514條之12
+【說明】民法第514條之12:增加、減少或退還費用請求權、損害賠償請求權及墊付費用償還請求權,均自旅遊終了或應終了時起,一年間不行使而消滅。
+【官方連結】https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=514-12`},
+  {q:`旅客參加赴國外旅行團，旅行社因旅遊當地發生群眾抗議事件致變更遊程時，下列敘述何者錯誤？`, opts:[`因不可歸責旅行社之事由，旅行社得變更之`, `旅行社因此變更旅遊行程時，所增加之費用得要求旅客負擔，所節省之經費應退還於旅客`, `旅客如不同意旅行社之變更，得終止契約`, `旅客如終止契約，旅行社須應旅客要求將其送回原出發地，並先墊付所需費用`], ans:1, exp:`【法條依據】民法第514條之5
+【說明】民法第514條之5:旅遊營業人非有不得已事由不得變更旅遊內容;因變更所減少的費用應退還旅客,所增加的費用「不得」向旅客收取(B錯誤);旅客不同意變更得終止契約,並得請求墊付費用送回原出發地(C、D對)。
+【官方連結】https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=514-5`},
+  {q:`旅行社推出全程五星級飯店頂級旅遊團，旅遊第 2 日預定下榻飯店因突遭火災無法入住，當地又無其他 同等級飯店，而安排次級飯店，就品質及價值差異，旅客依民法規定不得向旅行社主張：`, opts:[`減少費用`, `請求損害賠償`, `終止契約`, `請求送回原出發地並負擔其所生費用`], ans:1, exp:`【法條依據】民法第514條之7
+【說明】民法第514條之7:服務不具備通常價值或品質時,旅客得請求改善、減少費用、終止契約(C),終止後得請求送回原出發地(D,依514條之5準用);損害賠償只限於「可歸責於旅遊營業人」的情形。飯店遭火災無法入住屬不可歸責事由,旅客不得主張B。
+【官方連結】https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=514-7`},
+  {q:`依據消費者保護法規定，旅行社對於旅客之申訴，應於申訴之日起幾日內妥適處理之？`, opts:[`15日`, `20日`, `25日`, `30日`], ans:0, exp:`【法條依據】消費者保護法第43條
+【說明】消費者保護法第43條:企業經營者對於消費者之申訴,應於申訴之日起十五日內妥適處理之。
+【官方連結】https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0170001&flno=43`},
+  {q:`旅客在旅遊途中發生身體或財產上之事故，且係可歸責於旅遊營業人者，旅遊營業人為必要之協助及處 理，所生之費用，依民法規定，應由下列何人負擔？`, opts:[`旅客`, `旅遊營業人`, `旅客與旅遊營業人各負擔一半`, `領隊`], ans:1, exp:`【法條依據】民法第514條之10
+【說明】民法第514條之10:旅遊中發生身體或財產事故,旅遊營業人應為必要協助及處理;事故係因「非可歸責於旅遊營業人」之事由所致者,所生費用由旅客負擔;反面解釋,可歸責於旅遊營業人時費用由旅遊營業人負擔(條文只明載非可歸責情形)。
+【官方連結】https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=514-10`},
+  {q:`旅遊途中因不可抗力或不可歸責於旅遊營業人之事由，致無法依預定之旅程、食宿或遊覽項目等履行時， 為維護契約旅遊團之安全及利益，旅遊營業人得變更旅程、遊覽項目或更換食宿、旅程，如因此超過原定 費用時，依民法規定，旅遊營業人應如何處理？`, opts:[`不得向旅客收取`, `得向旅客收取百分之三十增加費用`, `得向旅客收取百分之五十增加費用`, `得向旅客收取全部增加費用`], ans:0, exp:`【法條依據】民法第514條之5
+【說明】民法第514條之5第2項:旅遊營業人依規定變更旅遊內容時,所減少的費用應退還旅客,所增加的費用,不得向旅客收取。
+【官方連結】https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=514-5`},
+  {q:`王小姐與甲旅行社簽訂契約參加團費38,900元（內含機票款18,000元）的北海道五日遊，後因油價上漲， 開票時航空公司機票費用由原報價的18,000元調漲到21,000元，請問旅行社依雙方所簽訂定型化契約範 本第8條應如何處理？`, opts:[`調漲部分由旅行社全數吸收`, `請旅客付1,000元差價`, `請旅客付1,500元差價`, `請旅客付3,000元補足差價`], ans:3, exp:`【法條依據】國外旅遊定型化契約範本第8條
+【說明】國外旅遊定型化契約範本第8條第2項:交通運輸費與遊覽費用,經政府機關或經營管理業者公布調幅超過10%者,由旅客補足或旅行社退還;機票由18,000元調至21,000元(約16.7%,超過10%),差額3,000元由旅客補足。
+【官方連結】https://media.etmall.com.tw/sp/22649/m/A1.pdf`},
+  {q:`依國外旅遊定型化契約範本規定，契約審閱期間至少為何？`, opts:[`1日`, `3日`, `7日`, `10日`], ans:0, exp:`【資料依據】國外旅遊定型化契約範本(審閱期間註記)
+【說明】國外旅遊定型化契約範本開頭註記:契約審閱期間至少一日。
+【官方連結】https://media.etmall.com.tw/sp/22649/m/A1.pdf`},
+  {q:`旅客參加某旅行社國外度假島嶼旅行團，與旅行社簽訂國外旅遊定型化契約並繳付全部團費，惟因臨時有 事而於出發 3 週前通知旅行社取消行程，旅行社告知此團係包機行程，下列敘述何者正確？`, opts:[`包機行程因機票等相關費用均已支付，故已繳費用無法退還`, `包機行程解約原則上仍應適用國外旅遊定型化契約範本規定，按比例賠償旅遊費用百分之三十`, `旅客應依國外旅遊定型化契約範本規定賠償旅行社旅遊費用百分之二十，旅行社實際所受損害超出部 分，得檢具相關證明文件要求旅客賠償`, `旅客依契約所訂標準按比例賠償旅遊費用予旅行社時，旅行社須提出相關證明文件`], ans:2, exp:`【法條依據】國外旅遊定型化契約範本第13條
+【說明】範本第13條:旅客於出發前解約,依通知日距出發日天數賠償旅遊費用百分比(21日至30日為20%);第3項:旅行社如能證明實際損害超過標準,得就實際損害請求賠償。3週前=21日,賠20%。範本沒有「包機行程不退費」的特別規定(A、B錯誤),旅行社需提出證明的是超過標準的部分,不是一般賠償(D錯誤)。
+【官方連結】https://media.etmall.com.tw/sp/22649/m/A1.pdf`},
+  {q:`依國外旅遊定型化契約範本規定，旅遊期間因不可歸責於旅行社之事由，致旅客所受之損害，下列敘述何 者錯誤？`, opts:[`搭乘飛機發生空難，應由航空公司直接對旅客負責，但旅行社應盡善良管理人協助之義務`, `搭乘輪船發生海難，應由輪船公司直接對旅客負責，但旅行社應盡善良管理人協助之義務`, `搭乘火車發生出軌，應由鐵路局（公司）直接對旅客負責，但旅行社應盡善良管理人協助之義務`, `搭乘遊覽車發生車禍，應由遊覽車公司直接對旅客負責，但旅行社應盡善良管理人協助之義務`], ans:3, exp:`【法條依據】國外旅遊定型化契約範本第27條
+【說明】國外旅遊定型化契約範本第27條:不可歸責於旅行社的事由致旅客受損害,搭乘飛機、輪船、火車、捷運、纜車等大眾運輸工具受損,由業者直接對旅客負責、旅行社善盡協助義務;條文沒有列遊覽車,所以D錯誤。
+【官方連結】https://media.etmall.com.tw/sp/22649/m/A1.pdf`},
+  {q:`蔡小姐參加旅行社赴國外旅行團，出發前 3 天因家庭因素與旅行社解約，依國外旅遊定型化契約範本規 定，蔡小姐應賠償旅行社多少比例之團費？`, opts:[`百分之五十`, `百分之三十`, `百分之二十`, `百分之十五`], ans:1, exp:`【法條依據】國外旅遊定型化契約應記載及不得記載事項第13點
+【說明】應記載事項第13點:旅客於出發前解約,出發前2日至20日內通知者,賠償旅遊費用30%;出發前3天屬2至20日。
+【官方連結】https://6laws.net/6law/law3/國外旅遊定型化契約應記載及不得記載事項.htm`},
+  {q:`甲在泰國普吉島度假時遺失護照，在申請補發前應向何機關報失？`, opts:[`當地海關`, `當地警察機關`, `當地移民單位`, `當地觀光局`], ans:1, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`有關役男申請護照之相關規定，下列敘述何者錯誤？`, opts:[`役男護照效期與一般民眾相同，均為10年`, `役男護照不必加蓋兵役管制章戳`, `役男申請短期出國應至內政部役政署網站申請核准後，再行出國`, `役男服役期間不得申請護照`], ans:3, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`下列何者不是電子簽證之優點？`, opts:[`可節省親赴駐外館處申辦的時間`, `可免去簽證審核`, `可透過網路申請、付款、領件，操作較為簡便`, `可於任何時間及地點提出申請`], ans:1, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`關於我國國民以免簽證方式赴歐洲申根區國家應注意事項，下列何者正確？`, opts:[`任180天內在申根區國家停留天數總計至多不可超過90天，但羅馬尼亞、保加利亞、賽普勒斯、克羅 埃西亞等4國除外`, `以免簽證方式在申根區國家旅遊，倘途經教廷、摩納哥、聖馬利諾、安道爾等非申根公約國，則須事先 備妥該國簽證（或入境許可）`, `以免簽證方式入境申根區國家後倘擬於當地工作，除90天以下之短期工作外，均須事先向當地國政府 申請工作許可`, `英國脫歐後，我國國民不得以免簽證方式進入該國`], ans:0, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`有戶籍國民入國，應備有效護照，經內政部移民署查驗相符，於其護照內加蓋入國查驗章戳後入國，主要 是由主管機關訂定下列那一個法規命令為之？`, opts:[`入出國及移民法`, `入出國及移民法施行細則`, `入出國查驗及資料蒐集利用辦法`, `入出國及移民許可證件規費收費標準`], ans:2, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`大陸地區人民來臺觀光，符合下列情形之一者，得申請1年多次入出境許可證，下列何者錯誤？`, opts:[`最近12個月曾來臺從事個人旅遊2次以上，且無違規情形`, `大陸地區帶團領隊`, `持有經主管機關公告之其他國家有效簽證`, `持有經大陸地區核發往來臺灣之個人旅遊多次簽`], ans:2, exp:`【法條依據】大陸地區人民來臺從事觀光活動許可辦法第8條
+【說明】大陸地區人民來臺從事觀光活動許可辦法第8條:得發給逐次加簽或一年多次入出境許可證的情形為(一)依第3條第3款或第4款申請且經許可、(二)最近十二個月內曾來臺個人旅遊二次以上且無違規、(三)大陸地區帶團領隊、(四)持有大陸地區核發往來臺灣之個人旅遊多次簽;「持有其他國家有效簽證」不在其中。
+【官方連結】https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0080141&flno=8`},
+  {q:`臺灣地區人民在大陸地區遺失護照，下列敘述何者正確？`, opts:[`可持憑臺胞證搭機返臺`, `至香港的臺北經濟文化辦事處申請入國許可證返臺`, `檢具相關證明文件，洽請大陸地區出發地機場之航空公司協助，向內政部移民署申請返臺`, `檢具相關證明文件，洽請財團法人海峽交流基金會申請補發護照`], ans:2, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`有關役男申請出境就學，下列敘述何者正確？`, opts:[`在國外就讀經當地國教育主管機關立案之高中以上學歷學校`, `有就學最高年齡的限制，研究所碩士班可就讀至28歲`, `臺商之子在大陸僅限就讀教育部所採認之大陸地區大學校院`, `經核准出境至國外就學期間，每次返臺均須重新辦理出境申請，始可再出境`], ans:0, exp:`【法條依據】尚未履行兵役義務男子出境處理辦法第4條、第5條
+【說明】尚未履行兵役義務男子出境處理辦法第5條:在國外就讀經當地國教育主管機關立案之高級中等以上學歷學校(A對);就學最高年齡:大學以下至24歲、碩士班至27歲、博士班至30歲(B「28歲」錯誤);經核准出國就學者得檢附在學證明向移民署申請再出境,不是每次返臺都須重新辦理出境申請(D錯誤)。C「臺商之子在大陸僅限教育部採認」另見第4條準用規定,官方判定A為正確。
+【官方連結】https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0040006&flno=5`},
+  {q:`僑民役男依法尚不須辦理徵兵處理者，應憑相關證明文件，向何機關申請出境核准？`, opts:[`外交部領事事務局`, `僑務委員會`, `鄉（鎮、市、區）公所`, `內政部移民署`], ans:3, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`外籍旅客須在一定期間內攜帶特定貨物出境，才能申請退還該等特定貨物之營業稅，其一定期間之起算日 為何？`, opts:[`入境之日`, `入境之翌日`, `購買之日`, `購買之翌日`], ans:2, exp:`【法條依據】外籍旅客購買特定貨物申請退還營業稅實施辦法第2條
+【說明】外籍旅客購買特定貨物申請退還營業稅實施辦法:「一定期間」指自購買特定貨物之日起,至攜帶特定貨物出境之日止,未逾九十日;起算日為購買之日。
+【官方連結】https://6laws.net/6law/law3/外籍旅客購買特定貨物申請退還營業稅實施辦法.htm`},
+  {q:`旅客個人攜帶活動物入境，下列何者雖經申報檢疫合格，惟旅客仍不得隨身攜入？`, opts:[`寵物鼠`, `波斯貓`, `小白兔`, `貴賓犬`], ans:0, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`違反禁止自疫區輸入規定，擅自輸入禁止輸入之檢疫物（如來自口蹄疫區之牛肉）者，將會被處多少年以 下有期徒刑？`, opts:[`7年`, `8年`, `9年`, `10年`], ans:0, exp:`【法條依據】動物傳染病防治條例第41條
+【說明】動物傳染病防治條例第41條:擅自輸入第33條第1項第1款規定禁止輸入之應施檢疫物者,處七年以下有期徒刑,得併科新臺幣三百萬元以下罰金。
+【官方連結】https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=M0130003&flno=41`},
+  {q:`出境旅客隨身攜帶之水銀溫度計或氣壓計，須裝置於堅固盒匣內避免滲漏破損，每人最多不可超過幾個？`, opts:[`1個`, `2個`, `3個`, `不得攜帶`], ans:3, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`銀行經收顧客持兌之外國幣券發現有偽（變）造幣券時，當面向持兌人說明是偽（變）造幣券後，如果持 兌人不同意經辦機構截留致無法處理，下列敘述何者正確？`, opts:[`直接退還給顧客不予兌換`, `立即報請警察機關到場處理`, `只有當持兌之偽（變）造外國幣券總值在等值美金貳佰元以上，銀行應立刻記明持兌人之真實姓名、國 籍、職業及住址，並報請警察機關偵辦`, `雖然持兌之偽（變）造外國幣券總值未達等值美金貳佰元，銀行亦應立刻記明持兌人之真實姓名、國 籍、職業及住址，並報請警察機關偵辦`], ans:3, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`旅客攜帶人民幣現鈔入境，每人最高限額為：`, opts:[`1萬元`, `2萬元`, `5萬元`, `6萬元`], ans:1, exp:`【法條依據】財政部關務署臺北關說明;入境旅客攜帶行李物品報驗稅放辦法第7條
+【說明】財政部關務署臺北關說明:旅客攜帶人民幣入境以2萬元為限,超過者應申報,超過部分封存於海關,出境時准予攜出;報驗稅放辦法第7條第6款亦同。
+【官方連結】https://web.customs.gov.tw/taipei/singlehtml/148?cntId=cus2_99962_148`},
+  {q:`依據臺灣地區與大陸地區人民關係條例之規定，在臺灣地區從事廣告之播映、刊登或其他促銷推廣活動， 下列何者為不得出現的廣告活動或內容？`, opts:[`為中共從事具有任何政治性目的之宣傳`, `已依法取得臺灣播映許可之大陸地區電影宣傳短片`, `已依法取得許可從事兩岸海上客、貨運輸業務者委託臺灣地區船務代理刊登招攬宣傳`, `依法准許輸入臺灣之大陸地區物品之推銷短片`], ans:0, exp:`【法條依據】臺灣地區與大陸地區人民關係條例第34條
+【說明】兩岸條例第34條第2項:在臺灣地區從事廣告播映、刊登或促銷推廣活動,其內容不得有(一)為中共從事具有任何政治性目的之宣傳、(二)違背現行大陸政策或政府法令、(三)妨害公共秩序或善良風俗。
+【官方連結】https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=Q0010001&flno=34`},
+  {q:`依據試辦金門馬祖澎湖與大陸地區通航實施辦法之規定，大陸地區廈門、福州等城市民眾組團至金門旅 遊，最低人數限制為多少人？`, opts:[`10人`, `7人`, `5人`, `3人`], ans:3, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`大陸地區人民為臺灣地區人民配偶，得申請在臺灣地區長期居留之條件為何？`, opts:[`取得定居資格`, `依親居留滿4年且每年居住逾183日`, `團聚滿4年`, `結婚已滿2年且生產子女`], ans:1, exp:`【法條依據】臺灣地區與大陸地區人民關係條例第17條
+【說明】兩岸條例第17條第3項:經許可在臺灣地區依親居留滿四年,且每年在臺灣地區合法居留期間逾一百八十三日者,得申請長期居留。
+【官方連結】https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=Q0010001&flno=17`},
+  {q:`甲旅行業擬向交通部觀光局申請，辦理大陸地區人民來臺從事觀光活動業務，下列那一項並非核准的必要 條件？`, opts:[`成立5年以上之綜合或甲種旅行業`, `最近2年未曾變更代表人`, `最近3年未曾發生依發展觀光條例規定繳納之保證金被依法強制執行`, `最近3年未曾受停業處分`], ans:0, exp:`【法條依據】大陸地區人民來臺從事觀光活動許可辦法第10條
+【說明】大陸地區人民來臺從事觀光活動許可辦法第10條:核准條件為成立「三年」以上的綜合或甲種旅行業、為同業公會會員、最近二年未曾變更代表人、最近三年未曾發生保證金被強制執行、受停業處分等;題目A的「5年以上」不是條件。
+【官方連結】https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0080141&flno=10`},
+  {q:`旅行業辦理大陸地區人民來臺從事觀光活動業務，有大陸地區人民逾期停留且行方不明者，應如何處分？`, opts:[`每逾期停留一人，記點3點`, `每逾期停留一人，罰鍰新臺幣2萬元`, `每一人扣繳保證金新臺幣5萬元`, `每一人扣繳保證金新臺幣20萬元`], ans:2, exp:`【法條依據】大陸地區人民來臺從事觀光活動許可辦法第25條
+【說明】許可辦法第25條:旅行業辦理大陸地區人民來臺觀光,有逾期停留且行方不明者,每一人扣繳第11條第1項保證金新臺幣五萬元,每團次最多扣至100萬元。
+【官方連結】https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=D0080141&flno=25`},
+  {q:`大陸民眾甲來臺自由行，到了菜市場問攤販「西紅柿」一斤多少錢。甲說的「西紅柿」指的是？`, opts:[`柿子餅`, `火龍果`, `番茄`, `番石榴`], ans:2, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`兩岸目前參加國際運動賽事，依照中華奧林匹克委員會與國際奧林匹克委員會簽署之協議，是採取何種 模式？`, opts:[`兩岸模式`, `兩德模式`, `奧會模式`, `兩會模式`], ans:2, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`大陸地區學生依據大陸地區人民來臺就讀專科以上學校辦法之規定來臺就學入境後，其向內政部移民署 申請在臺入出境的證明文件為何？`, opts:[`免簽證入境停留`, `定居證`, `多次入出境許可證`, `外籍人士工作證`], ans:2, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`蔡總統在109年8月向國際社會說明，香港的遭遇印證了臺灣站在民主及自由的最前線。在未來4年中， 我國政府責無旁貸，須更審慎處理兩岸政策，以維繫和平穩定並捍衛我們的民主自由。並重申她在109年 5月20日就職演說中，提到兩岸關係互動的四項原則。下列那項並不是四項原則之一？`, opts:[`和平`, `民主`, `人權`, `對話`], ans:2, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`為因應及反制中共提出的「兩制臺灣方案」及所謂「民主協商」，我政府已完成「國安五法」修正及「反 滲透法」，相關修法不包含下列那一項？`, opts:[`刑法`, `國家機密保護法`, `臺灣地區與大陸地區人民關係條例`, `國家安全會議組織法`], ans:3, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`}
 ];
-const TOTAL_Q = 50;
-const TOTAL_TIME = 3600;
-let selected = {};
-let submitted = false;
-let timerInterval;
-let timeLeft = TOTAL_TIME;
-
-function isCorrect(q, sel) {
-  if (q.ans === -1) return true;
-  if (Array.isArray(q.ans)) return q.ans.includes(sel);
-  return q.ans === sel;
-}
-
-function getCorrectLabel(q) {
-  if (q.ans === -1) return "本題一律給分";
-  if (Array.isArray(q.ans)) return "正確答案：" + q.ans.map(i => "ABCD"[i]).join(" 或 ");
-  return "正確答案：" + "ABCD"[q.ans];
-}
-
-function buildDots() {
-  const grid = document.getElementById("dotGrid");
-  grid.innerHTML = "";
-  QUESTIONS.forEach((_, i) => {
-    const d = document.createElement("div");
-    d.className = "dot";
-    d.textContent = i + 1;
-    d.id = "dot" + i;
-    d.onclick = () => document.getElementById("q" + i).scrollIntoView({behavior:"smooth", block:"center"});
-    grid.appendChild(d);
+const KEYS=['A','B','C','D'];
+// ans：數字＝單一答案；陣列＝考選部更正後列出的選項皆給分；-1＝考選部更正一律給分
+const isAll=q=>q.ans===-1;
+const ansArr=q=>isAll(q)?[]:[].concat(q.ans);
+const isMulti=q=>ansArr(q).length>1;
+const isOk=(q,a)=>isAll(q)||(a!==-1&&ansArr(q).includes(a));
+const ansText=q=>ansArr(q).map(k=>KEYS[k]+'：'+q.opts[k]).join('；或 ');
+const fixNote=q=>isAll(q)?'本題一律給分（考選部更正）':isMulti(q)?'依考選部更正答案，'+ansArr(q).map(k=>KEYS[k]).join('、')+' 皆給分':'';
+const TOTAL_TIME=3600;
+let timeLeft=TOTAL_TIME,timerInterval,userAnswers=new Array(QUESTIONS.length).fill(-1),submitted=false,startTime=Date.now();
+function buildQuiz(){
+  const form=document.getElementById('quizForm'),dg=document.getElementById('dotGrid');
+  form.innerHTML='';dg.innerHTML='';
+  QUESTIONS.forEach((q,i)=>{
+    const dot=document.createElement('div');
+    dot.className='dot';dot.id=`dot${i}`;dot.textContent=i+1;
+    dot.onclick=()=>document.getElementById(`q${i}`).scrollIntoView({behavior:'smooth',block:'center'});
+    dg.appendChild(dot);
+    const card=document.createElement('div');
+    card.className='q-card';card.id=`q${i}`;
+    card.innerHTML=`<div class="q-num">第 ${i+1} 題</div><div class="q-text">${q.q}</div><div class="options" id="opts${i}">${q.opts.map((opt,j)=>`<label class="option-label" id="lbl${i}_${j}" onclick="selectOption(${i},${j})"><input type="radio" name="q${i}" value="${j}"><span class="option-key">${KEYS[j]}</span><span>${opt}</span></label>`).join('')}</div>`;
+    form.appendChild(card);
   });
 }
-
-function buildQuiz() {
-  const area = document.getElementById("quizArea");
-  area.innerHTML = "";
-  QUESTIONS.forEach((q, i) => {
-    const card = document.createElement("div");
-    card.className = "q-card";
-    card.id = "q" + i;
-    card.dataset.result = "";
-    const labels = ["A","B","C","D"];
-    let optHtml = "";
-    q.opts.forEach((o, oi) => {
-      optHtml += `<div class="opt" id="opt${i}_${oi}" onclick="selectOpt(${i},${oi})"><span class="opt-label">${labels[oi]}</span><span>${o}</span></div>`;
-    });
-    card.innerHTML = `<div class="q-num">第 ${i+1} 題（共 ${QUESTIONS.length} 題）</div><div class="q-text">${q.q}</div><div class="options">${optHtml}</div>`;
-    area.appendChild(card);
-  });
+function selectOption(qi,oi){
+  if(submitted)return;
+  userAnswers[qi]=oi;
+  for(let j=0;j<4;j++)document.getElementById(`lbl${qi}_${j}`).classList.toggle('selected',j===oi);
+  document.getElementById(`q${qi}`).classList.add('answered');
+  document.getElementById(`dot${qi}`).classList.add('done');
+  document.getElementById('answeredCount').textContent=userAnswers.filter(a=>a!==-1).length;
 }
-
-function selectOpt(qi, oi) {
-  if (submitted) return;
-  const labels = ["A","B","C","D"];
-  labels.forEach((_, j) => {
-    const el = document.getElementById("opt" + qi + "_" + j);
-    if (el) el.classList.remove("selected");
-  });
-  const el = document.getElementById("opt" + qi + "_" + oi);
-  if (el) el.classList.add("selected");
-  selected[qi] = oi;
-  const dot = document.getElementById("dot" + qi);
-  if (dot && !submitted) dot.classList.add("answered");
-}
-
-function startTimer() {
-  timerInterval = setInterval(() => {
+function startTimer(){
+  timerInterval=setInterval(()=>{
     timeLeft--;
-    const m = Math.floor(timeLeft / 60);
-    const s = timeLeft % 60;
-    const el = document.getElementById("timer");
-    el.textContent = String(m).padStart(2,"0") + ":" + String(s).padStart(2,"0");
-    el.className = "timer";
-    if (timeLeft <= 300) el.classList.add("warn");
-    if (timeLeft <= 60) el.classList.add("danger");
-    if (timeLeft <= 0) { clearInterval(timerInterval); submitQuiz(true); }
-  }, 1000);
+    const m=Math.floor(timeLeft/60),s=timeLeft%60;
+    document.getElementById('timerValue').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    document.getElementById('timerBar').style.width=(timeLeft/TOTAL_TIME*100)+'%';
+    const box=document.getElementById('timerBox');
+    if(timeLeft<=300)box.className='timer-box danger';
+    else if(timeLeft<=600)box.className='timer-box warning';
+    if(timeLeft<=0){clearInterval(timerInterval);if(!submitted){alert('⏰ 時間到！自動交卷。');submitQuiz(true);}}
+  },1000);
 }
-
-function submitQuiz(timeout) {
-  const unanswered = QUESTIONS.length - Object.keys(selected).length;
-  if (!timeout && unanswered > 0) {
-    if (!confirm(`尚有 ${unanswered} 題未作答，確定要交卷嗎？`)) return;
+function submitQuiz(forced=false){
+  const unanswered=userAnswers.filter(a=>a===-1).length;
+  if(!forced){
+    document.getElementById('unansMsg').innerHTML=`<div style="background:#fff3cd;border:1.5px solid #ffc107;border-radius:8px;padding:12px;text-align:center;margin:8px 0">${unanswered>0?`⚠️ 尚有 <strong>${unanswered}</strong> 題未作答，確定要交卷嗎？`:'✅ 已全部作答，確定要交卷嗎？'}<br><button style="margin-top:8px;padding:6px 16px;background:#e53e3e;color:white;border:none;border-radius:6px;cursor:pointer;font-weight:700" onclick="submitQuiz(true)">確定交卷</button><button style="margin-top:8px;margin-left:8px;padding:6px 16px;background:white;border:1.5px solid #cbd5e0;border-radius:6px;cursor:pointer" onclick="document.getElementById('unansMsg').innerHTML=''">繼續作答</button></div>`;
+    const box=document.getElementById('unansMsg');box.style.scrollMarginBottom='90px';box.scrollIntoView({behavior:'smooth',block:'end'});
+    return;
   }
-  clearInterval(timerInterval);
-  submitted = true;
-  document.getElementById("submitBar").classList.add("hidden");
-  let correct = 0;
-  QUESTIONS.forEach((q, i) => {
-    const sel = selected[i];
-    const ok = (sel !== undefined) && isCorrect(q, sel);
-    const special = q.ans === -1 || Array.isArray(q.ans);
-    if (ok) correct++;
-    const card = document.getElementById("q" + i);
-    card.dataset.result = ok ? "correct" : "wrong";
-    const dot = document.getElementById("dot" + i);
-    if (dot) { dot.classList.remove("answered"); dot.classList.add(ok ? "correct" : "wrong"); }
-    ["A","B","C","D"].forEach((_, oi) => {
-      const el = document.getElementById("opt" + i + "_" + oi);
-      if (!el) return;
-      el.classList.remove("selected");
-      const isAns = q.ans === -1 ? true : (Array.isArray(q.ans) ? q.ans.includes(oi) : q.ans === oi);
-      if (sel === oi && ok) el.classList.add("correct-ans");
-      else if (sel === oi && !ok) el.classList.add("wrong-ans");
-      else if (isAns && !ok) el.classList.add("correct-ans");
-    });
-    let msg = "";
-    if (sel === undefined) {
-      msg = `<div class="result-msg wrong">⚠️ 未作答　${getCorrectLabel(q)}</div>`;
-    } else if (ok && special) {
-      msg = `<div class="result-msg special">✅ 正確　（${getCorrectLabel(q)}）</div>`;
-    } else if (ok) {
-      msg = `<div class="result-msg correct">✅ 正確</div>`;
-    } else {
-      msg = `<div class="result-msg wrong">❌ 錯誤　${getCorrectLabel(q)}</div>`;
+  submitted=true;document.getElementById('unansMsg').innerHTML='';clearInterval(timerInterval);
+  const elapsed=Math.round((Date.now()-startTime)/1000),em=Math.floor(elapsed/60),es=elapsed%60;
+  let correct=0;
+  QUESTIONS.forEach((q,i)=>{
+    const card=document.getElementById(`q${i}`);
+    if(isOk(q,userAnswers[i])){
+      correct++;card.className='q-card result-correct';
+      const b=document.createElement('div');b.className='result-badge ok';b.textContent=isAll(q)?'✅ 本題一律給分（考選部更正）':'✅ 答對';card.querySelector('.options').after(b);
+      let last=b;
+      if(isMulti(q)){const n=document.createElement('div');n.className='correct-note';n.textContent='✔ '+fixNote(q);b.after(n);last=n;}
+      if(q.exp){const ep=document.createElement('div');ep.className='explanation-panel';ep.textContent=q.exp;const bt=document.createElement('button');bt.className='btn-explain';bt.type='button';bt.textContent='查看解析';bt.onclick=function(){ep.classList.toggle('visible');bt.textContent=ep.classList.contains('visible')?'收起解析':'查看解析';};last.after(bt);bt.after(ep);}
+    }else{
+      card.className='q-card result-wrong';
+      const b=document.createElement('div');b.className='result-badge err';b.innerHTML='❌ 答錯';card.querySelector('.options').after(b);
+      const n=document.createElement('div');n.className='correct-note';n.innerHTML=`✔ 正確答案：<strong>${ansText(q)}</strong>`+(isMulti(q)?`<br>（${fixNote(q)}）`:'');b.after(n);
+      if(q.exp){const ep=document.createElement('div');ep.className='explanation-panel';ep.textContent=q.exp;const bt=document.createElement('button');bt.className='btn-explain';bt.type='button';bt.textContent='查看解析';bt.onclick=function(){ep.classList.toggle('visible');bt.textContent=ep.classList.contains('visible')?'收起解析':'查看解析';};n.after(bt);bt.after(ep);}
     }
-    card.querySelector(".options").insertAdjacentHTML("afterend", msg);
+    for(let j=0;j<4;j++){
+      const lbl=document.getElementById(`lbl${i}_${j}`);
+      lbl.style.cursor='default';
+      if(ansArr(q).includes(j))lbl.classList.add('correct-ans');
+      else if(j===userAnswers[i]&&!isOk(q,userAnswers[i]))lbl.classList.add('wrong-ans');
+    }
   });
-  const total = QUESTIONS.length;
-  const score = Math.round(correct / total * 100);
-  const scoreEl = document.getElementById("scoreBig");
-  scoreEl.textContent = score + " 分";
-  const grade = document.getElementById("gradeLabel");
-  if (score >= 80) { grade.textContent = "🏆 優秀"; grade.className = "grade pass"; }
-  else if (score >= 60) { grade.textContent = "✅ 及格"; grade.className = "grade pass"; }
-  else { grade.textContent = "❌ 未及格"; grade.className = "grade fail"; }
-  document.getElementById("statsRow").textContent = `答對 ${correct} 題 ／ 答錯 ${total - correct} 題 ／ 共 ${total} 題`;
-  document.getElementById("scorePanel").classList.add("show");
-  window.scrollTo({top: 0, behavior: "smooth"});
+  const score=Math.round(correct*100/QUESTIONS.length);
+  const skip=QUESTIONS.filter((q,i)=>userAnswers[i]===-1&&!isAll(q)).length;
+  const wrong=QUESTIONS.length-correct-skip;
+  let grade,gc;
+  if(score>=80){grade='🏆 優秀';gc='#276749';}else if(score>=60){grade='✅ 及格';gc='#2b6cb0';}else{grade='❌ 未及格';gc='#c53030';}
+  document.getElementById('scoreVal').textContent=score+' 分';
+  document.getElementById('scoreDetail').textContent=`共 ${QUESTIONS.length} 題・每題 ${(100/QUESTIONS.length).toFixed(1)} 分`;
+  const ge=document.getElementById('scoreGrade');ge.textContent=grade;ge.style.background=gc+'22';ge.style.color=gc;
+  document.getElementById('statCorrect').textContent=correct;
+  document.getElementById('statWrong').textContent=wrong;
+  document.getElementById('statSkip').textContent=skip;
+  document.getElementById('statTime').textContent=String(em).padStart(2,'0')+':'+String(es).padStart(2,'0');
+  document.getElementById('score-panel').style.display='block';
+  document.getElementById('unansMsg').innerHTML='';
+  document.querySelector('.btn-submit').style.display='none';
+  document.getElementById('resetBtn').style.display='inline-block';
+  document.getElementById('score-panel').scrollIntoView({behavior:'smooth'});
 }
-
-function filterCards(type) {
-  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-  event.target.classList.add("active");
-  document.querySelectorAll(".q-card").forEach(card => {
-    if (type === "all") card.classList.remove("hidden");
-    else if (type === "correct") card.classList.toggle("hidden", card.dataset.result !== "correct");
-    else if (type === "wrong") card.classList.toggle("hidden", card.dataset.result !== "wrong");
+function filterQ(mode){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+  QUESTIONS.forEach((q,i)=>{
+    const card=document.getElementById(`q${i}`);
+    if(mode==='all')card.style.display='';
+    else if(mode==='wrong')card.style.display=(!isOk(q,userAnswers[i]))?'':'none';
+    else card.style.display=(isOk(q,userAnswers[i]))?'':'none';
   });
 }
-
-function resetQuiz() {
-  selected = {};
-  submitted = false;
-  timeLeft = TOTAL_TIME;
-  document.getElementById("scorePanel").classList.remove("show");
-  document.getElementById("submitBar").classList.remove("hidden");
-  buildDots();
-  buildQuiz();
-  clearInterval(timerInterval);
-  startTimer();
-  window.scrollTo({top: 0, behavior: "smooth"});
+function resetQuiz(){
+  submitted=false;userAnswers=new Array(QUESTIONS.length).fill(-1);
+  timeLeft=TOTAL_TIME;startTime=Date.now();clearInterval(timerInterval);
+  document.getElementById('timerBox').className='timer-box';
+  document.getElementById('timerValue').textContent='60:00';
+  document.getElementById('timerBar').style.width='100%';
+  document.getElementById('score-panel').style.display='none';
+  document.querySelector('.btn-submit').style.display='inline-block';
+  document.getElementById('resetBtn').style.display='none';
+  document.getElementById('unansMsg').innerHTML='';
+  document.getElementById('answeredCount').textContent='0';
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector('.filter-btn').classList.add('active');
+  buildQuiz();startTimer();window.scrollTo({top:0,behavior:'smooth'});
 }
-
-buildDots();
-buildQuiz();
-startTimer();
+buildQuiz();startTimer();
 </script>
 </body>
 </html>

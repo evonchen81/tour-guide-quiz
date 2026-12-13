@@ -7,7 +7,9 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8;min-height:100vh}
-.sticky-header{position:sticky;top:0;z-index:100;background:linear-gradient(135deg,#1a365d,#2b6cb0);color:#fff;padding:12px 20px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.fixed-top{position:sticky;top:0;z-index:100}
+@media(max-width:600px){.progress-area{padding:6px 12px}.dot-grid{max-height:56px;overflow-y:auto}}
+.sticky-header{position:relative;background:linear-gradient(135deg,#1a365d,#2b6cb0);color:#fff;padding:12px 20px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .header-top{display:flex;justify-content:space-between;align-items:flex-start}
 .exam-title{font-size:1.2rem;font-weight:700}
 .exam-sub{font-size:.8rem;opacity:.85;margin-top:2px}
@@ -43,7 +45,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
 .result-badge.err{background:#fff5f5;color:#c53030}
 .correct-note{margin-top:6px;padding:8px 12px;background:#ebf8ff;border-radius:6px;color:#2b6cb0;font-size:.9rem}
 .bottom-bar{position:sticky;bottom:0;background:#fff;border-top:1px solid #e2e8f0;padding:12px 20px;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:50}
-.btn-submit{background:#3182ce;color:#fff;border:none;border-radius:8px;padding:12px 40px;font-size:1rem;font-weight:700;cursor:pointer;transition:background .2s}
+.btn-submit{background:#3182ce;color:#fff;border:none;border-radius:8px;padding:12px 40px;font-size:1rem;font-weight:700;cursor:pointer}
 .btn-submit:hover{background:#2b6cb0}
 #resetBtn{display:none;background:#805ad5;color:#fff;border:none;border-radius:8px;padding:10px 30px;font-size:.95rem;font-weight:700;cursor:pointer}
 .score-panel{display:none;background:#fff;border-radius:12px;padding:24px;margin-bottom:16px;border:2px solid #90cdf4;text-align:center}
@@ -55,17 +57,46 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
 .stat-num{font-size:1.4rem;font-weight:700}
 .stat-label{font-size:.75rem;color:#718096}
 .filter-bar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-.filter-btn{padding:6px 14px;border-radius:20px;border:1.5px solid #cbd5e0;background:#fff;cursor:pointer;font-size:.85rem;transition:all .2s}
+.filter-btn{padding:6px 14px;border-radius:20px;border:1.5px solid #cbd5e0;background:#fff;cursor:pointer;font-size:.85rem}
 .filter-btn.active{background:#3182ce;border-color:#3182ce;color:#fff}
-.q-blank{display:inline-block;min-width:55px;border-bottom:2px solid #444;vertical-align:baseline;margin:0 3px;text-align:center}
 @media(max-width:600px){
   .exam-title{font-size:1rem}
   .timer-value{font-size:1.2rem}
   .dot{width:18px;height:18px;font-size:.55rem}
 }
+
+/* Explanation panel */
+.explanation-panel {
+  display: none;
+  margin-top: 12px;
+  background: #EBF8FF;
+  border-left: 4px solid #3182CE;
+  border-radius: 0 8px 8px 0;
+  padding: 14px 16px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #2D3748;
+  white-space: pre-wrap;
+}
+.explanation-panel.visible { display: block; }
+.explanation-panel strong { color: #1a365d; }
+.btn-explain {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 14px;
+  background: #3182CE;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.2s;
+}
+.btn-explain:hover { background: #2b6cb0; }
 </style>
 </head>
 <body>
+<div class="fixed-top">
 <div class="sticky-header">
   <div class="header-top">
     <div>
@@ -82,6 +113,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
 <div class="progress-area">
   <div class="progress-info">已作答：<strong id="answeredCount">0</strong> / 80 題</div>
   <div class="dot-grid" id="dotGrid"></div>
+</div>
 </div>
 <div class="main">
   <div id="score-panel" class="score-panel">
@@ -190,125 +222,125 @@ const QUESTIONS = [
   {q:`What does the word “perpetual” (in the second paragraph) mean?`, opts:[`Temporary`, `Occasional`, `Expensive`, `Never -ending`], ans:3},
   {q:`What does the word “viable” (in the last paragraph) mean?`, opts:[`Unlikely`, `Practical`, `Undesirable`, `Unnecessary`], ans:1}
 ];
-const KEYS = ['A','B','C','D'];
-const TOTAL_TIME = 4800;
-let timeLeft = TOTAL_TIME;
-let timerInterval;
-let userAnswers = new Array(QUESTIONS.length).fill(-1);
-let submitted = false;
-let startTime = Date.now();
-function buildQuiz() {
-  const form = document.getElementById('quizForm');
-  const dotGrid = document.getElementById('dotGrid');
-  form.innerHTML = ''; dotGrid.innerHTML = '';
-  QUESTIONS.forEach((q, i) => {
-    const dot = document.createElement('div');
-    dot.className = 'dot'; dot.id = `dot${i}`; dot.textContent = i+1;
-    dot.onclick = () => document.getElementById(`q${i}`).scrollIntoView({behavior:'smooth', block:'center'});
-    dotGrid.appendChild(dot);
-    const card = document.createElement('div');
-    card.className = 'q-card'; card.id = `q${i}`;
-    const qHtml = q.q.replace(/______/g, '<span class="q-blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>');
-    card.innerHTML = `<div class="q-num">第 ${i+1} 題</div><div class="q-text">${qHtml}</div><div class="options" id="opts${i}">${q.opts.map((opt, j) => `<label class="option-label" id="lbl${i}_${j}" onclick="selectOption(${i},${j})"><input type="radio" name="q${i}" value="${j}"><span class="option-key">${KEYS[j]}</span><span>${opt}</span></label>`).join('')}</div>`;
+const KEYS=['A','B','C','D'];
+// ans：數字＝單一答案；陣列＝考選部更正後列出的選項皆給分；-1＝考選部更正一律給分
+const isAll=q=>q.ans===-1;
+const ansArr=q=>isAll(q)?[]:[].concat(q.ans);
+const isMulti=q=>ansArr(q).length>1;
+const isOk=(q,a)=>isAll(q)||(a!==-1&&ansArr(q).includes(a));
+const ansText=q=>ansArr(q).map(k=>KEYS[k]+'：'+q.opts[k]).join('；或 ');
+const fixNote=q=>isAll(q)?'本題一律給分（考選部更正）':isMulti(q)?'依考選部更正答案，'+ansArr(q).map(k=>KEYS[k]).join('、')+' 皆給分':'';
+const TOTAL_TIME=4800;
+let timeLeft=TOTAL_TIME,timerInterval,userAnswers=new Array(QUESTIONS.length).fill(-1),submitted=false,startTime=Date.now();
+function buildQuiz(){
+  const form=document.getElementById('quizForm'),dg=document.getElementById('dotGrid');
+  form.innerHTML='';dg.innerHTML='';
+  QUESTIONS.forEach((q,i)=>{
+    const dot=document.createElement('div');
+    dot.className='dot';dot.id=`dot${i}`;dot.textContent=i+1;
+    dot.onclick=()=>document.getElementById(`q${i}`).scrollIntoView({behavior:'smooth',block:'center'});
+    dg.appendChild(dot);
+    const card=document.createElement('div');
+    card.className='q-card';card.id=`q${i}`;
+    card.innerHTML=`<div class="q-num">第 ${i+1} 題</div><div class="q-text">${q.q}</div><div class="options" id="opts${i}">${q.opts.map((opt,j)=>`<label class="option-label" id="lbl${i}_${j}" onclick="selectOption(${i},${j})"><input type="radio" name="q${i}" value="${j}"><span class="option-key">${KEYS[j]}</span><span>${opt}</span></label>`).join('')}</div>`;
     form.appendChild(card);
   });
 }
-function selectOption(qi, oi) {
-  if (submitted) return;
-  userAnswers[qi] = oi;
-  for (let j = 0; j < 4; j++) document.getElementById(`lbl${qi}_${j}`).classList.toggle('selected', j === oi);
+function selectOption(qi,oi){
+  if(submitted)return;
+  userAnswers[qi]=oi;
+  for(let j=0;j<4;j++)document.getElementById(`lbl${qi}_${j}`).classList.toggle('selected',j===oi);
   document.getElementById(`q${qi}`).classList.add('answered');
   document.getElementById(`dot${qi}`).classList.add('done');
-  document.getElementById('answeredCount').textContent = userAnswers.filter(a => a !== -1).length;
+  document.getElementById('answeredCount').textContent=userAnswers.filter(a=>a!==-1).length;
 }
-function startTimer() {
-  timerInterval = setInterval(() => {
+function startTimer(){
+  timerInterval=setInterval(()=>{
     timeLeft--;
-    const m = Math.floor(timeLeft / 60), s = timeLeft % 60;
-    document.getElementById('timerValue').textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
-    document.getElementById('timerBar').style.width = (timeLeft / TOTAL_TIME * 100) + '%';
-    const box = document.getElementById('timerBox');
-    if (timeLeft <= 300) box.className = 'timer-box danger';
-    else if (timeLeft <= 600) box.className = 'timer-box warning';
-    if (timeLeft <= 0) { clearInterval(timerInterval); if (!submitted) { alert('⏰ 時間到！自動交卷。'); submitQuiz(true); } }
-  }, 1000);
+    const m=Math.floor(timeLeft/60),s=timeLeft%60;
+    document.getElementById('timerValue').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    document.getElementById('timerBar').style.width=(timeLeft/TOTAL_TIME*100)+'%';
+    const box=document.getElementById('timerBox');
+    if(timeLeft<=300)box.className='timer-box danger';
+    else if(timeLeft<=600)box.className='timer-box warning';
+    if(timeLeft<=0){clearInterval(timerInterval);if(!submitted){alert('⏰ 時間到！自動交卷。');submitQuiz(true);}}
+  },1000);
 }
-function submitQuiz(forced=false) {
-  const unanswered = userAnswers.filter(a => a === -1).length;
-  if (!forced && unanswered > 0) {
-    document.getElementById('unansMsg').innerHTML = `<div style="background:#fff3cd;border:1.5px solid #ffc107;border-radius:8px;padding:12px;text-align:center;margin:8px 0">⚠️ 尚有 <strong>${unanswered}</strong> 題未作答，確定要交卷嗎？<br><button style="margin-top:8px;padding:6px 16px;background:#e53e3e;color:white;border:none;border-radius:6px;cursor:pointer;font-weight:700" onclick="submitQuiz(true)">確定交卷</button><button style="margin-top:8px;margin-left:8px;padding:6px 16px;background:white;border:1.5px solid #cbd5e0;border-radius:6px;cursor:pointer" onclick="document.getElementById('unansMsg').innerHTML=''">繼續作答</button></div>`;
+function submitQuiz(forced=false){
+  const unanswered=userAnswers.filter(a=>a===-1).length;
+  if(!forced){
+    document.getElementById('unansMsg').innerHTML=`<div style="background:#fff3cd;border:1.5px solid #ffc107;border-radius:8px;padding:12px;text-align:center;margin:8px 0">${unanswered>0?`⚠️ 尚有 <strong>${unanswered}</strong> 題未作答，確定要交卷嗎？`:'✅ 已全部作答，確定要交卷嗎？'}<br><button style="margin-top:8px;padding:6px 16px;background:#e53e3e;color:white;border:none;border-radius:6px;cursor:pointer;font-weight:700" onclick="submitQuiz(true)">確定交卷</button><button style="margin-top:8px;margin-left:8px;padding:6px 16px;background:white;border:1.5px solid #cbd5e0;border-radius:6px;cursor:pointer" onclick="document.getElementById('unansMsg').innerHTML=''">繼續作答</button></div>`;
+    const box=document.getElementById('unansMsg');box.style.scrollMarginBottom='90px';box.scrollIntoView({behavior:'smooth',block:'end'});
     return;
   }
-  submitted = true; clearInterval(timerInterval);
-  const elapsed = Math.round((Date.now() - startTime) / 1000);
-  const em = Math.floor(elapsed / 60), es = elapsed % 60;
-  let correct = 0;
-  QUESTIONS.forEach((q, i) => {
-    const card = document.getElementById(`q${i}`);
-    if (userAnswers[i] === q.ans) {
-      correct++; card.className = 'q-card result-correct';
-      const badge = document.createElement('div'); badge.className = 'result-badge ok'; badge.innerHTML = '✅ 答對';
-      card.querySelector('.options').after(badge);
-    } else {
-      card.className = 'q-card result-wrong';
-      const badge = document.createElement('div'); badge.className = 'result-badge err'; badge.innerHTML = '❌ 答錯';
-      card.querySelector('.options').after(badge);
-      const note = document.createElement('div'); note.className = 'correct-note';
-      note.innerHTML = `✔ 正確答案：<strong>${KEYS[q.ans]}：${q.opts[q.ans]}</strong>`; badge.after(note);
+  submitted=true;document.getElementById('unansMsg').innerHTML='';clearInterval(timerInterval);
+  const elapsed=Math.round((Date.now()-startTime)/1000),em=Math.floor(elapsed/60),es=elapsed%60;
+  let correct=0;
+  QUESTIONS.forEach((q,i)=>{
+    const card=document.getElementById(`q${i}`);
+    if(isOk(q,userAnswers[i])){
+      correct++;card.className='q-card result-correct';
+      const b=document.createElement('div');b.className='result-badge ok';b.textContent=isAll(q)?'✅ 本題一律給分（考選部更正）':'✅ 答對';card.querySelector('.options').after(b);
+      let last=b;
+      if(isMulti(q)){const n=document.createElement('div');n.className='correct-note';n.textContent='✔ '+fixNote(q);b.after(n);last=n;}
+      if(q.exp){const ep=document.createElement('div');ep.className='explanation-panel';ep.textContent=q.exp;const bt=document.createElement('button');bt.className='btn-explain';bt.type='button';bt.textContent='查看解析';bt.onclick=function(){ep.classList.toggle('visible');bt.textContent=ep.classList.contains('visible')?'收起解析':'查看解析';};last.after(bt);bt.after(ep);}
+    }else{
+      card.className='q-card result-wrong';
+      const b=document.createElement('div');b.className='result-badge err';b.innerHTML='❌ 答錯';card.querySelector('.options').after(b);
+      const n=document.createElement('div');n.className='correct-note';n.innerHTML=`✔ 正確答案：<strong>${ansText(q)}</strong>`+(isMulti(q)?`<br>（${fixNote(q)}）`:'');b.after(n);
+      if(q.exp){const ep=document.createElement('div');ep.className='explanation-panel';ep.textContent=q.exp;const bt=document.createElement('button');bt.className='btn-explain';bt.type='button';bt.textContent='查看解析';bt.onclick=function(){ep.classList.toggle('visible');bt.textContent=ep.classList.contains('visible')?'收起解析':'查看解析';};n.after(bt);bt.after(ep);}
     }
-    for (let j = 0; j < 4; j++) {
-      const lbl = document.getElementById(`lbl${i}_${j}`); lbl.style.cursor = 'default';
-      if (j === q.ans) lbl.classList.add('correct-ans');
-      else if (j === userAnswers[i] && userAnswers[i] !== q.ans) lbl.classList.add('wrong-ans');
+    for(let j=0;j<4;j++){
+      const lbl=document.getElementById(`lbl${i}_${j}`);
+      lbl.style.cursor='default';
+      if(ansArr(q).includes(j))lbl.classList.add('correct-ans');
+      else if(j===userAnswers[i]&&!isOk(q,userAnswers[i]))lbl.classList.add('wrong-ans');
     }
   });
-  const score = correct * (100 / QUESTIONS.length);
-  const wrong = QUESTIONS.length - correct - userAnswers.filter(a=>a===-1).length;
-  const skip = userAnswers.filter(a=>a===-1).length;
-  let grade, gradeColor;
-  if (score >= 80) { grade = '🏆 優秀'; gradeColor = '#276749'; }
-  else if (score >= 60) { grade = '✅ 及格'; gradeColor = '#2b6cb0'; }
-  else { grade = '❌ 未及格'; gradeColor = '#c53030'; }
-  document.getElementById('scoreVal').textContent = score.toFixed(0) + ' 分';
-  document.getElementById('scoreDetail').textContent = `共 ${QUESTIONS.length} 題・每題 1.25 分`;
-  const gradeEl = document.getElementById('scoreGrade');
-  gradeEl.textContent = grade; gradeEl.style.background = gradeColor + '22'; gradeEl.style.color = gradeColor;
-  document.getElementById('statCorrect').textContent = correct;
-  document.getElementById('statWrong').textContent = wrong;
-  document.getElementById('statSkip').textContent = skip;
-  document.getElementById('statTime').textContent = String(em).padStart(2,'0') + ':' + String(es).padStart(2,'0');
-  document.getElementById('score-panel').style.display = 'block';
-  document.getElementById('unansMsg').innerHTML = '';
-  document.querySelector('.btn-submit').style.display = 'none';
-  document.getElementById('resetBtn').style.display = 'inline-block';
+  const score=Math.round(correct*100/QUESTIONS.length);
+  const skip=QUESTIONS.filter((q,i)=>userAnswers[i]===-1&&!isAll(q)).length;
+  const wrong=QUESTIONS.length-correct-skip;
+  let grade,gc;
+  if(score>=80){grade='🏆 優秀';gc='#276749';}else if(score>=60){grade='✅ 及格';gc='#2b6cb0';}else{grade='❌ 未及格';gc='#c53030';}
+  document.getElementById('scoreVal').textContent=score+' 分';
+  document.getElementById('scoreDetail').textContent=`共 ${QUESTIONS.length} 題・每題 ${(100/QUESTIONS.length).toFixed(1)} 分`;
+  const ge=document.getElementById('scoreGrade');ge.textContent=grade;ge.style.background=gc+'22';ge.style.color=gc;
+  document.getElementById('statCorrect').textContent=correct;
+  document.getElementById('statWrong').textContent=wrong;
+  document.getElementById('statSkip').textContent=skip;
+  document.getElementById('statTime').textContent=String(em).padStart(2,'0')+':'+String(es).padStart(2,'0');
+  document.getElementById('score-panel').style.display='block';
+  document.getElementById('unansMsg').innerHTML='';
+  document.querySelector('.btn-submit').style.display='none';
+  document.getElementById('resetBtn').style.display='inline-block';
   document.getElementById('score-panel').scrollIntoView({behavior:'smooth'});
 }
-function filterQ(mode) {
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+function filterQ(mode){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
   event.target.classList.add('active');
-  QUESTIONS.forEach((q, i) => {
-    const card = document.getElementById(`q${i}`);
-    if (mode === 'all') card.style.display = '';
-    else if (mode === 'wrong') card.style.display = (userAnswers[i] !== q.ans) ? '' : 'none';
-    else if (mode === 'correct') card.style.display = (userAnswers[i] === q.ans) ? '' : 'none';
+  QUESTIONS.forEach((q,i)=>{
+    const card=document.getElementById(`q${i}`);
+    if(mode==='all')card.style.display='';
+    else if(mode==='wrong')card.style.display=(!isOk(q,userAnswers[i]))?'':'none';
+    else card.style.display=(isOk(q,userAnswers[i]))?'':'none';
   });
 }
-function resetQuiz() {
-  submitted = false; userAnswers = new Array(QUESTIONS.length).fill(-1);
-  timeLeft = TOTAL_TIME; startTime = Date.now(); clearInterval(timerInterval);
-  document.getElementById('timerBox').className = 'timer-box';
-  document.getElementById('timerValue').textContent = '80:00';
-  document.getElementById('timerBar').style.width = '100%';
-  document.getElementById('score-panel').style.display = 'none';
-  document.querySelector('.btn-submit').style.display = 'inline-block';
-  document.getElementById('resetBtn').style.display = 'none';
-  document.getElementById('unansMsg').innerHTML = '';
-  document.getElementById('answeredCount').textContent = '0';
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+function resetQuiz(){
+  submitted=false;userAnswers=new Array(QUESTIONS.length).fill(-1);
+  timeLeft=TOTAL_TIME;startTime=Date.now();clearInterval(timerInterval);
+  document.getElementById('timerBox').className='timer-box';
+  document.getElementById('timerValue').textContent='80:00';
+  document.getElementById('timerBar').style.width='100%';
+  document.getElementById('score-panel').style.display='none';
+  document.querySelector('.btn-submit').style.display='inline-block';
+  document.getElementById('resetBtn').style.display='none';
+  document.getElementById('unansMsg').innerHTML='';
+  document.getElementById('answeredCount').textContent='0';
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
   document.querySelector('.filter-btn').classList.add('active');
-  buildQuiz(); startTimer(); window.scrollTo({top:0, behavior:'smooth'});
+  buildQuiz();startTimer();window.scrollTo({top:0,behavior:'smooth'});
 }
-buildQuiz(); startTimer();
+buildQuiz();startTimer();
 </script>
 </body>
 </html>

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>115年 領隊觀光資源概要 線上測驗</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8;min-height:100vh}
+.fixed-top{position:sticky;top:0;z-index:100}
+@media(max-width:600px){.progress-area{padding:6px 12px}.dot-grid{max-height:56px;overflow-y:auto}}
+.sticky-header{position:relative;background:linear-gradient(135deg,#1a365d,#2b6cb0);color:#fff;padding:12px 20px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.header-top{display:flex;justify-content:space-between;align-items:flex-start}
+.exam-title{font-size:1.2rem;font-weight:700}
+.exam-sub{font-size:.8rem;opacity:.85;margin-top:2px}
+.timer-box{text-align:center;background:rgba(255,255,255,.15);border-radius:10px;padding:6px 14px;min-width:100px}
+.timer-box.warning{background:rgba(255,200,0,.3)}
+.timer-box.danger{background:rgba(255,80,80,.4)}
+.timer-label{font-size:.65rem;opacity:.8}
+.timer-value{font-size:1.5rem;font-weight:700;letter-spacing:2px}
+.timer-bar-wrap{height:4px;background:rgba(255,255,255,.2);border-radius:2px;margin-top:4px}
+.timer-bar{height:100%;background:#68d391;border-radius:2px;transition:width .5s}
+.progress-area{background:#fff;padding:10px 20px;border-bottom:1px solid #e2e8f0}
+.progress-info{font-size:.85rem;color:#4a5568;margin-bottom:6px}
+.dot-grid{display:flex;flex-wrap:wrap;gap:4px}
+.dot{width:22px;height:22px;border-radius:50%;background:#e2e8f0;border:1.5px solid #cbd5e0;font-size:.65rem;display:flex;align-items:center;justify-content:center;color:#718096;cursor:pointer;transition:all .2s}
+.dot.done{background:#3182ce;border-color:#2b6cb0;color:#fff}
+.main{max-width:800px;margin:0 auto;padding:16px}
+.q-card{background:#fff;border-radius:12px;padding:20px;margin-bottom:16px;border:2px solid #e2e8f0;transition:border-color .2s}
+.q-card.answered{border-color:#90cdf4}
+.q-card.result-correct{border-color:#68d391;background:#f0fff4}
+.q-card.result-wrong{border-color:#fc8181;background:#fff5f5}
+.q-num{font-size:.8rem;color:#718096;margin-bottom:6px;font-weight:600}
+.q-text{font-size:1rem;color:#2d3748;margin-bottom:14px;line-height:1.6}
+.options{display:flex;flex-direction:column;gap:8px}
+.option-label{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:8px;border:1.5px solid #e2e8f0;cursor:pointer;transition:all .2s;line-height:1.5}
+.option-label:hover{background:#ebf8ff;border-color:#90cdf4}
+.option-label.selected{background:#ebf8ff;border-color:#3182ce}
+.option-label.correct-ans{background:#f0fff4;border-color:#38a169!important}
+.option-label.wrong-ans{background:#fff5f5;border-color:#e53e3e!important}
+.option-key{font-weight:700;color:#3182ce;min-width:20px}
+.option-label input{display:none}
+.result-badge{padding:6px 12px;border-radius:6px;font-weight:700;margin-top:8px;font-size:.9rem}
+.result-badge.ok{background:#f0fff4;color:#276749}
+.result-badge.err{background:#fff5f5;color:#c53030}
+.correct-note{margin-top:6px;padding:8px 12px;background:#ebf8ff;border-radius:6px;color:#2b6cb0;font-size:.9rem}
+.bottom-bar{position:sticky;bottom:0;background:#fff;border-top:1px solid #e2e8f0;padding:12px 20px;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:50}
+.btn-submit{background:#3182ce;color:#fff;border:none;border-radius:8px;padding:12px 40px;font-size:1rem;font-weight:700;cursor:pointer}
+.btn-submit:hover{background:#2b6cb0}
+#resetBtn{display:none;background:#805ad5;color:#fff;border:none;border-radius:8px;padding:10px 30px;font-size:.95rem;font-weight:700;cursor:pointer}
+.score-panel{display:none;background:#fff;border-radius:12px;padding:24px;margin-bottom:16px;border:2px solid #90cdf4;text-align:center}
+.score-val{font-size:3rem;font-weight:900;color:#2b6cb0}
+.score-grade{display:inline-block;padding:4px 16px;border-radius:20px;font-size:1rem;font-weight:700;margin:8px 0}
+.score-detail{color:#718096;font-size:.85rem}
+.stats{display:flex;justify-content:center;gap:20px;margin-top:12px;flex-wrap:wrap}
+.stat-item{text-align:center}
+.stat-num{font-size:1.4rem;font-weight:700}
+.stat-label{font-size:.75rem;color:#718096}
+.filter-bar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.filter-btn{padding:6px 14px;border-radius:20px;border:1.5px solid #cbd5e0;background:#fff;cursor:pointer;font-size:.85rem}
+.filter-btn.active{background:#3182ce;border-color:#3182ce;color:#fff}
+@media(max-width:600px){
+  .exam-title{font-size:1rem}
+  .timer-value{font-size:1.2rem}
+  .dot{width:18px;height:18px;font-size:.55rem}
+}
+
+/* Explanation panel */
+.explanation-panel {
+  display: none;
+  margin-top: 12px;
+  background: #EBF8FF;
+  border-left: 4px solid #3182CE;
+  border-radius: 0 8px 8px 0;
+  padding: 14px 16px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #2D3748;
+  white-space: pre-wrap;
+}
+.explanation-panel.visible { display: block; }
+.explanation-panel strong { color: #1a365d; }
+.btn-explain {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 14px;
+  background: #3182CE;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.2s;
+}
+.btn-explain:hover { background: #2b6cb0; }
+</style>
+</head>
+<body>
+<div class="fixed-top">
+<div class="sticky-header">
+  <div class="header-top">
+    <div>
+      <div class="exam-title">115年 領隊觀光資源概要 模擬測驗</div>
+      <div class="exam-sub">外語領隊人員 ／ 共50題・每題2分・總分100分</div>
+    </div>
+    <div class="timer-box" id="timerBox">
+      <div class="timer-label">剩餘時間</div>
+      <div class="timer-value" id="timerValue">60:00</div>
+      <div class="timer-bar-wrap"><div class="timer-bar" id="timerBar" style="width:100%"></div></div>
+    </div>
+  </div>
+</div>
+<div class="progress-area">
+  <div class="progress-info">已作答：<strong id="answeredCount">0</strong> / 50 題</div>
+  <div class="dot-grid" id="dotGrid"></div>
+</div>
+</div>
+<div class="main">
+  <div id="score-panel" class="score-panel">
+    <div class="score-val" id="scoreVal"></div>
+    <div class="score-grade" id="scoreGrade"></div>
+    <div class="score-detail" id="scoreDetail"></div>
+    <div class="stats">
+      <div class="stat-item"><div class="stat-num" id="statCorrect" style="color:#38a169"></div><div class="stat-label">答對</div></div>
+      <div class="stat-item"><div class="stat-num" id="statWrong" style="color:#e53e3e"></div><div class="stat-label">答錯</div></div>
+      <div class="stat-item"><div class="stat-num" id="statSkip" style="color:#718096"></div><div class="stat-label">未作答</div></div>
+      <div class="stat-item"><div class="stat-num" id="statTime" style="color:#805ad5"></div><div class="stat-label">用時</div></div>
+    </div>
+    <div class="filter-bar" style="justify-content:center;margin-top:16px">
+      <button class="filter-btn active" onclick="filterQ('all')">全部題目</button>
+      <button class="filter-btn" onclick="filterQ('wrong')">只看錯題</button>
+      <button class="filter-btn" onclick="filterQ('correct')">只看對題</button>
+    </div>
+  </div>
+  <form id="quizForm"></form>
+  <div id="unansMsg"></div>
+</div>
+<div class="bottom-bar">
+  <button class="btn-submit" onclick="submitQuiz()">交卷對答案</button>
+  <button id="resetBtn" onclick="resetQuiz()">🔄 重新作答</button>
+</div>
+<script>
+const QUESTIONS = [
+  {q:`披頭四合唱團來自於：`, opts:[`丹麥`, `美國`, `英國`, `義大利`], ans:2, exp:`【資料依據】EBSCO Research Starters〈The Beatles〉
+【說明】披頭四（The Beatles）於1960年代初在英國利物浦（Liverpool）組成，故答案為英國。
+【官方連結】https://ebsco.com/research-starters/biography/beatles`},
+  {q:`西元 17 世紀中葉，鄭成功擊敗荷蘭人占領臺灣，為防兵食不足，於是採取了「屯田駐兵」的策略。今日臺灣那些地名即與當年鄭氏的措施有關？`, opts:[`新營、左營、林鳳營、前鎮`, `烏來、木柵、坪林、礁溪`, `淡水、林口、新社、埔里`, `西螺、草屯、舊莊、新莊`], ans:0, exp:`【資料依據】中央研究院臺灣史研究所〈明鄭屯墾地區分布圖〉；臺南市新營區公所〈歷史沿革〉
+【說明】鄭成功1661年登臺後為解決軍糧不足推行屯墾，由軍鎮屯駐開墾的土地稱為營盤田，並以屯墾鎮營的名稱作為庄名沿用至今；新營區公所也說明「新營」源自鄭成功屯營於此。選項(A)新營、左營、林鳳營、前鎮均屬此類以「營」「鎮」為名的地名。
+【官方連結】https://thcts.sinica.edu.tw/themes/rb01.php
+https://xinying.tainan.gov.tw/cp.aspx?n=8163`},
+  {q:`史載唐代居住在城市中的人，如果在夜鼓擊完後尚未回家，就必須找個隱蔽之處藏身躲避。導致這狀況的原因是什麼制度？`, opts:[`戒嚴制`, `坊制`, `徵兵制`, `義役制`], ans:1, exp:`【資料依據】吳鉤〈長安十二時辰，有一半時間其實是死寂的〉（引《唐律疏議》）
+【說明】唐代長安實行坊制：居民區劃為有圍牆的「坊」，入夜街鼓響起後城門與坊門關閉，實施夜禁；依《唐律疏議》，閉門鼓後、開門鼓前在坊外行走即屬「犯夜」，要受笞刑，因此夜鼓後未歸者只能設法藏身。答案為坊制。
+【官方連結】https://www.rujiazg.com/article/16764`},
+  {q:`美人魚故事是童話家安徒生的作品，美人魚的雕像建在那一座城市，成為著名的觀光地標？`, opts:[`奧斯陸`, `斯德哥爾摩`, `赫爾辛基`, `哥本哈根`], ans:3, exp:`【資料依據】丹麥國家觀光局 VisitCopenhagen〈The Little Mermaid〉
+【說明】小美人魚雕像位於丹麥首都哥本哈根的長堤公園（Langelinie）港邊，靈感來自安徒生1837年的同名童話，是哥本哈根著名地標。
+【官方連結】https://www.visitcopenhagen.com/copenhagen/planning/the-little-mermaid-gdk586951`},
+  {q:`西元 17 世紀的日本江戶時代，由於交通便利、物資匯萃，擁有「天下廚房」美稱的是那一座城市？`, opts:[`東京`, `名古屋`, `大阪`, `京都`], ans:2, exp:`【資料依據】日本農林水產省〈うちの郷土料理：大阪府〉
+【說明】江戶時代政治中心移到江戶後，大阪因水陸交通發達，全國年貢米與特產集中於大阪的藏屋敷再轉銷各地，因而被稱為「天下の台所」（天下廚房）。
+【官方連結】https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/area_stories/osaka.html`},
+  {q:`有「仙人掌王國」美稱，曾存在「馬雅文明」、「阿茲特克文明」等古文明，是那個國家？`, opts:[`墨西哥`, `瓜地馬拉`, `薩爾瓦多`, `尼加拉瓜`], ans:0, exp:`【資料依據】國家地理兒童版〈Mexico〉
+【說明】墨西哥猶加敦半島是馬雅文明的故鄉，阿茲特克人於1325年建立特諾奇提特蘭，其「老鷹站在仙人掌上吞蛇」的建城傳說至今仍是墨西哥國旗圖案。「仙人掌王國」稱號本解析未取得直接來源。
+【官方連結】https://kids.nationalgeographic.com/geography/countries/article/mexico`},
+  {q:`東北非洲最早的基督教國家，也是世界咖啡較早的起源地，是那個國家？`, opts:[`埃及`, `蘇丹`, `索馬利亞`, `衣索匹亞`], ans:3, exp:`【資料依據】大都會藝術博物館〈African Christianity in Ethiopia〉；國家地理〈Who Drank the First Cup of Coffee? Visit Ethiopia to Find Out〉
+【說明】衣索匹亞在4世紀阿克蘇姆國王埃扎納（Ezana）時期採行基督教；阿拉比卡咖啡原生於衣索匹亞西南高地，一般認為咖啡起源於當地的咖法（Kaffa）地區。
+【官方連結】https://www.metmuseum.org/essays/african-christianity-in-ethiopia
+https://www.nationalgeographic.com/travel/article/take-a-trip-to-the-crucible-of-coffee-in-ethiopia-kaffa`},
+  {q:`愛爾蘭文化多元豐富，文人輩出舉世聞名，請問下列那一位文學家不是愛爾蘭人？`, opts:[`王爾德（Oscar Wilde）`, `蕭伯納（George Bernard Shaw）`, `狄更斯（Charles Dickens）`, `葉慈（Willam Butler Yeats）`], ans:2, exp:`【資料依據】倫敦博物館〈Who was Charles Dickens?〉
+【說明】狄更斯1812年生於英格蘭朴茨茅斯（Portsmouth），是英國作家，不是愛爾蘭人。王爾德、蕭伯納、葉慈的國籍本解析未逐一取得來源。
+【官方連結】https://londonmuseum.org.uk/collections/london-stories/who-was-charles-dickens`},
+  {q:`西元 14 世紀起的文藝復興時期，義大利藝術家輩出，創作出許多不朽的繪畫雕塑作品。請問下列那位不是此時期的藝術家？`, opts:[`喬托（Giotto di Bondone）`, `雷諾茲（Joshua Reynolds）`, `達文西（Leonardo da Vinci）`, `拉斐爾（Raphael of Urbino）`], ans:1, exp:`【資料依據】英國國家美術館〈Sir Joshua Reynolds〉
+【說明】雷諾茲（1723–1792）是18世紀英國肖像畫家、皇家藝術學院首任院長，不屬於14–16世紀的義大利文藝復興。喬托、達文西、拉斐爾的時代本解析未逐一取得來源。
+【官方連結】https://nationalgallery.org.uk/artists/sir-joshua-reynolds`},
+  {q:`西班牙在菲律賓殖民三百多年，引進多種作物，改善菲律賓人的生活，請問下列何者不是西班牙人引進？`, opts:[`水稻`, `玉米`, `可可`, `馬鈴薯`], ans:0, exp:`【資料依據】UNESCO 世界遺產〈Rice Terraces of the Philippine Cordilleras〉
+【說明】菲律賓科迪勒拉山區的水稻梯田約在2000年前即已開闢，早於16世紀西班牙人到來，因此水稻不是西班牙人引進的作物。其他選項作物的引進經過本解析未逐一取得來源。
+【官方連結】https://whc.unesco.org/en/list/722`},
+  {q:`越南曾經被法國殖民統治，在文化生活上深受影響。請問下列那一項飲食與法國影響無關？`, opts:[`麵包`, `春捲`, `咖啡`, `牛肉料理`], ans:1, exp:`【資料依據】Alimentarium〈Asparagus and foie gras in nuoc mam sauce〉
+【說明】法國殖民時期為越南帶來法國麵包與糕點（今日的越式法國麵包）、引進咖啡樹，並使河粉加入牛肉以迎合歐洲口味。選項中麵包、咖啡、牛肉料理都受法國影響；春捲不在其列，本解析未取得春捲起源的直接來源。
+【官方連結】https://www.alimentarium.org/en/story/asparagus-and-foie-gras-nuoc-mam-sauce`},
+  {q:`西元 17 世紀時，荷蘭東印度公司僱用著名的印刷業家族，為該公司印製航海地圖。繪圖人員受僱後，必須在阿姆斯特丹市長面前起誓，答應要保守祕密，不讓航海圖上的重要資訊外流。據上述，荷蘭東印度公司此一作法最主要是出自何種因素考量？`, opts:[`文化`, `戰爭`, `外交`, `商業`], ans:3, exp:`【資料依據】萊頓大學〈Nautical Charts and the Dutch East-India Company〉
+【說明】荷蘭東印度公司的官方製圖師必須宣誓保密，公司也禁止公開其貿易地區的地理資訊，目的在保護航線與貿易利益，屬商業考量。
+【官方連結】https://webpresentations.universiteitleiden.nl/s/vietnam/page/nautical-charts`},
+  {q:`某時期的藝術風格強調對稱和均衡，以顯示秩序、宏偉等意念。喜用豪華、戲劇性的方式，表現緊張感和衝突感；並反映那個世紀文化的種種對比和矛盾，如：宗教狂熱和塵世欲望、虔信和理性主義、暴力和尊重秩序。該藝術風格應是：`, opts:[`西元 13 世紀的哥德式藝術`, `西元 15 世紀的文藝復興藝術`, `西元 17 世紀的巴洛克藝術`, `西元 19 世紀的印象派藝術`], ans:2, exp:`【資料依據】蘇富比〈Baroque Art〉
+【說明】巴洛克藝術盛行於17至18世紀的歐洲，起於義大利並與反宗教改革相關，特色是宏偉壯麗、動感、強烈明暗對比，以戲劇性方式訴諸情感。
+【官方連結】https://www.sothebys.com/en/art-movements/baroque`},
+  {q:`古埃及的金字塔不僅是建築奇蹟，也反映了當時社會的宗教信仰與政治權力。下列何者最能正確地說明金字塔的主要功能與象徵意義？`, opts:[`金字塔是法老的陵墓，象徵通往來世的階梯與王權的永恆`, `金字塔是祭司居住的神聖空間，用於日常宗教儀式`, `金字塔是古埃及的行政中心，負責管理農業與稅收`, `金字塔是軍事瞭望塔，用於防禦尼羅河沿岸的入侵者`], ans:0, exp:`【資料依據】HISTORY〈Egyptian Pyramids〉
+【說明】金字塔是法老的王室陵墓，用來確保法老的來世並彰顯其介於人神之間的神聖王權；傾斜的塔身象徵幫助法老靈魂升天與太陽神拉（Ra）會合。
+【官方連結】https://www.history.com/articles/the-egyptian-pyramids`},
+  {q:`英國聯合世界各地的屬邦，建立「大英國協（British Commonwealth of Nations）」，讓殖民地在獨立後，能與母國英國保持合作關係，是具有獨特性的國際組織。下列何者不是成員國？`, opts:[`摩洛哥`, `馬爾他`, `奈及利亞`, `肯亞`], ans:0, exp:`【資料依據】紐西蘭外交貿易部〈The Commonwealth〉成員國名單
+【說明】大英國協56個成員國中包含馬爾他、奈及利亞、肯亞，摩洛哥不在名單內。
+【官方連結】https://www.mfat.govt.nz/mi/peace-rights-and-security/the-commonwealth`},
+  {q:`墨西哥於西元 19 世紀初展開獨立運動，脫離西班牙殖民統治。下列那一位人物於西元 1810 年發動「多洛雷斯呼聲（Grito de Dolores）」，並被視為啟動墨西哥獨立革命的象徵性領導者？`, opts:[`西蒙・玻利瓦爾（Simón Bolívar）`, `米格爾・伊達爾戈（Miguel Hidalgo）`, `貝尼托・胡亞雷斯（Benito Juárez）`, `奧古斯丁・伊圖爾維德（Agustín de Iturbide）`], ans:1, exp:`【資料依據】HISTORY〈Mexican War of Independence begins〉（9月16日）
+【說明】天主教神父米格爾・伊達爾戈（Miguel Hidalgo y Costilla）於1810年9月16日發表「多洛雷斯呼聲」，揭開墨西哥獨立戰爭序幕。
+【官方連結】https://www.history.com/this-day-in-history/september-16/mexican-war-of-independence-begins`},
+  {q:`印加帝國是南美洲的古文明之一，下列何者最能正確地描述其首都庫斯科（Cuzco）的地理位置與歷史意義？`, opts:[`位於今日秘魯高原地區，是印加帝國的政治與宗教中心`, `位於今日哥倫比亞境內，是印加帝國與阿茲特克帝國的交會點`, `位於今日智利北部，是印加帝國的軍事前哨基地`, `位於今日厄瓜多境內，是印加帝國的貿易港口`], ans:0, exp:`【資料依據】UNESCO 世界遺產〈City of Cuzco〉
+【說明】庫斯科位於秘魯安地斯山區，海拔約3,400公尺；15世紀印加統治者帕查庫特克重建後成為印加帝國首都，兼具政治、宗教與行政中心功能，城內有太陽神殿（Qoricancha）等宗教建築。
+【官方連結】https://whc.unesco.org/en/list/273`},
+  {q:`海地曾是歐洲列強的重要殖民地，並於西元 19 世紀初成功獨立。下列那一個國家曾長期殖民統治海地？`, opts:[`葡萄牙`, `西班牙`, `法國`, `英國`], ans:2, exp:`【資料依據】HISTORY〈Haitian independence proclaimed〉
+【說明】海地在獨立前是法國殖民地聖多明哥（Saint-Domingue），1804年1月1日宣布獨立，脫離法國統治。
+【官方連結】https://www.history.com/this-day-in-history/haitian-independence-proclaimed`},
+  {q:`荷蘭文化內容豐富，其文化象徵深具特色，請問下列何者不是荷蘭的代表象徵？`, opts:[`風車`, `鬱金香`, `長棍麵包`, `木鞋`], ans:2, exp:`【資料依據】Leiden International Centre〈Windmills of the region〉；UNESCO 非物質文化遺產〈Artisanal know-how and culture of baguette bread〉
+【說明】風車被列為荷蘭國家象徵之一，鬱金香、木鞋也是常見的荷蘭代表；長棍麵包則是法國的代表，其手工製作技藝與文化於2022年以法國名義列入UNESCO非物質文化遺產。
+【官方連結】https://www.leideninternationalcentre.nl/living-here/leisure/discover-leiden/windmills-of-the-region
+https://ich.unesco.org/en/RL/artisanal-know-how-and-culture-of-baguette-bread-01883`},
+  {q:`紐西蘭的農牧業自西元 19 世紀以來成為其經濟支柱，下列那一項最能正確地描述其發展特色？`, opts:[`由毛利人主導，維持傳統自給自足模式至西元 20 世紀`, `在冷藏技術出現前即大量出口鮮肉至歐洲`, `由政府高度補貼，禁止自由市場競爭`, `以牧草飼養為基礎，並因冷藏技術而成功進入英國市場`], ans:3, exp:`【資料依據】紐西蘭文化遺產部 NZHistory〈First shipment of frozen meat leaves NZ〉
+【說明】1882年2月「但尼丁號」載運約5,000隻冷凍羊屍從查默斯港駛往英國，是紐西蘭第一次成功的冷凍肉出口；冷藏運輸開啟了冷凍肉品與乳品出口，成為紐西蘭20世紀經濟支柱。「以牧草飼養為基礎」的部分本解析未逐一取得來源。
+【官方連結】https://nzhistory.govt.nz/first-shipment-of-frozen-meat-leaves-nz`},
+  {q:`澳洲的白澳政策（White Australian Policy）始於西元 1901 年的「移民限制法（Immigration Restriction Act）」，下列何者最能正確地說明該政策的核心內容與歷史影響？`, opts:[`鼓勵亞洲移民進入澳洲以促進多元文化發展`, `主要針對歐洲移民，限制其在農業部門的工作權利`, `透過語言測驗與移民限制法，排除非白人族群入境`, `保障原住民土地權並促進其政治參與`], ans:2, exp:`【資料依據】澳洲國家博物館〈White Australia policy〉
+【說明】1901年《移民限制法》是白澳政策的正式開端，目的在限制非英國移民；主要手段是聽寫測驗，移民官可要求非歐洲移民默寫50字段落並自選語言，使申請者幾乎無法通過。
+【官方連結】https://www.nma.gov.au/defining-moments/resources/white-australia-policy`},
+  {q:`第二次世界大戰後，歐洲以文化和民主理念為基礎，互助合作走向統合，先後成立「北大西洋公約」、「歐盟」等組織，其中「歐洲議會」設在那一座城市？`, opts:[`柏林`, `布魯塞爾`, `阿姆斯特丹`, `巴黎`], ans:1, exp:`【資料依據】歐洲議會官網 FAQ〈Why does Parliament move between Brussels and Strasbourg?〉
+【說明】歐洲議會有三個工作地點：法定會址與多數全體會議在史特拉斯堡，各委員會與黨團在布魯塞爾開會，秘書處大部分人員在盧森堡。選項中只有布魯塞爾是歐洲議會所在城市（史特拉斯堡不在選項中）。
+【官方連結】https://www.europarl.europa.eu/news/en/faq/3/`},
+  {q:`臺灣地區的國家公園以「火山地形」著名的是：`, opts:[`墾丁國家公園`, `雪霸國家公園`, `玉山國家公園`, `陽明山國家公園`], ans:3, exp:`【資料依據】交通部觀光署臺灣觀光資訊網〈陽明山國家公園〉
+【說明】陽明山國家公園以大屯火山群為主，是臺灣主要的火山分布區，有錐狀、鐘狀火山體、火山口、火口湖及小油坑等噴氣孔，以火山地形著稱。
+【官方連結】https://www.taiwan.net.tw/m1.aspx?sNo=0001016&id=738`},
+  {q:`香港會議展覽中心位於香港的那個地區？`, opts:[`中環`, `山頂`, `九龍`, `灣仔`], ans:3, exp:`【資料依據】香港旅遊發展局 Discover Hong Kong〈Hong Kong Convention and Exhibition Centre〉
+【說明】香港會議展覽中心地址為香港島灣仔博覽道1號，位於灣仔區。
+【官方連結】https://www.discoverhongkong.com/us/interactive-map/hong-kong-convention-and-exhibition-centre.html`},
+  {q:`剛果盆地（Congo Basin）位於非洲中部，是世界第二大的熱帶雨林地區。下列那些氣候條件最可能促成此處熱帶雨林的生長？①全地位於南緯 20 度以南　②年降雨量大且分配均勻　③此地受到季風氣候影響　④終年受赤道低壓帶控制　⑤整年氣溫高且年溫差小`, opts:[`①②③`, `①③⑤`, `②④⑤`, `③④⑤`], ans:2, exp:`【資料依據】俄亥俄大學 The Physical Environment〈Tropical Rainforest Climate〉
+【說明】熱帶雨林氣候位於赤道附近的熱帶輻合區，年雨量超過2,000毫米且各月皆有降雨、分配均勻，年均溫20–30°C、年溫差很小；剛果河盆地即屬此氣候。故②④⑤正確，剛果盆地橫跨赤道而非位於南緯20度以南，也不屬季風氣候。
+【官方連結】https://people.ohio.edu/dyer/TPE/tpe_3e/climate_systems/tropical_rainforest_1.html`},
+  {q:`有一位攝影愛好者，在社交平台上發布了一張極光照片並寫道：「終於來到了歐洲最北端位於北緯 71 度的觀景台，看到壯麗的極光！」請問最可能在那個國家的那個地點？`, opts:[`挪威北角`, `芬蘭羅瓦涅米`, `冰島雷克雅維克`, `瑞典基律納`], ans:0, exp:`【資料依據】挪威官方旅遊局 Visit Norway〈The North Cape〉
+【說明】挪威北角（Nordkapp）位於北緯約71度，被視為歐洲最北端的景點，冬季可觀賞北極光。其他選項（羅瓦涅米、雷克雅維克、基律納）緯度較低，本解析未逐一取得來源。
+【官方連結】https://www.visitnorway.com/places-to-go/northern-norway/the-north-cape/`},
+  {q:`非洲著名的阿布辛貝神殿因為亞斯文高壩（Aswan High Dam）興建，在西元 1960 年代進行了大型搬遷工程。請問該水壩主要利用那一條河流？`, opts:[`尼日河`, `尼羅河`, `剛果河`, `尚比西河`], ans:1, exp:`【資料依據】國家地理〈Epic engineering rescued colossal ancient Egyptian temples from floodwaters〉；UNESCO〈The Rescue of Abu Simbel〉
+【說明】埃及在尼羅河上興建亞斯文高壩，形成的納瑟湖將淹沒阿布辛貝神殿；神殿於1960年代被切成上千塊遷到高處重組，1968年在新址重新啟用。
+【官方連結】https://www.nationalgeographic.com/history/world-history-magazine/article/egyptian-temples-excavation-abu-simbel
+https://whc.unesco.org/en/story-abu-simbel`},
+  {q:`東非大裂谷（East African Rift Valley）是個活躍擴張的巨大地質構造。請問該裂谷的形成，主要屬下列那一種板塊交界處？`, opts:[`分離性板塊交界處`, `守恆性板塊交界處`, `聚合性板塊交界處`, `隱沒帶作用交界處`], ans:0, exp:`【資料依據】美國地質調查所 USGS〈This Dynamic Earth: East Africa〉
+【說明】USGS說明東非的阿法爾三角是三個板塊彼此分離的三聯點，非洲板塊正沿著東非裂谷帶裂開，屬於板塊張裂的分離性板塊交界。
+【官方連結】https://pubs.usgs.gov/gip/dynamic/East_Africa.html`},
+  {q:`俄羅斯首都莫斯科（Moscow）位於歐洲，是該國的政治與經濟中心。請問莫斯科主要氣候類型最可能屬於下列何者？`, opts:[`寒帶苔原氣候`, `副熱帶季風氣候`, `溫帶大陸性氣候`, `溫帶海洋性氣候`], ans:2, exp:`【資料依據】Climate-Zone.com〈Moscow climate zone〉
+【說明】莫斯科屬柯本氣候分類的Dfb，即夏季溫暖的溫帶大陸性（濕潤大陸性）氣候。
+【官方連結】https://www.climate-zone.com/climate/ru/moscow/climate-zone/`},
+  {q:`位於瑞士的馬特洪峰（Matterhorn）以其獨特的角峰（Horn）造型聞名。請問這種尖銳的金字塔狀山峰，主要是由那一種外營力作用長期侵蝕所形成？`, opts:[`海水`, `河流`, `風力`, `冰河`], ans:3, exp:`【資料依據】美國國家冰雪資料中心 NSIDC〈Cryosphere Glossary: horn〉
+【說明】角峰是由三個以上冰斗從不同方向侵蝕同一山頂所形成的尖銳山峰；NSIDC以瑞士馬特洪峰為例，說明其由冰河侵蝕雕塑而成。
+【官方連結】https://nsidc.org/learn/cryosphere-glossary/horn`},
+  {q:`下列關於南亞地區的敘述，何者錯誤？`, opts:[`印度是該地區人口最多的國家`, `不丹是世界上唯一以藏傳佛教（竹巴噶舉派）為國教的國家`, `斯里蘭卡位於印度洋上`, `巴基斯坦與中國沒有接壤`], ans:3, exp:`【資料依據】中國日報〈Echoes from the Karakorum〉
+【說明】紅其拉甫山口是中國與巴基斯坦之間唯一的陸路邊界，可見兩國接壤，故(D)「巴基斯坦與中國沒有接壤」錯誤。其他選項本解析未逐一取得來源。
+【官方連結】https://www.chinadaily.com.cn/a/202506/27/WS685dfd7da310a04af22c8d54_6.html`},
+  {q:`英國是全世界觀光客喜歡前往旅遊的國家，請問下列那個城市不屬於大不列顛島上的主要城市？`, opts:[`倫敦（London）`, `都柏林（Dublin）`, `愛丁堡（Edinburgh）`, `曼徹斯特（Manchester）`], ans:1, exp:`【資料依據】EBSCO Research Starters〈Dublin, Ireland〉
+【說明】都柏林是愛爾蘭共和國首都，位於愛爾蘭島東岸，不在大不列顛島上；倫敦、愛丁堡、曼徹斯特均位於大不列顛島。
+【官方連結】https://www.ebsco.com/research-starters/geography-and-cartography/dublin-ireland`},
+  {q:`亞馬遜河（Amazon River）流域擁有世界最大的熱帶雨林。下列那些最可能是該地區的自然地理特徵？　①多峽谷地形水流湍急　②具有廣大的溫帶草原　③受到赤道低壓帶控制　④河川的水量非常豐沛　⑤該地終年高溫又多雨`, opts:[`①②④`, `①③⑤`, `②③④`, `③④⑤`], ans:3, exp:`【資料依據】EBSCO Research Starters〈Amazon River Basin〉；俄亥俄大學 The Physical Environment〈Tropical Rainforest Climate〉
+【說明】亞馬遜盆地大部分屬多雨的熱帶氣候，亞馬遜河流量居世界之冠，約占全球河川水量五分之一以上；熱帶雨林氣候位於赤道附近的熱帶輻合區，終年高溫多雨。故③④⑤正確；①②（多峽谷急流、溫帶草原）不符。
+【官方連結】https://ebsco.com/research-starters/geology/amazon-river-basin
+https://people.ohio.edu/dyer/TPE/tpe_3e/climate_systems/tropical_rainforest_1.html`},
+  {q:`歐洲著名的萊茵河（Rhine River）是重要的歐洲內陸航運水道。下列那個國家不位於其中、下游流域？`, opts:[`法國`, `荷蘭`, `義大利`, `德國`], ans:2, exp:`【資料依據】WorldAtlas〈Rhine River〉
+【說明】萊茵河發源於瑞士，流經列支敦斯登、奧地利邊界、德國，在上萊茵河段構成德法邊界，最後於荷蘭分流入海；義大利只有部分地區屬於萊茵河流域，河道並不流經義大利。
+【官方連結】https://www.worldatlas.com/rivers/rhine-river.html`},
+  {q:`日本北海道與本州之間隔著津輕海峽，現今有海底隧道連結兩地。此一連結兩地而且曾是世界最長隧道的交通建設為何？`, opts:[`關門隧道`, `青函隧道`, `山手隧道`, `烏居隧道`], ans:1, exp:`【資料依據】Web Japan〈Japan Atlas: Seikan Tunnel〉（日本外務省支持之日本介紹網站）
+【說明】青函隧道從津輕海峽海底連接本州青森與北海道函館，全長53.85公里，曾是世界最長的隧道。
+【官方連結】https://web-japan.org/atlas/architecture/arc02.html`},
+  {q:`中亞位於東西方交界處，有其地緣政治與經濟的重要性。請問下列那個國家不屬於中亞地區？`, opts:[`哈薩克`, `吉爾吉斯`, `巴基斯坦`, `烏茲別克`], ans:2, exp:`【資料依據】EBSCO Research Starters〈Central Asia〉
+【說明】中亞由哈薩克、吉爾吉斯、塔吉克、土庫曼、烏茲別克五個前蘇聯加盟共和國組成，巴基斯坦不在其中（屬南亞）。
+【官方連結】https://www.ebsco.com/research-starters/geography-and-cartography/central-asia`},
+  {q:`加拿大是國土面積廣闊的國家之一，其地理與文化受多方影響。下列關於加拿大的敘述，何者錯誤？`, opts:[`首都為溫哥華`, `露易絲湖（Lake Louise）位於班夫國家公園（Banff National Park）內`, `聞名於世的尼加拉瀑布位於美加邊境`, `魁北克省是唯一以法語為官方語言的省份`], ans:0, exp:`【資料依據】加拿大百科全書〈Ottawa〉
+【說明】加拿大首都是渥太華，位於安大略省與魁北克省交界的渥太華河畔，不是溫哥華，故(A)錯誤。其他選項本解析未逐一取得來源。
+【官方連結】https://www.thecanadianencyclopedia.ca/en/article/ottawa`},
+  {q:`大堡礁（Great Barrier Reef）位於澳洲東北海岸。下列那些因素最可能是其面臨生態威脅的主要原因？　①氣候變遷導致海水升溫　②農業生產帶來水質污染　③捕魚業者活動大幅減少　④掠食者棘冠海星的暴增　⑤頻繁的火山與地震活動`, opts:[`①②③`, `①②④`, `②③⑤`, `③④⑤`], ans:1, exp:`【資料依據】澳洲國會圖書館〈Great Barrier Reef〉簡報；大堡礁海洋公園管理局〈Threats to the Reef〉
+【說明】大堡礁面臨的主要壓力來自氣候變遷造成的海水升溫與白化、鄰近陸地逕流帶入肥料營養鹽與農藥使水質下降，以及棘冠海星爆發（水質惡化使其更頻繁）。故①②④正確。
+【官方連結】https://www.aph.gov.au/About_Parliament/Parliamentary_Departments/Parliamentary_Library/pubs/BriefingBook45p/GreatBarrierReef
+https://www.gbrmpa.gov.au/learn/threats/threats-to-the-reef`},
+  {q:`摩洛哥的馬拉喀什（Marrakesh）老城以其充滿活力的露天市場（Souk）和紅土與砂岩砌成赤土建築而聞名。請問該城市的傳統建築風格與那一宗教文化背景關係最密切？`, opts:[`佛教`, `印度教`, `基督教`, `伊斯蘭教`], ans:3, exp:`【資料依據】UNESCO 世界遺產〈Medina of Marrakesh〉
+【說明】馬拉喀什由穆拉比特王朝於1070–1072年建立，曾為穆瓦希德王朝首都，是西方伊斯蘭世界的政治、經濟、文化中心；庫圖比亞清真寺77公尺高的宣禮塔是城市象徵，傳統建築與伊斯蘭文化關係密切。
+【官方連結】https://whc.unesco.org/en/list/331`},
+  {q:`秘魯的馬丘比丘歷史保護區被列為世界複合遺產，其傑出普遍價值涵蓋了文化與自然兩個面向。若從旅遊管理與永續發展的角度來看，下列何者最能體現其文化價值與自然環境相輔相成的特殊性？`, opts:[`建築群大量使用在地橄欖岩，減少了遠距離運輸對環境的衝擊`, `扮演馬雅文明最後的避難所，證明了其對西班牙殖民者的抵抗精神`, `遺址位處安第斯山脈，其梯田設計是為了在陡峭山地進行水土保持`, `區域內有多種珍稀動物棲息，為生物學家提供了重要的演化研究場所`], ans:2, exp:`【資料依據】UNESCO 世界遺產〈Historic Sanctuary of Machu Picchu〉
+【說明】馬丘比丘是文化與自然複合遺產，位於安地斯山脈東坡，城內遍布石砌梯田，農業梯田見證長期的人類利用，UNESCO稱其建築與自然環境融合，是人類文化與自然和諧的範例。梯田的水土保持功能本解析未取得直接來源；馬丘比丘屬印加而非馬雅文明。
+【官方連結】https://whc.unesco.org/en/list/274`},
+  {q:`世界遺產的分類中，「文化景觀（Cultural Landscape）」強調人類與自然環境長期互動所形成的特殊地景。下列何者屬於文化遺產？`, opts:[`澳洲的大堡礁（Great Barrier Reef）`, `菲律賓的科迪勒拉山水稻梯田（Rice Terraces of the Philippine Cordilleras）`, `坦尚尼亞的塞倫蓋蒂國家公園（Serengeti National Park）`, `厄瓜多的加拉巴哥群島（Galápagos Islands）`], ans:1, exp:`【資料依據】UNESCO 世界遺產〈Rice Terraces of the Philippine Cordilleras〉
+【說明】菲律賓科迪勒拉山水稻梯田以「文化」類別列入世界遺產，UNESCO稱之為「活的文化景觀」，梯田約在2000年前開闢並世代相傳。大堡礁、塞倫蓋蒂、加拉巴哥群島屬自然遺產，本解析未逐一取得來源。
+【官方連結】https://whc.unesco.org/en/list/722`},
+  {q:`蒙古國最盛大的傳統節慶「那達慕（Naadam）」大會上，主要進行「男子三藝」的傳統競技，展現參加者勇氣、力量和技術的傳統方式。這三項競技指的是下列何者？`, opts:[`摔跤、射箭、賽馬`, `舉重、摔跤、賽馬`, `射箭、馬球、摔跤`, `賽馬、馴鷹、射箭`], ans:0, exp:`【資料依據】UNESCO 非物質文化遺產〈Naadam, Mongolian traditional festival〉
+【說明】那達慕的三項傳統競技為賽馬、摔跤和射箭，即「男子三藝」，對應選項(A)摔跤、射箭、賽馬。
+【官方連結】https://ich.unesco.org/en/RL/naadam-mongolian-traditional-festival-00395`},
+  {q:`每年約 1 月中旬至 3 月，遊客於日本北海道北方邊境搭乘破冰船在鄂霍次克海沿岸（如網走、紋別）可觀賞到「流冰」景觀。請問其地理成因與來源主要為何？`, opts:[`由北海道周邊火山噴發的岩漿冷卻後漂浮於海上`, `由當地沿岸海水直接結凍後，受洋流影響而聚集`, `從北極圈剝離的巨大冰山，一路向南漂流至此`, `由中國與俄羅斯界河黑龍江的河水流入海中結冰後隨洋流漂至北海道`], ans:3, exp:`【資料依據】大島慶一郎（北海道大學低溫科學研究所）〈オホーツク海と海氷〉
+【說明】流冰主要在鄂霍次克海西北部生成：阿穆爾河（黑龍江）的淡水使表層海水鹽度降低、容易結冰，形成的海冰再由北風、西北季風與沿庫頁島東岸南下的東樺太海流帶到北海道沿岸，約1月下旬抵達。依觀光署公布答案為(D)；該文也提醒，流冰並非阿穆爾河水本身結冰後漂來，而是河水幫助海面結冰。
+【官方連結】https://www2.lowtem.hokudai.ac.jp/wwwod/~ohshima/yomimono-kaisetsu/chiri-ohshima2_hp.pdf`},
+  {q:`位於希臘的雅典衛城是西方文明的象徵。請問下列那些建築物坐落於雅典衛城之上？　①萬神殿（Pantheon）　②衛城山門（Propylaea）　③帕德嫩神廟（Parthenon）　④聖伯多祿廣場（St. Peter's Square）　⑤厄瑞克忒翁神廟（Erechtheion）`, opts:[`①②③`, `①③④`, `②③⑤`, `③④⑤`], ans:2, exp:`【資料依據】UNESCO 世界遺產〈Acropolis, Athens〉
+【說明】雅典衛城上的主要建築為帕德嫩神廟、衛城山門（Propylaia）、厄瑞克忒翁神廟與雅典娜勝利女神廟，故②③⑤正確。萬神殿、聖伯多祿廣場不在雅典，其所在地本解析未逐一取得來源。
+【官方連結】https://whc.unesco.org/en/list/404/`},
+  {q:`下列有關韓國度假勝地「濟州島（Jeju-do）」的地理特色，何者錯誤？`, opts:[`韓國第二大的島嶼`, `具有獨特的火山地貌`, `已於 2007 年入選為世界自然遺產`, `以雪綠茶主題博物館聞名`], ans:0, exp:`【資料依據】韓國觀光公社〈Jeju Travel Leaflet〉；UNESCO 世界遺產〈Jeju Volcanic Island and Lava Tubes〉
+【說明】濟州島是韓國最大的島嶼與特別自治道，不是第二大，故(A)錯誤；「濟州火山島與熔岩洞」於2007年以自然標準列入世界遺產。雪綠茶博物館一項本解析未逐一取得來源。
+【官方連結】https://english.visitkorea.or.kr/public/contents/region/ENG/Jeju_TravelLeafleet_ENG.pdf
+https://whc.unesco.org/es/list/1264/`},
+  {q:`領隊帶團出國常會介紹目的地國家與其首都，下列國家—首都的配對，何者正確？`, opts:[`越南—胡志明市`, `澳洲—雪梨`, `土耳其—安卡拉`, `加拿大—多倫多`], ans:2, exp:`【資料依據】土耳其阿塔圖克文化語言歷史最高委員會〈100th Anniversary of the Declaration of Ankara as the Capital〉；加拿大百科全書〈Ottawa〉
+【說明】安卡拉於1923年被宣布為土耳其首都；加拿大首都是渥太華而非多倫多。越南、澳洲首都本解析未逐一取得來源。
+【官方連結】https://ayk.gov.tr/en/?p=45779
+https://www.thecanadianencyclopedia.ca/en/article/ottawa`},
+  {q:`旅客參加旅行社套裝旅遊前往南美洲時，當地餐廳提供烤天竺鼠給遊客當作餐食，領隊應該有何種作為最為恰當？`, opts:[`拍照留存紀錄，並聯繫動保團體`, `跟旅客說明飲食文化的差異，並鼓勵尊重當地文化`, `請餐廳廚師向旅客說明，並要求餐廳更換餐食`, `通報旅行社更換餐廳，以符合國際觀光客的期待`], ans:1, exp:`【資料依據】史密森尼民俗生活節〈Guess Who's Coming to Dinner? It's Cuy!〉
+【說明】天竺鼠（cuy）在安地斯高原約西元前3500至2500年即被馴養，至今仍是招待貴客、婚禮與節慶的傳統菜餚，也用於儀式與民俗療法，是當地重要的飲食文化。領隊應說明文化差異並引導旅客尊重當地文化；此作為判斷依觀光署公布答案。
+【官方連結】https://festival.si.edu/blog/2015/guess-whos-coming-to-dinner-its-cuy/`},
+  {q:`南美洲的印加文明將下列那一種農作物廣泛種植，並流傳至今成為全球主要的糧食之一？`, opts:[`稻米`, `小麥`, `馬鈴薯`, `蕎麥`], ans:2, exp:`【資料依據】堪薩斯大學 Foods Indigenous to the Western Hemisphere〈Potato〉
+【說明】馬鈴薯約在6,000至10,000年前於安地斯中部馴化，印加帝國以高地馬鈴薯栽培為經濟基礎；1570年左右傳入西班牙後普及全球，成為小麥、稻米、玉米之後的世界第四大糧食作物。
+【官方連結】https://aihd.ku.edu/foods/potato.html`},
+  {q:`下列為領隊帶團到南美洲時，介紹巴西嘉年華會的內容，何者錯誤？`, opts:[`為人們在封齋期之後的狂歡`, `又稱謝肉節`, `為世界三大嘉年華之一`, `以熱情奔放的森巴舞以及華麗花車聞名`], ans:0, exp:`【資料依據】利默里克大學瑪麗安學院〈Cultural heritage, resistance and festivity: a bird's-eye view of Brazilian Carnival〉
+【說明】巴西嘉年華在大齋期（封齋期）之前舉行，是齋戒前的狂歡，不是在封齋期之後，故(A)錯誤；Carnival一般認為源自拉丁文carne vale（告別肉食，即謝肉），以森巴學校的遊行競賽聞名。「世界三大嘉年華」的說法本解析未取得來源。
+【官方連結】https://mic.ul.ie/mic-insights/cultural-heritage-resistance-and-festivity-a-birds-eye-view-of-brazilian-carnival`},
+  {q:`下列有關美國觀光資源的敘述，何者正確？`, opts:[`優勝美地國家公園是世界上第一座國家公園`, `自由女神像是英國為慶祝美國獨立一百年所贈與`, `美國著名景點大峽谷是由科羅拉多河侵蝕切割形成`, `華爾街（Wall Street）為世界金融中心，位於美國的首都華盛頓`], ans:2, exp:`【資料依據】國家地理兒童版〈Grand Canyon National Park〉
+【說明】大峽谷是科羅拉多河經數百萬年侵蝕切割而成，故(C)正確。其他選項（第一座國家公園、自由女神像來源、華爾街位置）本解析未逐一取得來源。
+【官方連結】https://kids.nationalgeographic.com/nature/article/grand-canyon`}
+];
+const KEYS=['A','B','C','D'];
+// ans：數字＝單一答案；陣列＝考選部更正後列出的選項皆給分；-1＝考選部更正一律給分
+const isAll=q=>q.ans===-1;
+const ansArr=q=>isAll(q)?[]:[].concat(q.ans);
+const isMulti=q=>ansArr(q).length>1;
+const isOk=(q,a)=>isAll(q)||(a!==-1&&ansArr(q).includes(a));
+const ansText=q=>ansArr(q).map(k=>KEYS[k]+'：'+q.opts[k]).join('；或 ');
+const fixNote=q=>isAll(q)?'本題一律給分（考選部更正）':isMulti(q)?'依考選部更正答案，'+ansArr(q).map(k=>KEYS[k]).join('、')+' 皆給分':'';
+const TOTAL_TIME=3600;
+let timeLeft=TOTAL_TIME,timerInterval,userAnswers=new Array(QUESTIONS.length).fill(-1),submitted=false,startTime=Date.now();
+function buildQuiz(){
+  const form=document.getElementById('quizForm'),dg=document.getElementById('dotGrid');
+  form.innerHTML='';dg.innerHTML='';
+  QUESTIONS.forEach((q,i)=>{
+    const dot=document.createElement('div');
+    dot.className='dot';dot.id=`dot${i}`;dot.textContent=i+1;
+    dot.onclick=()=>document.getElementById(`q${i}`).scrollIntoView({behavior:'smooth',block:'center'});
+    dg.appendChild(dot);
+    const card=document.createElement('div');
+    card.className='q-card';card.id=`q${i}`;
+    card.innerHTML=`<div class="q-num">第 ${i+1} 題</div><div class="q-text">${q.q}</div><div class="options" id="opts${i}">${q.opts.map((opt,j)=>`<label class="option-label" id="lbl${i}_${j}" onclick="selectOption(${i},${j})"><input type="radio" name="q${i}" value="${j}"><span class="option-key">${KEYS[j]}</span><span>${opt}</span></label>`).join('')}</div>`;
+    form.appendChild(card);
+  });
+}
+function selectOption(qi,oi){
+  if(submitted)return;
+  userAnswers[qi]=oi;
+  for(let j=0;j<4;j++)document.getElementById(`lbl${qi}_${j}`).classList.toggle('selected',j===oi);
+  document.getElementById(`q${qi}`).classList.add('answered');
+  document.getElementById(`dot${qi}`).classList.add('done');
+  document.getElementById('answeredCount').textContent=userAnswers.filter(a=>a!==-1).length;
+}
+function startTimer(){
+  timerInterval=setInterval(()=>{
+    timeLeft--;
+    const m=Math.floor(timeLeft/60),s=timeLeft%60;
+    document.getElementById('timerValue').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    document.getElementById('timerBar').style.width=(timeLeft/TOTAL_TIME*100)+'%';
+    const box=document.getElementById('timerBox');
+    if(timeLeft<=300)box.className='timer-box danger';
+    else if(timeLeft<=600)box.className='timer-box warning';
+    if(timeLeft<=0){clearInterval(timerInterval);if(!submitted){alert('⏰ 時間到！自動交卷。');submitQuiz(true);}}
+  },1000);
+}
+function submitQuiz(forced=false){
+  const unanswered=userAnswers.filter(a=>a===-1).length;
+  if(!forced){
+    document.getElementById('unansMsg').innerHTML=`<div style="background:#fff3cd;border:1.5px solid #ffc107;border-radius:8px;padding:12px;text-align:center;margin:8px 0">${unanswered>0?`⚠️ 尚有 <strong>${unanswered}</strong> 題未作答，確定要交卷嗎？`:'✅ 已全部作答，確定要交卷嗎？'}<br><button style="margin-top:8px;padding:6px 16px;background:#e53e3e;color:white;border:none;border-radius:6px;cursor:pointer;font-weight:700" onclick="submitQuiz(true)">確定交卷</button><button style="margin-top:8px;margin-left:8px;padding:6px 16px;background:white;border:1.5px solid #cbd5e0;border-radius:6px;cursor:pointer" onclick="document.getElementById('unansMsg').innerHTML=''">繼續作答</button></div>`;
+    const box=document.getElementById('unansMsg');box.style.scrollMarginBottom='90px';box.scrollIntoView({behavior:'smooth',block:'end'});
+    return;
+  }
+  submitted=true;document.getElementById('unansMsg').innerHTML='';clearInterval(timerInterval);
+  const elapsed=Math.round((Date.now()-startTime)/1000),em=Math.floor(elapsed/60),es=elapsed%60;
+  let correct=0;
+  QUESTIONS.forEach((q,i)=>{
+    const card=document.getElementById(`q${i}`);
+    if(isOk(q,userAnswers[i])){
+      correct++;card.className='q-card result-correct';
+      const b=document.createElement('div');b.className='result-badge ok';b.textContent=isAll(q)?'✅ 本題一律給分（考選部更正）':'✅ 答對';card.querySelector('.options').after(b);
+      let last=b;
+      if(isMulti(q)){const n=document.createElement('div');n.className='correct-note';n.textContent='✔ '+fixNote(q);b.after(n);last=n;}
+      if(q.exp){const ep=document.createElement('div');ep.className='explanation-panel';ep.textContent=q.exp;const bt=document.createElement('button');bt.className='btn-explain';bt.type='button';bt.textContent='查看解析';bt.onclick=function(){ep.classList.toggle('visible');bt.textContent=ep.classList.contains('visible')?'收起解析':'查看解析';};last.after(bt);bt.after(ep);}
+    }else{
+      card.className='q-card result-wrong';
+      const b=document.createElement('div');b.className='result-badge err';b.innerHTML='❌ 答錯';card.querySelector('.options').after(b);
+      const n=document.createElement('div');n.className='correct-note';n.innerHTML=`✔ 正確答案：<strong>${ansText(q)}</strong>`+(isMulti(q)?`<br>（${fixNote(q)}）`:'');b.after(n);
+      if(q.exp){const ep=document.createElement('div');ep.className='explanation-panel';ep.textContent=q.exp;const bt=document.createElement('button');bt.className='btn-explain';bt.type='button';bt.textContent='查看解析';bt.onclick=function(){ep.classList.toggle('visible');bt.textContent=ep.classList.contains('visible')?'收起解析':'查看解析';};n.after(bt);bt.after(ep);}
+    }
+    for(let j=0;j<4;j++){
+      const lbl=document.getElementById(`lbl${i}_${j}`);
+      lbl.style.cursor='default';
+      if(ansArr(q).includes(j))lbl.classList.add('correct-ans');
+      else if(j===userAnswers[i]&&!isOk(q,userAnswers[i]))lbl.classList.add('wrong-ans');
+    }
+  });
+  const score=Math.round(correct*100/QUESTIONS.length);
+  const skip=QUESTIONS.filter((q,i)=>userAnswers[i]===-1&&!isAll(q)).length;
+  const wrong=QUESTIONS.length-correct-skip;
+  let grade,gc;
+  if(score>=80){grade='🏆 優秀';gc='#276749';}else if(score>=60){grade='✅ 及格';gc='#2b6cb0';}else{grade='❌ 未及格';gc='#c53030';}
+  document.getElementById('scoreVal').textContent=score+' 分';
+  document.getElementById('scoreDetail').textContent=`共 ${QUESTIONS.length} 題・每題 ${(100/QUESTIONS.length).toFixed(1)} 分`;
+  const ge=document.getElementById('scoreGrade');ge.textContent=grade;ge.style.background=gc+'22';ge.style.color=gc;
+  document.getElementById('statCorrect').textContent=correct;
+  document.getElementById('statWrong').textContent=wrong;
+  document.getElementById('statSkip').textContent=skip;
+  document.getElementById('statTime').textContent=String(em).padStart(2,'0')+':'+String(es).padStart(2,'0');
+  document.getElementById('score-panel').style.display='block';
+  document.getElementById('unansMsg').innerHTML='';
+  document.querySelector('.btn-submit').style.display='none';
+  document.getElementById('resetBtn').style.display='inline-block';
+  document.getElementById('score-panel').scrollIntoView({behavior:'smooth'});
+}
+function filterQ(mode){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+  QUESTIONS.forEach((q,i)=>{
+    const card=document.getElementById(`q${i}`);
+    if(mode==='all')card.style.display='';
+    else if(mode==='wrong')card.style.display=(!isOk(q,userAnswers[i]))?'':'none';
+    else card.style.display=(isOk(q,userAnswers[i]))?'':'none';
+  });
+}
+function resetQuiz(){
+  submitted=false;userAnswers=new Array(QUESTIONS.length).fill(-1);
+  timeLeft=TOTAL_TIME;startTime=Date.now();clearInterval(timerInterval);
+  document.getElementById('timerBox').className='timer-box';
+  document.getElementById('timerValue').textContent='60:00';
+  document.getElementById('timerBar').style.width='100%';
+  document.getElementById('score-panel').style.display='none';
+  document.querySelector('.btn-submit').style.display='inline-block';
+  document.getElementById('resetBtn').style.display='none';
+  document.getElementById('unansMsg').innerHTML='';
+  document.getElementById('answeredCount').textContent='0';
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector('.filter-btn').classList.add('active');
+  buildQuiz();startTimer();window.scrollTo({top:0,behavior:'smooth'});
+}
+buildQuiz();startTimer();
+</script>
+</body>
+</html>

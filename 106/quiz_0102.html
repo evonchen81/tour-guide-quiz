@@ -3,226 +3,347 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>106年 華語導遊 導遊執業實務</title>
+<title>106年 導遊執業實務 線上測驗</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Microsoft JhengHei",Arial,sans-serif;background:#f0f4f8;color:#333}
-.header{background:linear-gradient(135deg deg,#1a4a70,#2c5f8a);color:#fff;padding:16px 20px}
-.header h1{font-size:1.2rem;font-weight:700}
-.header .meta{font-size:.85rem;opacity:.9;margin-top:4px}
-.timer-bar{background:#fff;border-bottom:2px solid #e0e0e0;padding:8px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100}
-.timer{font-size:1.4rem;font-weight:700;color:#1a4a70;font-variant-numeric:tabular-nums}
-.timer.warning{color:#e74c3c}
-.progress-text{font-size:.85rem;color:#666}
-.container{max-width:860px;margin:0 auto;padding:20px 16px}
-.question-card{background:#fff;border-radius:12px;padding:20px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.question-card.answered-correct{border-left:4px solid #27ae60}
-.question-card.answered-wrong{border-left:4px solid #e74c3c}
-.question-card.invalid{border-left:4px solid #95a5a6;opacity:.7}
-.q-num{font-size:.8rem;color:#888;margin-bottom:6px}
-.q-text{font-size:1rem;line-height:1.6;margin-bottom:14px}
-.q-blank{display:inline-block;border-bottom:2px solid #333;min-width:60px;margin:0 2px}
+body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8;min-height:100vh}
+.fixed-top{position:sticky;top:0;z-index:100}
+@media(max-width:600px){.progress-area{padding:6px 12px}.dot-grid{max-height:56px;overflow-y:auto}}
+.sticky-header{position:relative;background:linear-gradient(135deg,#1a365d,#2b6cb0);color:#fff;padding:12px 20px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.header-top{display:flex;justify-content:space-between;align-items:flex-start}
+.exam-title{font-size:1.2rem;font-weight:700}
+.exam-sub{font-size:.8rem;opacity:.85;margin-top:2px}
+.timer-box{text-align:center;background:rgba(255,255,255,.15);border-radius:10px;padding:6px 14px;min-width:100px}
+.timer-box.warning{background:rgba(255,200,0,.3)}
+.timer-box.danger{background:rgba(255,80,80,.4)}
+.timer-label{font-size:.65rem;opacity:.8}
+.timer-value{font-size:1.5rem;font-weight:700;letter-spacing:2px}
+.timer-bar-wrap{height:4px;background:rgba(255,255,255,.2);border-radius:2px;margin-top:4px}
+.timer-bar{height:100%;background:#68d391;border-radius:2px;transition:width .5s}
+.progress-area{background:#fff;padding:10px 20px;border-bottom:1px solid #e2e8f0}
+.progress-info{font-size:.85rem;color:#4a5568;margin-bottom:6px}
+.dot-grid{display:flex;flex-wrap:wrap;gap:4px}
+.dot{width:22px;height:22px;border-radius:50%;background:#e2e8f0;border:1.5px solid #cbd5e0;font-size:.65rem;display:flex;align-items:center;justify-content:center;color:#718096;cursor:pointer;transition:all .2s}
+.dot.done{background:#3182ce;border-color:#2b6cb0;color:#fff}
+.main{max-width:800px;margin:0 auto;padding:16px}
+.q-card{background:#fff;border-radius:12px;padding:20px;margin-bottom:16px;border:2px solid #e2e8f0;transition:border-color .2s}
+.q-card.answered{border-color:#90cdf4}
+.q-card.result-correct{border-color:#68d391;background:#f0fff4}
+.q-card.result-wrong{border-color:#fc8181;background:#fff5f5}
+.q-num{font-size:.8rem;color:#718096;margin-bottom:6px;font-weight:600}
+.q-text{font-size:1rem;color:#2d3748;margin-bottom:14px;line-height:1.6}
 .options{display:flex;flex-direction:column;gap:8px}
-.option-btn{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border:2px solid #e0e0e0;border-radius:8px;cursor:pointer;text-align:left;background:#fff;font-size:.95rem;line-height:1.5;transition:.15s}
-.option-btn:hover:not(:disabled){border-color:#2c5f8a;background:#f0f4f8}
-.option-btn.selected{border-color:#2c5f8a;background:#e8f0f8}
-.option-btn.correct{border-color:#27ae60;background:#e8f8ed;color:#1a6b3d}
-.option-btn.wrong{border-color:#e74c3c;background:#fdecea;color:#c0392b}
-.option-btn:disabled{cursor:default}
-.opt-label{font-weight:700;min-width:20px}
-.result-box{margin-top:10px;padding:8px 12px;border-radius:6px;font-size:.9rem;display:none}
-.result-box.correct{background:#e8f8ed;color:#1a6b3d;display:block}
-.result-box.wrong{background:#fdecea;color:#c0392b;display:block}
-.submit-area{text-align:center;padding:20px 0 40px}
-.submit-btn{background:#2c5f8a;color:#fff;border:none;padding:14px 40px;border-radius:10px;font-size:1.1rem;font-weight:700;cursor:pointer}
-.submit-btn:hover{background:#1a4a70}
-.score-bar{background:#fff;border-top:2px solid #e0e0e0;padding:16px 20px;text-align:center;display:none;position:sticky;bottom:0}
-.score-num{font-size:1.6rem;font-weight:700;color:#1a4a70}
-.back-btn{display:inline-block;margin-top:8px;color:#2c5f8a;text-decoration:none;font-size:.9rem}
-.filter-bar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
-.filter-btn{padding:6px 14px;border:2px solid #e0e0e0;border-radius:20px;cursor:pointer;font-size:.85rem;background:#fff}
-.filter-btn.active{border-color:#2c5f8a;background:#2c5f8a;color:#fff}
+.option-label{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:8px;border:1.5px solid #e2e8f0;cursor:pointer;transition:all .2s;line-height:1.5}
+.option-label:hover{background:#ebf8ff;border-color:#90cdf4}
+.option-label.selected{background:#ebf8ff;border-color:#3182ce}
+.option-label.correct-ans{background:#f0fff4;border-color:#38a169!important}
+.option-label.wrong-ans{background:#fff5f5;border-color:#e53e3e!important}
+.option-key{font-weight:700;color:#3182ce;min-width:20px}
+.option-label input{display:none}
+.result-badge{padding:6px 12px;border-radius:6px;font-weight:700;margin-top:8px;font-size:.9rem}
+.result-badge.ok{background:#f0fff4;color:#276749}
+.result-badge.err{background:#fff5f5;color:#c53030}
+.correct-note{margin-top:6px;padding:8px 12px;background:#ebf8ff;border-radius:6px;color:#2b6cb0;font-size:.9rem}
+.bottom-bar{position:sticky;bottom:0;background:#fff;border-top:1px solid #e2e8f0;padding:12px 20px;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:50}
+.btn-submit{background:#3182ce;color:#fff;border:none;border-radius:8px;padding:12px 40px;font-size:1rem;font-weight:700;cursor:pointer}
+.btn-submit:hover{background:#2b6cb0}
+#resetBtn{display:none;background:#805ad5;color:#fff;border:none;border-radius:8px;padding:10px 30px;font-size:.95rem;font-weight:700;cursor:pointer}
+.score-panel{display:none;background:#fff;border-radius:12px;padding:24px;margin-bottom:16px;border:2px solid #90cdf4;text-align:center}
+.score-val{font-size:3rem;font-weight:900;color:#2b6cb0}
+.score-grade{display:inline-block;padding:4px 16px;border-radius:20px;font-size:1rem;font-weight:700;margin:8px 0}
+.score-detail{color:#718096;font-size:.85rem}
+.stats{display:flex;justify-content:center;gap:20px;margin-top:12px;flex-wrap:wrap}
+.stat-item{text-align:center}
+.stat-num{font-size:1.4rem;font-weight:700}
+.stat-label{font-size:.75rem;color:#718096}
+.filter-bar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.filter-btn{padding:6px 14px;border-radius:20px;border:1.5px solid #cbd5e0;background:#fff;cursor:pointer;font-size:.85rem}
+.filter-btn.active{background:#3182ce;border-color:#3182ce;color:#fff}
+@media(max-width:600px){
+  .exam-title{font-size:1rem}
+  .timer-value{font-size:1.2rem}
+  .dot{width:18px;height:18px;font-size:.55rem}
+}
+
+/* Explanation panel */
+.explanation-panel {
+  display: none;
+  margin-top: 12px;
+  background: #EBF8FF;
+  border-left: 4px solid #3182CE;
+  border-radius: 0 8px 8px 0;
+  padding: 14px 16px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #2D3748;
+  white-space: pre-wrap;
+}
+.explanation-panel.visible { display: block; }
+.explanation-panel strong { color: #1a365d; }
+.btn-explain {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 14px;
+  background: #3182CE;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.2s;
+}
+.btn-explain:hover { background: #2b6cb0; }
 </style>
 </head>
 <body>
-<div class="header">
-  <h1>106年 華語導遊｜導遊執業實務</h1>
-  <div class="meta">共80題｜60分鐘</div>
-</div>
-<div class="timer-bar">
-  <div class="timer" id="timer">60:00</div>
-  <div class="progress-text" id="progress">已答 0 / 80 題</div>
-</div>
-<div class="container">
-  <div class="filter-bar" id="filterBar" style="display:none">
-    <button class="filter-btn active" onclick="filterQ('all')">全部</button>
-    <button class="filter-btn" onclick="filterQ('wrong')">答錯</button>
-    <button class="filter-btn" onclick="filterQ('correct')">答對</button>
-    <button class="filter-btn" onclick="filterQ('unanswered')">未答</button>
-  </div>
-  <div id="quizContainer"></div>
-  <div class="submit-area" id="submitArea">
-    <button class="submit-btn" onclick="submitQuiz()">交卷</button>
+<div class="fixed-top">
+<div class="sticky-header">
+  <div class="header-top">
+    <div>
+      <div class="exam-title">106年 導遊執業實務 模擬測驗</div>
+      <div class="exam-sub">華語導遊人員 ／ 共80題・每題1.25分・總分100分</div>
+    </div>
+    <div class="timer-box" id="timerBox">
+      <div class="timer-label">剩餘時間</div>
+      <div class="timer-value" id="timerValue">80:00</div>
+      <div class="timer-bar-wrap"><div class="timer-bar" id="timerBar" style="width:100%"></div></div>
+    </div>
   </div>
 </div>
-<div class="score-bar" id="scoreBar">
-  <div class="score-num" id="scoreNum"></div>
-  <div id="scoreDetail"></div>
-  <a href="../index.html" class="back-btn">← 回首頁</a>
+<div class="progress-area">
+  <div class="progress-info">已作答：<strong id="answeredCount">0</strong> / 80 題</div>
+  <div class="dot-grid" id="dotGrid"></div>
+</div>
+</div>
+<div class="main">
+  <div id="score-panel" class="score-panel">
+    <div class="score-val" id="scoreVal"></div>
+    <div class="score-grade" id="scoreGrade"></div>
+    <div class="score-detail" id="scoreDetail"></div>
+    <div class="stats">
+      <div class="stat-item"><div class="stat-num" id="statCorrect" style="color:#38a169"></div><div class="stat-label">答對</div></div>
+      <div class="stat-item"><div class="stat-num" id="statWrong" style="color:#e53e3e"></div><div class="stat-label">答錯</div></div>
+      <div class="stat-item"><div class="stat-num" id="statSkip" style="color:#718096"></div><div class="stat-label">未作答</div></div>
+      <div class="stat-item"><div class="stat-num" id="statTime" style="color:#805ad5"></div><div class="stat-label">用時</div></div>
+    </div>
+    <div class="filter-bar" style="justify-content:center;margin-top:16px">
+      <button class="filter-btn active" onclick="filterQ('all')">全部題目</button>
+      <button class="filter-btn" onclick="filterQ('wrong')">只看錯題</button>
+      <button class="filter-btn" onclick="filterQ('correct')">只看對題</button>
+    </div>
+  </div>
+  <form id="quizForm"></form>
+  <div id="unansMsg"></div>
+</div>
+<div class="bottom-bar">
+  <button class="btn-submit" onclick="submitQuiz()">交卷對答案</button>
+  <button id="resetBtn" onclick="resetQuiz()">🔄 重新作答</button>
 </div>
 <script>
-const QUESTIONS = [{"num": 1, "text": "一位 20 歲的大學生，晴朗的早上在臺灣東北角海域潛水，準備回臺東時稍覺不適，下列何種行程安 排，對於減壓病（ decompression illness ）是最危險的？", "opts": ["立即搭車到臺北松山機場，坐飛機回臺東", "搭客運走蘇花公路，再走花東縱谷回臺東", "到臺北搭自強號經花蓮回臺東", "搭台灣高鐵到高雄玩一天後第二天再回臺東"], "ans": 0}, {"num": 2, "text": "檢視成人傷患時，發現其每分鐘呼吸約 24 次、脈搏跳動約 72 下，表示病患生命跡象情況為何？", "opts": ["呼吸正常、脈搏跳動正常", "呼吸正常、脈搏跳動過快", "呼吸過快、脈搏跳動正常", "呼吸過快、脈搏跳動過快"], "ans": 2}, {"num": 3, "text": "局部組織損傷之「 PRICE 」處理原則，執行「 E 」的目的為何？", "opts": ["減少腫脹", "降低感染機會", "避免組織再度受傷", "減輕發炎"], "ans": 0}, {"num": 4, "text": "採用抬高傷肢止血法，是要將受傷部位高於那個部位？", "opts": ["肺臟", "心臟", "頭部", "肩頸"], "ans": 1}, {"num": 5, "text": "濃度 75 ％酒精在醫療上的用途為何？", "opts": ["消毒", "燃燒", "沖洗傷口", "升溫"], "ans": 0}, {"num": 6, "text": "下列何者為衛生福利部疾病管制署之疫情通報專線號碼？", "opts": ["1922", "1010", "9595", "1988"], "ans": 0}, {"num": 7, "text": "當一個人突然倒地不起，沒有心跳及呼吸，施救人員應進行何項動作？", "opts": ["打開呼吸道", "開始施作哈姆立克（ Heimlich ）急救術", "開始施作心臟按摩", "檢查脈搏"], "ans": 2}, {"num": 8, "text": "下列那一項，最不建議旅客用來調節生理時鐘？", "opts": ["旅遊前逐漸調整作息與當地時間接近", "白天多接受光照", "抵達目的地當天要多休息", "服用安眠藥"], "ans": 3}, {"num": 9, "text": "下列何者為臺灣地區最早成立的國家風景區？", "opts": ["東部海岸國家風景區", "東北角暨宜蘭海岸國家風景區", "澎湖國家風景區", "花東縱谷國家風景區"], "ans": 1}, {"num": 10, "text": "位於宜蘭縣太平山和大元山之間，臺灣最大的高山湖泊是：", "opts": ["雪山翠池", "松蘿湖", "翠峰湖", "鴛鴦湖"], "ans": 2}, {"num": 11, "text": "臺灣黑熊是下列那一座國家公園的代表動物？", "opts": ["玉山國家公園", "墾丁國家公園", "太魯閣國家公園", "陽明山國家公園"], "ans": 0}, {"num": 12, "text": "依據文化資產保存法，行政院農業委員會林務局將武陵櫻花鉤吻鮭自然保護區歸類為：", "opts": ["原生生態保護區", "特殊地景保護區", "特有植物保護區", "特有野生動物保護區"], "ans": 3}, {"num": 13, "text": "墾丁國家公園內保存最完整的珊瑚礁森林生態系，亦是最具規模的石灰岩台地地形景觀之區域為何？", "opts": ["社頂高位珊瑚礁生態保護區", "龍坑生態保護區", "砂島生態保護區", "南仁山生態保護區"], "ans": 0}, {"num": 14, "text": "下列有關西拉雅國家風景區轄區內遊憩資源之敘述，何者正確？", "opts": ["關子嶺溫泉為全臺灣唯一碳酸氫鈉泉的「泥質溫泉」，與南投、陽明山、四重溪溫泉，並列臺灣 四大溫泉區", "烏山頭水庫為全臺蓄水容量第一的水庫，「珊瑚飛瀑」即指水庫潭面，遠眺鳥瞰形似珊瑚，又名 珊瑚潭", "新化遊憩系統之草山月世界是由砂岩與頁岩所構成的青灰岩地質，可進行特殊地形景觀之旅", "虎頭埤水庫為全臺歷史最悠久之水庫，「虎埤泛月」是新南瀛知名的八大景之一"], "ans": 3}, {"num": 15, "text": "參山國家風景區地跨新竹、苗栗、臺中、彰化、南投等 5 縣市 18 鄉鎮市區，其所涵蓋範圍並不包括 下列那一風景區？", "opts": ["獅頭山風景區", "虎頭山風景區", "梨山風景區", "八卦山風景區"], "ans": 1}, {"num": 16, "text": "在自然環境中解說時，應避免：", "opts": ["鼓勵遊客體驗大自然", "和遊客辯論保育的觀念", "關心所有遊客的安全", "隨時注意天候的狀況"], "ans": 1}, {"num": 17, "text": "盛產文旦柚的麻豆，位於：", "opts": ["高雄市", "臺南市", "嘉義縣", "臺中市"], "ans": 1}, {"num": 18, "text": "下列何者不是傳統客家飲食的烹調原則？", "opts": ["香", "鹹", "肥", "辣"], "ans": 3}, {"num": 19, "text": "我國各朝代均會整理歷代典籍、編纂圖書，做為稽古右文的表徵。下列那一部是至今保存最完備的？", "opts": ["四庫全書", "永樂大典", "元豐類稿", "四書集義精要"], "ans": 0}, {"num": 20, "text": "夏商周時用玉做為符節器，其中的珍圭代表什麼意義？", "opts": ["徵召供職在外的官吏用", "在外面的官吏有了善行，傳達王命，加以褒獎", "在外面的官吏有了不法的事，傳達王命，加以征伐", "天子用以聘女之用"], "ans": 0}, {"num": 21, "text": "清代漢人移民臺灣，往往有「同鄉群居」的現象，以及在居住地供奉原鄉信仰的神明。大體上，客 家籍移民信奉之神明為：", "opts": ["大道公", "開漳聖王", "三山國王", "媽祖娘娘"], "ans": 2}, {"num": 22, "text": "臺灣原住民族中那一族原屬阿美族，後因歷史經驗及地理區隔，經由官方與學者專家認定，成為另 一獨立族群？", "opts": ["噶瑪蘭族", "賽夏族", "泰雅族", "太魯閣族"], "ans": -1}, {"num": 23, "text": "林業文化為下列那一個森林遊樂區之主要特色？", "opts": ["奧萬大", "池南", "武陵", "阿里山"], "ans": 1}, {"num": 24, "text": "下列何者不屬於國立故宮博物院典藏精選銅器「頌壺」之製作意涵？", "opts": ["就任新職接受賞賜", "榮耀父母表達孝思", "刻畫兄弟手足情深", "祈求康樂幸福長壽"], "ans": 2}, {"num": 25, "text": "為避免解說中的緊張與不安，解說員應該：", "opts": ["熟悉解說場地", "注視不專心者", "雙手交叉於胸前", "採固定解說速度"], "ans": 0}, {"num": 26, "text": "旅行社重視辦公室的外觀設計，以及採用先進的服務設備，是試圖強化消費者在服務品質的那一構面？", "opts": ["信賴性", "確實性", "有形性", "情感性"], "ans": 2}, {"num": 27, "text": "王先生本來想參加 A 旅行社的日本促銷團，經業務員說服，最後購買高價的日本團，此種產品銷售 方式稱為：", "opts": ["交叉銷售", "替代銷售", "升級銷售", "利益銷售"], "ans": 2}, {"num": 28, "text": "下列地區何者不適合設計自導式步道？", "opts": ["野生動植物保護區", "特別景觀地區", "較偏遠遊憩地區", "自然體驗地區"], "ans": 0}, {"num": 29, "text": "「您是否可以告訴我您喜歡的旅遊方式？」上述銷售人員的詢問方式，是屬於下列何種問題型態？", "opts": ["藉口式問題", "假設性問題", "發掘式問題", "牽引式問題"], "ans": 2}, {"num": 30, "text": "航空公司訂定服務作業規範並針對員工進行教育訓練，然而由於員工服務表現不一致，使得服務品 質受到旅客的抱怨，這屬於下列那一種服務差距？", "opts": ["顧客期望與管理者認知的差距", "管理認知與服務品質規格間的差距", "服務品質規格與服務傳遞間的差距", "服務傳遞與外部溝通間的差距"], "ans": 2}, {"num": 31, "text": "若解說目的是鼓勵遊客相互交流，則下列那一種解說方式最適合？", "opts": ["解說出版品", "自導式步道", "展示設施", "視聽器材"], "ans": 1}, {"num": 32, "text": "團體人數愈多時，通常解說者身體語言的動作應：", "opts": ["愈小", "愈大", "愈快", "不變"], "ans": 1}, {"num": 33, "text": "遊客滿意與否端賴有效的人力資源管理，下列有關有效人力資源管理的敘述，何者錯誤？", "opts": ["能迅速地、有同理心地處理抱怨事件", "自我感覺期待良好，客人會自主管理", "擁有專業技巧得以有效完成工作", "工作負責認真，準時出勤"], "ans": 1}, {"num": 34, "text": "壓力是源自於遊客不滿意之旅遊經驗引發而來，下列何者較不是遊客壓力來源？", "opts": ["交通誤點", "水土不服", "外語問題", "旅費充裕"], "ans": 3}, {"num": 35, "text": "旅行業者以需求面進行市場分析時，不包含下列那一面向？", "opts": ["消費者特性", "市場區隔", "同業競爭", "目標市場選擇"], "ans": 2}, {"num": 36, "text": "購買旅遊產品時，會在意讓他人留下好印象的自我概念，屬於：", "opts": ["真實的自我", "理想的自我", "參考群體的自我", "形象的自我"], "ans": 2}, {"num": 37, "text": "消費者聽取銷售員的說明後，開始對「旅遊商品」產生詢問，是指下列消費者購買過程中的那個階 段？", "opts": ["引起興趣", "評估方案", "購買決策", "購後行為"], "ans": 0}, {"num": 38, "text": "旅客經多方比較不同行程而產生特定偏好，其所影響之層級效果屬於：", "opts": ["認知態度", "情感態度", "意象態度", "行為態度"], "ans": 1}, {"num": 39, "text": "西方人常將日本人、中國人、新加坡人或韓國人混為一談，認為外貌相像所致，請問此為下列何種 知覺傾向所影響？", "opts": ["閉合原理", "相似原理", "接近原理", "連續原理"], "ans": 1}, {"num": 40, "text": "下列何種情況不會產生購買後失調？", "opts": ["採購可退換的商品", "可選擇的方案太多", "未被選擇的方案仍具有優點", "當沒有人證實購買是正確"], "ans": 0}, {"num": 41, "text": "旅行社與鄰里長保持良好關係，是運用何種人員銷售的技巧？", "opts": ["社團領袖", "意見領袖", "業務領袖", "社會領袖"], "ans": 1}, {"num": 42, "text": "下列關於促銷運用的敘述，何者錯誤？", "opts": ["促銷期愈久愈好", "贈品屬於促銷方式之一", "舉辦業務員銷售競賽屬於促銷的方式之一", "常運用於淡季以提高銷售"], "ans": 0}, {"num": 43, "text": "旅行業者制定旅遊商品策略時，將每一個客戶在每一筆生意上的購買力進行發展性評估，其中評估 與客戶交易的充實度稱為：", "opts": ["商品評估軸", "交易評估軸", "客戶評估軸", "購買力評估軸"], "ans": 1}, {"num": 44, "text": "下列何者不屬於心理訂價技巧之應用？", "opts": ["整數零數訂價技巧", "成本加成訂價技巧", "價格系列訂價技巧", "信譽訂價技巧"], "ans": 1}, {"num": 45, "text": "依航空客貨損害賠償辦法規定，對乘客隨身行李之損害賠償，每一位乘客以多少賠償金額為上限？", "opts": ["每位乘客 200 美元", "每公斤 20 美元", "每位乘客新臺幣 20,000 元", "每公斤新臺幣 1,500 元"], "ans": 2}, {"num": 46, "text": "航空無線電通話時，下列何項表示「緊急（ Emergency ）情況」之訊號？", "opts": ["MAYDAY", "ASAP", "HELP", "URGENT"], "ans": 0}, {"num": 47, "text": "國際航空運輸協會（ IATA ）為便於管理、制定及計算票價，將全世界區分為幾個地區？", "opts": ["6", "5", "4", "3"], "ans": 3}, {"num": 48, "text": "乘客於航空器上，擅自阻絕偵菸器，依民用航空法第 119 條之 2 規定，最高罰鍰為新臺幣多少元？", "opts": ["1 萬", "3 萬", "4 萬", "5 萬"], "ans": 3}, {"num": 49, "text": "下列何種客機機型，僅配備兩具引擎？", "opts": ["空中巴士 380 系列", "空中巴士 340 系列", "波音 747 系列", "波音 777 系列"], "ans": 3}, {"num": 50, "text": "旅客未經申報，攜帶美金 3 萬元入境，下列敘述何項正確？", "opts": ["美金 3 萬元，全部沒入", "就其超額部分，沒入美金 2 萬元", "就其超額部分，沒入美金 1 萬元", "美金 3 萬元未超過限額，無需申報"], "ans": 1}, {"num": 51, "text": "22JAN FLT SEGMENT DPTR ARVL MEALS EQP ELPD MILES SM 1 BR61 TPE BKK 2340 0230 ￥ M 332 3.50 1546 N DEP-TERMINAL 2 ARR-INTERNATIONAL TERMINAL BKK VIE 0340 0930 M 332 11.50 5256 N 根據上面顯示的航班資料，預計在 BKK 地面停留多久時間？", "opts": ["50 分鐘", "1 小時 10 分鐘", "1 小時 50 分鐘", "2 小時 30 分鐘"], "ans": 1}, {"num": 52, "text": "1.1 TUNG/JUILINMR 2.1 TUNG/SUCHINMS 3.1 TUNG/WUNJINMISS *C6 4.I/1 TUNG/GUANYANGMTSR *I6 1 AA 333 Y 1MAY 3 AAABBB *SS3 0810 1150 SPM /DCAA 2 BB 555 Y 3MAY 5 BBBDDD *SS3 1410 1630 SPM /DCBB 3 ARNK 4 DD 666 Y 5MAY 7 DDDAAA *LL3 1530 1915 SPM /DCDD TKT/TIME LIMIT TAW N618 26APR 009/0400A/ PHONES KHH HAPPY TOUR 073597359 EXT 123 MR CHEN-A PASSENGER DETAIL FIELD EXISTS – USE PD TO DISPLAY TICKET RECORD – NOT PRICED RECEIVED FROM － PSGR 0912345678 TUNG MR N618.N6186ATW 1917/31DEC12 根據上面顯示之 PNR ，下列何項航段為機位候補狀態？", "opts": ["第 1 航段", "第 2 航段", "第 3 航段", "第 4 航段"], "ans": 3}, {"num": 53, "text": "旅客若持有「 695 4407 356872 3 」的機票，是屬於何家航空公司的機票？", "opts": ["CI", "BR", "CX", "SQ"], "ans": 1}, {"num": 54, "text": "下列那個城市代碼，屬於 TC2 的區域範圍？", "opts": ["CAN", "CNS", "CPH", "CEB"], "ans": 2}, {"num": 55, "text": "下列那一個航空客運行程的 GI （ Global Indicator ）為「 AP 」？", "opts": ["YYZ 經 SEA 到 TPE", "PTY 經 LAX 到 TPE", "LON 經 NYC 到 TPE", "SFO 經 TYO 到 TPE"], "ans": 2}, {"num": 56, "text": "旅客從香港搭機到臺北，再搭高鐵抵達高雄，最後由高雄搭機返回香港，此機票行程種類為：", "opts": ["OW", "RTW", "CT", "OJ"], "ans": 3}, {"num": 57, "text": "用餐時的禮儀與注意事項，下列敘述何項不適宜？", "opts": ["取出口中的魚骨時，應用手或餐巾遮住嘴巴", "果核應吐在空握的拳頭內，然後放在盤子裡", "欲取用遠處之調味品，可起身取用，勿麻煩他人", "麵包要撕成小片送進口中"], "ans": 2}, {"num": 58, "text": "食用自助餐（ Buffet ）的禮儀與注意事項，下列敘述何項錯誤？", "opts": ["沿餐檯依序取用食物", "取用食物時不宜交談", "食物入口後，即可起身取用，可邊走邊咀嚼", "用畢之餐盤勿疊放或重複使用"], "ans": 2}, {"num": 59, "text": "西餐飲酒禮儀，下列敘述何項不恰當？", "opts": ["國人為表示敬意，將杯中酒喝完，俗稱「乾杯」，國際禮儀上也可適用", "倒酒時不宜將酒杯拿起", "倒酒時，酒瓶不宜碰觸到酒杯", "試酒程序是主人的義務"], "ans": 0}, {"num": 60, "text": "關於奉茶禮儀，下列敘述何項錯誤？", "opts": ["茶杯儘量用茶盤托著，才不會邊走邊滴水", "上茶時，要輕聲提醒客人，以免客人猛然回頭打翻茶水", "若訪客超過 2 人以上，則一手端托盤，一手上茶", "客人若屬長時間會談，則需適時補充茶水，或放一壺茶水在旁"], "ans": 2}, {"num": 61, "text": "下列有關見面行握手禮的敘述，何項較為適當？", "opts": ["主人與客人，由客人先伸出手", "長官與下屬，由下屬先伸出手", "男士與女士，由女士先伸出手", "年長者與年輕者，由年輕者先伸出手"], "ans": 2}, {"num": 62, "text": "歐洲飯店房間的浴室，常會增加一個沒有坐墊的馬桶座，其主要使用功能為何？", "opts": ["男士的小號池", "下身洗淨器", "簡易洗衣槽", "廚餘清理槽"], "ans": 1}, {"num": 63, "text": "在公司接待貴賓時，應如何引導？", "opts": ["走在貴賓前面數步，引導貴賓行走", "電梯內無服務員時，自己後進先出", "走在客人左後方半步", "走在客人中間"], "ans": 0}, {"num": 64, "text": "主人自己開小轎車時，下列那個座位為最尊？", "opts": ["後座右邊", "後座左邊", "駕駛座旁之位置", "後座中間"], "ans": 2}, {"num": 65, "text": "下列經濟艙乘客，何者不屬於先行登機之對象？", "opts": ["攜帶嬰兒旅行之乘客", "單獨旅行孩童", "需要協助之乘客", "攜帶兒童旅行之乘客"], "ans": 3}, {"num": 66, "text": "關於搭乘飛機的禮儀，下列敘述何者正確？", "opts": ["同一艙門登機時，商務艙與經濟艙的旅客同時登機", "機上餐具精美，可向服務人員免費索取", "機上用餐時須將椅背扶正，以免影響後座乘客用餐", "起飛前在機艙內可隨時更換座位"], "ans": 2}, {"num": 67, "text": "男士穿著小晚禮服時，應搭配何種顏色的領結為宜？", "opts": ["白色", "黑色", "灰色", "紅色"], "ans": 1}, {"num": 68, "text": "「大禮服」之英文名稱，下列何項正確？", "opts": ["Lounge Suit", "Tuxedo", "Whiting Smoking", "Swallow Tail"], "ans": 3}, {"num": 69, "text": "旅客在國外旅遊途中就醫，被診斷為「 Allergy 」，係指下列何者？", "opts": ["盲腸炎", "懷孕", "發高燒", "過敏症"], "ans": 3}, {"num": 70, "text": "團員欲使用投宿旅館游泳池時，領團人員應提醒之注意事項，下列何者錯誤？", "opts": ["確認救生設備是否完善", "避免在規定以外時間使用游泳池", "只要旅客報備，隨時可以單獨去游泳", "請旅客在救生員值班時再使用游泳池"], "ans": 2}, {"num": 71, "text": "團體行進中，如發生治安事故時，下列何者不是領團人員應做的處置？", "opts": ["追逐緝拿歹徒追回財物", "保護團員的人身和財產安全", "協助警察人員迅速破案", "即時向公司主管部門報告"], "ans": 0}, {"num": 72, "text": "我國海關現行規定，不隨身行李物品應在入境時即於「中華民國海關申報單」上報明件數及主要品 目，並應自入境之翌日起幾個月內進口？", "opts": ["3", "6", "9", "12"], "ans": 1}, {"num": 73, "text": "旅客遺失下列何種財物時，不但不能掛失止付，而且報警找回的可能性微小？", "opts": ["信用卡", "旅行支票", "現金", "匯票"], "ans": 2}, {"num": 74, "text": "旅遊行程中，下列有關使用行李箱時應注意的事項，何者錯誤？", "opts": ["應使用堅固耐用且有綁帶的行李箱", "勿替陌生人攜帶物品", "搭機時，貴重物品應放置於托運行李中", "個人行李數量有增減，應告知領團人員"], "ans": 2}, {"num": 75, "text": "國際恐怖攻擊活動頻傳，對於觀光產業產生巨大影響，形成航空公司與旅行社經濟上之壓力，此衝 擊是屬於下列觀光業的那一種特性？", "opts": ["合作性", "服務性", "多變性", "綜合性"], "ans": 2}, {"num": 76, "text": "依旅行業國內外觀光團體緊急事故處理作業要點規定，緊急事故發生時，下列那一項不屬於領團人 員應處理的事項？", "opts": ["立即搶救並妥善照顧旅客", "通知公司並隨時回報最新狀況", "通知國內外救援機構協助辦理", "隨時向媒體發表談話或發布消息"], "ans": 3}, {"num": 77, "text": "旅客駕駛水上摩托車於水域活動範圍內，若無任何標誌或指示時，當兩輛水上摩托車正面會車，應 如何處理？", "opts": ["停車", "向右轉", "向左轉", "倒車"], "ans": 1}, {"num": 78, "text": "依民法債編旅遊條文規定，增加、減少或退還費用請求權，損害賠償請求權及墊付費用償還請求權 ，均自旅遊終了或應終了時起，多久不行使而消滅？", "opts": ["3 個月", "6 個月", "9 個月", "1 年"], "ans": 3}, {"num": 79, "text": "根據我國民用航空法規定，下列於航空器上之行為，何項相對罰則較重，得處新臺幣 3 萬元以上 15 萬元以下罰鍰？", "opts": ["於航空器之廁所內吸菸", "無故操作其他安全裝置", "使用含酒精飲料或藥物，致危害航空器之秩序", "不遵守機長為維護航空器上秩序及安全之指示"], "ans": 0}, {"num": 80, "text": "何先生參加泰國 5 日遊，付清團費 25,000 元（含簽證費用 1,500 元），出發前 2 日，外交部發布紅 色旅遊警戒禁止旅遊團前往，旅行社因此立即通知旅客取消行程，惟除簽證費用外，已另支出 9,000 元之必要費用，請問旅行社應退多少金額給旅客？", "opts": ["23,500 元", "16,000 元", "14,500 元", "12,500 元"], "ans": 2}];
-const TOTAL_TIME = 3600;
-const KEYS = ['A','B','C','D'];
-let timeLeft = TOTAL_TIME;
-let timerInterval = null;
-let userAnswers = {};
-let submitted = false;
-
-function isCorrect(q, sel) {
-  if (q.ans === -1) return true;
-  if (Array.isArray(q.ans)) return q.ans.includes(sel);
-  return q.ans === sel;
-}
-
-function getCorrectLabel(q) {
-  if (q.ans === -1) return '本題一律給分';
-  if (Array.isArray(q.ans)) return '正確答案：' + q.ans.map(i => KEYS[i]).join(' 或 ');
-  return KEYS[q.ans] + '：' + q.opts[q.ans];
-}
-
-function renderQuestions() {
-  const container = document.getElementById('quizContainer');
-  container.innerHTML = '';
-  QUESTIONS.forEach((q, qi) => {
-    const card = document.createElement('div');
-    card.className = 'question-card' + (q.ans === -1 ? ' invalid' : '');
-    card.id = 'card-' + qi;
-    const opts = q.opts.map((opt, i) => {
-      const blank_rendered = q.text.includes('______');
-      return `<button class="option-btn" id="opt-${qi}-${i}" onclick="selectAnswer(${qi}, ${i})" data-qi="${qi}" data-i="${i}">
-        <span class="opt-label">${KEYS[i]}</span>
-        <span>${opt}</span>
-      </button>`;
-    }).join('');
-    const qtext = q.text.replace(/______/g, '<span class="q-blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>');
-    card.innerHTML = `
-      <div class="q-num">第 ${q.num} 題${q.ans === -1 ? '（本題無效）' : ''}</div>
-      <div class="q-text">${qtext}</div>
-      <div class="options">${opts}</div>
-      <div class="result-box" id="result-${qi}"></div>
-    `;
-    container.appendChild(card);
+const QUESTIONS = [
+  {q:`一位 20 歲的大學生，晴朗的早上在臺灣東北角海域潛水，準備回臺東時稍覺不適，下列何種行程安 排，對於減壓病（ decompression illness ）是最危險的？`, opts:[`立即搭車到臺北松山機場，坐飛機回臺東`, `搭客運走蘇花公路，再走花東縱谷回臺東`, `到臺北搭自強號經花蓮回臺東`, `搭台灣高鐵到高雄玩一天後第二天再回臺東`], ans:0},
+  {q:`檢視成人傷患時，發現其每分鐘呼吸約 24 次、脈搏跳動約 72 下，表示病患生命跡象情況為何？`, opts:[`呼吸正常、脈搏跳動正常`, `呼吸正常、脈搏跳動過快`, `呼吸過快、脈搏跳動正常`, `呼吸過快、脈搏跳動過快`], ans:2},
+  {q:`局部組織損傷之「 PRICE 」處理原則，執行「 E 」的目的為何？`, opts:[`減少腫脹`, `降低感染機會`, `避免組織再度受傷`, `減輕發炎`], ans:0},
+  {q:`採用抬高傷肢止血法，是要將受傷部位高於那個部位？`, opts:[`肺臟`, `心臟`, `頭部`, `肩頸`], ans:1},
+  {q:`濃度 75 ％酒精在醫療上的用途為何？`, opts:[`消毒`, `燃燒`, `沖洗傷口`, `升溫`], ans:0},
+  {q:`下列何者為衛生福利部疾病管制署之疫情通報專線號碼？`, opts:[`1922`, `1010`, `9595`, `1988`], ans:0},
+  {q:`當一個人突然倒地不起，沒有心跳及呼吸，施救人員應進行何項動作？`, opts:[`打開呼吸道`, `開始施作哈姆立克（ Heimlich ）急救術`, `開始施作心臟按摩`, `檢查脈搏`], ans:2},
+  {q:`下列那一項，最不建議旅客用來調節生理時鐘？`, opts:[`旅遊前逐漸調整作息與當地時間接近`, `白天多接受光照`, `抵達目的地當天要多休息`, `服用安眠藥`], ans:3},
+  {q:`下列何者為臺灣地區最早成立的國家風景區？`, opts:[`東部海岸國家風景區`, `東北角暨宜蘭海岸國家風景區`, `澎湖國家風景區`, `花東縱谷國家風景區`], ans:1},
+  {q:`位於宜蘭縣太平山和大元山之間，臺灣最大的高山湖泊是：`, opts:[`雪山翠池`, `松蘿湖`, `翠峰湖`, `鴛鴦湖`], ans:2},
+  {q:`臺灣黑熊是下列那一座國家公園的代表動物？`, opts:[`玉山國家公園`, `墾丁國家公園`, `太魯閣國家公園`, `陽明山國家公園`], ans:0},
+  {q:`依據文化資產保存法，行政院農業委員會林務局將武陵櫻花鉤吻鮭自然保護區歸類為：`, opts:[`原生生態保護區`, `特殊地景保護區`, `特有植物保護區`, `特有野生動物保護區`], ans:3},
+  {q:`墾丁國家公園內保存最完整的珊瑚礁森林生態系，亦是最具規模的石灰岩台地地形景觀之區域為何？`, opts:[`社頂高位珊瑚礁生態保護區`, `龍坑生態保護區`, `砂島生態保護區`, `南仁山生態保護區`], ans:0},
+  {q:`下列有關西拉雅國家風景區轄區內遊憩資源之敘述，何者正確？`, opts:[`關子嶺溫泉為全臺灣唯一碳酸氫鈉泉的「泥質溫泉」，與南投、陽明山、四重溪溫泉，並列臺灣 四大溫泉區`, `烏山頭水庫為全臺蓄水容量第一的水庫，「珊瑚飛瀑」即指水庫潭面，遠眺鳥瞰形似珊瑚，又名 珊瑚潭`, `新化遊憩系統之草山月世界是由砂岩與頁岩所構成的青灰岩地質，可進行特殊地形景觀之旅`, `虎頭埤水庫為全臺歷史最悠久之水庫，「虎埤泛月」是新南瀛知名的八大景之一`], ans:3},
+  {q:`參山國家風景區地跨新竹、苗栗、臺中、彰化、南投等 5 縣市 18 鄉鎮市區，其所涵蓋範圍並不包括 下列那一風景區？`, opts:[`獅頭山風景區`, `虎頭山風景區`, `梨山風景區`, `八卦山風景區`], ans:1},
+  {q:`在自然環境中解說時，應避免：`, opts:[`鼓勵遊客體驗大自然`, `和遊客辯論保育的觀念`, `關心所有遊客的安全`, `隨時注意天候的狀況`], ans:1},
+  {q:`盛產文旦柚的麻豆，位於：`, opts:[`高雄市`, `臺南市`, `嘉義縣`, `臺中市`], ans:1},
+  {q:`下列何者不是傳統客家飲食的烹調原則？`, opts:[`香`, `鹹`, `肥`, `辣`], ans:3},
+  {q:`我國各朝代均會整理歷代典籍、編纂圖書，做為稽古右文的表徵。下列那一部是至今保存最完備的？`, opts:[`四庫全書`, `永樂大典`, `元豐類稿`, `四書集義精要`], ans:0},
+  {q:`夏商周時用玉做為符節器，其中的珍圭代表什麼意義？`, opts:[`徵召供職在外的官吏用`, `在外面的官吏有了善行，傳達王命，加以褒獎`, `在外面的官吏有了不法的事，傳達王命，加以征伐`, `天子用以聘女之用`], ans:0},
+  {q:`清代漢人移民臺灣，往往有「同鄉群居」的現象，以及在居住地供奉原鄉信仰的神明。大體上，客 家籍移民信奉之神明為：`, opts:[`大道公`, `開漳聖王`, `三山國王`, `媽祖娘娘`], ans:2},
+  {q:`臺灣原住民族中那一族原屬阿美族，後因歷史經驗及地理區隔，經由官方與學者專家認定，成為另 一獨立族群？`, opts:[`噶瑪蘭族`, `賽夏族`, `泰雅族`, `太魯閣族`], ans:0, exp:`【資料依據】考選部「測驗題標準答案更正」：106年專門職業及技術人員普通考試導遊人員、領隊人員考試，華語導遊人員類科（本頁科目：導遊執業實務）
+【說明】考選部的更正答案公告註明本題答A者給分，所以本題以A為正確答案，選其他選項不給分。公告沒有寫更正原因，本解析不另作推論。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040
+（更正答案檔：https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=M&code=106040&c=501&s=0102&q=1）`},
+  {q:`林業文化為下列那一個森林遊樂區之主要特色？`, opts:[`奧萬大`, `池南`, `武陵`, `阿里山`], ans:1},
+  {q:`下列何者不屬於國立故宮博物院典藏精選銅器「頌壺」之製作意涵？`, opts:[`就任新職接受賞賜`, `榮耀父母表達孝思`, `刻畫兄弟手足情深`, `祈求康樂幸福長壽`], ans:2},
+  {q:`為避免解說中的緊張與不安，解說員應該：`, opts:[`熟悉解說場地`, `注視不專心者`, `雙手交叉於胸前`, `採固定解說速度`], ans:0},
+  {q:`旅行社重視辦公室的外觀設計，以及採用先進的服務設備，是試圖強化消費者在服務品質的那一構面？`, opts:[`信賴性`, `確實性`, `有形性`, `情感性`], ans:2},
+  {q:`王先生本來想參加 A 旅行社的日本促銷團，經業務員說服，最後購買高價的日本團，此種產品銷售 方式稱為：`, opts:[`交叉銷售`, `替代銷售`, `升級銷售`, `利益銷售`], ans:2},
+  {q:`下列地區何者不適合設計自導式步道？`, opts:[`野生動植物保護區`, `特別景觀地區`, `較偏遠遊憩地區`, `自然體驗地區`], ans:0},
+  {q:`「您是否可以告訴我您喜歡的旅遊方式？」上述銷售人員的詢問方式，是屬於下列何種問題型態？`, opts:[`藉口式問題`, `假設性問題`, `發掘式問題`, `牽引式問題`], ans:2},
+  {q:`航空公司訂定服務作業規範並針對員工進行教育訓練，然而由於員工服務表現不一致，使得服務品 質受到旅客的抱怨，這屬於下列那一種服務差距？`, opts:[`顧客期望與管理者認知的差距`, `管理認知與服務品質規格間的差距`, `服務品質規格與服務傳遞間的差距`, `服務傳遞與外部溝通間的差距`], ans:2},
+  {q:`若解說目的是鼓勵遊客相互交流，則下列那一種解說方式最適合？`, opts:[`解說出版品`, `自導式步道`, `展示設施`, `視聽器材`], ans:1},
+  {q:`團體人數愈多時，通常解說者身體語言的動作應：`, opts:[`愈小`, `愈大`, `愈快`, `不變`], ans:1},
+  {q:`遊客滿意與否端賴有效的人力資源管理，下列有關有效人力資源管理的敘述，何者錯誤？`, opts:[`能迅速地、有同理心地處理抱怨事件`, `自我感覺期待良好，客人會自主管理`, `擁有專業技巧得以有效完成工作`, `工作負責認真，準時出勤`], ans:1},
+  {q:`壓力是源自於遊客不滿意之旅遊經驗引發而來，下列何者較不是遊客壓力來源？`, opts:[`交通誤點`, `水土不服`, `外語問題`, `旅費充裕`], ans:3},
+  {q:`旅行業者以需求面進行市場分析時，不包含下列那一面向？`, opts:[`消費者特性`, `市場區隔`, `同業競爭`, `目標市場選擇`], ans:2},
+  {q:`購買旅遊產品時，會在意讓他人留下好印象的自我概念，屬於：`, opts:[`真實的自我`, `理想的自我`, `參考群體的自我`, `形象的自我`], ans:2},
+  {q:`消費者聽取銷售員的說明後，開始對「旅遊商品」產生詢問，是指下列消費者購買過程中的那個階 段？`, opts:[`引起興趣`, `評估方案`, `購買決策`, `購後行為`], ans:0},
+  {q:`旅客經多方比較不同行程而產生特定偏好，其所影響之層級效果屬於：`, opts:[`認知態度`, `情感態度`, `意象態度`, `行為態度`], ans:1},
+  {q:`西方人常將日本人、中國人、新加坡人或韓國人混為一談，認為外貌相像所致，請問此為下列何種 知覺傾向所影響？`, opts:[`閉合原理`, `相似原理`, `接近原理`, `連續原理`], ans:1},
+  {q:`下列何種情況不會產生購買後失調？`, opts:[`採購可退換的商品`, `可選擇的方案太多`, `未被選擇的方案仍具有優點`, `當沒有人證實購買是正確`], ans:0},
+  {q:`旅行社與鄰里長保持良好關係，是運用何種人員銷售的技巧？`, opts:[`社團領袖`, `意見領袖`, `業務領袖`, `社會領袖`], ans:1},
+  {q:`下列關於促銷運用的敘述，何者錯誤？`, opts:[`促銷期愈久愈好`, `贈品屬於促銷方式之一`, `舉辦業務員銷售競賽屬於促銷的方式之一`, `常運用於淡季以提高銷售`], ans:0},
+  {q:`旅行業者制定旅遊商品策略時，將每一個客戶在每一筆生意上的購買力進行發展性評估，其中評估 與客戶交易的充實度稱為：`, opts:[`商品評估軸`, `交易評估軸`, `客戶評估軸`, `購買力評估軸`], ans:1},
+  {q:`下列何者不屬於心理訂價技巧之應用？`, opts:[`整數零數訂價技巧`, `成本加成訂價技巧`, `價格系列訂價技巧`, `信譽訂價技巧`], ans:1},
+  {q:`依航空客貨損害賠償辦法規定，對乘客隨身行李之損害賠償，每一位乘客以多少賠償金額為上限？`, opts:[`每位乘客 200 美元`, `每公斤 20 美元`, `每位乘客新臺幣 20,000 元`, `每公斤新臺幣 1,500 元`], ans:2},
+  {q:`航空無線電通話時，下列何項表示「緊急（ Emergency ）情況」之訊號？`, opts:[`MAYDAY`, `ASAP`, `HELP`, `URGENT`], ans:0},
+  {q:`國際航空運輸協會（ IATA ）為便於管理、制定及計算票價，將全世界區分為幾個地區？`, opts:[`6`, `5`, `4`, `3`], ans:3},
+  {q:`乘客於航空器上，擅自阻絕偵菸器，依民用航空法第 119 條之 2 規定，最高罰鍰為新臺幣多少元？`, opts:[`1 萬`, `3 萬`, `4 萬`, `5 萬`], ans:3},
+  {q:`下列何種客機機型，僅配備兩具引擎？`, opts:[`空中巴士 380 系列`, `空中巴士 340 系列`, `波音 747 系列`, `波音 777 系列`], ans:3},
+  {q:`旅客未經申報，攜帶美金 3 萬元入境，下列敘述何項正確？`, opts:[`美金 3 萬元，全部沒入`, `就其超額部分，沒入美金 2 萬元`, `就其超額部分，沒入美金 1 萬元`, `美金 3 萬元未超過限額，無需申報`], ans:1},
+  {q:`22JAN FLT SEGMENT DPTR ARVL MEALS EQP ELPD MILES SM 1 BR61 TPE BKK 2340 0230 ￥ M 332 3.50 1546 N DEP-TERMINAL 2 ARR-INTERNATIONAL TERMINAL BKK VIE 0340 0930 M 332 11.50 5256 N 根據上面顯示的航班資料，預計在 BKK 地面停留多久時間？`, opts:[`50 分鐘`, `1 小時 10 分鐘`, `1 小時 50 分鐘`, `2 小時 30 分鐘`], ans:1},
+  {q:`1.1 TUNG/JUILINMR 2.1 TUNG/SUCHINMS 3.1 TUNG/WUNJINMISS *C6 4.I/1 TUNG/GUANYANGMTSR *I6 1 AA 333 Y 1MAY 3 AAABBB *SS3 0810 1150 SPM /DCAA 2 BB 555 Y 3MAY 5 BBBDDD *SS3 1410 1630 SPM /DCBB 3 ARNK 4 DD 666 Y 5MAY 7 DDDAAA *LL3 1530 1915 SPM /DCDD TKT/TIME LIMIT TAW N618 26APR 009/0400A/ PHONES KHH HAPPY TOUR 073597359 EXT 123 MR CHEN-A PASSENGER DETAIL FIELD EXISTS – USE PD TO DISPLAY TICKET RECORD – NOT PRICED RECEIVED FROM － PSGR 0912345678 TUNG MR N618.N6186ATW 1917/31DEC12 根據上面顯示之 PNR ，下列何項航段為機位候補狀態？`, opts:[`第 1 航段`, `第 2 航段`, `第 3 航段`, `第 4 航段`], ans:3},
+  {q:`旅客若持有「 695 4407 356872 3 」的機票，是屬於何家航空公司的機票？`, opts:[`CI`, `BR`, `CX`, `SQ`], ans:1},
+  {q:`下列那個城市代碼，屬於 TC2 的區域範圍？`, opts:[`CAN`, `CNS`, `CPH`, `CEB`], ans:2},
+  {q:`下列那一個航空客運行程的 GI （ Global Indicator ）為「 AP 」？`, opts:[`YYZ 經 SEA 到 TPE`, `PTY 經 LAX 到 TPE`, `LON 經 NYC 到 TPE`, `SFO 經 TYO 到 TPE`], ans:2},
+  {q:`旅客從香港搭機到臺北，再搭高鐵抵達高雄，最後由高雄搭機返回香港，此機票行程種類為：`, opts:[`OW`, `RTW`, `CT`, `OJ`], ans:3},
+  {q:`用餐時的禮儀與注意事項，下列敘述何項不適宜？`, opts:[`取出口中的魚骨時，應用手或餐巾遮住嘴巴`, `果核應吐在空握的拳頭內，然後放在盤子裡`, `欲取用遠處之調味品，可起身取用，勿麻煩他人`, `麵包要撕成小片送進口中`], ans:2},
+  {q:`食用自助餐（ Buffet ）的禮儀與注意事項，下列敘述何項錯誤？`, opts:[`沿餐檯依序取用食物`, `取用食物時不宜交談`, `食物入口後，即可起身取用，可邊走邊咀嚼`, `用畢之餐盤勿疊放或重複使用`], ans:2},
+  {q:`西餐飲酒禮儀，下列敘述何項不恰當？`, opts:[`國人為表示敬意，將杯中酒喝完，俗稱「乾杯」，國際禮儀上也可適用`, `倒酒時不宜將酒杯拿起`, `倒酒時，酒瓶不宜碰觸到酒杯`, `試酒程序是主人的義務`], ans:0},
+  {q:`關於奉茶禮儀，下列敘述何項錯誤？`, opts:[`茶杯儘量用茶盤托著，才不會邊走邊滴水`, `上茶時，要輕聲提醒客人，以免客人猛然回頭打翻茶水`, `若訪客超過 2 人以上，則一手端托盤，一手上茶`, `客人若屬長時間會談，則需適時補充茶水，或放一壺茶水在旁`], ans:2},
+  {q:`下列有關見面行握手禮的敘述，何項較為適當？`, opts:[`主人與客人，由客人先伸出手`, `長官與下屬，由下屬先伸出手`, `男士與女士，由女士先伸出手`, `年長者與年輕者，由年輕者先伸出手`], ans:2},
+  {q:`歐洲飯店房間的浴室，常會增加一個沒有坐墊的馬桶座，其主要使用功能為何？`, opts:[`男士的小號池`, `下身洗淨器`, `簡易洗衣槽`, `廚餘清理槽`], ans:1},
+  {q:`在公司接待貴賓時，應如何引導？`, opts:[`走在貴賓前面數步，引導貴賓行走`, `電梯內無服務員時，自己後進先出`, `走在客人左後方半步`, `走在客人中間`], ans:0},
+  {q:`主人自己開小轎車時，下列那個座位為最尊？`, opts:[`後座右邊`, `後座左邊`, `駕駛座旁之位置`, `後座中間`], ans:2},
+  {q:`下列經濟艙乘客，何者不屬於先行登機之對象？`, opts:[`攜帶嬰兒旅行之乘客`, `單獨旅行孩童`, `需要協助之乘客`, `攜帶兒童旅行之乘客`], ans:3},
+  {q:`關於搭乘飛機的禮儀，下列敘述何者正確？`, opts:[`同一艙門登機時，商務艙與經濟艙的旅客同時登機`, `機上餐具精美，可向服務人員免費索取`, `機上用餐時須將椅背扶正，以免影響後座乘客用餐`, `起飛前在機艙內可隨時更換座位`], ans:2},
+  {q:`男士穿著小晚禮服時，應搭配何種顏色的領結為宜？`, opts:[`白色`, `黑色`, `灰色`, `紅色`], ans:1},
+  {q:`「大禮服」之英文名稱，下列何項正確？`, opts:[`Lounge Suit`, `Tuxedo`, `Whiting Smoking`, `Swallow Tail`], ans:3},
+  {q:`旅客在國外旅遊途中就醫，被診斷為「 Allergy 」，係指下列何者？`, opts:[`盲腸炎`, `懷孕`, `發高燒`, `過敏症`], ans:3},
+  {q:`團員欲使用投宿旅館游泳池時，領團人員應提醒之注意事項，下列何者錯誤？`, opts:[`確認救生設備是否完善`, `避免在規定以外時間使用游泳池`, `只要旅客報備，隨時可以單獨去游泳`, `請旅客在救生員值班時再使用游泳池`], ans:2},
+  {q:`團體行進中，如發生治安事故時，下列何者不是領團人員應做的處置？`, opts:[`追逐緝拿歹徒追回財物`, `保護團員的人身和財產安全`, `協助警察人員迅速破案`, `即時向公司主管部門報告`], ans:0},
+  {q:`我國海關現行規定，不隨身行李物品應在入境時即於「中華民國海關申報單」上報明件數及主要品 目，並應自入境之翌日起幾個月內進口？`, opts:[`3`, `6`, `9`, `12`], ans:1},
+  {q:`旅客遺失下列何種財物時，不但不能掛失止付，而且報警找回的可能性微小？`, opts:[`信用卡`, `旅行支票`, `現金`, `匯票`], ans:2},
+  {q:`旅遊行程中，下列有關使用行李箱時應注意的事項，何者錯誤？`, opts:[`應使用堅固耐用且有綁帶的行李箱`, `勿替陌生人攜帶物品`, `搭機時，貴重物品應放置於托運行李中`, `個人行李數量有增減，應告知領團人員`], ans:2},
+  {q:`國際恐怖攻擊活動頻傳，對於觀光產業產生巨大影響，形成航空公司與旅行社經濟上之壓力，此衝 擊是屬於下列觀光業的那一種特性？`, opts:[`合作性`, `服務性`, `多變性`, `綜合性`], ans:2},
+  {q:`依旅行業國內外觀光團體緊急事故處理作業要點規定，緊急事故發生時，下列那一項不屬於領團人 員應處理的事項？`, opts:[`立即搶救並妥善照顧旅客`, `通知公司並隨時回報最新狀況`, `通知國內外救援機構協助辦理`, `隨時向媒體發表談話或發布消息`], ans:3},
+  {q:`旅客駕駛水上摩托車於水域活動範圍內，若無任何標誌或指示時，當兩輛水上摩托車正面會車，應 如何處理？`, opts:[`停車`, `向右轉`, `向左轉`, `倒車`], ans:1},
+  {q:`依民法債編旅遊條文規定，增加、減少或退還費用請求權，損害賠償請求權及墊付費用償還請求權 ，均自旅遊終了或應終了時起，多久不行使而消滅？`, opts:[`3 個月`, `6 個月`, `9 個月`, `1 年`], ans:3},
+  {q:`根據我國民用航空法規定，下列於航空器上之行為，何項相對罰則較重，得處新臺幣 3 萬元以上 15 萬元以下罰鍰？`, opts:[`於航空器之廁所內吸菸`, `無故操作其他安全裝置`, `使用含酒精飲料或藥物，致危害航空器之秩序`, `不遵守機長為維護航空器上秩序及安全之指示`], ans:0},
+  {q:`何先生參加泰國 5 日遊，付清團費 25,000 元（含簽證費用 1,500 元），出發前 2 日，外交部發布紅 色旅遊警戒禁止旅遊團前往，旅行社因此立即通知旅客取消行程，惟除簽證費用外，已另支出 9,000 元之必要費用，請問旅行社應退多少金額給旅客？`, opts:[`23,500 元`, `16,000 元`, `14,500 元`, `12,500 元`], ans:2}
+];
+const KEYS=['A','B','C','D'];
+// ans：數字＝單一答案；陣列＝考選部更正後列出的選項皆給分；-1＝考選部更正一律給分
+const isAll=q=>q.ans===-1;
+const ansArr=q=>isAll(q)?[]:[].concat(q.ans);
+const isMulti=q=>ansArr(q).length>1;
+const isOk=(q,a)=>isAll(q)||(a!==-1&&ansArr(q).includes(a));
+const ansText=q=>ansArr(q).map(k=>KEYS[k]+'：'+q.opts[k]).join('；或 ');
+const fixNote=q=>isAll(q)?'本題一律給分（考選部更正）':isMulti(q)?'依考選部更正答案，'+ansArr(q).map(k=>KEYS[k]).join('、')+' 皆給分':'';
+const TOTAL_TIME=4800;
+let timeLeft=TOTAL_TIME,timerInterval,userAnswers=new Array(QUESTIONS.length).fill(-1),submitted=false,startTime=Date.now();
+function buildQuiz(){
+  const form=document.getElementById('quizForm'),dg=document.getElementById('dotGrid');
+  form.innerHTML='';dg.innerHTML='';
+  QUESTIONS.forEach((q,i)=>{
+    const dot=document.createElement('div');
+    dot.className='dot';dot.id=`dot${i}`;dot.textContent=i+1;
+    dot.onclick=()=>document.getElementById(`q${i}`).scrollIntoView({behavior:'smooth',block:'center'});
+    dg.appendChild(dot);
+    const card=document.createElement('div');
+    card.className='q-card';card.id=`q${i}`;
+    card.innerHTML=`<div class="q-num">第 ${i+1} 題</div><div class="q-text">${q.q}</div><div class="options" id="opts${i}">${q.opts.map((opt,j)=>`<label class="option-label" id="lbl${i}_${j}" onclick="selectOption(${i},${j})"><input type="radio" name="q${i}" value="${j}"><span class="option-key">${KEYS[j]}</span><span>${opt}</span></label>`).join('')}</div>`;
+    form.appendChild(card);
   });
 }
-
-function selectAnswer(qi, i) {
-  if (submitted) return;
-  const q = QUESTIONS[qi];
-  userAnswers[qi] = i;
-  // Update UI
-  for (let k = 0; k < 4; k++) {
-    const btn = document.getElementById(`opt-${qi}-${k}`);
-    if (btn) btn.classList.remove('selected');
-  }
-  const selBtn = document.getElementById(`opt-${qi}-${i}`);
-  if (selBtn) selBtn.classList.add('selected');
-  updateProgress();
+function selectOption(qi,oi){
+  if(submitted)return;
+  userAnswers[qi]=oi;
+  for(let j=0;j<4;j++)document.getElementById(`lbl${qi}_${j}`).classList.toggle('selected',j===oi);
+  document.getElementById(`q${qi}`).classList.add('answered');
+  document.getElementById(`dot${qi}`).classList.add('done');
+  document.getElementById('answeredCount').textContent=userAnswers.filter(a=>a!==-1).length;
 }
-
-function updateProgress() {
-  const answered = Object.keys(userAnswers).length;
-  document.getElementById('progress').textContent = `已答 ${answered} / ${QUESTIONS.length} 題`;
-}
-
-function submitQuiz() {
-  if (submitted) return;
-  submitted = true;
-  clearInterval(timerInterval);
-
-  let correct = 0, invalid = 0;
-  QUESTIONS.forEach((q, qi) => {
-    const sel = userAnswers[qi];
-    const card = document.getElementById('card-' + qi);
-    const result = document.getElementById('result-' + qi);
-
-    if (q.ans === -1) {
-      invalid++;
-      result.className = 'result-box correct';
-      result.textContent = '本題無效，一律給分';
-      card.classList.add('answered-correct');
-      correct++;
-    } else if (sel === undefined) {
-      result.className = 'result-box wrong';
-      result.textContent = '未作答。' + getCorrectLabel(q);
-      card.classList.add('answered-wrong');
-    } else if (isCorrect(q, sel)) {
-      correct++;
-      card.classList.add('answered-correct');
-      result.className = 'result-box correct';
-      result.textContent = '✓ 答對了！';
-    } else {
-      card.classList.add('answered-wrong');
-      result.className = 'result-box wrong';
-      result.textContent = '✗ 答錯了。' + getCorrectLabel(q);
-    }
-
-    // Disable all options & show correct
-    for (let k = 0; k < 4; k++) {
-      const btn = document.getElementById(`opt-${qi}-${k}`);
-      if (!btn) continue;
-      btn.disabled = true;
-      if (q.ans !== -1 && (Array.isArray(q.ans) ? q.ans.includes(k) : q.ans === k)) {
-        btn.classList.add('correct');
-      } else if (sel === k && !isCorrect(q, k)) {
-        btn.classList.add('wrong');
-      }
-    }
-  });
-
-  const total = QUESTIONS.length;
-  const pct = Math.round(correct / total * 100);
-  document.getElementById('scoreNum').textContent = `得分：${correct} / ${total} 題（${pct}%）`;
-  document.getElementById('scoreDetail').textContent = `（無效題：${invalid} 題）`;
-  document.getElementById('scoreBar').style.display = 'block';
-  document.getElementById('submitArea').style.display = 'none';
-  document.getElementById('filterBar').style.display = 'flex';
-}
-
-function filterQ(mode) {
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  event.target.classList.add('active');
-  QUESTIONS.forEach((q, qi) => {
-    const card = document.getElementById('card-' + qi);
-    const sel = userAnswers[qi];
-    let show = true;
-    if (mode === 'wrong') {
-      show = card.classList.contains('answered-wrong') || (!submitted && sel === undefined);
-      if (!submitted) show = false;
-      show = card.classList.contains('answered-wrong');
-    } else if (mode === 'correct') {
-      show = card.classList.contains('answered-correct');
-    } else if (mode === 'unanswered') {
-      show = sel === undefined;
-    }
-    card.style.display = show ? '' : 'none';
-  });
-}
-
-function startTimer() {
-  timerInterval = setInterval(() => {
+function startTimer(){
+  timerInterval=setInterval(()=>{
     timeLeft--;
-    const m = Math.floor(timeLeft / 60);
-    const s = timeLeft % 60;
-    const el = document.getElementById('timer');
-    el.textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
-    if (timeLeft <= 300) el.classList.add('warning');
-    if (timeLeft <= 0) { clearInterval(timerInterval); submitQuiz(); }
-  }, 1000);
+    const m=Math.floor(timeLeft/60),s=timeLeft%60;
+    document.getElementById('timerValue').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    document.getElementById('timerBar').style.width=(timeLeft/TOTAL_TIME*100)+'%';
+    const box=document.getElementById('timerBox');
+    if(timeLeft<=300)box.className='timer-box danger';
+    else if(timeLeft<=600)box.className='timer-box warning';
+    if(timeLeft<=0){clearInterval(timerInterval);if(!submitted){alert('⏰ 時間到！自動交卷。');submitQuiz(true);}}
+  },1000);
 }
-
-renderQuestions();
-startTimer();
+function submitQuiz(forced=false){
+  const unanswered=userAnswers.filter(a=>a===-1).length;
+  if(!forced){
+    document.getElementById('unansMsg').innerHTML=`<div style="background:#fff3cd;border:1.5px solid #ffc107;border-radius:8px;padding:12px;text-align:center;margin:8px 0">${unanswered>0?`⚠️ 尚有 <strong>${unanswered}</strong> 題未作答，確定要交卷嗎？`:'✅ 已全部作答，確定要交卷嗎？'}<br><button style="margin-top:8px;padding:6px 16px;background:#e53e3e;color:white;border:none;border-radius:6px;cursor:pointer;font-weight:700" onclick="submitQuiz(true)">確定交卷</button><button style="margin-top:8px;margin-left:8px;padding:6px 16px;background:white;border:1.5px solid #cbd5e0;border-radius:6px;cursor:pointer" onclick="document.getElementById('unansMsg').innerHTML=''">繼續作答</button></div>`;
+    const box=document.getElementById('unansMsg');box.style.scrollMarginBottom='90px';box.scrollIntoView({behavior:'smooth',block:'end'});
+    return;
+  }
+  submitted=true;document.getElementById('unansMsg').innerHTML='';clearInterval(timerInterval);
+  const elapsed=Math.round((Date.now()-startTime)/1000),em=Math.floor(elapsed/60),es=elapsed%60;
+  let correct=0;
+  QUESTIONS.forEach((q,i)=>{
+    const card=document.getElementById(`q${i}`);
+    if(isOk(q,userAnswers[i])){
+      correct++;card.className='q-card result-correct';
+      const b=document.createElement('div');b.className='result-badge ok';b.textContent=isAll(q)?'✅ 本題一律給分（考選部更正）':'✅ 答對';card.querySelector('.options').after(b);
+      let last=b;
+      if(isMulti(q)){const n=document.createElement('div');n.className='correct-note';n.textContent='✔ '+fixNote(q);b.after(n);last=n;}
+      if(q.exp){const ep=document.createElement('div');ep.className='explanation-panel';ep.textContent=q.exp;const bt=document.createElement('button');bt.className='btn-explain';bt.type='button';bt.textContent='查看解析';bt.onclick=function(){ep.classList.toggle('visible');bt.textContent=ep.classList.contains('visible')?'收起解析':'查看解析';};last.after(bt);bt.after(ep);}
+    }else{
+      card.className='q-card result-wrong';
+      const b=document.createElement('div');b.className='result-badge err';b.innerHTML='❌ 答錯';card.querySelector('.options').after(b);
+      const n=document.createElement('div');n.className='correct-note';n.innerHTML=`✔ 正確答案：<strong>${ansText(q)}</strong>`+(isMulti(q)?`<br>（${fixNote(q)}）`:'');b.after(n);
+      if(q.exp){const ep=document.createElement('div');ep.className='explanation-panel';ep.textContent=q.exp;const bt=document.createElement('button');bt.className='btn-explain';bt.type='button';bt.textContent='查看解析';bt.onclick=function(){ep.classList.toggle('visible');bt.textContent=ep.classList.contains('visible')?'收起解析':'查看解析';};n.after(bt);bt.after(ep);}
+    }
+    for(let j=0;j<4;j++){
+      const lbl=document.getElementById(`lbl${i}_${j}`);
+      lbl.style.cursor='default';
+      if(ansArr(q).includes(j))lbl.classList.add('correct-ans');
+      else if(j===userAnswers[i]&&!isOk(q,userAnswers[i]))lbl.classList.add('wrong-ans');
+    }
+  });
+  const score=Math.round(correct*100/QUESTIONS.length);
+  const skip=QUESTIONS.filter((q,i)=>userAnswers[i]===-1&&!isAll(q)).length;
+  const wrong=QUESTIONS.length-correct-skip;
+  let grade,gc;
+  if(score>=80){grade='🏆 優秀';gc='#276749';}else if(score>=60){grade='✅ 及格';gc='#2b6cb0';}else{grade='❌ 未及格';gc='#c53030';}
+  document.getElementById('scoreVal').textContent=score+' 分';
+  document.getElementById('scoreDetail').textContent=`共 ${QUESTIONS.length} 題・每題 ${(100/QUESTIONS.length).toFixed(1)} 分`;
+  const ge=document.getElementById('scoreGrade');ge.textContent=grade;ge.style.background=gc+'22';ge.style.color=gc;
+  document.getElementById('statCorrect').textContent=correct;
+  document.getElementById('statWrong').textContent=wrong;
+  document.getElementById('statSkip').textContent=skip;
+  document.getElementById('statTime').textContent=String(em).padStart(2,'0')+':'+String(es).padStart(2,'0');
+  document.getElementById('score-panel').style.display='block';
+  document.getElementById('unansMsg').innerHTML='';
+  document.querySelector('.btn-submit').style.display='none';
+  document.getElementById('resetBtn').style.display='inline-block';
+  document.getElementById('score-panel').scrollIntoView({behavior:'smooth'});
+}
+function filterQ(mode){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+  QUESTIONS.forEach((q,i)=>{
+    const card=document.getElementById(`q${i}`);
+    if(mode==='all')card.style.display='';
+    else if(mode==='wrong')card.style.display=(!isOk(q,userAnswers[i]))?'':'none';
+    else card.style.display=(isOk(q,userAnswers[i]))?'':'none';
+  });
+}
+function resetQuiz(){
+  submitted=false;userAnswers=new Array(QUESTIONS.length).fill(-1);
+  timeLeft=TOTAL_TIME;startTime=Date.now();clearInterval(timerInterval);
+  document.getElementById('timerBox').className='timer-box';
+  document.getElementById('timerValue').textContent='80:00';
+  document.getElementById('timerBar').style.width='100%';
+  document.getElementById('score-panel').style.display='none';
+  document.querySelector('.btn-submit').style.display='inline-block';
+  document.getElementById('resetBtn').style.display='none';
+  document.getElementById('unansMsg').innerHTML='';
+  document.getElementById('answeredCount').textContent='0';
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector('.filter-btn').classList.add('active');
+  buildQuiz();startTimer();window.scrollTo({top:0,behavior:'smooth'});
+}
+buildQuiz();startTimer();
 </script>
 </body>
 </html>

@@ -3,216 +3,344 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>107年 領隊英語（英語）</title>
+<title>107年 領隊英語 線上測驗</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Microsoft JhengHei",Arial,sans-serif;background:#f0f4f8;color:#333}
-.header{background:linear-gradient(135deg,#5b2c8d,#7d3c98);color:#fff;padding:16px 20px}
-.header h1{font-size:1.2rem;font-weight:700}
-.header .meta{font-size:.85rem;opacity:.9;margin-top:4px}
-.timer-bar{background:#fff;border-bottom:2px solid #e0e0e0;padding:8px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100}
-.timer{font-size:1.4rem;font-weight:700;color:#5b2c8d;font-variant-numeric:tabular-nums}
-.timer.warning{color:#e74c3c}
-.progress-text{font-size:.85rem;color:#666}
-.container{max-width:860px;margin:0 auto;padding:20px 16px}
-.question-card{background:#fff;border-radius:12px;padding:20px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.question-card.answered-correct{border-left:4px solid #27ae60}
-.question-card.answered-wrong{border-left:4px solid #e74c3c}
-.question-card.invalid{border-left:4px solid #95a5a6;opacity:.7}
-.q-num{font-size:.8rem;color:#888;margin-bottom:6px}
-.q-text{font-size:.95rem;line-height:1.7;margin-bottom:14px;font-family:Georgia,serif}
-.q-blank{display:inline-block;border-bottom:2px solid #333;min-width:60px;margin:0 2px}
+body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8;min-height:100vh}
+.fixed-top{position:sticky;top:0;z-index:100}
+@media(max-width:600px){.progress-area{padding:6px 12px}.dot-grid{max-height:56px;overflow-y:auto}}
+.sticky-header{position:relative;background:linear-gradient(135deg,#1a365d,#2b6cb0);color:#fff;padding:12px 20px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.header-top{display:flex;justify-content:space-between;align-items:flex-start}
+.exam-title{font-size:1.2rem;font-weight:700}
+.exam-sub{font-size:.8rem;opacity:.85;margin-top:2px}
+.timer-box{text-align:center;background:rgba(255,255,255,.15);border-radius:10px;padding:6px 14px;min-width:100px}
+.timer-box.warning{background:rgba(255,200,0,.3)}
+.timer-box.danger{background:rgba(255,80,80,.4)}
+.timer-label{font-size:.65rem;opacity:.8}
+.timer-value{font-size:1.5rem;font-weight:700;letter-spacing:2px}
+.timer-bar-wrap{height:4px;background:rgba(255,255,255,.2);border-radius:2px;margin-top:4px}
+.timer-bar{height:100%;background:#68d391;border-radius:2px;transition:width .5s}
+.progress-area{background:#fff;padding:10px 20px;border-bottom:1px solid #e2e8f0}
+.progress-info{font-size:.85rem;color:#4a5568;margin-bottom:6px}
+.dot-grid{display:flex;flex-wrap:wrap;gap:4px}
+.dot{width:22px;height:22px;border-radius:50%;background:#e2e8f0;border:1.5px solid #cbd5e0;font-size:.65rem;display:flex;align-items:center;justify-content:center;color:#718096;cursor:pointer;transition:all .2s}
+.dot.done{background:#3182ce;border-color:#2b6cb0;color:#fff}
+.main{max-width:800px;margin:0 auto;padding:16px}
+.q-card{background:#fff;border-radius:12px;padding:20px;margin-bottom:16px;border:2px solid #e2e8f0;transition:border-color .2s}
+.q-card.answered{border-color:#90cdf4}
+.q-card.result-correct{border-color:#68d391;background:#f0fff4}
+.q-card.result-wrong{border-color:#fc8181;background:#fff5f5}
+.q-num{font-size:.8rem;color:#718096;margin-bottom:6px;font-weight:600}
+.q-text{font-size:1rem;color:#2d3748;margin-bottom:14px;line-height:1.6}
 .options{display:flex;flex-direction:column;gap:8px}
-.option-btn{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border:2px solid #e0e0e0;border-radius:8px;cursor:pointer;text-align:left;background:#fff;font-size:.9rem;line-height:1.5;font-family:Georgia,serif;transition:.15s}
-.option-btn:hover:not(:disabled){border-color:#7d3c98;background:#f8f0ff}
-.option-btn.selected{border-color:#7d3c98;background:#f3e5ff}
-.option-btn.correct{border-color:#27ae60;background:#e8f8ed;color:#1a6b3d}
-.option-btn.wrong{border-color:#e74c3c;background:#fdecea;color:#c0392b}
-.option-btn:disabled{cursor:default}
-.opt-label{font-weight:700;min-width:20px;font-family:"Microsoft JhengHei",Arial,sans-serif}
-.result-box{margin-top:10px;padding:8px 12px;border-radius:6px;font-size:.9rem;display:none}
-.result-box.correct{background:#e8f8ed;color:#1a6b3d;display:block}
-.result-box.wrong{background:#fdecea;color:#c0392b;display:block}
-.submit-area{text-align:center;padding:20px 0 40px}
-.submit-btn{background:#5b2c8d;color:#fff;border:none;padding:14px 40px;border-radius:10px;font-size:1.1rem;font-weight:700;cursor:pointer}
-.submit-btn:hover{background:#4a236f}
-.score-bar{background:#fff;border-top:2px solid #e0e0e0;padding:16px 20px;text-align:center;display:none;position:sticky;bottom:0}
-.score-num{font-size:1.6rem;font-weight:700;color:#5b2c8d}
-.back-btn{display:inline-block;margin-top:8px;color:#7d3c98;text-decoration:none;font-size:.9rem}
-.filter-bar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
-.filter-btn{padding:6px 14px;border:2px solid #e0e0e0;border-radius:20px;cursor:pointer;font-size:.85rem;background:#fff}
-.filter-btn.active{border-color:#7d3c98;background:#7d3c98;color:#fff}
+.option-label{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:8px;border:1.5px solid #e2e8f0;cursor:pointer;transition:all .2s;line-height:1.5}
+.option-label:hover{background:#ebf8ff;border-color:#90cdf4}
+.option-label.selected{background:#ebf8ff;border-color:#3182ce}
+.option-label.correct-ans{background:#f0fff4;border-color:#38a169!important}
+.option-label.wrong-ans{background:#fff5f5;border-color:#e53e3e!important}
+.option-key{font-weight:700;color:#3182ce;min-width:20px}
+.option-label input{display:none}
+.result-badge{padding:6px 12px;border-radius:6px;font-weight:700;margin-top:8px;font-size:.9rem}
+.result-badge.ok{background:#f0fff4;color:#276749}
+.result-badge.err{background:#fff5f5;color:#c53030}
+.correct-note{margin-top:6px;padding:8px 12px;background:#ebf8ff;border-radius:6px;color:#2b6cb0;font-size:.9rem}
+.bottom-bar{position:sticky;bottom:0;background:#fff;border-top:1px solid #e2e8f0;padding:12px 20px;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:50}
+.btn-submit{background:#3182ce;color:#fff;border:none;border-radius:8px;padding:12px 40px;font-size:1rem;font-weight:700;cursor:pointer}
+.btn-submit:hover{background:#2b6cb0}
+#resetBtn{display:none;background:#805ad5;color:#fff;border:none;border-radius:8px;padding:10px 30px;font-size:.95rem;font-weight:700;cursor:pointer}
+.score-panel{display:none;background:#fff;border-radius:12px;padding:24px;margin-bottom:16px;border:2px solid #90cdf4;text-align:center}
+.score-val{font-size:3rem;font-weight:900;color:#2b6cb0}
+.score-grade{display:inline-block;padding:4px 16px;border-radius:20px;font-size:1rem;font-weight:700;margin:8px 0}
+.score-detail{color:#718096;font-size:.85rem}
+.stats{display:flex;justify-content:center;gap:20px;margin-top:12px;flex-wrap:wrap}
+.stat-item{text-align:center}
+.stat-num{font-size:1.4rem;font-weight:700}
+.stat-label{font-size:.75rem;color:#718096}
+.filter-bar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.filter-btn{padding:6px 14px;border-radius:20px;border:1.5px solid #cbd5e0;background:#fff;cursor:pointer;font-size:.85rem}
+.filter-btn.active{background:#3182ce;border-color:#3182ce;color:#fff}
+@media(max-width:600px){
+  .exam-title{font-size:1rem}
+  .timer-value{font-size:1.2rem}
+  .dot{width:18px;height:18px;font-size:.55rem}
+}
+
+/* Explanation panel */
+.explanation-panel {
+  display: none;
+  margin-top: 12px;
+  background: #EBF8FF;
+  border-left: 4px solid #3182CE;
+  border-radius: 0 8px 8px 0;
+  padding: 14px 16px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #2D3748;
+  white-space: pre-wrap;
+}
+.explanation-panel.visible { display: block; }
+.explanation-panel strong { color: #1a365d; }
+.btn-explain {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 14px;
+  background: #3182CE;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.2s;
+}
+.btn-explain:hover { background: #2b6cb0; }
 </style>
 </head>
 <body>
-<div class="header">
-  <h1>107年 外語領隊人員｜領隊英語</h1>
-  <div class="meta">共80題｜80分鐘</div>
-</div>
-<div class="timer-bar">
-  <div class="timer" id="timer">80:00</div>
-  <div class="progress-text" id="progress">已答 0 / 80 題</div>
-</div>
-<div class="container">
-  <div class="filter-bar" id="filterBar" style="display:none">
-    <button class="filter-btn active" onclick="filterQ('all')">全部</button>
-    <button class="filter-btn" onclick="filterQ('wrong')">答錯</button>
-    <button class="filter-btn" onclick="filterQ('correct')">答對</button>
-    <button class="filter-btn" onclick="filterQ('unanswered')">未答</button>
-  </div>
-  <div id="quizContainer"></div>
-  <div class="submit-area" id="submitArea">
-    <button class="submit-btn" onclick="submitQuiz()">交卷</button>
+<div class="fixed-top">
+<div class="sticky-header">
+  <div class="header-top">
+    <div>
+      <div class="exam-title">107年 領隊英語 模擬測驗</div>
+      <div class="exam-sub">外語領隊人員 ／ 共80題・每題1.25分・總分100分</div>
+    </div>
+    <div class="timer-box" id="timerBox">
+      <div class="timer-label">剩餘時間</div>
+      <div class="timer-value" id="timerValue">80:00</div>
+      <div class="timer-bar-wrap"><div class="timer-bar" id="timerBar" style="width:100%"></div></div>
+    </div>
   </div>
 </div>
-<div class="score-bar" id="scoreBar">
-  <div class="score-num" id="scoreNum"></div>
-  <div id="scoreDetail"></div>
-  <a href="../index.html" class="back-btn">← 回首頁</a>
+<div class="progress-area">
+  <div class="progress-info">已作答：<strong id="answeredCount">0</strong> / 80 題</div>
+  <div class="dot-grid" id="dotGrid"></div>
+</div>
+</div>
+<div class="main">
+  <div id="score-panel" class="score-panel">
+    <div class="score-val" id="scoreVal"></div>
+    <div class="score-grade" id="scoreGrade"></div>
+    <div class="score-detail" id="scoreDetail"></div>
+    <div class="stats">
+      <div class="stat-item"><div class="stat-num" id="statCorrect" style="color:#38a169"></div><div class="stat-label">答對</div></div>
+      <div class="stat-item"><div class="stat-num" id="statWrong" style="color:#e53e3e"></div><div class="stat-label">答錯</div></div>
+      <div class="stat-item"><div class="stat-num" id="statSkip" style="color:#718096"></div><div class="stat-label">未作答</div></div>
+      <div class="stat-item"><div class="stat-num" id="statTime" style="color:#805ad5"></div><div class="stat-label">用時</div></div>
+    </div>
+    <div class="filter-bar" style="justify-content:center;margin-top:16px">
+      <button class="filter-btn active" onclick="filterQ('all')">全部題目</button>
+      <button class="filter-btn" onclick="filterQ('wrong')">只看錯題</button>
+      <button class="filter-btn" onclick="filterQ('correct')">只看對題</button>
+    </div>
+  </div>
+  <form id="quizForm"></form>
+  <div id="unansMsg"></div>
+</div>
+<div class="bottom-bar">
+  <button class="btn-submit" onclick="submitQuiz()">交卷對答案</button>
+  <button id="resetBtn" onclick="resetQuiz()">🔄 重新作答</button>
 </div>
 <script>
-const QUESTIONS = [{"num": 1, "text": "I enjoyed my vacation in San Francisco. I was most by the beautiful scenes along the Pacific Coast Highway.", "opts": ["disgusted", "impressed", "harassed", "depressed"], "ans": 1}, {"num": 2, "text": "It is very kind of you to give me a to the airport.", "opts": ["leave", "seat", "ride", "take"], "ans": 2}, {"num": 3, "text": "The flu is sending people to hospitals almost everywhere in the country. Several hospitals have set up large tents outside their emergency departments to and treat flu patients.", "opts": ["accommodate", "awake", "accuse", "astonish"], "ans": 0}, {"num": 4, "text": "Climate has become human′s great damaging equalizer, leaving no part of the planet safe from the harm we do.", "opts": ["report", "change", "prediction", "protection"], "ans": 1}, {"num": 5, "text": "When it comes to cancer , it is well known that we should avoid eating too many sweets and fast foods and spending too much time on the couch.", "opts": ["enhancement", "upgrade", "nutrition", "prevention"], "ans": 3}, {"num": 6, "text": "She is such a lovely, , and passionate lady that everyone likes to chat with her.", "opts": ["honest", "honor", "honesty", "honestly"], "ans": 0}, {"num": 7, "text": "Many people think time is when the plane takes off. Actually it is when the flight is scheduled to leave the gate.", "opts": ["arrival", "exit", "departure", "flying"], "ans": 2}, {"num": 8, "text": "The police have not that the man in the car accident is indeed the suspect of the bank rubbery case.", "opts": ["constructed", "conquered", "contaminated", "confirmed"], "ans": 3}, {"num": 9, "text": "Tourists must have passport before they apply for visas.", "opts": ["void", "valid", "vacant", "vaccine"], "ans": 1}, {"num": 10, "text": "John dragged the injured woman out of the kitchen while Jack used a fire to fight the fire.", "opts": ["extinction", "expenditure", "extinguisher", "existence"], "ans": 2}, {"num": 11, "text": "It was only a four-hour drive to cross the desert and reach the costal city, but we ran out of gas before we could reach the .", "opts": ["destination", "discovery", "devotion", "discussion"], "ans": 0}, {"num": 12, "text": "On August 31, 2017, Britain paid tribute to Princess Diana on the twentieth of her death. She died in a high-speed car crash in Paris on August 31, 1997.", "opts": ["sacrifice", "anniversary", "anticipation", "salvation"], "ans": 1}, {"num": 13, "text": "A couple grieving over the death of their son in a traffic accident blamed his death on the driver′s lack of driver training and launched a public campaign calling for education for new drivers.", "opts": ["voracious", "volatile", "management", "mandatory"], "ans": 3}, {"num": 14, "text": "We headed to the countryside, rich with gorgeous hills and lakes. The scenery there was .", "opts": ["invasive", "indifferent", "breathtaking", "terrifying"], "ans": 2}, {"num": 15, "text": "One advice for traveler is plan your ahead of time, but also prepare to be flexible.", "opts": ["disorganization", "disorientation", "irrelevance", "itinerary"], "ans": 3}, {"num": 16, "text": "The date for a medicine is the last date that the manufacturer guarantees the medicine is safe or effective.", "opts": ["extension", "expiration", "expatriation", "exportation"], "ans": 1}, {"num": 17, "text": "Firms that are less productive will go out of business. This creates an for firms to be as productive as possible.", "opts": ["incentive", "ingredient", "increase", "index"], "ans": 0}, {"num": 18, "text": "We ordered two , chicken wings and Mozzarella sticks, salad and soup before the main dish.", "opts": ["envelopes", "antiques", "appetizers", "sidewalks"], "ans": 2}, {"num": 19, "text": "When travelling with delicate or breakable objects, you′d better declare them as . The airline will put stickers on the boxes or bags and take special care of them.", "opts": ["tough", "bizarre", "twisted", "fragile"], "ans": 3}, {"num": 20, "text": "It was a night for travelers at Miami International Airport. Thousands of inbound passengers were stuck behind customs screening stations for hours due to a computer failure.", "opts": ["relaxing", "rough", "conventional", "delightful"], "ans": 1}, {"num": 21, "text": "One of the most common problems for hotel guests is when the neighbors in rooms are noisy. Speaking to the hotel staff to ask for another room is something that can be successful, particularly earlier in the night when not all rooms may be taken.", "opts": ["distant", "frosty", "adjacent", "isolated"], "ans": 2}, {"num": 22, "text": "There are many different types of scenery in the park. The best way to see them is to go .", "opts": ["on foot", "in good hands", "by all means", "off the hook"], "ans": 0}, {"num": 23, "text": "New research suggests that our memory can be improved when we give our brain the chance for a complete recharge with no from interventions such as checking emails or surfing the web on a smartphone.", "opts": ["reactions", "attractions", "distractions", "transactions"], "ans": 2}, {"num": 24, "text": "As flying becomes increasingly time-consuming and less attractive, a new London-to-Amsterdam rail route could passengers from the skies.", "opts": ["take", "steal", "scend a", "trespass"], "ans": 1}, {"num": 25, "text": "Staying safe when skiing or snowboarding in the mountains is crucial and an important part of that is being of the risk of avalanche.", "opts": ["aware", "capable", "effective", "reasonable"], "ans": 0}, {"num": 26, "text": "A simple “Please,” “Thank you,” and “I’m sorry” in the local language a long way when you are on a trip.", "opts": ["takes", "goes", "saves", "makes"], "ans": 1}, {"num": 27, "text": "A medical emergency can cost you a lot of money. It is suggested that you buy travel before you start your trip.", "opts": ["outfits", "surgery", "insurance", "medicine"], "ans": 2}, {"num": 28, "text": "Gansu’s landscapes include the Gobi Desert, the Yellow River, numerous mountain formations, and remnants of the Silk Road and the Great Wall of China.", "opts": ["designed", "divided", "decisive", "diverse"], "ans": 3}, {"num": 29, "text": "Many of Niseko's resorts offer winter adventure seekers the option to explore off trail skiing. The backcountry can be through special gates around the resorts or experienced on guided tours and helicopter tours.", "opts": ["overheard", "expressed", "accessed", "rated"], "ans": 2}, {"num": 30, "text": "If you've chosen a holiday, you'll probably have to get around on your own using taxis, buses, subways - or the tube if you're traveling to London.", "opts": ["self -made", "self -catering", "self -centered", "self -willed"], "ans": 1}, {"num": 31, "text": "If you are traveling across a body of water, you might make a ferry crossing. You'll have to go to a and board before you set sail.", "opts": ["dodge", "dike", "dock", "dam"], "ans": 2}, {"num": 32, "text": "Global Blue Tax Free shopping brings you additional savings on at over 300,000 store across the world’s best shopping districts.", "opts": ["poles", "petition", "permits", "purchases"], "ans": 3}, {"num": 33, "text": "My car isn’t . There is always something wrong with it.", "opts": ["unusual", "expensive", "uncomfortable", "reliable"], "ans": 3}, {"num": 34, "text": "Hawaiian Airlines is proud to offer you a taste of the islands even before you land! You’ll enjoy a wide array of drinks to make your flight as enjoyable as possible.", "opts": ["circular", "ceremonial", "commerci al", "complimentary"], "ans": 3}, {"num": 35, "text": "Weddings can be expensive. In this week's News Report you can hear about a way to the cost of your wedding by 50%.", "opts": ["cut", "carry", "catch", "cancel"], "ans": 0}, {"num": 36, "text": "As more and more people were taking time away from studies and careers to travel and work overseas, there was increased for organized travel programs.", "opts": ["charity", "demand", "disorder", "comfort"], "ans": 1}, {"num": 37, "text": "We are a private travel and transport agency specializing in customized trips, day and hiking in Morocco.", "opts": ["excellence", "expansions", "evacuation", "excursions"], "ans": 3}, {"num": 38, "text": "There is a big problem with my timetable. I have got two meetings at the same time.", "opts": ["attained", "scheduled", "participated", "ordered"], "ans": 1}, {"num": 39, "text": "I can’t open the window in my room. It seems to be .", "opts": ["stroke", "strike", "stick", "stuck"], "ans": 3}, {"num": 40, "text": "We're not paying together. We are on separate .", "opts": ["amounts", "accounts", "checks", "routes"], "ans": 2}, {"num": 41, "text": "(In a hotel) Tom calls the front desk: How to set the for the safe in my room? I would like to leave my computer in the safe while I’m going out.", "opts": ["combination", "conflict", "composition", "contradiction"], "ans": 0}, {"num": 42, "text": "HOTEL CLERK: The Four Seasons Hotel. How can I help you? JOHN: Hello, My name is Mr.Wong. I'd like to reserve a room. Do you have any room from March 10th to March 13th?", "opts": ["void", "available", "unavailable", "vague"], "ans": 1}, {"num": 43, "text": "Receptionist: Yes, How can I help you? Tourist: I am looking for a room that would be nice for a romantic weekend. What would you ?", "opts": ["comment", "recommend", "reach", "record"], "ans": 1}, {"num": 44, "text": "William: Excuse me. I am sorry to trouble you, but could you tell me how I can get to the train station? Kate: Yes, no problem. It is that way. Keep walking straight ahead. After you pass the library, you have to turn left. Then your first right and it is across from the bus station. You cannot miss it!", "opts": ["take", "put", "get", "go"], "ans": 0}, {"num": 45, "text": "Tom: I would like to my flight. Airline: Can I have your name, please? Tom: My name is David T. Jackson.", "opts": ["confront", "confirm", "consent", "console"], "ans": 1}, {"num": 46, "text": "You shall never leave your luggage at all in the airport.", "opts": ["unexpected", "unfair", "unattended", "unconscious"], "ans": 2}, {"num": 47, "text": "While many people avoid garlic in their food for fear of smelling of it, Romanians have a cult-like for the plant. It is thought that garlic can protect people and homes from evil spirits.", "opts": ["appreciation", "complaint", "dislike", "approach"], "ans": 0}, {"num": 48, "text": "From quality luxury lodges to back-to-nature camping, the selection of in New Zealand is varied and plentiful.", "opts": ["monument", "longitude", "tournament", "accommodation"], "ans": 3}, {"num": 49, "text": "Mount Mayon, the Philippines’ most active volcano, violently around midday on Monday, leaving a gigantic ash column in the sky and lava fragments crashing down on surrounding villages.", "opts": ["exposed", "exploded", "explor ed", "extended"], "ans": 1}, {"num": 50, "text": "Rumors stemming from Apple analysts suggest that a in orders means iPhone X production may cease as early as this summer, which would be the first time Apple has discontinued an iPhone before unveiling a new model.", "opts": ["introduction", "increase", "production", "reduction"], "ans": 3}, {"num": 51, "text": "The tiny Pacific island of Palmerston is one of the most islands in the world. The journey takes nine days from Tahiti, and is long and dangerous. However, it is well worth it.", "opts": ["rear", "reckless", "redundant", "remote"], "ans": 3}, {"num": 52, "text": "Teens looking to drive can start a driver's education course as soon as they turn 14 years old - but they must wait until they are 15 years of age to be for a learner license in Texas.", "opts": ["eligible", "edible", "emotional", "energetic"], "ans": 0}, {"num": 53, "text": "A: I just got invited to my boss’s house for dinner! What do you do when you are invited to someone’s house here? B: Well, it’s the to bring a small gift.", "opts": ["cosmos", "cushion", "custom", "costume"], "ans": 2}, {"num": 54, "text": "When you go out on a date for dinner, it is acceptable to share the .", "opts": ["extensions", "cost", "smog", "credits"], "ans": 1}, {"num": 55, "text": "People 23 billions cups of coffee in coffee shops or stores in the UK every year.", "opts": ["consume", "presume", "assume", "resume"], "ans": 0}, {"num": 56, "text": "In order to run a restaurant, you need to get a talented chef.", "opts": ["risky", "patient", "tough", "profitable"], "ans": 3}, {"num": 57, "text": "A: We should not have invited my wife’s boss to the dinner party yesterday. He kept talking and didn’t leave until two o’clock in the morning. B: He should not have stayed so late. That was really .", "opts": ["inconsiderate", "incapable", "impossible", "impressive"], "ans": 0}, {"num": 58, "text": "Sending text message over the phone is a very way to communicate. It is faster and easier than calling.", "opts": ["professional", "efficient", "slow", "immature"], "ans": 1}, {"num": 59, "text": "Sometimes companies have to their products from the market because of faults.", "opts": ["withdraw", "import", "deposit", "upload"], "ans": 0}, {"num": 60, "text": "When you are traveling, try to avoid into bank accounts or entering any passwords while using free public WIFI at a place like an airport.", "opts": ["peeping", "bumping", "logging", "stalking"], "ans": 2}, {"num": 61, "text": "We learn to be to foreign cultures and do not judge carelessly other customs.", "opts": ["adorable", "unselfish", "respectful", "appropriate"], "ans": 2}, {"num": 62, "text": "A study points out that when you are in a plane, the sun’s rays are much more harmful, and you face an increased of skin damage, skin ageing, and skin cancer.", "opts": ["task", "risk", "mask", "husk"], "ans": 1}, {"num": 63, "text": "Many airlines operate overbooking policies because a small number of passengers having made their bookings, do not up for their flights.", "opts": ["carry", "sign", "take", "turn"], "ans": 3}, {"num": 64, "text": "In dense cities where huge numbers of people are moving in generally the same , there is no alternative to the fixed route bus or train, because nothing else fits in the limited space.", "opts": ["approach", "direction", "business", "workplace"], "ans": 1}, {"num": 65, "text": "Earthquakes are not for residents in Japan but the 7.1-magnitude quake, one of the strongest in recent years, came as a shock.", "opts": ["ncertain u", "unpleasant", "unimportant", "uncommon"], "ans": 3}, {"num": 66, "text": "Software developers AI technology into their products and use it to deal with the complicated job of big-data sorting and analysis.", "opts": ["instill", "intrude", "investigate", "incorporate"], "ans": 3}, {"num": 67, "text": "All businesses face competition. Your business competitor could offer a substitute or similar product that makes your own .", "opts": ["redundant", "successful", "productive", "unbeatable"], "ans": 0}, {"num": 68, "text": "There was a permanent of tourist hotels in this country because more and more hoteliers and innkeepers expand investment during all these years.", "opts": ["unrest", "decrease", "reduction", "oversupply"], "ans": 3}, {"num": 69, "text": "While more firefighters poured in to the effort, the desperate firefighting finally brought forth a glimmer of hope on the fifth day.", "opts": ["join", "start", "find", "take"], "ans": 0}, {"num": 70, "text": "Uber drivers will now be forced to take a six-hour after a total of 12 hours of driving time. Drivers will not be able to accept new riders during that rest period.", "opts": ["turn", "shift", "break", "switch First there were selfies. Then there were selfie sticks. Now comes a new phase: selfie booths, which some stores are providing as a sort of next-generation photo kiosks. In the age of ubiquitous social media, these booths and rooms seem to be the latest way to attract customers and build a brand. At several stores of the optical company Warby Parker, customers unsure if those spectacle frames really fit them can jump into the on-site selfie booth, snap off some images and email them to friends and family for a second opinion. At Doomie′s, a vegetarian restaurant in Toronto, there is a dedicated selfie room where persons stand in front of a mirror, take a photo and post it to social media, often with a caption like ″just emerged from my food coma.″ When they were planning the restaurant, Doomie′s owners wanted clever ways to promote it and differentiate it. They noticed younger people always want something on Facebook or the like. The restaurant had an unused basement room, so they painted the floor white and had the walls prepared in cartoons. Now at least half the restaurant′s first-timers under the age of 35 visit the selfie room. On evenings when there is a wait for the table, patrons sometimes pass the time posing and posting. When the restaurant was launched, it was covered by CBC and other news outlets just for the selfie room, and it was a hot talking point on social media. The selfie room surely helps Doomie′s business. While places like Doomie's in Toronto are setting aside designated areas for people to take pictures with their own smartphones, other businesses are installing booths designed to take superior selfies. Selfie lovers know that pictures taken in specially lit booths come out far better than a cellphone snapshot."], "ans": 2}, {"num": 71, "text": "What might be the best title for the passage?", "opts": ["Draw Car toon on Wall and Make Your Place More Playful", "Why Is Selfie Popular Among Young People", "Step Into Our Selfie Booth and Help Us Build Our Brand", "How to Make Better Selfies without Light"], "ans": 2}, {"num": 72, "text": "According to the passage, where is Doomie′s selfie room located?", "opts": ["On the second floor.", "In the basement.", "On the street.", "On Facebook."], "ans": 1}, {"num": 73, "text": "According to the passage, which of the following statements is true?", "opts": ["More than one news outlet covered the story of Doomie′s selfie room.", "Young people don′t visit Doomie′s selfie room.", "Selfie booths came before selfie sticks.", "The floor of Doomie′s selfie room is painted black."], "ans": 0}, {"num": 74, "text": "What business is Warby Parker in?", "opts": ["Fashion wear.", "Food and beverage.", "Athletic shoes.", "Eyeglasses."], "ans": 3}, {"num": 75, "text": "Which of the following can be inferred from the passage?", "opts": ["Adding a selfie booth in your business can be a clever way to promote business.", "Doomie′s seats all clients waiting for a table in the selfie room.", "Most CBC reporters are vegetarians.", "Doomie′s is located in a theme park for little kids. Touching Anthropologists tell us that each of us walks around inside “bubbles of personal space.” The size of the bubble represents our personal territory, territorial imperative, or “personal buffer zone.” We neither like nor tolerate it when someone invades our bubble. As we travel to different places around the world, we learn that some cultural bubbles are larger or smaller than others. The American “bubble” extends about 12 to 15 inches, and so we may stand a combined 24 to 30 inches apart. Scientists point out this just happens to be an arm’s length away. One could stretch out his arm and put his thumb in the other person’s ear. Orientals, and especially the Japanese, stand even farther apart, anthropologist George Renwick adds. When it comes to ordinary business or social situations, they have the largest bubbles of all. However, in their own public settings, where crowding is impossible to avoid, they accept body contact or just seem to ignore it, “touching without feeling.” Latins and Middle Easterners, on the other hand, stand much closer than Americans. They may stand, literally, toe-to-toe. They may even place a hand on the other’s forearm or elbow, or even finger the lapel of the other person. However, touch codes are changing all over the world. In the United States, politicians have learned the value of touch. They frequently give two-handed handshakes, casually touch the elbow of another, or lightly touch the back of the person standing next to them. “Pressing flesh” has become a byword on political campaigns. Also, Japanese managers posted in the U.S. factories are steeling themselves and learning to accept finger-crunching handshakes, back patting, and maybe even a friendly arm around the shoulders for the softball team photo."], "ans": 0}, {"num": 76, "text": "What does “bubble” mean in the passage?", "opts": ["the balloon in public settings", "the toy for social situations", "the physical distance between people", "the territory of anthropologists"], "ans": 2}, {"num": 77, "text": "According to the passage, which of the following statements is true?", "opts": ["Japanese people tend to stand far apart from each other.", "Japanese people like to have large bubbles.", "Japanese people like crowded situations so that they can touch others.", "Japanese would attack people when their territory get invaded."], "ans": 0}, {"num": 78, "text": "According to the passage, what kind of people may have the smallest “bubbles”?", "opts": ["The British", "Arabs", "Taiwanese", "Americans"], "ans": 1}, {"num": 79, "text": "What does “pressing flesh” mean?", "opts": ["pushing people", "talking to people", "making friends", "shaking hands with people"], "ans": 3}, {"num": 80, "text": "According to paragraph 4, which of the following statements is NOT true?", "opts": ["Latins start to keep farther apart from each other.", "Japanese sales may pat people on the back when in U.S.", "American politicians use firm, strong handshakes to connect to people.", "Japanese may put their arms around athletes’ shoulders when ta king photos."], "ans": 0}];
-const TOTAL_TIME = 4800;
-const KEYS = ['A','B','C','D'];
-let timeLeft = TOTAL_TIME;
-let timerInterval = null;
-let userAnswers = {};
-let submitted = false;
-
-function isCorrect(q, sel) {
-  if (q.ans === -1) return true;
-  if (Array.isArray(q.ans)) return q.ans.includes(sel);
-  return q.ans === sel;
-}
-
-function getCorrectLabel(q) {
-  if (q.ans === -1) return '本題一律給分';
-  if (Array.isArray(q.ans)) return '正確答案：' + q.ans.map(i => KEYS[i]).join(' 或 ');
-  return KEYS[q.ans] + '：' + q.opts[q.ans];
-}
-
-function renderQuestions() {
-  const container = document.getElementById('quizContainer');
-  container.innerHTML = '';
-  QUESTIONS.forEach((q, qi) => {
-    const card = document.createElement('div');
-    card.className = 'question-card' + (q.ans === -1 ? ' invalid' : '');
-    card.id = 'card-' + qi;
-    const opts = q.opts.map((opt, i) => {
-      return `<button class="option-btn" id="opt-${qi}-${i}" onclick="selectAnswer(${qi}, ${i})">
-        <span class="opt-label">${KEYS[i]}</span>
-        <span>${opt}</span>
-      </button>`;
-    }).join('');
-    const qtext = q.text.replace(/______/g, '<span class="q-blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>');
-    card.innerHTML = `
-      <div class="q-num">Q${q.num}${q.ans === -1 ? ' (invalid)' : ''}</div>
-      <div class="q-text">${qtext}</div>
-      <div class="options">${opts}</div>
-      <div class="result-box" id="result-${qi}"></div>
-    `;
-    container.appendChild(card);
+const QUESTIONS = [
+  {q:`I enjoyed my vacation in San Francisco. I was most by the beautiful scenes along the Pacific Coast Highway.`, opts:[`disgusted`, `impressed`, `harassed`, `depressed`], ans:1},
+  {q:`It is very kind of you to give me a to the airport.`, opts:[`leave`, `seat`, `ride`, `take`], ans:2},
+  {q:`The flu is sending people to hospitals almost everywhere in the country. Several hospitals have set up large tents outside their emergency departments to and treat flu patients.`, opts:[`accommodate`, `awake`, `accuse`, `astonish`], ans:0},
+  {q:`Climate has become human′s great damaging equalizer, leaving no part of the planet safe from the harm we do.`, opts:[`report`, `change`, `prediction`, `protection`], ans:1},
+  {q:`When it comes to cancer , it is well known that we should avoid eating too many sweets and fast foods and spending too much time on the couch.`, opts:[`enhancement`, `upgrade`, `nutrition`, `prevention`], ans:3},
+  {q:`She is such a lovely, , and passionate lady that everyone likes to chat with her.`, opts:[`honest`, `honor`, `honesty`, `honestly`], ans:0},
+  {q:`Many people think time is when the plane takes off. Actually it is when the flight is scheduled to leave the gate.`, opts:[`arrival`, `exit`, `departure`, `flying`], ans:2},
+  {q:`The police have not that the man in the car accident is indeed the suspect of the bank rubbery case.`, opts:[`constructed`, `conquered`, `contaminated`, `confirmed`], ans:3},
+  {q:`Tourists must have passport before they apply for visas.`, opts:[`void`, `valid`, `vacant`, `vaccine`], ans:1},
+  {q:`John dragged the injured woman out of the kitchen while Jack used a fire to fight the fire.`, opts:[`extinction`, `expenditure`, `extinguisher`, `existence`], ans:2},
+  {q:`It was only a four-hour drive to cross the desert and reach the costal city, but we ran out of gas before we could reach the .`, opts:[`destination`, `discovery`, `devotion`, `discussion`], ans:0},
+  {q:`On August 31, 2017, Britain paid tribute to Princess Diana on the twentieth of her death. She died in a high-speed car crash in Paris on August 31, 1997.`, opts:[`sacrifice`, `anniversary`, `anticipation`, `salvation`], ans:1},
+  {q:`A couple grieving over the death of their son in a traffic accident blamed his death on the driver′s lack of driver training and launched a public campaign calling for education for new drivers.`, opts:[`voracious`, `volatile`, `management`, `mandatory`], ans:3},
+  {q:`We headed to the countryside, rich with gorgeous hills and lakes. The scenery there was .`, opts:[`invasive`, `indifferent`, `breathtaking`, `terrifying`], ans:2},
+  {q:`One advice for traveler is plan your ahead of time, but also prepare to be flexible.`, opts:[`disorganization`, `disorientation`, `irrelevance`, `itinerary`], ans:3},
+  {q:`The date for a medicine is the last date that the manufacturer guarantees the medicine is safe or effective.`, opts:[`extension`, `expiration`, `expatriation`, `exportation`], ans:1},
+  {q:`Firms that are less productive will go out of business. This creates an for firms to be as productive as possible.`, opts:[`incentive`, `ingredient`, `increase`, `index`], ans:0},
+  {q:`We ordered two , chicken wings and Mozzarella sticks, salad and soup before the main dish.`, opts:[`envelopes`, `antiques`, `appetizers`, `sidewalks`], ans:2},
+  {q:`When travelling with delicate or breakable objects, you′d better declare them as . The airline will put stickers on the boxes or bags and take special care of them.`, opts:[`tough`, `bizarre`, `twisted`, `fragile`], ans:3},
+  {q:`It was a night for travelers at Miami International Airport. Thousands of inbound passengers were stuck behind customs screening stations for hours due to a computer failure.`, opts:[`relaxing`, `rough`, `conventional`, `delightful`], ans:1},
+  {q:`One of the most common problems for hotel guests is when the neighbors in rooms are noisy. Speaking to the hotel staff to ask for another room is something that can be successful, particularly earlier in the night when not all rooms may be taken.`, opts:[`distant`, `frosty`, `adjacent`, `isolated`], ans:2},
+  {q:`There are many different types of scenery in the park. The best way to see them is to go .`, opts:[`on foot`, `in good hands`, `by all means`, `off the hook`], ans:0},
+  {q:`New research suggests that our memory can be improved when we give our brain the chance for a complete recharge with no from interventions such as checking emails or surfing the web on a smartphone.`, opts:[`reactions`, `attractions`, `distractions`, `transactions`], ans:2},
+  {q:`As flying becomes increasingly time-consuming and less attractive, a new London-to-Amsterdam rail route could passengers from the skies.`, opts:[`take`, `steal`, `scend a`, `trespass`], ans:1},
+  {q:`Staying safe when skiing or snowboarding in the mountains is crucial and an important part of that is being of the risk of avalanche.`, opts:[`aware`, `capable`, `effective`, `reasonable`], ans:0},
+  {q:`A simple “Please,” “Thank you,” and “I’m sorry” in the local language a long way when you are on a trip.`, opts:[`takes`, `goes`, `saves`, `makes`], ans:1},
+  {q:`A medical emergency can cost you a lot of money. It is suggested that you buy travel before you start your trip.`, opts:[`outfits`, `surgery`, `insurance`, `medicine`], ans:2},
+  {q:`Gansu’s landscapes include the Gobi Desert, the Yellow River, numerous mountain formations, and remnants of the Silk Road and the Great Wall of China.`, opts:[`designed`, `divided`, `decisive`, `diverse`], ans:3},
+  {q:`Many of Niseko's resorts offer winter adventure seekers the option to explore off trail skiing. The backcountry can be through special gates around the resorts or experienced on guided tours and helicopter tours.`, opts:[`overheard`, `expressed`, `accessed`, `rated`], ans:2},
+  {q:`If you've chosen a holiday, you'll probably have to get around on your own using taxis, buses, subways - or the tube if you're traveling to London.`, opts:[`self -made`, `self -catering`, `self -centered`, `self -willed`], ans:1},
+  {q:`If you are traveling across a body of water, you might make a ferry crossing. You'll have to go to a and board before you set sail.`, opts:[`dodge`, `dike`, `dock`, `dam`], ans:2},
+  {q:`Global Blue Tax Free shopping brings you additional savings on at over 300,000 store across the world’s best shopping districts.`, opts:[`poles`, `petition`, `permits`, `purchases`], ans:3},
+  {q:`My car isn’t . There is always something wrong with it.`, opts:[`unusual`, `expensive`, `uncomfortable`, `reliable`], ans:3},
+  {q:`Hawaiian Airlines is proud to offer you a taste of the islands even before you land! You’ll enjoy a wide array of drinks to make your flight as enjoyable as possible.`, opts:[`circular`, `ceremonial`, `commerci al`, `complimentary`], ans:3},
+  {q:`Weddings can be expensive. In this week's News Report you can hear about a way to the cost of your wedding by 50%.`, opts:[`cut`, `carry`, `catch`, `cancel`], ans:0},
+  {q:`As more and more people were taking time away from studies and careers to travel and work overseas, there was increased for organized travel programs.`, opts:[`charity`, `demand`, `disorder`, `comfort`], ans:1},
+  {q:`We are a private travel and transport agency specializing in customized trips, day and hiking in Morocco.`, opts:[`excellence`, `expansions`, `evacuation`, `excursions`], ans:3},
+  {q:`There is a big problem with my timetable. I have got two meetings at the same time.`, opts:[`attained`, `scheduled`, `participated`, `ordered`], ans:1},
+  {q:`I can’t open the window in my room. It seems to be .`, opts:[`stroke`, `strike`, `stick`, `stuck`], ans:3},
+  {q:`We're not paying together. We are on separate .`, opts:[`amounts`, `accounts`, `checks`, `routes`], ans:2},
+  {q:`(In a hotel) Tom calls the front desk: How to set the for the safe in my room? I would like to leave my computer in the safe while I’m going out.`, opts:[`combination`, `conflict`, `composition`, `contradiction`], ans:0},
+  {q:`HOTEL CLERK: The Four Seasons Hotel. How can I help you? JOHN: Hello, My name is Mr.Wong. I'd like to reserve a room. Do you have any room from March 10th to March 13th?`, opts:[`void`, `available`, `unavailable`, `vague`], ans:1},
+  {q:`Receptionist: Yes, How can I help you? Tourist: I am looking for a room that would be nice for a romantic weekend. What would you ?`, opts:[`comment`, `recommend`, `reach`, `record`], ans:1},
+  {q:`William: Excuse me. I am sorry to trouble you, but could you tell me how I can get to the train station? Kate: Yes, no problem. It is that way. Keep walking straight ahead. After you pass the library, you have to turn left. Then your first right and it is across from the bus station. You cannot miss it!`, opts:[`take`, `put`, `get`, `go`], ans:0},
+  {q:`Tom: I would like to my flight. Airline: Can I have your name, please? Tom: My name is David T. Jackson.`, opts:[`confront`, `confirm`, `consent`, `console`], ans:1},
+  {q:`You shall never leave your luggage at all in the airport.`, opts:[`unexpected`, `unfair`, `unattended`, `unconscious`], ans:2},
+  {q:`While many people avoid garlic in their food for fear of smelling of it, Romanians have a cult-like for the plant. It is thought that garlic can protect people and homes from evil spirits.`, opts:[`appreciation`, `complaint`, `dislike`, `approach`], ans:0},
+  {q:`From quality luxury lodges to back-to-nature camping, the selection of in New Zealand is varied and plentiful.`, opts:[`monument`, `longitude`, `tournament`, `accommodation`], ans:3},
+  {q:`Mount Mayon, the Philippines’ most active volcano, violently around midday on Monday, leaving a gigantic ash column in the sky and lava fragments crashing down on surrounding villages.`, opts:[`exposed`, `exploded`, `explor ed`, `extended`], ans:1},
+  {q:`Rumors stemming from Apple analysts suggest that a in orders means iPhone X production may cease as early as this summer, which would be the first time Apple has discontinued an iPhone before unveiling a new model.`, opts:[`introduction`, `increase`, `production`, `reduction`], ans:3},
+  {q:`The tiny Pacific island of Palmerston is one of the most islands in the world. The journey takes nine days from Tahiti, and is long and dangerous. However, it is well worth it.`, opts:[`rear`, `reckless`, `redundant`, `remote`], ans:3},
+  {q:`Teens looking to drive can start a driver's education course as soon as they turn 14 years old - but they must wait until they are 15 years of age to be for a learner license in Texas.`, opts:[`eligible`, `edible`, `emotional`, `energetic`], ans:0},
+  {q:`A: I just got invited to my boss’s house for dinner! What do you do when you are invited to someone’s house here? B: Well, it’s the to bring a small gift.`, opts:[`cosmos`, `cushion`, `custom`, `costume`], ans:2},
+  {q:`When you go out on a date for dinner, it is acceptable to share the .`, opts:[`extensions`, `cost`, `smog`, `credits`], ans:1},
+  {q:`People 23 billions cups of coffee in coffee shops or stores in the UK every year.`, opts:[`consume`, `presume`, `assume`, `resume`], ans:0},
+  {q:`In order to run a restaurant, you need to get a talented chef.`, opts:[`risky`, `patient`, `tough`, `profitable`], ans:3},
+  {q:`A: We should not have invited my wife’s boss to the dinner party yesterday. He kept talking and didn’t leave until two o’clock in the morning. B: He should not have stayed so late. That was really .`, opts:[`inconsiderate`, `incapable`, `impossible`, `impressive`], ans:0},
+  {q:`Sending text message over the phone is a very way to communicate. It is faster and easier than calling.`, opts:[`professional`, `efficient`, `slow`, `immature`], ans:1},
+  {q:`Sometimes companies have to their products from the market because of faults.`, opts:[`withdraw`, `import`, `deposit`, `upload`], ans:0},
+  {q:`When you are traveling, try to avoid into bank accounts or entering any passwords while using free public WIFI at a place like an airport.`, opts:[`peeping`, `bumping`, `logging`, `stalking`], ans:2},
+  {q:`We learn to be to foreign cultures and do not judge carelessly other customs.`, opts:[`adorable`, `unselfish`, `respectful`, `appropriate`], ans:2},
+  {q:`A study points out that when you are in a plane, the sun’s rays are much more harmful, and you face an increased of skin damage, skin ageing, and skin cancer.`, opts:[`task`, `risk`, `mask`, `husk`], ans:1},
+  {q:`Many airlines operate overbooking policies because a small number of passengers having made their bookings, do not up for their flights.`, opts:[`carry`, `sign`, `take`, `turn`], ans:3},
+  {q:`In dense cities where huge numbers of people are moving in generally the same , there is no alternative to the fixed route bus or train, because nothing else fits in the limited space.`, opts:[`approach`, `direction`, `business`, `workplace`], ans:1},
+  {q:`Earthquakes are not for residents in Japan but the 7.1-magnitude quake, one of the strongest in recent years, came as a shock.`, opts:[`ncertain u`, `unpleasant`, `unimportant`, `uncommon`], ans:3},
+  {q:`Software developers AI technology into their products and use it to deal with the complicated job of big-data sorting and analysis.`, opts:[`instill`, `intrude`, `investigate`, `incorporate`], ans:3},
+  {q:`All businesses face competition. Your business competitor could offer a substitute or similar product that makes your own .`, opts:[`redundant`, `successful`, `productive`, `unbeatable`], ans:0},
+  {q:`There was a permanent of tourist hotels in this country because more and more hoteliers and innkeepers expand investment during all these years.`, opts:[`unrest`, `decrease`, `reduction`, `oversupply`], ans:3},
+  {q:`While more firefighters poured in to the effort, the desperate firefighting finally brought forth a glimmer of hope on the fifth day.`, opts:[`join`, `start`, `find`, `take`], ans:0},
+  {q:`Uber drivers will now be forced to take a six-hour after a total of 12 hours of driving time. Drivers will not be able to accept new riders during that rest period.`, opts:[`turn`, `shift`, `break`, `switch First there were selfies. Then there were selfie sticks. Now comes a new phase: selfie booths, which some stores are providing as a sort of next-generation photo kiosks. In the age of ubiquitous social media, these booths and rooms seem to be the latest way to attract customers and build a brand. At several stores of the optical company Warby Parker, customers unsure if those spectacle frames really fit them can jump into the on-site selfie booth, snap off some images and email them to friends and family for a second opinion. At Doomie′s, a vegetarian restaurant in Toronto, there is a dedicated selfie room where persons stand in front of a mirror, take a photo and post it to social media, often with a caption like ″just emerged from my food coma.″ When they were planning the restaurant, Doomie′s owners wanted clever ways to promote it and differentiate it. They noticed younger people always want something on Facebook or the like. The restaurant had an unused basement room, so they painted the floor white and had the walls prepared in cartoons. Now at least half the restaurant′s first-timers under the age of 35 visit the selfie room. On evenings when there is a wait for the table, patrons sometimes pass the time posing and posting. When the restaurant was launched, it was covered by CBC and other news outlets just for the selfie room, and it was a hot talking point on social media. The selfie room surely helps Doomie′s business. While places like Doomie's in Toronto are setting aside designated areas for people to take pictures with their own smartphones, other businesses are installing booths designed to take superior selfies. Selfie lovers know that pictures taken in specially lit booths come out far better than a cellphone snapshot.`], ans:2},
+  {q:`What might be the best title for the passage?`, opts:[`Draw Car toon on Wall and Make Your Place More Playful`, `Why Is Selfie Popular Among Young People`, `Step Into Our Selfie Booth and Help Us Build Our Brand`, `How to Make Better Selfies without Light`], ans:2},
+  {q:`According to the passage, where is Doomie′s selfie room located?`, opts:[`On the second floor.`, `In the basement.`, `On the street.`, `On Facebook.`], ans:1},
+  {q:`According to the passage, which of the following statements is true?`, opts:[`More than one news outlet covered the story of Doomie′s selfie room.`, `Young people don′t visit Doomie′s selfie room.`, `Selfie booths came before selfie sticks.`, `The floor of Doomie′s selfie room is painted black.`], ans:0},
+  {q:`What business is Warby Parker in?`, opts:[`Fashion wear.`, `Food and beverage.`, `Athletic shoes.`, `Eyeglasses.`], ans:3},
+  {q:`Which of the following can be inferred from the passage?`, opts:[`Adding a selfie booth in your business can be a clever way to promote business.`, `Doomie′s seats all clients waiting for a table in the selfie room.`, `Most CBC reporters are vegetarians.`, `Doomie′s is located in a theme park for little kids. Touching Anthropologists tell us that each of us walks around inside “bubbles of personal space.” The size of the bubble represents our personal territory, territorial imperative, or “personal buffer zone.” We neither like nor tolerate it when someone invades our bubble. As we travel to different places around the world, we learn that some cultural bubbles are larger or smaller than others. The American “bubble” extends about 12 to 15 inches, and so we may stand a combined 24 to 30 inches apart. Scientists point out this just happens to be an arm’s length away. One could stretch out his arm and put his thumb in the other person’s ear. Orientals, and especially the Japanese, stand even farther apart, anthropologist George Renwick adds. When it comes to ordinary business or social situations, they have the largest bubbles of all. However, in their own public settings, where crowding is impossible to avoid, they accept body contact or just seem to ignore it, “touching without feeling.” Latins and Middle Easterners, on the other hand, stand much closer than Americans. They may stand, literally, toe-to-toe. They may even place a hand on the other’s forearm or elbow, or even finger the lapel of the other person. However, touch codes are changing all over the world. In the United States, politicians have learned the value of touch. They frequently give two-handed handshakes, casually touch the elbow of another, or lightly touch the back of the person standing next to them. “Pressing flesh” has become a byword on political campaigns. Also, Japanese managers posted in the U.S. factories are steeling themselves and learning to accept finger-crunching handshakes, back patting, and maybe even a friendly arm around the shoulders for the softball team photo.`], ans:0},
+  {q:`What does “bubble” mean in the passage?`, opts:[`the balloon in public settings`, `the toy for social situations`, `the physical distance between people`, `the territory of anthropologists`], ans:2},
+  {q:`According to the passage, which of the following statements is true?`, opts:[`Japanese people tend to stand far apart from each other.`, `Japanese people like to have large bubbles.`, `Japanese people like crowded situations so that they can touch others.`, `Japanese would attack people when their territory get invaded.`], ans:0},
+  {q:`According to the passage, what kind of people may have the smallest “bubbles”?`, opts:[`The British`, `Arabs`, `Taiwanese`, `Americans`], ans:1},
+  {q:`What does “pressing flesh” mean?`, opts:[`pushing people`, `talking to people`, `making friends`, `shaking hands with people`], ans:3},
+  {q:`According to paragraph 4, which of the following statements is NOT true?`, opts:[`Latins start to keep farther apart from each other.`, `Japanese sales may pat people on the back when in U.S.`, `American politicians use firm, strong handshakes to connect to people.`, `Japanese may put their arms around athletes’ shoulders when ta king photos.`], ans:0}
+];
+const KEYS=['A','B','C','D'];
+// ans：數字＝單一答案；陣列＝考選部更正後列出的選項皆給分；-1＝考選部更正一律給分
+const isAll=q=>q.ans===-1;
+const ansArr=q=>isAll(q)?[]:[].concat(q.ans);
+const isMulti=q=>ansArr(q).length>1;
+const isOk=(q,a)=>isAll(q)||(a!==-1&&ansArr(q).includes(a));
+const ansText=q=>ansArr(q).map(k=>KEYS[k]+'：'+q.opts[k]).join('；或 ');
+const fixNote=q=>isAll(q)?'本題一律給分（考選部更正）':isMulti(q)?'依考選部更正答案，'+ansArr(q).map(k=>KEYS[k]).join('、')+' 皆給分':'';
+const TOTAL_TIME=4800;
+let timeLeft=TOTAL_TIME,timerInterval,userAnswers=new Array(QUESTIONS.length).fill(-1),submitted=false,startTime=Date.now();
+function buildQuiz(){
+  const form=document.getElementById('quizForm'),dg=document.getElementById('dotGrid');
+  form.innerHTML='';dg.innerHTML='';
+  QUESTIONS.forEach((q,i)=>{
+    const dot=document.createElement('div');
+    dot.className='dot';dot.id=`dot${i}`;dot.textContent=i+1;
+    dot.onclick=()=>document.getElementById(`q${i}`).scrollIntoView({behavior:'smooth',block:'center'});
+    dg.appendChild(dot);
+    const card=document.createElement('div');
+    card.className='q-card';card.id=`q${i}`;
+    card.innerHTML=`<div class="q-num">第 ${i+1} 題</div><div class="q-text">${q.q}</div><div class="options" id="opts${i}">${q.opts.map((opt,j)=>`<label class="option-label" id="lbl${i}_${j}" onclick="selectOption(${i},${j})"><input type="radio" name="q${i}" value="${j}"><span class="option-key">${KEYS[j]}</span><span>${opt}</span></label>`).join('')}</div>`;
+    form.appendChild(card);
   });
 }
-
-function selectAnswer(qi, i) {
-  if (submitted) return;
-  userAnswers[qi] = i;
-  for (let k = 0; k < 4; k++) {
-    const btn = document.getElementById(`opt-${qi}-${k}`);
-    if (btn) btn.classList.remove('selected');
-  }
-  const selBtn = document.getElementById(`opt-${qi}-${i}`);
-  if (selBtn) selBtn.classList.add('selected');
-  updateProgress();
+function selectOption(qi,oi){
+  if(submitted)return;
+  userAnswers[qi]=oi;
+  for(let j=0;j<4;j++)document.getElementById(`lbl${qi}_${j}`).classList.toggle('selected',j===oi);
+  document.getElementById(`q${qi}`).classList.add('answered');
+  document.getElementById(`dot${qi}`).classList.add('done');
+  document.getElementById('answeredCount').textContent=userAnswers.filter(a=>a!==-1).length;
 }
-
-function updateProgress() {
-  const answered = Object.keys(userAnswers).length;
-  document.getElementById('progress').textContent = `已答 ${answered} / ${QUESTIONS.length} 題`;
-}
-
-function submitQuiz() {
-  if (submitted) return;
-  submitted = true;
-  clearInterval(timerInterval);
-
-  let correct = 0, invalid = 0;
-  QUESTIONS.forEach((q, qi) => {
-    const sel = userAnswers[qi];
-    const card = document.getElementById('card-' + qi);
-    const result = document.getElementById('result-' + qi);
-
-    if (q.ans === -1) {
-      invalid++;
-      correct++;
-      result.className = 'result-box correct';
-      result.textContent = 'Invalid question — full credit awarded';
-      card.classList.add('answered-correct');
-    } else if (sel === undefined) {
-      result.className = 'result-box wrong';
-      result.textContent = 'Not answered. ' + getCorrectLabel(q);
-      card.classList.add('answered-wrong');
-    } else if (isCorrect(q, sel)) {
-      correct++;
-      card.classList.add('answered-correct');
-      result.className = 'result-box correct';
-      result.textContent = '✓ Correct!';
-    } else {
-      card.classList.add('answered-wrong');
-      result.className = 'result-box wrong';
-      result.textContent = '✗ Wrong. ' + getCorrectLabel(q);
-    }
-
-    for (let k = 0; k < 4; k++) {
-      const btn = document.getElementById(`opt-${qi}-${k}`);
-      if (!btn) continue;
-      btn.disabled = true;
-      if (q.ans !== -1 && (Array.isArray(q.ans) ? q.ans.includes(k) : q.ans === k)) {
-        btn.classList.add('correct');
-      } else if (sel === k && !isCorrect(q, k)) {
-        btn.classList.add('wrong');
-      }
-    }
-  });
-
-  const total = QUESTIONS.length;
-  const pct = Math.round(correct / total * 100);
-  document.getElementById('scoreNum').textContent = `Score: ${correct} / ${total} (${pct}%)`;
-  document.getElementById('scoreDetail').textContent = `(Invalid: ${invalid})`;
-  document.getElementById('scoreBar').style.display = 'block';
-  document.getElementById('submitArea').style.display = 'none';
-  document.getElementById('filterBar').style.display = 'flex';
-}
-
-function filterQ(mode) {
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  event.target.classList.add('active');
-  QUESTIONS.forEach((q, qi) => {
-    const card = document.getElementById('card-' + qi);
-    const sel = userAnswers[qi];
-    let show = true;
-    if (mode === 'wrong') show = card.classList.contains('answered-wrong');
-    else if (mode === 'correct') show = card.classList.contains('answered-correct');
-    else if (mode === 'unanswered') show = sel === undefined;
-    card.style.display = show ? '' : 'none';
-  });
-}
-
-function startTimer() {
-  timerInterval = setInterval(() => {
+function startTimer(){
+  timerInterval=setInterval(()=>{
     timeLeft--;
-    const m = Math.floor(timeLeft / 60);
-    const s = timeLeft % 60;
-    const el = document.getElementById('timer');
-    el.textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
-    if (timeLeft <= 300) el.classList.add('warning');
-    if (timeLeft <= 0) { clearInterval(timerInterval); submitQuiz(); }
-  }, 1000);
+    const m=Math.floor(timeLeft/60),s=timeLeft%60;
+    document.getElementById('timerValue').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    document.getElementById('timerBar').style.width=(timeLeft/TOTAL_TIME*100)+'%';
+    const box=document.getElementById('timerBox');
+    if(timeLeft<=300)box.className='timer-box danger';
+    else if(timeLeft<=600)box.className='timer-box warning';
+    if(timeLeft<=0){clearInterval(timerInterval);if(!submitted){alert('⏰ 時間到！自動交卷。');submitQuiz(true);}}
+  },1000);
 }
-
-renderQuestions();
-startTimer();
+function submitQuiz(forced=false){
+  const unanswered=userAnswers.filter(a=>a===-1).length;
+  if(!forced){
+    document.getElementById('unansMsg').innerHTML=`<div style="background:#fff3cd;border:1.5px solid #ffc107;border-radius:8px;padding:12px;text-align:center;margin:8px 0">${unanswered>0?`⚠️ 尚有 <strong>${unanswered}</strong> 題未作答，確定要交卷嗎？`:'✅ 已全部作答，確定要交卷嗎？'}<br><button style="margin-top:8px;padding:6px 16px;background:#e53e3e;color:white;border:none;border-radius:6px;cursor:pointer;font-weight:700" onclick="submitQuiz(true)">確定交卷</button><button style="margin-top:8px;margin-left:8px;padding:6px 16px;background:white;border:1.5px solid #cbd5e0;border-radius:6px;cursor:pointer" onclick="document.getElementById('unansMsg').innerHTML=''">繼續作答</button></div>`;
+    const box=document.getElementById('unansMsg');box.style.scrollMarginBottom='90px';box.scrollIntoView({behavior:'smooth',block:'end'});
+    return;
+  }
+  submitted=true;document.getElementById('unansMsg').innerHTML='';clearInterval(timerInterval);
+  const elapsed=Math.round((Date.now()-startTime)/1000),em=Math.floor(elapsed/60),es=elapsed%60;
+  let correct=0;
+  QUESTIONS.forEach((q,i)=>{
+    const card=document.getElementById(`q${i}`);
+    if(isOk(q,userAnswers[i])){
+      correct++;card.className='q-card result-correct';
+      const b=document.createElement('div');b.className='result-badge ok';b.textContent=isAll(q)?'✅ 本題一律給分（考選部更正）':'✅ 答對';card.querySelector('.options').after(b);
+      let last=b;
+      if(isMulti(q)){const n=document.createElement('div');n.className='correct-note';n.textContent='✔ '+fixNote(q);b.after(n);last=n;}
+      if(q.exp){const ep=document.createElement('div');ep.className='explanation-panel';ep.textContent=q.exp;const bt=document.createElement('button');bt.className='btn-explain';bt.type='button';bt.textContent='查看解析';bt.onclick=function(){ep.classList.toggle('visible');bt.textContent=ep.classList.contains('visible')?'收起解析':'查看解析';};last.after(bt);bt.after(ep);}
+    }else{
+      card.className='q-card result-wrong';
+      const b=document.createElement('div');b.className='result-badge err';b.innerHTML='❌ 答錯';card.querySelector('.options').after(b);
+      const n=document.createElement('div');n.className='correct-note';n.innerHTML=`✔ 正確答案：<strong>${ansText(q)}</strong>`+(isMulti(q)?`<br>（${fixNote(q)}）`:'');b.after(n);
+      if(q.exp){const ep=document.createElement('div');ep.className='explanation-panel';ep.textContent=q.exp;const bt=document.createElement('button');bt.className='btn-explain';bt.type='button';bt.textContent='查看解析';bt.onclick=function(){ep.classList.toggle('visible');bt.textContent=ep.classList.contains('visible')?'收起解析':'查看解析';};n.after(bt);bt.after(ep);}
+    }
+    for(let j=0;j<4;j++){
+      const lbl=document.getElementById(`lbl${i}_${j}`);
+      lbl.style.cursor='default';
+      if(ansArr(q).includes(j))lbl.classList.add('correct-ans');
+      else if(j===userAnswers[i]&&!isOk(q,userAnswers[i]))lbl.classList.add('wrong-ans');
+    }
+  });
+  const score=Math.round(correct*100/QUESTIONS.length);
+  const skip=QUESTIONS.filter((q,i)=>userAnswers[i]===-1&&!isAll(q)).length;
+  const wrong=QUESTIONS.length-correct-skip;
+  let grade,gc;
+  if(score>=80){grade='🏆 優秀';gc='#276749';}else if(score>=60){grade='✅ 及格';gc='#2b6cb0';}else{grade='❌ 未及格';gc='#c53030';}
+  document.getElementById('scoreVal').textContent=score+' 分';
+  document.getElementById('scoreDetail').textContent=`共 ${QUESTIONS.length} 題・每題 ${(100/QUESTIONS.length).toFixed(1)} 分`;
+  const ge=document.getElementById('scoreGrade');ge.textContent=grade;ge.style.background=gc+'22';ge.style.color=gc;
+  document.getElementById('statCorrect').textContent=correct;
+  document.getElementById('statWrong').textContent=wrong;
+  document.getElementById('statSkip').textContent=skip;
+  document.getElementById('statTime').textContent=String(em).padStart(2,'0')+':'+String(es).padStart(2,'0');
+  document.getElementById('score-panel').style.display='block';
+  document.getElementById('unansMsg').innerHTML='';
+  document.querySelector('.btn-submit').style.display='none';
+  document.getElementById('resetBtn').style.display='inline-block';
+  document.getElementById('score-panel').scrollIntoView({behavior:'smooth'});
+}
+function filterQ(mode){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+  QUESTIONS.forEach((q,i)=>{
+    const card=document.getElementById(`q${i}`);
+    if(mode==='all')card.style.display='';
+    else if(mode==='wrong')card.style.display=(!isOk(q,userAnswers[i]))?'':'none';
+    else card.style.display=(isOk(q,userAnswers[i]))?'':'none';
+  });
+}
+function resetQuiz(){
+  submitted=false;userAnswers=new Array(QUESTIONS.length).fill(-1);
+  timeLeft=TOTAL_TIME;startTime=Date.now();clearInterval(timerInterval);
+  document.getElementById('timerBox').className='timer-box';
+  document.getElementById('timerValue').textContent='80:00';
+  document.getElementById('timerBar').style.width='100%';
+  document.getElementById('score-panel').style.display='none';
+  document.querySelector('.btn-submit').style.display='inline-block';
+  document.getElementById('resetBtn').style.display='none';
+  document.getElementById('unansMsg').innerHTML='';
+  document.getElementById('answeredCount').textContent='0';
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector('.filter-btn').classList.add('active');
+  buildQuiz();startTimer();window.scrollTo({top:0,behavior:'smooth'});
+}
+buildQuiz();startTimer();
 </script>
 </body>
 </html>

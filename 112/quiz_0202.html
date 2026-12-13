@@ -181,7 +181,10 @@ const QUESTIONS = [
   {q:`大陸地區人民申請來臺觀光經審查許可者，由內政部移民署發給臺灣地區入出境許可證，下列敘述何者錯誤？`, opts:[`臺灣地區入出境許可證有效期間，自核發日起3個月`, `內政部移民署得發給大陸地區帶團領隊1年多次入出境許可證`, `大陸地區人民未於入出境許可證有效期間入境者，不得申請延期`, `最近 1 年內持有經大陸地區核發往來港澳地區多次簽之個人旅遊者，內政部移民署得發給其逐次加簽入出境許可證`], ans:3, exp:`解析製作中`},
   {q:`大陸地區人民經許可來臺旅行，因疾病住院、災變或其他特殊事故，未能依限出境者，應於停留期間屆滿前，由代申請之旅行業或申請人向內政部移民署申請延期，每次不得超過多少天？`, opts:[`7天`, `10天`, `14天`, `15天`], ans:0, exp:`解析製作中`},
   {q:`依據大陸地區人民來臺就讀專科以上學校辦法之規定，來臺就學應屆畢業的陸生，如無其他經許可事項，可否續留臺灣？`, opts:[`可續留臺灣無須離境`, `應於畢業後1個月內離境`, `應於畢業後2個月內離境`, `應於畢業後3個月內離境`], ans:1, exp:`解析製作中`},
-  {q:`國人小美在墾丁旅遊期間，因皮包遭扒手偷竊而遺失護照，在國內遺失護照的後續處理方式，下列敘述何者錯誤？`, opts:[`申辦新護照前應先到各縣市警察局分局報案`, `應備妥「護照遺失申報表」及申辦護照所需文件向外交部領務局或各辦事處申辦`, `如果在補發過程中找回舊護照，可以持收據向外交部領務局或各辦事處辦理撤件退費，並繼續使用舊護照`, `申請補發新護照需時5個工作天`], ans:[2,3], exp:`解析製作中`},
+  {q:`國人小美在墾丁旅遊期間，因皮包遭扒手偷竊而遺失護照，在國內遺失護照的後續處理方式，下列敘述何者錯誤？`, opts:[`申辦新護照前應先到各縣市警察局分局報案`, `應備妥「護照遺失申報表」及申辦護照所需文件向外交部領務局或各辦事處申辦`, `如果在補發過程中找回舊護照，可以持收據向外交部領務局或各辦事處辦理撤件退費，並繼續使用舊護照`, `申請補發新護照需時5個工作天`], ans:[2,3], exp:`【資料依據】考選部「測驗題標準答案更正」：112年專門職業及技術人員普通考試導遊人員、領隊人員考試，華語導遊人員類科（本頁科目：導遊執業法規）
+【說明】考選部的更正答案公告註明本題答C或D者均給分，所以選C、D都算對，選A、B不給分。公告沒有寫更正原因，本解析不另作推論。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040
+（更正答案檔：https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=M&code=112040&c=301&s=0202&q=1）`},
   {q:`小明在美國出生，6歲時隨同父母搬回臺灣定居，並且在臺已設有戶籍，小明因為舊護照已過期要申請換發新護照，下列何者不是申請換發普通護照之應備文件？`, opts:[`國民身分證正本及影本各1份`, `在海外出生證明正本及影本各1份`, `普通護照申請書`, `護照用照片2張`], ans:1, exp:`解析製作中`},
   {q:`將護照供他人冒名使用，或冒名使用他人護照的罰則為何？`, opts:[`處5年以下有期徒刑、拘役或科或併科新臺幣50萬元以下罰金`, `處1年以下有期徒刑、拘役或科或併科新臺幣10萬元以下罰金`, `處6個月以下有期徒刑、拘役或科或併科新臺幣5萬元以下罰金`, `須註銷護照，但無相關罰則`], ans:0, exp:`解析製作中`},
   {q:`有關國內申請及領取護照之相關規定，下列何者錯誤？`, opts:[`最近10年內以護照遺失為由申請護照達2次以上，外交部可要求申請人到場說明`, `倘未能親領護照，可由他人代領，惟代領人應年滿18歲（與申請人關係不限），且須攜帶新式身分證及收據始得代領`, `護照自核發之日起3個月內未經領取者，即予註銷，且不退費`, `首次申請護照可以委託他人代為提出申請，不必親自到場`], ans:3, exp:`解析製作中`},
@@ -193,9 +196,13 @@ const QUESTIONS = [
   {q:`旅客乙搭飛機抵達臺灣，攜帶現鈔入境之限額，下列敘述何者正確？`, opts:[`外幣合計等值2萬美元（含）以下`, `人民幣3萬元（含）以下`, `新臺幣10萬元（含）以下`, `無限額規定`], ans:2, exp:`解析製作中`}
 ];
 const KEYS=['A','B','C','D'];
-const ansArr=q=>[].concat(q.ans);
-const isOk=(q,a)=>a!==-1&&ansArr(q).includes(a);
+// ans：數字＝單一答案；陣列＝考選部更正後列出的選項皆給分；-1＝考選部更正一律給分
+const isAll=q=>q.ans===-1;
+const ansArr=q=>isAll(q)?[]:[].concat(q.ans);
+const isMulti=q=>ansArr(q).length>1;
+const isOk=(q,a)=>isAll(q)||(a!==-1&&ansArr(q).includes(a));
 const ansText=q=>ansArr(q).map(k=>KEYS[k]+'：'+q.opts[k]).join('；或 ');
+const fixNote=q=>isAll(q)?'本題一律給分（考選部更正）':isMulti(q)?'依考選部更正答案，'+ansArr(q).map(k=>KEYS[k]).join('、')+' 皆給分':'';
 const TOTAL_TIME=3600;
 let timeLeft=TOTAL_TIME,timerInterval,userAnswers=new Array(QUESTIONS.length).fill(-1),submitted=false,startTime=Date.now();
 function buildQuiz(){
@@ -246,12 +253,14 @@ function submitQuiz(forced=false){
     const card=document.getElementById(`q${i}`);
     if(isOk(q,userAnswers[i])){
       correct++;card.className='q-card result-correct';
-      const b=document.createElement('div');b.className='result-badge ok';b.innerHTML='✅ 答對';card.querySelector('.options').after(b);
-      if(q.exp){const ep=document.createElement('div');ep.className='explanation-panel';ep.textContent=q.exp;const bt=document.createElement('button');bt.className='btn-explain';bt.type='button';bt.textContent='查看解析';bt.onclick=function(){ep.classList.toggle('visible');bt.textContent=ep.classList.contains('visible')?'收起解析':'查看解析';};b.after(bt);bt.after(ep);}
+      const b=document.createElement('div');b.className='result-badge ok';b.textContent=isAll(q)?'✅ 本題一律給分（考選部更正）':'✅ 答對';card.querySelector('.options').after(b);
+      let last=b;
+      if(isMulti(q)){const n=document.createElement('div');n.className='correct-note';n.textContent='✔ '+fixNote(q);b.after(n);last=n;}
+      if(q.exp){const ep=document.createElement('div');ep.className='explanation-panel';ep.textContent=q.exp;const bt=document.createElement('button');bt.className='btn-explain';bt.type='button';bt.textContent='查看解析';bt.onclick=function(){ep.classList.toggle('visible');bt.textContent=ep.classList.contains('visible')?'收起解析':'查看解析';};last.after(bt);bt.after(ep);}
     }else{
       card.className='q-card result-wrong';
       const b=document.createElement('div');b.className='result-badge err';b.innerHTML='❌ 答錯';card.querySelector('.options').after(b);
-      const n=document.createElement('div');n.className='correct-note';n.innerHTML=`✔ 正確答案：<strong>${ansText(q)}</strong>`;b.after(n);
+      const n=document.createElement('div');n.className='correct-note';n.innerHTML=`✔ 正確答案：<strong>${ansText(q)}</strong>`+(isMulti(q)?`<br>（${fixNote(q)}）`:'');b.after(n);
       if(q.exp){const ep=document.createElement('div');ep.className='explanation-panel';ep.textContent=q.exp;const bt=document.createElement('button');bt.className='btn-explain';bt.type='button';bt.textContent='查看解析';bt.onclick=function(){ep.classList.toggle('visible');bt.textContent=ep.classList.contains('visible')?'收起解析':'查看解析';};n.after(bt);bt.after(ep);}
     }
     for(let j=0;j<4;j++){
@@ -262,8 +271,8 @@ function submitQuiz(forced=false){
     }
   });
   const score=Math.round(correct*100/QUESTIONS.length);
-  const wrong=QUESTIONS.length-correct-userAnswers.filter(a=>a===-1).length;
-  const skip=userAnswers.filter(a=>a===-1).length;
+  const skip=QUESTIONS.filter((q,i)=>userAnswers[i]===-1&&!isAll(q)).length;
+  const wrong=QUESTIONS.length-correct-skip;
   let grade,gc;
   if(score>=80){grade='🏆 優秀';gc='#276749';}else if(score>=60){grade='✅ 及格';gc='#2b6cb0';}else{grade='❌ 未及格';gc='#c53030';}
   document.getElementById('scoreVal').textContent=score+' 分';

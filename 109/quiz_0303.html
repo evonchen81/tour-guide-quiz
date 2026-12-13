@@ -3,226 +3,314 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>109年 華語導遊 導遊觀光資源概要</title>
+<title>109年 導遊觀光資源概要 線上測驗</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Microsoft JhengHei",Arial,sans-serif;background:#f0f4f8;color:#333}
-.header{background:linear-gradient(135deg deg,#1a4a70,#2c5f8a);color:#fff;padding:16px 20px}
-.header h1{font-size:1.2rem;font-weight:700}
-.header .meta{font-size:.85rem;opacity:.9;margin-top:4px}
-.timer-bar{background:#fff;border-bottom:2px solid #e0e0e0;padding:8px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100}
-.timer{font-size:1.4rem;font-weight:700;color:#1a4a70;font-variant-numeric:tabular-nums}
-.timer.warning{color:#e74c3c}
-.progress-text{font-size:.85rem;color:#666}
-.container{max-width:860px;margin:0 auto;padding:20px 16px}
-.question-card{background:#fff;border-radius:12px;padding:20px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.question-card.answered-correct{border-left:4px solid #27ae60}
-.question-card.answered-wrong{border-left:4px solid #e74c3c}
-.question-card.invalid{border-left:4px solid #95a5a6;opacity:.7}
-.q-num{font-size:.8rem;color:#888;margin-bottom:6px}
-.q-text{font-size:1rem;line-height:1.6;margin-bottom:14px}
-.q-blank{display:inline-block;border-bottom:2px solid #333;min-width:60px;margin:0 2px}
+body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8;min-height:100vh}
+.fixed-top{position:sticky;top:0;z-index:100}
+@media(max-width:600px){.progress-area{padding:6px 12px}.dot-grid{max-height:56px;overflow-y:auto}}
+.sticky-header{position:relative;background:linear-gradient(135deg,#1a365d,#2b6cb0);color:#fff;padding:12px 20px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.header-top{display:flex;justify-content:space-between;align-items:flex-start}
+.exam-title{font-size:1.2rem;font-weight:700}
+.exam-sub{font-size:.8rem;opacity:.85;margin-top:2px}
+.timer-box{text-align:center;background:rgba(255,255,255,.15);border-radius:10px;padding:6px 14px;min-width:100px}
+.timer-box.warning{background:rgba(255,200,0,.3)}
+.timer-box.danger{background:rgba(255,80,80,.4)}
+.timer-label{font-size:.65rem;opacity:.8}
+.timer-value{font-size:1.5rem;font-weight:700;letter-spacing:2px}
+.timer-bar-wrap{height:4px;background:rgba(255,255,255,.2);border-radius:2px;margin-top:4px}
+.timer-bar{height:100%;background:#68d391;border-radius:2px;transition:width .5s}
+.progress-area{background:#fff;padding:10px 20px;border-bottom:1px solid #e2e8f0}
+.progress-info{font-size:.85rem;color:#4a5568;margin-bottom:6px}
+.dot-grid{display:flex;flex-wrap:wrap;gap:4px}
+.dot{width:22px;height:22px;border-radius:50%;background:#e2e8f0;border:1.5px solid #cbd5e0;font-size:.65rem;display:flex;align-items:center;justify-content:center;color:#718096;cursor:pointer;transition:all .2s}
+.dot.done{background:#3182ce;border-color:#2b6cb0;color:#fff}
+.main{max-width:800px;margin:0 auto;padding:16px}
+.q-card{background:#fff;border-radius:12px;padding:20px;margin-bottom:16px;border:2px solid #e2e8f0;transition:border-color .2s}
+.q-card.answered{border-color:#90cdf4}
+.q-card.result-correct{border-color:#68d391;background:#f0fff4}
+.q-card.result-wrong{border-color:#fc8181;background:#fff5f5}
+.q-num{font-size:.8rem;color:#718096;margin-bottom:6px;font-weight:600}
+.q-text{font-size:1rem;color:#2d3748;margin-bottom:14px;line-height:1.6}
 .options{display:flex;flex-direction:column;gap:8px}
-.option-btn{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border:2px solid #e0e0e0;border-radius:8px;cursor:pointer;text-align:left;background:#fff;font-size:.95rem;line-height:1.5;transition:.15s}
-.option-btn:hover:not(:disabled){border-color:#2c5f8a;background:#f0f4f8}
-.option-btn.selected{border-color:#2c5f8a;background:#e8f0f8}
-.option-btn.correct{border-color:#27ae60;background:#e8f8ed;color:#1a6b3d}
-.option-btn.wrong{border-color:#e74c3c;background:#fdecea;color:#c0392b}
-.option-btn:disabled{cursor:default}
-.opt-label{font-weight:700;min-width:20px}
-.result-box{margin-top:10px;padding:8px 12px;border-radius:6px;font-size:.9rem;display:none}
-.result-box.correct{background:#e8f8ed;color:#1a6b3d;display:block}
-.result-box.wrong{background:#fdecea;color:#c0392b;display:block}
-.submit-area{text-align:center;padding:20px 0 40px}
-.submit-btn{background:#2c5f8a;color:#fff;border:none;padding:14px 40px;border-radius:10px;font-size:1.1rem;font-weight:700;cursor:pointer}
-.submit-btn:hover{background:#1a4a70}
-.score-bar{background:#fff;border-top:2px solid #e0e0e0;padding:16px 20px;text-align:center;display:none;position:sticky;bottom:0}
-.score-num{font-size:1.6rem;font-weight:700;color:#1a4a70}
-.back-btn{display:inline-block;margin-top:8px;color:#2c5f8a;text-decoration:none;font-size:.9rem}
-.filter-bar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
-.filter-btn{padding:6px 14px;border:2px solid #e0e0e0;border-radius:20px;cursor:pointer;font-size:.85rem;background:#fff}
-.filter-btn.active{border-color:#2c5f8a;background:#2c5f8a;color:#fff}
+.option-label{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:8px;border:1.5px solid #e2e8f0;cursor:pointer;transition:all .2s;line-height:1.5}
+.option-label:hover{background:#ebf8ff;border-color:#90cdf4}
+.option-label.selected{background:#ebf8ff;border-color:#3182ce}
+.option-label.correct-ans{background:#f0fff4;border-color:#38a169!important}
+.option-label.wrong-ans{background:#fff5f5;border-color:#e53e3e!important}
+.option-key{font-weight:700;color:#3182ce;min-width:20px}
+.option-label input{display:none}
+.result-badge{padding:6px 12px;border-radius:6px;font-weight:700;margin-top:8px;font-size:.9rem}
+.result-badge.ok{background:#f0fff4;color:#276749}
+.result-badge.err{background:#fff5f5;color:#c53030}
+.correct-note{margin-top:6px;padding:8px 12px;background:#ebf8ff;border-radius:6px;color:#2b6cb0;font-size:.9rem}
+.bottom-bar{position:sticky;bottom:0;background:#fff;border-top:1px solid #e2e8f0;padding:12px 20px;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:50}
+.btn-submit{background:#3182ce;color:#fff;border:none;border-radius:8px;padding:12px 40px;font-size:1rem;font-weight:700;cursor:pointer}
+.btn-submit:hover{background:#2b6cb0}
+#resetBtn{display:none;background:#805ad5;color:#fff;border:none;border-radius:8px;padding:10px 30px;font-size:.95rem;font-weight:700;cursor:pointer}
+.score-panel{display:none;background:#fff;border-radius:12px;padding:24px;margin-bottom:16px;border:2px solid #90cdf4;text-align:center}
+.score-val{font-size:3rem;font-weight:900;color:#2b6cb0}
+.score-grade{display:inline-block;padding:4px 16px;border-radius:20px;font-size:1rem;font-weight:700;margin:8px 0}
+.score-detail{color:#718096;font-size:.85rem}
+.stats{display:flex;justify-content:center;gap:20px;margin-top:12px;flex-wrap:wrap}
+.stat-item{text-align:center}
+.stat-num{font-size:1.4rem;font-weight:700}
+.stat-label{font-size:.75rem;color:#718096}
+.filter-bar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.filter-btn{padding:6px 14px;border-radius:20px;border:1.5px solid #cbd5e0;background:#fff;cursor:pointer;font-size:.85rem}
+.filter-btn.active{background:#3182ce;border-color:#3182ce;color:#fff}
+@media(max-width:600px){
+  .exam-title{font-size:1rem}
+  .timer-value{font-size:1.2rem}
+  .dot{width:18px;height:18px;font-size:.55rem}
+}
+
+/* Explanation panel */
+.explanation-panel {
+  display: none;
+  margin-top: 12px;
+  background: #EBF8FF;
+  border-left: 4px solid #3182CE;
+  border-radius: 0 8px 8px 0;
+  padding: 14px 16px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #2D3748;
+  white-space: pre-wrap;
+}
+.explanation-panel.visible { display: block; }
+.explanation-panel strong { color: #1a365d; }
+.btn-explain {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 14px;
+  background: #3182CE;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.2s;
+}
+.btn-explain:hover { background: #2b6cb0; }
 </style>
 </head>
 <body>
-<div class="header">
-  <h1>109年 華語導遊｜導遊觀光資源概要</h1>
-  <div class="meta">共50題｜60分鐘</div>
-</div>
-<div class="timer-bar">
-  <div class="timer" id="timer">60:00</div>
-  <div class="progress-text" id="progress">已答 0 / 50 題</div>
-</div>
-<div class="container">
-  <div class="filter-bar" id="filterBar" style="display:none">
-    <button class="filter-btn active" onclick="filterQ('all')">全部</button>
-    <button class="filter-btn" onclick="filterQ('wrong')">答錯</button>
-    <button class="filter-btn" onclick="filterQ('correct')">答對</button>
-    <button class="filter-btn" onclick="filterQ('unanswered')">未答</button>
-  </div>
-  <div id="quizContainer"></div>
-  <div class="submit-area" id="submitArea">
-    <button class="submit-btn" onclick="submitQuiz()">交卷</button>
+<div class="fixed-top">
+<div class="sticky-header">
+  <div class="header-top">
+    <div>
+      <div class="exam-title">109年 導遊觀光資源概要 模擬測驗</div>
+      <div class="exam-sub">華語導遊人員 ／ 共50題・每題2分・總分100分</div>
+    </div>
+    <div class="timer-box" id="timerBox">
+      <div class="timer-label">剩餘時間</div>
+      <div class="timer-value" id="timerValue">60:00</div>
+      <div class="timer-bar-wrap"><div class="timer-bar" id="timerBar" style="width:100%"></div></div>
+    </div>
   </div>
 </div>
-<div class="score-bar" id="scoreBar">
-  <div class="score-num" id="scoreNum"></div>
-  <div id="scoreDetail"></div>
-  <a href="../index.html" class="back-btn">← 回首頁</a>
+<div class="progress-area">
+  <div class="progress-info">已作答：<strong id="answeredCount">0</strong> / 50 題</div>
+  <div class="dot-grid" id="dotGrid"></div>
+</div>
+</div>
+<div class="main">
+  <div id="score-panel" class="score-panel">
+    <div class="score-val" id="scoreVal"></div>
+    <div class="score-grade" id="scoreGrade"></div>
+    <div class="score-detail" id="scoreDetail"></div>
+    <div class="stats">
+      <div class="stat-item"><div class="stat-num" id="statCorrect" style="color:#38a169"></div><div class="stat-label">答對</div></div>
+      <div class="stat-item"><div class="stat-num" id="statWrong" style="color:#e53e3e"></div><div class="stat-label">答錯</div></div>
+      <div class="stat-item"><div class="stat-num" id="statSkip" style="color:#718096"></div><div class="stat-label">未作答</div></div>
+      <div class="stat-item"><div class="stat-num" id="statTime" style="color:#805ad5"></div><div class="stat-label">用時</div></div>
+    </div>
+    <div class="filter-bar" style="justify-content:center;margin-top:16px">
+      <button class="filter-btn active" onclick="filterQ('all')">全部題目</button>
+      <button class="filter-btn" onclick="filterQ('wrong')">只看錯題</button>
+      <button class="filter-btn" onclick="filterQ('correct')">只看對題</button>
+    </div>
+  </div>
+  <form id="quizForm"></form>
+  <div id="unansMsg"></div>
+</div>
+<div class="bottom-bar">
+  <button class="btn-submit" onclick="submitQuiz()">交卷對答案</button>
+  <button id="resetBtn" onclick="resetQuiz()">🔄 重新作答</button>
 </div>
 <script>
-const QUESTIONS = [{"num": 1, "text": "荷治時期曾發生的漢人農民反抗事件，史稱為下列何者？", "opts": ["郭懷一事件", "濱田彌兵衛事件", "麻豆溪事件", "二林事件"], "ans": 0}, {"num": 2, "text": "有一位導遊帶團抵達安平，參觀晚清洋行遺址，導遊說明當時臺南地區西方商人主要貿易內容是：", "opts": ["茶葉", "染料", "鹿角", "糖"], "ans": 3}, {"num": 3, "text": "日治時期臺人最後一次武裝抗日為：", "opts": ["霧社事件", "噍吧哖事件", "牡丹社事件", "北埔事件"], "ans": 0}, {"num": 4, "text": "1934 年 11 月 10 日，臺陽美術協會舉行成立大會。下列那一位畫家是臺陽美術協會的創始會員？", "opts": ["張大千", "石川欽一郎", "李石樵", "齊白石"], "ans": 2}, {"num": 5, "text": "日治時期擔任第一任文官總督的田健治郎（任期 1919-1923 ），在臺推行內地延長主義。在內地延長主義 的大原則下，臺灣人可享有的權利是：", "opts": ["臺灣學力在日本獲承認", "臺灣訓練的醫師可在日本行醫", "臺灣仕紳可以獲選進入臺灣總督府評議會擔任評議會員並提供意見", "臺灣青年可以適用徵兵制並進入日本軍隊和日本人一起服兵役"], "ans": 2}, {"num": 6, "text": "日治初期，臺民的武裝抗日行動不斷，後遭日軍鎮壓而進入相對安定時期。然在此時期中卻又先後發生 下列那兩件大規模抗日事件？", "opts": ["北埔（蔡清琳）事件和林杞埔（劉乾、林啓禎）事件", "土庫（黃朝）事件和東勢角（賴來）事件", "西來庵（余清芳）事件和霧社（莫那魯道）事件", "苗栗（羅福星）事件和六甲（羅臭頭）事件"], "ans": 2}, {"num": 7, "text": "日治時期由於會社（公司）幾乎都是日資，加上會社決定作物的收購價格，因此民間有一句諺語說： 「第一戇（憨），種○○乎（給）會社磅（秤）。」這句話的○○為何種作物？", "opts": ["稻米", "茶葉", "樟腦", "甘蔗"], "ans": 3}, {"num": 8, "text": "日本統治臺灣初期，臺灣總督府為了改善飲用水衛生問題，在各城市舖設自來水道。其中第一條自來水 道舖設於何地？", "opts": ["淡水", "大稻埕", "臺南", "臺北城內"], "ans": 0}, {"num": 9, "text": "在日治時期的臺灣，下列那一項作物栽培曾被殖民政府實行的「原料採取區制」所約束？", "opts": ["茶", "甘蔗", "稻米", "香蕉"], "ans": 1}, {"num": 10, "text": "臺灣處境深受國際情勢影響，在那一個文件中，美國聲明準備逐步減少對臺灣的武器出售？", "opts": ["上海公報", "美國與中華人民共和國建交公報", "八一七公報", "臺灣關係法"], "ans": 2}, {"num": 11, "text": "臺灣有許多選手在世界運動競賽揚名立萬，請問下列何者最早獲得奧運獎牌或世界排名前三？", "opts": ["曾雅妮", "戴資穎", "楊傳廣", "朱木炎"], "ans": 2}, {"num": 12, "text": "政府當年曾因某個事件，提出「莊敬自強、處變不驚」的口號，日後許多團體活動因而冠上「自強活動」 之名。請問是何事件？", "opts": ["1978 年底美國宣布與中華民國斷交", "1971 年美國將釣魚臺與琉球群島行政權交予日本", "1958 年金門八二三砲戰", "1950 年韓戰"], "ans": 1}, {"num": 13, "text": "如果觀光客參訪雲林縣的李萬居精神啟蒙館，想進一步了解李萬居的生平事蹟，導遊可以介紹他所創立 的那一份新聞報紙？", "opts": ["臺灣日日新報", "自立晚報", "公論報", "臺灣新生報"], "ans": 2}, {"num": 14, "text": "下列那個黨派在籌組之時，主要領導人即遭當時政府以「知匪不報」等罪名逮捕下獄而告失敗？", "opts": ["中國青年黨", "中國民主黨", "中國民主社會黨", "臺灣省工作委員會"], "ans": 1}, {"num": 15, "text": "1950 年以後，許多大學在臺灣復校，重新辦學，下列何者屬此類？", "opts": ["國立成功大學", "私立東吳大學", "私立東海大學", "國立中興大學"], "ans": 1}, {"num": 16, "text": "西元 1911 年臺灣開始適用日本貨幣法，其在貨幣制度上最大的變革為：", "opts": ["使用臺灣銀行券", "臺灣貨幣轉換為金本位制", "以銀貨為交易媒介", "創立發行貨幣的臺灣銀行"], "ans": 1}, {"num": 17, "text": "歷史課本在描述此時期臺灣的經濟快速發展，導致「金錢遊戲」流行，房地產被大肆炒作，使得努力一生 的白領階級無法置產，成為無殼蝸牛；股票市場經人炒作，使得一般小投資戶傾家蕩產，財富在一夕之間 化為烏有，因此有國外媒體形容中華民國（ Republic of China ）臺灣是賭博共和國（ Republic of Casino ）。 此一時期最有可能是：", "opts": ["1950 年代後期", "1960 年代後期", "1970 年代後期", "1980 年代後期"], "ans": 3}, {"num": 18, "text": "有一個原住民族，擅於建造拼板舟，並以飛魚祭著稱，這個民族是：", "opts": ["泰雅族", "卑南族", "賽夏族", "達悟族"], "ans": 3}, {"num": 19, "text": "泰雅族、布農族與賽夏族有一種共同的文化傳承，這是：", "opts": ["矮黑人", "拼板舟", "黥面", "拔去犬齒"], "ans": 0}, {"num": 20, "text": "電影《國王與我》描述英國女教師前往暹羅 ( 今泰國 ) 擔任王室家庭教師，其所教導的太子後來登基為王， 成為現代化改革的重要領袖。請問該王為？", "opts": ["蒲美蓬", "拉瑪四世", "朱拉隆功", "哇集拉隆功"], "ans": 2}, {"num": 21, "text": "一群關心都市歷史記憶的文化領航者，致力於結合新興文創與傳統產業，以讓大稻埕重拾往日榮光。大 稻埕的文創產業需要考慮納入下列那些傳統產業的要素？", "opts": ["米、糖、菸草", "茶、糖、樟腦", "絲、藺、陶瓷", "茶、布、中藥"], "ans": 3}, {"num": 22, "text": "臺灣位處亞熱帶，但卻擁有如臺灣穗花杉、南湖柳葉菜、櫻花鉤吻鮭、山椒魚等冷溫帶特有種生物。這 些臺灣特有種動植物的出現，最可能與下列那一個原因有關？", "opts": ["島弧中樞物種遷徙要道", "海陸交接地震發生頻仍", "板塊碰撞導致地形複雜", "高山過去曾有冰河存在"], "ans": 3}, {"num": 23, "text": "新竹縣竹東鎮是臺灣沿山地區的重要市鎮之一，日治時期因某種貨物集散而日漸繁榮。該市鎮集散的貨 物以下列何者為最大宗？", "opts": ["煤礦", "木材", "水果", "茶葉"], "ans": 1}, {"num": 24, "text": "國家公園具有保護野生物的功能。「鱟」是那個國家公園保育的重點生物？", "opts": ["台江國家公園", "墾丁國家公園", "金門國家公園", "東沙環礁國家公園"], "ans": 2}, {"num": 25, "text": "圖為 2019 年臺灣某地方廟宇節慶宣傳海報的局部畫面，根據海報資訊判斷，該廟宇最可能為下列何者？", "opts": ["大甲鎮瀾宮", "南鯤鯓代天府", "大龍峒保安宮", "新竹都城隍廟"], "ans": 1}, {"num": 26, "text": "下列四個位於臺南市的名勝古蹟：①億載金城 ②臺南孔廟 ③臺灣文學館（前臺南州廳） ④熱蘭遮 城。若按照最初興建時間先後排列，其順序為何？", "opts": ["②④③①", "②①④③", "④①②③", "④②①③"], "ans": 3}, {"num": 27, "text": "高雄田寮月世界一遇暴雨，表土常遭侵蝕流失，植物不易生長，俗稱惡地。下列何項地質背景是形塑月 世界成為惡地的關鍵因素？", "opts": ["泥岩", "砂岩", "板岩", "石灰岩"], "ans": 0}, {"num": 28, "text": "自 2011 年開始，每年十月高雄市美濃區農會推出讓民眾可以預先認購白玉蘿蔔；待採收期來臨，民眾可 以親自下田採收，品嚐最新鮮的蘿蔔。依據前述說明，「白玉蘿蔔股東會」與下列那種經營方式的意涵 最吻合？", "opts": ["精緻農業", "精準農業", "休閒農業", "有機農業"], "ans": 2}, {"num": 29, "text": "臺灣有些地方「搶孤」的民俗活動，會透過攀爬孤棚的形式來進行。上述活動主要在那些鄉鎮舉行？", "opts": ["新北平溪、高雄茂林", "桃園觀音、臺南東山", "新竹峨嵋、嘉義東石", "宜蘭頭城、屏東恆春"], "ans": 3}, {"num": 30, "text": "某港口多鯖魚、鯊魚、鬼頭刀等漁產，每年舉辦鯖魚祭遊行活動，來推動美食與祭祀文化。過程中遊行 隊伍扛著紙糊的大鯖魚，從遊客服務中心出發，繞經漁港、寺廟及社區，終點來到內埤海灘進行火化， 以「鯖魚火化，回歸海洋」作為活動結尾。該港口最可能為下列何者？", "opts": ["雲林麥寮港", "高雄左營港", "花蓮和平港", "宜蘭南方澳港"], "ans": 3}, {"num": 31, "text": "「大陂池」是因斷層而形成的濕地，池水來自於地下湧泉，水生植物茂密，是許多稀有候鳥生存繁殖的 棲息地。該池位於下列那一個地形區中？", "opts": ["埔里盆地", "竹苗丘陵", "恆春台地", "花東縱谷"], "ans": 3}, {"num": 32, "text": "下圖為臺灣某地著名的地質景觀照片。該地質景觀的形成和下列何者關係最密切？", "opts": ["斷層作用", "火山作用", "褶曲作用", "岩溶作用"], "ans": 1}, {"num": 33, "text": "臺灣的原住民族工藝相當具有特色，不同的族群各自有不同的文化。其中以陶壺、琉璃珠與青銅刀聞名 的為下列那一個族群？", "opts": ["阿美族", "達悟族", "泰雅族", "排灣族"], "ans": 3}, {"num": 34, "text": "圖為臺灣某地見到的販賣機，專門針對特定的宗教信徒所設置。該宗教最可能為下列何者？", "opts": ["佛教", "道教", "基督教", "伊斯蘭教"], "ans": 3}, {"num": 35, "text": "臺灣因高山峻嶺連綿，自古以來即開闢各種形式的道路以利東西聯繫。下列何者是臺灣在清代聯繫中央 山脈兩側地區的道路？", "opts": ["魚路古道", "草嶺古道", "能高越嶺古道", "巴福越嶺古道"], "ans": 2}, {"num": 36, "text": "臺南市白河區推出的蓮子風味餐教學體驗 DIY ， 能讓遊客體驗剝蓮子的趣味。若要體驗採蓮剝子樂趣， 以那一個季節最合適？", "opts": ["春季", "夏季", "秋季", "冬季"], "ans": 1}, {"num": 37, "text": "美中貿易戰發生以後，臺灣食品機械業者配合政府經貿政策，轉向農業人口較多，農業相關設備、技術 需求較殷的國家拓展市場。這些國家主要位於下列那個地區？", "opts": ["西亞", "南歐", "東南亞", "北美洲"], "ans": 2}, {"num": 38, "text": "民間有句俗諺：「大道公風，媽祖婆雨」，是指每年保生大帝誕辰（農曆三月十五日）時若起風，則媽 祖誕辰（農曆三月廿三日）時常下雨，意指天氣不穩的現象。此俗諺的出現與下列那個天氣系統即將發 生關係最密切？", "opts": ["東北季風即將盛行", "梅雨季節即將來臨", "熱帶氣旋即將來襲", "大陸冷氣團即將南下"], "ans": 1}, {"num": 39, "text": "下表為 2018 年臺灣和世界的降水資料。資料顯示：臺灣年平均降水量高於世界平均值，但臺灣平均每位 國民可分配降水量卻不到世界平均值的六分之一，以致臺灣被列為世界缺水國家之一。造成臺灣平均每 位國民可分配降水量遠低於世界平均值的原因為何？ 國 家 單位面積降水量（ mm/ 年） 每人每年分配之降水總量（立方公尺） 臺灣 2510 4595 世界 730 28300", "opts": ["降雨的強度大", "河流含沙量大", "河床曲流發達", "島內地狹人稠"], "ans": 3}, {"num": 40, "text": "臺灣海拔 2500 公尺以上的地區，最容易見到下列那一種植物群落形成的純林？", "opts": ["茄冬", "樟樹", "冷杉", "楓樹"], "ans": 2}, {"num": 41, "text": "近年來潛水成為生態旅遊的熱門活動，需要注意那些事項可降低意外發生？①獨自一人下水前，需加保 旅遊意外險，並全面的檢查裝備 ②找位熟悉當地潛水環境者擔任導潛 ③當感到身體不適，急速上升 至水面 ④攜帶潛水電表潛水", "opts": ["①②", "①③", "③④", "②④"], "ans": 3}, {"num": 42, "text": "海洋委員會海巡署與警察單位為維護民眾安全，於颱風期間加強海岸巡視並勸導遊客離開海岸，對於屢 勸不聽者，依下列何種法令處以新臺幣 5 ～ 25 萬元罰款？", "opts": ["發展觀光條例", "災害防救法", "社會秩序維護法", "水域活動管理辦法"], "ans": 1}, {"num": 43, "text": "海洋文學作家廖鴻基感嘆「臺灣只剩下海鮮文化，而沒有海洋文化」，是因為他看到了那一種景象而發 出如此的感嘆？", "opts": ["因為翻車魚暴增，因此發展出曼波魚季", "因為鯨豚族群穩定，而開始了賞鯨的活動", "因為秋冬海上風浪強勁，而發展出鏢旗魚的漁法", "因為珊瑚的美麗，而發展出珊瑚漁業"], "ans": 0}, {"num": 44, "text": "生態旅遊的遊程安排，下列那項不可行？", "opts": ["維持 15 人或以下的小團體", "避免提供一次性的消耗用品", "安排在當地節慶時間造訪，以了解該社區文化", "安排遊客至高雄壽山餵食臺灣獼猴，以近距離了解動物生態"], "ans": 3}, {"num": 45, "text": "前往管制區域登山時需要申請，是依據下列那些法條？①國家公園法 ②申請進入自然保留區許可辦法 ③國家安全法第 5 條 ④森林法第 17-1 條 ⑤野生動物保護法 ⑥文化資產保存法", "opts": ["僅①②", "僅①②③④", "①②③④⑤⑥", "僅①②③④⑤"], "ans": 1}, {"num": 46, "text": "到玉山國家公園的塔塔加遊憩區步道健行須申請什麼證件？", "opts": ["入園證", "入山證", "入園證及入山證都要申請", "不需要申請入園證及入山證"], "ans": 3}, {"num": 47, "text": "墾丁國家公園境內何處可以參與騎乘沙灘車活動？", "opts": ["白砂", "南灣", "龍磐草原", "全區禁止"], "ans": 3}, {"num": 48, "text": "臺灣原住民服飾，下列敘述何者正確？", "opts": ["泰雅族服裝材質主要以苧麻為主", "排灣族的服飾在原住民中最為樸素", "魯凱族主要以獸皮和麻線為材質", "布農族服飾以十字線繡及玻璃珠繡為主"], "ans": 0}, {"num": 49, "text": "在那一個保護區每年可以看到數量最多的保育類黑面琵鷺？", "opts": ["無尾港水鳥保護區", "雙連埤野生動物保護區", "九九峰自然保護區", "四草野生動物保護區"], "ans": 3}, {"num": 50, "text": "國軍退除役官兵輔導委員會所屬農場中，以下那一處農場可同時觀賞由蘋果、水梨與桃子同株稼接的果 樹，號稱三大果王之奇景？", "opts": ["福壽山農場", "嘉義農場", "清境農場", "武陵農場"], "ans": 0}];
-const TOTAL_TIME = 3600;
-const KEYS = ['A','B','C','D'];
-let timeLeft = TOTAL_TIME;
-let timerInterval = null;
-let userAnswers = {};
-let submitted = false;
-
-function isCorrect(q, sel) {
-  if (q.ans === -1) return true;
-  if (Array.isArray(q.ans)) return q.ans.includes(sel);
-  return q.ans === sel;
-}
-
-function getCorrectLabel(q) {
-  if (q.ans === -1) return '本題一律給分';
-  if (Array.isArray(q.ans)) return '正確答案：' + q.ans.map(i => KEYS[i]).join(' 或 ');
-  return KEYS[q.ans] + '：' + q.opts[q.ans];
-}
-
-function renderQuestions() {
-  const container = document.getElementById('quizContainer');
-  container.innerHTML = '';
-  QUESTIONS.forEach((q, qi) => {
-    const card = document.createElement('div');
-    card.className = 'question-card' + (q.ans === -1 ? ' invalid' : '');
-    card.id = 'card-' + qi;
-    const opts = q.opts.map((opt, i) => {
-      const blank_rendered = q.text.includes('______');
-      return `<button class="option-btn" id="opt-${qi}-${i}" onclick="selectAnswer(${qi}, ${i})" data-qi="${qi}" data-i="${i}">
-        <span class="opt-label">${KEYS[i]}</span>
-        <span>${opt}</span>
-      </button>`;
-    }).join('');
-    const qtext = q.text.replace(/______/g, '<span class="q-blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>');
-    card.innerHTML = `
-      <div class="q-num">第 ${q.num} 題${q.ans === -1 ? '（本題無效）' : ''}</div>
-      <div class="q-text">${qtext}</div>
-      <div class="options">${opts}</div>
-      <div class="result-box" id="result-${qi}"></div>
-    `;
-    container.appendChild(card);
+const QUESTIONS = [
+  {q:`荷治時期曾發生的漢人農民反抗事件，史稱為下列何者？`, opts:[`郭懷一事件`, `濱田彌兵衛事件`, `麻豆溪事件`, `二林事件`], ans:0},
+  {q:`有一位導遊帶團抵達安平，參觀晚清洋行遺址，導遊說明當時臺南地區西方商人主要貿易內容是：`, opts:[`茶葉`, `染料`, `鹿角`, `糖`], ans:3},
+  {q:`日治時期臺人最後一次武裝抗日為：`, opts:[`霧社事件`, `噍吧哖事件`, `牡丹社事件`, `北埔事件`], ans:0},
+  {q:`1934 年 11 月 10 日，臺陽美術協會舉行成立大會。下列那一位畫家是臺陽美術協會的創始會員？`, opts:[`張大千`, `石川欽一郎`, `李石樵`, `齊白石`], ans:2},
+  {q:`日治時期擔任第一任文官總督的田健治郎（任期 1919-1923 ），在臺推行內地延長主義。在內地延長主義 的大原則下，臺灣人可享有的權利是：`, opts:[`臺灣學力在日本獲承認`, `臺灣訓練的醫師可在日本行醫`, `臺灣仕紳可以獲選進入臺灣總督府評議會擔任評議會員並提供意見`, `臺灣青年可以適用徵兵制並進入日本軍隊和日本人一起服兵役`], ans:2},
+  {q:`日治初期，臺民的武裝抗日行動不斷，後遭日軍鎮壓而進入相對安定時期。然在此時期中卻又先後發生 下列那兩件大規模抗日事件？`, opts:[`北埔（蔡清琳）事件和林杞埔（劉乾、林啓禎）事件`, `土庫（黃朝）事件和東勢角（賴來）事件`, `西來庵（余清芳）事件和霧社（莫那魯道）事件`, `苗栗（羅福星）事件和六甲（羅臭頭）事件`], ans:2},
+  {q:`日治時期由於會社（公司）幾乎都是日資，加上會社決定作物的收購價格，因此民間有一句諺語說： 「第一戇（憨），種○○乎（給）會社磅（秤）。」這句話的○○為何種作物？`, opts:[`稻米`, `茶葉`, `樟腦`, `甘蔗`], ans:3},
+  {q:`日本統治臺灣初期，臺灣總督府為了改善飲用水衛生問題，在各城市舖設自來水道。其中第一條自來水 道舖設於何地？`, opts:[`淡水`, `大稻埕`, `臺南`, `臺北城內`], ans:0},
+  {q:`在日治時期的臺灣，下列那一項作物栽培曾被殖民政府實行的「原料採取區制」所約束？`, opts:[`茶`, `甘蔗`, `稻米`, `香蕉`], ans:1},
+  {q:`臺灣處境深受國際情勢影響，在那一個文件中，美國聲明準備逐步減少對臺灣的武器出售？`, opts:[`上海公報`, `美國與中華人民共和國建交公報`, `八一七公報`, `臺灣關係法`], ans:2},
+  {q:`臺灣有許多選手在世界運動競賽揚名立萬，請問下列何者最早獲得奧運獎牌或世界排名前三？`, opts:[`曾雅妮`, `戴資穎`, `楊傳廣`, `朱木炎`], ans:2},
+  {q:`政府當年曾因某個事件，提出「莊敬自強、處變不驚」的口號，日後許多團體活動因而冠上「自強活動」 之名。請問是何事件？`, opts:[`1978 年底美國宣布與中華民國斷交`, `1971 年美國將釣魚臺與琉球群島行政權交予日本`, `1958 年金門八二三砲戰`, `1950 年韓戰`], ans:1},
+  {q:`如果觀光客參訪雲林縣的李萬居精神啟蒙館，想進一步了解李萬居的生平事蹟，導遊可以介紹他所創立 的那一份新聞報紙？`, opts:[`臺灣日日新報`, `自立晚報`, `公論報`, `臺灣新生報`], ans:2},
+  {q:`下列那個黨派在籌組之時，主要領導人即遭當時政府以「知匪不報」等罪名逮捕下獄而告失敗？`, opts:[`中國青年黨`, `中國民主黨`, `中國民主社會黨`, `臺灣省工作委員會`], ans:1},
+  {q:`1950 年以後，許多大學在臺灣復校，重新辦學，下列何者屬此類？`, opts:[`國立成功大學`, `私立東吳大學`, `私立東海大學`, `國立中興大學`], ans:1},
+  {q:`西元 1911 年臺灣開始適用日本貨幣法，其在貨幣制度上最大的變革為：`, opts:[`使用臺灣銀行券`, `臺灣貨幣轉換為金本位制`, `以銀貨為交易媒介`, `創立發行貨幣的臺灣銀行`], ans:1},
+  {q:`歷史課本在描述此時期臺灣的經濟快速發展，導致「金錢遊戲」流行，房地產被大肆炒作，使得努力一生 的白領階級無法置產，成為無殼蝸牛；股票市場經人炒作，使得一般小投資戶傾家蕩產，財富在一夕之間 化為烏有，因此有國外媒體形容中華民國（ Republic of China ）臺灣是賭博共和國（ Republic of Casino ）。 此一時期最有可能是：`, opts:[`1950 年代後期`, `1960 年代後期`, `1970 年代後期`, `1980 年代後期`], ans:3},
+  {q:`有一個原住民族，擅於建造拼板舟，並以飛魚祭著稱，這個民族是：`, opts:[`泰雅族`, `卑南族`, `賽夏族`, `達悟族`], ans:3},
+  {q:`泰雅族、布農族與賽夏族有一種共同的文化傳承，這是：`, opts:[`矮黑人`, `拼板舟`, `黥面`, `拔去犬齒`], ans:0},
+  {q:`電影《國王與我》描述英國女教師前往暹羅 ( 今泰國 ) 擔任王室家庭教師，其所教導的太子後來登基為王， 成為現代化改革的重要領袖。請問該王為？`, opts:[`蒲美蓬`, `拉瑪四世`, `朱拉隆功`, `哇集拉隆功`], ans:2},
+  {q:`一群關心都市歷史記憶的文化領航者，致力於結合新興文創與傳統產業，以讓大稻埕重拾往日榮光。大 稻埕的文創產業需要考慮納入下列那些傳統產業的要素？`, opts:[`米、糖、菸草`, `茶、糖、樟腦`, `絲、藺、陶瓷`, `茶、布、中藥`], ans:3},
+  {q:`臺灣位處亞熱帶，但卻擁有如臺灣穗花杉、南湖柳葉菜、櫻花鉤吻鮭、山椒魚等冷溫帶特有種生物。這 些臺灣特有種動植物的出現，最可能與下列那一個原因有關？`, opts:[`島弧中樞物種遷徙要道`, `海陸交接地震發生頻仍`, `板塊碰撞導致地形複雜`, `高山過去曾有冰河存在`], ans:3},
+  {q:`新竹縣竹東鎮是臺灣沿山地區的重要市鎮之一，日治時期因某種貨物集散而日漸繁榮。該市鎮集散的貨 物以下列何者為最大宗？`, opts:[`煤礦`, `木材`, `水果`, `茶葉`], ans:1},
+  {q:`國家公園具有保護野生物的功能。「鱟」是那個國家公園保育的重點生物？`, opts:[`台江國家公園`, `墾丁國家公園`, `金門國家公園`, `東沙環礁國家公園`], ans:2},
+  {q:`圖為 2019 年臺灣某地方廟宇節慶宣傳海報的局部畫面，根據海報資訊判斷，該廟宇最可能為下列何者？`, opts:[`大甲鎮瀾宮`, `南鯤鯓代天府`, `大龍峒保安宮`, `新竹都城隍廟`], ans:1},
+  {q:`下列四個位於臺南市的名勝古蹟：①億載金城 ②臺南孔廟 ③臺灣文學館（前臺南州廳） ④熱蘭遮 城。若按照最初興建時間先後排列，其順序為何？`, opts:[`②④③①`, `②①④③`, `④①②③`, `④②①③`], ans:3},
+  {q:`高雄田寮月世界一遇暴雨，表土常遭侵蝕流失，植物不易生長，俗稱惡地。下列何項地質背景是形塑月 世界成為惡地的關鍵因素？`, opts:[`泥岩`, `砂岩`, `板岩`, `石灰岩`], ans:0},
+  {q:`自 2011 年開始，每年十月高雄市美濃區農會推出讓民眾可以預先認購白玉蘿蔔；待採收期來臨，民眾可 以親自下田採收，品嚐最新鮮的蘿蔔。依據前述說明，「白玉蘿蔔股東會」與下列那種經營方式的意涵 最吻合？`, opts:[`精緻農業`, `精準農業`, `休閒農業`, `有機農業`], ans:2},
+  {q:`臺灣有些地方「搶孤」的民俗活動，會透過攀爬孤棚的形式來進行。上述活動主要在那些鄉鎮舉行？`, opts:[`新北平溪、高雄茂林`, `桃園觀音、臺南東山`, `新竹峨嵋、嘉義東石`, `宜蘭頭城、屏東恆春`], ans:3},
+  {q:`某港口多鯖魚、鯊魚、鬼頭刀等漁產，每年舉辦鯖魚祭遊行活動，來推動美食與祭祀文化。過程中遊行 隊伍扛著紙糊的大鯖魚，從遊客服務中心出發，繞經漁港、寺廟及社區，終點來到內埤海灘進行火化， 以「鯖魚火化，回歸海洋」作為活動結尾。該港口最可能為下列何者？`, opts:[`雲林麥寮港`, `高雄左營港`, `花蓮和平港`, `宜蘭南方澳港`], ans:3},
+  {q:`「大陂池」是因斷層而形成的濕地，池水來自於地下湧泉，水生植物茂密，是許多稀有候鳥生存繁殖的 棲息地。該池位於下列那一個地形區中？`, opts:[`埔里盆地`, `竹苗丘陵`, `恆春台地`, `花東縱谷`], ans:3},
+  {q:`下圖為臺灣某地著名的地質景觀照片。該地質景觀的形成和下列何者關係最密切？`, opts:[`斷層作用`, `火山作用`, `褶曲作用`, `岩溶作用`], ans:1},
+  {q:`臺灣的原住民族工藝相當具有特色，不同的族群各自有不同的文化。其中以陶壺、琉璃珠與青銅刀聞名 的為下列那一個族群？`, opts:[`阿美族`, `達悟族`, `泰雅族`, `排灣族`], ans:3},
+  {q:`圖為臺灣某地見到的販賣機，專門針對特定的宗教信徒所設置。該宗教最可能為下列何者？`, opts:[`佛教`, `道教`, `基督教`, `伊斯蘭教`], ans:3},
+  {q:`臺灣因高山峻嶺連綿，自古以來即開闢各種形式的道路以利東西聯繫。下列何者是臺灣在清代聯繫中央 山脈兩側地區的道路？`, opts:[`魚路古道`, `草嶺古道`, `能高越嶺古道`, `巴福越嶺古道`], ans:2},
+  {q:`臺南市白河區推出的蓮子風味餐教學體驗 DIY ， 能讓遊客體驗剝蓮子的趣味。若要體驗採蓮剝子樂趣， 以那一個季節最合適？`, opts:[`春季`, `夏季`, `秋季`, `冬季`], ans:1},
+  {q:`美中貿易戰發生以後，臺灣食品機械業者配合政府經貿政策，轉向農業人口較多，農業相關設備、技術 需求較殷的國家拓展市場。這些國家主要位於下列那個地區？`, opts:[`西亞`, `南歐`, `東南亞`, `北美洲`], ans:2},
+  {q:`民間有句俗諺：「大道公風，媽祖婆雨」，是指每年保生大帝誕辰（農曆三月十五日）時若起風，則媽 祖誕辰（農曆三月廿三日）時常下雨，意指天氣不穩的現象。此俗諺的出現與下列那個天氣系統即將發 生關係最密切？`, opts:[`東北季風即將盛行`, `梅雨季節即將來臨`, `熱帶氣旋即將來襲`, `大陸冷氣團即將南下`], ans:1},
+  {q:`下表為 2018 年臺灣和世界的降水資料。資料顯示：臺灣年平均降水量高於世界平均值，但臺灣平均每位 國民可分配降水量卻不到世界平均值的六分之一，以致臺灣被列為世界缺水國家之一。造成臺灣平均每 位國民可分配降水量遠低於世界平均值的原因為何？ 國 家 單位面積降水量（ mm/ 年） 每人每年分配之降水總量（立方公尺） 臺灣 2510 4595 世界 730 28300`, opts:[`降雨的強度大`, `河流含沙量大`, `河床曲流發達`, `島內地狹人稠`], ans:3},
+  {q:`臺灣海拔 2500 公尺以上的地區，最容易見到下列那一種植物群落形成的純林？`, opts:[`茄冬`, `樟樹`, `冷杉`, `楓樹`], ans:2},
+  {q:`近年來潛水成為生態旅遊的熱門活動，需要注意那些事項可降低意外發生？①獨自一人下水前，需加保 旅遊意外險，並全面的檢查裝備 ②找位熟悉當地潛水環境者擔任導潛 ③當感到身體不適，急速上升 至水面 ④攜帶潛水電表潛水`, opts:[`①②`, `①③`, `③④`, `②④`], ans:3},
+  {q:`海洋委員會海巡署與警察單位為維護民眾安全，於颱風期間加強海岸巡視並勸導遊客離開海岸，對於屢 勸不聽者，依下列何種法令處以新臺幣 5 ～ 25 萬元罰款？`, opts:[`發展觀光條例`, `災害防救法`, `社會秩序維護法`, `水域活動管理辦法`], ans:1},
+  {q:`海洋文學作家廖鴻基感嘆「臺灣只剩下海鮮文化，而沒有海洋文化」，是因為他看到了那一種景象而發 出如此的感嘆？`, opts:[`因為翻車魚暴增，因此發展出曼波魚季`, `因為鯨豚族群穩定，而開始了賞鯨的活動`, `因為秋冬海上風浪強勁，而發展出鏢旗魚的漁法`, `因為珊瑚的美麗，而發展出珊瑚漁業`], ans:0},
+  {q:`生態旅遊的遊程安排，下列那項不可行？`, opts:[`維持 15 人或以下的小團體`, `避免提供一次性的消耗用品`, `安排在當地節慶時間造訪，以了解該社區文化`, `安排遊客至高雄壽山餵食臺灣獼猴，以近距離了解動物生態`], ans:3},
+  {q:`前往管制區域登山時需要申請，是依據下列那些法條？①國家公園法 ②申請進入自然保留區許可辦法 ③國家安全法第 5 條 ④森林法第 17-1 條 ⑤野生動物保護法 ⑥文化資產保存法`, opts:[`僅①②`, `僅①②③④`, `①②③④⑤⑥`, `僅①②③④⑤`], ans:1},
+  {q:`到玉山國家公園的塔塔加遊憩區步道健行須申請什麼證件？`, opts:[`入園證`, `入山證`, `入園證及入山證都要申請`, `不需要申請入園證及入山證`], ans:3},
+  {q:`墾丁國家公園境內何處可以參與騎乘沙灘車活動？`, opts:[`白砂`, `南灣`, `龍磐草原`, `全區禁止`], ans:3},
+  {q:`臺灣原住民服飾，下列敘述何者正確？`, opts:[`泰雅族服裝材質主要以苧麻為主`, `排灣族的服飾在原住民中最為樸素`, `魯凱族主要以獸皮和麻線為材質`, `布農族服飾以十字線繡及玻璃珠繡為主`], ans:0},
+  {q:`在那一個保護區每年可以看到數量最多的保育類黑面琵鷺？`, opts:[`無尾港水鳥保護區`, `雙連埤野生動物保護區`, `九九峰自然保護區`, `四草野生動物保護區`], ans:3},
+  {q:`國軍退除役官兵輔導委員會所屬農場中，以下那一處農場可同時觀賞由蘋果、水梨與桃子同株稼接的果 樹，號稱三大果王之奇景？`, opts:[`福壽山農場`, `嘉義農場`, `清境農場`, `武陵農場`], ans:0}
+];
+const KEYS=['A','B','C','D'];
+// ans：數字＝單一答案；陣列＝考選部更正後列出的選項皆給分；-1＝考選部更正一律給分
+const isAll=q=>q.ans===-1;
+const ansArr=q=>isAll(q)?[]:[].concat(q.ans);
+const isMulti=q=>ansArr(q).length>1;
+const isOk=(q,a)=>isAll(q)||(a!==-1&&ansArr(q).includes(a));
+const ansText=q=>ansArr(q).map(k=>KEYS[k]+'：'+q.opts[k]).join('；或 ');
+const fixNote=q=>isAll(q)?'本題一律給分（考選部更正）':isMulti(q)?'依考選部更正答案，'+ansArr(q).map(k=>KEYS[k]).join('、')+' 皆給分':'';
+const TOTAL_TIME=3600;
+let timeLeft=TOTAL_TIME,timerInterval,userAnswers=new Array(QUESTIONS.length).fill(-1),submitted=false,startTime=Date.now();
+function buildQuiz(){
+  const form=document.getElementById('quizForm'),dg=document.getElementById('dotGrid');
+  form.innerHTML='';dg.innerHTML='';
+  QUESTIONS.forEach((q,i)=>{
+    const dot=document.createElement('div');
+    dot.className='dot';dot.id=`dot${i}`;dot.textContent=i+1;
+    dot.onclick=()=>document.getElementById(`q${i}`).scrollIntoView({behavior:'smooth',block:'center'});
+    dg.appendChild(dot);
+    const card=document.createElement('div');
+    card.className='q-card';card.id=`q${i}`;
+    card.innerHTML=`<div class="q-num">第 ${i+1} 題</div><div class="q-text">${q.q}</div><div class="options" id="opts${i}">${q.opts.map((opt,j)=>`<label class="option-label" id="lbl${i}_${j}" onclick="selectOption(${i},${j})"><input type="radio" name="q${i}" value="${j}"><span class="option-key">${KEYS[j]}</span><span>${opt}</span></label>`).join('')}</div>`;
+    form.appendChild(card);
   });
 }
-
-function selectAnswer(qi, i) {
-  if (submitted) return;
-  const q = QUESTIONS[qi];
-  userAnswers[qi] = i;
-  // Update UI
-  for (let k = 0; k < 4; k++) {
-    const btn = document.getElementById(`opt-${qi}-${k}`);
-    if (btn) btn.classList.remove('selected');
-  }
-  const selBtn = document.getElementById(`opt-${qi}-${i}`);
-  if (selBtn) selBtn.classList.add('selected');
-  updateProgress();
+function selectOption(qi,oi){
+  if(submitted)return;
+  userAnswers[qi]=oi;
+  for(let j=0;j<4;j++)document.getElementById(`lbl${qi}_${j}`).classList.toggle('selected',j===oi);
+  document.getElementById(`q${qi}`).classList.add('answered');
+  document.getElementById(`dot${qi}`).classList.add('done');
+  document.getElementById('answeredCount').textContent=userAnswers.filter(a=>a!==-1).length;
 }
-
-function updateProgress() {
-  const answered = Object.keys(userAnswers).length;
-  document.getElementById('progress').textContent = `已答 ${answered} / ${QUESTIONS.length} 題`;
-}
-
-function submitQuiz() {
-  if (submitted) return;
-  submitted = true;
-  clearInterval(timerInterval);
-
-  let correct = 0, invalid = 0;
-  QUESTIONS.forEach((q, qi) => {
-    const sel = userAnswers[qi];
-    const card = document.getElementById('card-' + qi);
-    const result = document.getElementById('result-' + qi);
-
-    if (q.ans === -1) {
-      invalid++;
-      result.className = 'result-box correct';
-      result.textContent = '本題無效，一律給分';
-      card.classList.add('answered-correct');
-      correct++;
-    } else if (sel === undefined) {
-      result.className = 'result-box wrong';
-      result.textContent = '未作答。' + getCorrectLabel(q);
-      card.classList.add('answered-wrong');
-    } else if (isCorrect(q, sel)) {
-      correct++;
-      card.classList.add('answered-correct');
-      result.className = 'result-box correct';
-      result.textContent = '✓ 答對了！';
-    } else {
-      card.classList.add('answered-wrong');
-      result.className = 'result-box wrong';
-      result.textContent = '✗ 答錯了。' + getCorrectLabel(q);
-    }
-
-    // Disable all options & show correct
-    for (let k = 0; k < 4; k++) {
-      const btn = document.getElementById(`opt-${qi}-${k}`);
-      if (!btn) continue;
-      btn.disabled = true;
-      if (q.ans !== -1 && (Array.isArray(q.ans) ? q.ans.includes(k) : q.ans === k)) {
-        btn.classList.add('correct');
-      } else if (sel === k && !isCorrect(q, k)) {
-        btn.classList.add('wrong');
-      }
-    }
-  });
-
-  const total = QUESTIONS.length;
-  const pct = Math.round(correct / total * 100);
-  document.getElementById('scoreNum').textContent = `得分：${correct} / ${total} 題（${pct}%）`;
-  document.getElementById('scoreDetail').textContent = `（無效題：${invalid} 題）`;
-  document.getElementById('scoreBar').style.display = 'block';
-  document.getElementById('submitArea').style.display = 'none';
-  document.getElementById('filterBar').style.display = 'flex';
-}
-
-function filterQ(mode) {
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  event.target.classList.add('active');
-  QUESTIONS.forEach((q, qi) => {
-    const card = document.getElementById('card-' + qi);
-    const sel = userAnswers[qi];
-    let show = true;
-    if (mode === 'wrong') {
-      show = card.classList.contains('answered-wrong') || (!submitted && sel === undefined);
-      if (!submitted) show = false;
-      show = card.classList.contains('answered-wrong');
-    } else if (mode === 'correct') {
-      show = card.classList.contains('answered-correct');
-    } else if (mode === 'unanswered') {
-      show = sel === undefined;
-    }
-    card.style.display = show ? '' : 'none';
-  });
-}
-
-function startTimer() {
-  timerInterval = setInterval(() => {
+function startTimer(){
+  timerInterval=setInterval(()=>{
     timeLeft--;
-    const m = Math.floor(timeLeft / 60);
-    const s = timeLeft % 60;
-    const el = document.getElementById('timer');
-    el.textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
-    if (timeLeft <= 300) el.classList.add('warning');
-    if (timeLeft <= 0) { clearInterval(timerInterval); submitQuiz(); }
-  }, 1000);
+    const m=Math.floor(timeLeft/60),s=timeLeft%60;
+    document.getElementById('timerValue').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    document.getElementById('timerBar').style.width=(timeLeft/TOTAL_TIME*100)+'%';
+    const box=document.getElementById('timerBox');
+    if(timeLeft<=300)box.className='timer-box danger';
+    else if(timeLeft<=600)box.className='timer-box warning';
+    if(timeLeft<=0){clearInterval(timerInterval);if(!submitted){alert('⏰ 時間到！自動交卷。');submitQuiz(true);}}
+  },1000);
 }
-
-renderQuestions();
-startTimer();
+function submitQuiz(forced=false){
+  const unanswered=userAnswers.filter(a=>a===-1).length;
+  if(!forced){
+    document.getElementById('unansMsg').innerHTML=`<div style="background:#fff3cd;border:1.5px solid #ffc107;border-radius:8px;padding:12px;text-align:center;margin:8px 0">${unanswered>0?`⚠️ 尚有 <strong>${unanswered}</strong> 題未作答，確定要交卷嗎？`:'✅ 已全部作答，確定要交卷嗎？'}<br><button style="margin-top:8px;padding:6px 16px;background:#e53e3e;color:white;border:none;border-radius:6px;cursor:pointer;font-weight:700" onclick="submitQuiz(true)">確定交卷</button><button style="margin-top:8px;margin-left:8px;padding:6px 16px;background:white;border:1.5px solid #cbd5e0;border-radius:6px;cursor:pointer" onclick="document.getElementById('unansMsg').innerHTML=''">繼續作答</button></div>`;
+    const box=document.getElementById('unansMsg');box.style.scrollMarginBottom='90px';box.scrollIntoView({behavior:'smooth',block:'end'});
+    return;
+  }
+  submitted=true;document.getElementById('unansMsg').innerHTML='';clearInterval(timerInterval);
+  const elapsed=Math.round((Date.now()-startTime)/1000),em=Math.floor(elapsed/60),es=elapsed%60;
+  let correct=0;
+  QUESTIONS.forEach((q,i)=>{
+    const card=document.getElementById(`q${i}`);
+    if(isOk(q,userAnswers[i])){
+      correct++;card.className='q-card result-correct';
+      const b=document.createElement('div');b.className='result-badge ok';b.textContent=isAll(q)?'✅ 本題一律給分（考選部更正）':'✅ 答對';card.querySelector('.options').after(b);
+      let last=b;
+      if(isMulti(q)){const n=document.createElement('div');n.className='correct-note';n.textContent='✔ '+fixNote(q);b.after(n);last=n;}
+      if(q.exp){const ep=document.createElement('div');ep.className='explanation-panel';ep.textContent=q.exp;const bt=document.createElement('button');bt.className='btn-explain';bt.type='button';bt.textContent='查看解析';bt.onclick=function(){ep.classList.toggle('visible');bt.textContent=ep.classList.contains('visible')?'收起解析':'查看解析';};last.after(bt);bt.after(ep);}
+    }else{
+      card.className='q-card result-wrong';
+      const b=document.createElement('div');b.className='result-badge err';b.innerHTML='❌ 答錯';card.querySelector('.options').after(b);
+      const n=document.createElement('div');n.className='correct-note';n.innerHTML=`✔ 正確答案：<strong>${ansText(q)}</strong>`+(isMulti(q)?`<br>（${fixNote(q)}）`:'');b.after(n);
+      if(q.exp){const ep=document.createElement('div');ep.className='explanation-panel';ep.textContent=q.exp;const bt=document.createElement('button');bt.className='btn-explain';bt.type='button';bt.textContent='查看解析';bt.onclick=function(){ep.classList.toggle('visible');bt.textContent=ep.classList.contains('visible')?'收起解析':'查看解析';};n.after(bt);bt.after(ep);}
+    }
+    for(let j=0;j<4;j++){
+      const lbl=document.getElementById(`lbl${i}_${j}`);
+      lbl.style.cursor='default';
+      if(ansArr(q).includes(j))lbl.classList.add('correct-ans');
+      else if(j===userAnswers[i]&&!isOk(q,userAnswers[i]))lbl.classList.add('wrong-ans');
+    }
+  });
+  const score=Math.round(correct*100/QUESTIONS.length);
+  const skip=QUESTIONS.filter((q,i)=>userAnswers[i]===-1&&!isAll(q)).length;
+  const wrong=QUESTIONS.length-correct-skip;
+  let grade,gc;
+  if(score>=80){grade='🏆 優秀';gc='#276749';}else if(score>=60){grade='✅ 及格';gc='#2b6cb0';}else{grade='❌ 未及格';gc='#c53030';}
+  document.getElementById('scoreVal').textContent=score+' 分';
+  document.getElementById('scoreDetail').textContent=`共 ${QUESTIONS.length} 題・每題 ${(100/QUESTIONS.length).toFixed(1)} 分`;
+  const ge=document.getElementById('scoreGrade');ge.textContent=grade;ge.style.background=gc+'22';ge.style.color=gc;
+  document.getElementById('statCorrect').textContent=correct;
+  document.getElementById('statWrong').textContent=wrong;
+  document.getElementById('statSkip').textContent=skip;
+  document.getElementById('statTime').textContent=String(em).padStart(2,'0')+':'+String(es).padStart(2,'0');
+  document.getElementById('score-panel').style.display='block';
+  document.getElementById('unansMsg').innerHTML='';
+  document.querySelector('.btn-submit').style.display='none';
+  document.getElementById('resetBtn').style.display='inline-block';
+  document.getElementById('score-panel').scrollIntoView({behavior:'smooth'});
+}
+function filterQ(mode){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+  QUESTIONS.forEach((q,i)=>{
+    const card=document.getElementById(`q${i}`);
+    if(mode==='all')card.style.display='';
+    else if(mode==='wrong')card.style.display=(!isOk(q,userAnswers[i]))?'':'none';
+    else card.style.display=(isOk(q,userAnswers[i]))?'':'none';
+  });
+}
+function resetQuiz(){
+  submitted=false;userAnswers=new Array(QUESTIONS.length).fill(-1);
+  timeLeft=TOTAL_TIME;startTime=Date.now();clearInterval(timerInterval);
+  document.getElementById('timerBox').className='timer-box';
+  document.getElementById('timerValue').textContent='60:00';
+  document.getElementById('timerBar').style.width='100%';
+  document.getElementById('score-panel').style.display='none';
+  document.querySelector('.btn-submit').style.display='inline-block';
+  document.getElementById('resetBtn').style.display='none';
+  document.getElementById('unansMsg').innerHTML='';
+  document.getElementById('answeredCount').textContent='0';
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector('.filter-btn').classList.add('active');
+  buildQuiz();startTimer();window.scrollTo({top:0,behavior:'smooth'});
+}
+buildQuiz();startTimer();
 </script>
 </body>
 </html>
