@@ -32,6 +32,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
 .q-card.result-wrong{border-color:#fc8181;background:#fff5f5}
 .q-num{font-size:.8rem;color:#718096;margin-bottom:6px;font-weight:600}
 .q-text{font-size:1rem;color:#2d3748;margin-bottom:14px;line-height:1.6}
+.q-passage{white-space:pre-wrap;font-size:.95rem;color:#2d3748;line-height:1.7;background:#f7fafc;border-left:3px solid #cbd5e0;border-radius:6px;padding:12px 14px;margin-bottom:14px}
 .options{display:flex;flex-direction:column;gap:8px}
 .option-label{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:8px;border:1.5px solid #e2e8f0;cursor:pointer;transition:all .2s;line-height:1.5}
 .option-label:hover{background:#ebf8ff;border-color:#90cdf4}
@@ -101,7 +102,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
   <div class="header-top">
     <div>
       <div class="exam-title">108年 導遊英語 模擬測驗</div>
-      <div class="exam-sub">外語導遊人員 ／ 共81題・每題約1.23分・總分100分</div>
+      <div class="exam-sub">外語導遊人員 ／ 共80題・每題1.25分・總分100分</div>
     </div>
     <div class="timer-box" id="timerBox">
       <div class="timer-label">剩餘時間</div>
@@ -111,7 +112,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
   </div>
 </div>
 <div class="progress-area">
-  <div class="progress-info">已作答：<strong id="answeredCount">0</strong> / 81 題</div>
+  <div class="progress-info">已作答：<strong id="answeredCount">0</strong> / 80 題</div>
   <div class="dot-grid" id="dotGrid"></div>
 </div>
 </div>
@@ -141,87 +142,325 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
 </div>
 <script>
 const QUESTIONS = [
-  {q:`Do you think health is necessary when you travel?`, opts:[`combination`, `appearance`, `insurance`, `competition`], ans:2},
-  {q:`is the office that represents your country to a foreign government.`, opts:[`Immigration`, `Embassy`, `Laboratory`, `Custom`], ans:1},
-  {q:`Flying in class can be crowded and hot.`, opts:[`business`, `prestige`, `luxurious`, `economy`], ans:3},
-  {q:`Before you leave the bus, be sure to take all of your with you.`, opts:[`affiliations`, `belongings`, `accommodations`, `suspicions`], ans:1},
-  {q:`First class passengers can enjoy food.`, opts:[`gourmet`, `overhead`, `accidental`, `stature`], ans:0},
-  {q:`Some airlines might give you toothpaste and other personal when you took a long flight in the past.`, opts:[`embarkations`, `publications`, `amenities`, `proportions`], ans:2},
-  {q:`Be sure to turn off your electronic for takeoff and landing.`, opts:[`directories`, `devices`, `authorities`, `recommendations`], ans:1},
-  {q:`Smoke is an electronic fire alarm that is sensitive to smoke.`, opts:[`banner`, `detector`, `attractor`, `altitude`], ans:1},
-  {q:`Let’s go shopping at the Hilton hotel .`, opts:[`boutique`, `capsule`, `memorial`, `accessory`], ans:0},
-  {q:`We need to buy a for our daughter.`, opts:[`pension`, `promotion`, `grease`, `souvenir`], ans:3},
-  {q:`What an expensive concert. The was $100.`, opts:[`comedian`, `transfer`, `admission`, `parade`], ans:2},
-  {q:`I can’t remember the taxi company’s phone number. You’d better look in the .`, opts:[`description`, `directory`, `subscription`, `inquiry`], ans:1},
-  {q:`It’s faster and less expensive to take the from the airport to the hotel.`, opts:[`concierge`, `taxi`, `venue`, `shuttle`], ans:3},
-  {q:`It is to leave a tip for your maid.`, opts:[`challenging`, `supplementary`, `customary`, `demanding`], ans:2},
-  {q:`Can I please have a for my purchase?`, opts:[`receipt`, `turbulence`, `breakthrough`, `commitment`], ans:0},
-  {q:`The service was terrible at the restaurant, so we didn’t leave a .`, opts:[`upscale`, `refuge`, `elegance`, `gratuity`], ans:3},
-  {q:`For my , I will have the T-bone steak, please.`, opts:[`entrée`, `brochure`, `appetizer`, `vessel`], ans:0},
-  {q:`After taking in the rock formations of the Northeast Coast, it’s time to head to the gold mining town of Jinguashi.`, opts:[`opposite`, `legendary`, `suspected`, `unconscious`], ans:1},
-  {q:`Our next stop is to Jiufen to enjoy the hillside town’s famous cuisine and laid back .`, opts:[`toughness`, `attraction`, `atmosphere`, `pollution`], ans:2},
-  {q:`At Juming Museum, you may see many of Taiwanese sculptor Ju Ming.`, opts:[`portals`, `specialties`, `masterpieces`, `coastli nes`], ans:2},
-  {q:`Taiping Mountain is home to a rare forest and a rich animal and plant ecology.`, opts:[`mutuality`, `ceremony`, `digestion`, `virgin`], ans:3},
-  {q:`The Formosan landlocked salmon is Taiwan’s national fish.`, opts:[`flourishing`, `treasure`, `prosperous`, `blooming`], ans:1},
-  {q:`Wuling Farm is a must-see with attractions of spring cherry blossoms and autumn maples.`, opts:[`destination`, `imagination`, `conservation`, `reputation`], ans:0},
-  {q:`An earthly awaits you in the alpine forests of Shei-Pa National Park.`, opts:[`departure`, `paradise`, `interference`, `par ade`], ans:1},
-  {q:`Sorry for the inconvenience of the tap dripping in the room; will be by shortly to fix the problem.`, opts:[`complaint`, `request`, `attendance`, `maintenance`], ans:3},
-  {q:`If you want to find the cheapest airline tickets, can usually be found online for best fares.`, opts:[`reservations`, `destinations`, `bargains`, `itinerary`], ans:2},
-  {q:`When you arrive at the destination airport, you must go through for a routine inspection.`, opts:[`the arrival lounge`, `the check -in desk`, `the arrival desk`, `the Customs`], ans:3},
-  {q:`Taiwan, also known as Formosa, and mainland China the Taiwan Strait.`, opts:[`are symbolized by`, `are separated by`, `are identified by`, `are abandoned from`], ans:1},
-  {q:`Visitors sometimes experience earthquakes during their stay in Taiwan and may from power cuts and hampered transportation and communications.`, opts:[`frighten`, `scare`, `astonish`, `suffer`], ans:3},
-  {q:`Many tourists relaxing activities by participating in outdoor sports such as diving, cycling, and hiking.`, opts:[`take visit of`, `take advantage of`, `make use of`, `take notice of`], ans:1},
-  {q:`In Taiwan, there are many extinct or volcanoes, which provide hot water for Taiwan’s health-promoting hot springs.`, opts:[`dormant`, `fertile`, `dynamic`, `eccentric`], ans:0},
-  {q:`Through holding many festivals and exhibitions, the government promoting Taiwanese traditional crafts and performing arts.`, opts:[`is deducted to`, `is dedicated to`, `is deformed to`, `is degraded to`], ans:1},
-  {q:`On the MRT of Taiwan, visitors carrying bicycles can get on and off the train only at stations.`, opts:[`designated`, `detour`, `domestic`, `disposed`], ans:0},
-  {q:`Launched in 2017, a new government sponsored TV station provides a variety of programming on folk music, dance, handicraft, and so on.`, opts:[`extraneous`, `indigenous`, `circumstantial`, `inessential`], ans:1},
-  {q:`Oyster omelets eggs, oysters, and vegetables and are eaten with special sauce. Sometimes, oysters are replaced with shrimp or squid.`, opts:[`are made up of`, `are made from`, `are made for`, `are made into`], ans:0},
-  {q:`Unlike western-style ice cream, shaved ice is a distinctive Taiwanese dessert. People enjoy ice _____ fruit or other tasty toppings.`, opts:[`covering with`, `covered of`, `covering of`, `covered with`], ans:3},
-  {q:`Taiwan is home to several bird species such as the Taiwan Blue Magpie, which can only be seen in Taiwan. Fortunate tourists may encounter these eye-catching birds.`, opts:[`gorgeous`, `prehistoric`, `unique`, `feeble`], ans:2},
-  {q:`Confucius was a great and teacher in ancient China. Today, Confucian temples are seen in Taiwan in honor of this great mentor.`, opts:[`philosopher`, `physician`, `patriot`, `patron`], ans:0},
-  {q:`In addition to native festivals, Taiwan hosts many modern cultural festivals as well. The Taiwan International Festival of the Art and Spring Scream is one of the _____.`, opts:[`commissioners`, `messengers`, `representatives`, `mouthpieces`], ans:2},
-  {q:`The statue of divinity, dancing lions and dragons, performing teams, and exploding firecrackers all form a big part of religious processions in Taiwan.`, opts:[`funeral`, `mourner`, `nuptial`, `pilgrimage`], ans:3},
-  {q:`During Chinese New Year, houses fresh flowers, Spring Festival Couplets and traditional lucky knots.`, opts:[`are garnished for`, `are ornamenting with`, `are embellished for`, `are decorated with`], ans:3},
-  {q:`To celebrate traditional festivals, various activities are held in streets and in temples. Firecrackers are and people go out to enjoy the folk performances.`, opts:[`set on`, `set off`, `let on`, `let off`], ans:1},
-  {q:`Visitors love to experience the Lantern Festival in Taipei. Organizers use modern to provide an exciting light display in addition to hanging elaborate traditional lanterns.`, opts:[`textile`, `technology`, `texture`, `temperament`], ans:1},
-  {q:`A crazy Lantern Festival takes place in Yanshui. Rockets and fireworks are aimed at the crowds and explode around them. must wear a helmet and protective clothing to prevent injury.`, opts:[`Pedestrians`, `Predecessors`, `Participants`, `Providers`], ans:2},
-  {q:`Some people think it is , but many people believe that the doors of the underworld open once a year during Chinese Ghost Month.`, opts:[`suspensory`, `suppressive`, `suppressible`, `superstitious`], ans:3},
-  {q:`We found your spectacles, but they are at the department.`, opts:[`currency exchange`, `baggage claim`, `elevators`, `lost and found`], ans:3},
-  {q:`Never make jokes about bombing, terrorism, smuggling, etc., as policemen of the airport are required to take all seriously.`, opts:[`treats`, `threats`, `tempts`, `taunts`], ans:1},
-  {q:`of strangers at the airport and do not leave your personal items unattended.`, opts:[`Affirm`, `Confirm`, `Beware`, `Guarantee`], ans:2},
-  {q:`Although giving gifts is quite popular in Taiwan, it is rude to bring gifts such as a clock, umbrella, shoes, and so on.`, opts:[`inefficient`, `inconvenient`, `inappropriate`, `inexpensive`], ans:2},
-  {q:`At wedding , guests bless the newlyweds by giving them red envelopes filled with money.`, opts:[`budgets`, `projects`, `requests`, `receptions`], ans:3},
-  {q:`Please put your suitcase . The baggage allowance for economy class is 20 kilos. Overweight baggage will incur an additional fee.`, opts:[`on the trail`, `on the track`, `on the weight`, `on the scale`], ans:3},
-  {q:`For some passengers, browsing the duty-free during the flight is a highlight of the journey.`, opts:[`pamphlet`, `flyer`, `catalogue`, `brochure`], ans:2},
-  {q:`When a passenger’s exceeds a certain amount at the airport, he or she may receive a significant discount or bonus gift.`, opts:[`spieling`, `speeding`, `spearing`, `spending`], ans:3},
-  {q:`After leaving the aircraft, follow signs for arrivals and go through . You must follow the correct signs and show all your travel documents.`, opts:[`customs`, `baggage claim area`, `lost and found counter`, `passport control`], ans:3},
-  {q:`If you want to your traveler’s checks, you must pay a handling charge. We charge a 2% commission on each traveler’s check.`, opts:[`change`, `exchange`, `buy`, `cash`], ans:3},
-  {q:`is a venue to where travelers can relax. Accordingly, they emphasize recreational amenities such as saunas, swimming pools, etc.`, opts:[`A B&B`, `A youth hostel`, `An apartment hotel`, `A resort hotel`], ans:3},
-  {q:`In Taiwan, guests of the hotel cannot drink the water. The hotel usually provides two complimentary bottles of water instead.`, opts:[`tab`, `tap`, `tip`, `tub`], ans:1},
-  {q:`If you need dry-cleaning service, please leave your clothing items in the laundry bag and fill out _____ located in your room.`, opts:[`the slip`, `the post`, `the flyer`, `the form`], ans:3},
-  {q:`To meet customers’ and to improve the quality of the meals, a restaurant must obtain feedback from its patrons.`, opts:[`satisfy`, `expectations`, `suspense`, `apprehensions`], ans:1},
-  {q:`Meals from fast food restaurants may be the easiest and cheapest for a traveler.`, opts:[`alternatives`, `alternants`, `alternators`, `alternivores`], ans:0},
-  {q:`Stinky tofu is a distinctive snack in the night market. The tofu is left in milk and some ingredients for months, making it pungent and tasty.`, opts:[`fascinated`, `fertilized`, `filtered`, `fermented`], ans:3},
-  {q:`The communists strategically targeted Kinmen during their military operations. Since the of the conflict over two decades ago, many people have visited the island, which boasts famous specialties and souvenirs.`, opts:[`turnover`, `continuation`, `cessation`, `disclosure`], ans:2},
-  {q:`Shilin Official Residence, which is surrounded by a vibrant, ecological garden, was the home of the former president, Chiang Kai-Shek.`, opts:[`currently`, `previously`, `contemporarily`, `latently`], ans:1},
-  {q:`The Penghu Islands are full of surprises and local tales. Legend has it that the mark of a on the peak of Wan-an Island is evidence that a fairy once visited this land.`, opts:[`footstep`, `landscape`, `buddha`, `limestone`], ans:0},
-  {q:`Brilliant sunshine, strong wind, and sapphire oceans create an ideal environment for a variety of water activities, except .`, opts:[`windsurfing`, `snorkeling`, `hang gliding`, `scuba diving`], ans:2},
-  {q:`Taroko National Park is a well-known natural attraction. We will drive along the gorge road to enjoy the breathtaking beauty of this canyon.`, opts:[`granite`, `cement`, `shrine`, `marble`], ans:3},
-  {q:`Many people enjoy the Flower Festival at Yangmingshan National Park. During the festival, an incredible variety of elegant flowers throughout the well-kept grounds.`, opts:[`blossomed`, `blossoming`, `blossom`, `to blossom`], ans:2},
-  {q:`I love the roll-neck sweater in blue, but I don’t know what my size is. Could you please take my _____?`, opts:[`allocations`, `adjustments`, `measurements`, `weight`], ans:2},
-  {q:`_____ is a common affliction that sometimes strikes tourists a few days after their arrival in an unfamiliar country.`, opts:[`Diabetes`, `Hypertension`, `Diarrhea`, `Appendicitis`], ans:2},
-  {q:`Although you are afraid of and taking medicine, don’t make any excuses when you are sick.`, opts:[`injections`, `prescriptions`, `appointments`, `ambulances Natural hot springs enrich the development of tourism within a country. Local and national governments can endorse a “hot spring international brand” and advocate the health benefits of hot springs to promote their tourism policy. After the legislation of the Taiwan Hot Spring Act, Taiwanese hot springs have become a popular tourist attraction and an important asset for local governments. However, Taiwan’s hot spring tourism is limited by seasonal consumption habits. In addition, mountainous land accounts for about 75% of Taiwan’s total land area, and most of the hot springs originate in high mountains. Furthermore, Taiwan’s hot spring development started after Japan and European countries and the scale of the industry was relatively small. Therefore, Taiwan is not conducive to the development of large-scale, internationally competitive hot spring resort centers. Still, Taiwan possesses a near-flawless hot spring law as well as progressive technological conditions in medicine, tourism, and information services, which will help promote innovation and deliver a more optimistic advantage for the development of an international hot spring brand. Over the history of the development of therapeutic spas, hot springs have been regarded as a valuable resource for preventive health care in many countries. People can combine hot springs with natural and human resources for relieving stress, rehabilitation, and recuperation. In 1993, approximately`], ans:0},
-  {q:`,700 resorts in Europe had healing spas. Japan currently has 3,000 spa resorts of various sizes and styles. In 2008, tourists from all over the world visited Japanese hot springs for leisure and holiday purposes. Meanwhile, European countries considered hot spring resorts as a place for health promotion and disease rehabilitation. There are many similarities between Taiwan and Japan, such as culture and resources. The booming hot spring and hotel industries make up a significant part of the strategy for tourism development in Taiwan. Nearby countries such as Thailand, Malaysia, and India are also actively expanding their hot spring industry and striving to incorporate hot springs into the medical tourism industry to create an internationally renowned brand.`, opts:[``, ``, ``, ``], ans:2},
-  {q:`According to the article, which of the following does not explain why Taiwan is disadvantageous for the development of large-scale, internationally competitive hot spring resort centers?`, opts:[`Most of the hot springs are in high mountain areas`, `Because of its late start, the scale of the industry is small`, `seasonal consumption habits`, `Population is not as good as Europe and Japan`], ans:3},
-  {q:`The optimistic advantage of Taiwan’s development of its international hot springs brand is:`, opts:[`good geographical location`, `high industrial innovation technology`, `high international cooperation`, `friendly local customs`], ans:1},
-  {q:`According to the history of spa medical development, which of the following was not the purpose of hot springs?`, opts:[`beauty`, `relaxation`, `rehabilitation`, `recuperation`], ans:0},
-  {q:`The pattern of Taiwan’s hot spring tourism development was dissimilar to:`, opts:[`Japan`, `Thailand`, `Malaysia`, `Europe`], ans:3},
-  {q:`European countries regarded hot spring resorts as a place for:`, opts:[`vacation`, `health care`, `stress relieving`, `beauty Technological advancements have resulted in rapid changes within the tourism industry. Applications of technologies such as VR (Virtual Reality), AR (Augmented Reality) and MR (Mixed Reality) in tourism have expanded the market and created revolutionary business opportunities. These technologies can provide remote support to enhance visitors’ travel experience. Microsoft, for example, developed HoloTour to create a whole new travel experience. The tourism industry can communicate with visitors in several ways: 1) Allow the tourists feel that they are experiencing travel through virtual reality; 2) Tourists can travel through time and space while visiting historical sites such as a Roman arena and connect to history by witnessing the battles from the perspective of the emperor; and 3) Tourism businesses can use AR technology to provide personalized virtual tour guide services in museums or other sightseeing spots. From the perspective of the tourism industry, big data plus travel technologies means huge business opportunities. Mobile devices, social media, and government or commercial databases have contributed to the accumulation of massive volumes of data. In 2011, with the hope of improving planning and the allocation of tourism resources, the Tourism Bureau of the Ministry of Transportation and Communications set up a tourism database to obtain information from local governments and upload a common format to the government’s open platform. The big data database also changes the way businesses interact with tourists and supports the development of opportunities for future sightseeing. Like the collaboration between PATA (Pacific Asia Travel Association) and Microsoft, businesses can collect big data to improve tourism resources, to develop smart sightseeing, and to better serve their customers. Another hot topic in travel technology is AI (Artificial Intelligence). By interacting with the film, the sales representative and the customer can arrange travel plans via several virtual assistants through the Conversation As A Platform (CAAP) dialogue platform and simultaneously book tickets and hotels. Moreover, AI technology can plan itineraries and recommend items. Tourism businesses can also use robots to provide services to tourists, such as translation or answering questions. Undoubtedly, competent robots will become one of the main salespeople of future sales packages.`], ans:1},
-  {q:`This article mentions tourism businesses can use robots to provide which of the following services:`, opts:[`language support`, `guided tour`, `checked baggage`, `promoting tourism`], ans:0},
-  {q:`What kind of technology does the tour trader use to provide a personalized virtual tour guide service in a museum or any other sightseeing place?`, opts:[`VR (Virtual Reality)`, `AR (Augmented Reality)`, `AI (Artificial Intelligen ce)`, `MR (Mixed Reality)`], ans:1},
-  {q:`By using travel technology, what kind of sightseeing experience visitors cannot achieve through visuals?`, opts:[`moon sightseeing`, `tour of Ancient Roman Arena`, `roundabout sightseeing`, `tour of strawberry picking`], ans:3},
-  {q:`What kind of tool do people in the tourism industry use to analyze travelers’ behavior patterns, change the way they interact with tourists, and seize the business opportunities of future sightseeing?`, opts:[`robot`, `big data`, `innovation service`, `artificial intelligence`], ans:1},
-  {q:`Which kind of technology enables tourism businesses and visitors to use video to interact and provide services through the virtual assistant platform?`, opts:[`mobile device`, `database bank`, `artificial intelligence`, `MR (Mixed Reality)`], ans:3}
+  {q:`Do you think health _____ is necessary when you travel?`, opts:[`combination`, `appearance`, `insurance`, `competition`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 insurance 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/insurance
+【說明】字典把 insurance 解釋為「coverage by contract whereby one party undertakes to indemnify or guarantee another against loss」，也就是以契約保障損失的保險，並有「a means of guaranteeing protection or safety」的意思。health insurance 就是健康保險，題目問旅行時是否需要健康保險，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`_____ is the office that represents your country to a foreign government.`, opts:[`Immigration`, `Embassy`, `Laboratory`, `Custom`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 embassy 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/embassy
+【說明】字典把 embassy 解釋為「the official residence and offices of an ambassador」，也指「a body of diplomatic representatives」，例句是「Protesters marched outside the American embassy.」。大使館正是代表本國面對外國政府的機構，所以句首填 Embassy，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`Flying in _____ class can be crowded and hot.`, opts:[`business`, `prestige`, `luxurious`, `economy`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 economy 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/simple/economy
+【說明】簡明版字典 economy 的形容詞義是「designed to cost less money」，例句是「an economy class ticket [=the least expensive kind of airline ticket]」，也就是最便宜的機票艙等。經濟艙座位較擠、較熱，所以填 economy class，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`Before you leave the bus, be sure to take all of your _____ with you.`, opts:[`affiliations`, `belongings`, `accommodations`, `suspicions`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 belonging 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/belongings
+【說明】字典把 belonging 解釋為「possession」，通常用複數，例句是「packed up all their belongings and moved across the country」，另有「The zoo used the incident as an opportunity to warn visitors to be careful with their belongings around enclosures.」。take all of your belongings with you 就是帶走所有隨身物品，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`First class passengers can enjoy _____ food.`, opts:[`gourmet`, `overhead`, `accidental`, `stature`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 gourmet 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/gourmet
+【說明】字典 gourmet 的形容詞義是「of, relating to, or being high quality, expensive, or specialty food typically requiring elaborate and expert preparation」，例如「a gourmet meal」。頭等艙乘客享用的是精緻美食，所以填 gourmet food，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`Some airlines might give you toothpaste and other personal _____ when you took a long flight in the past.`, opts:[`embarkations`, `publications`, `amenities`, `proportions`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 amenity 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/amenity
+【說明】字典把 amenity 解釋為「something that helps to provide comfort, convenience, or enjoyment」，例句有「hotels with modern amenities」。航空公司提供的牙膏等個人用品就是讓旅客舒適方便的備品，personal amenities 即個人盥洗備品，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`Be sure to turn off your electronic _____ for takeoff and landing.`, opts:[`directories`, `devices`, `authorities`, `recommendations`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 device 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/device
+【說明】字典把 device 解釋為「a piece of equipment or a mechanism designed to serve a special purpose or perform a special function」，例子是「smartphones and other electronic devices」。起降時要關閉的是電子裝置 electronic devices，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`Smoke _____ is an electronic fire alarm that is sensitive to smoke.`, opts:[`banner`, `detector`, `attractor`, `altitude`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 smoke detector 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/smoke%20detector
+【說明】字典把 smoke detector 解釋為「an alarm that activates automatically when it detects smoke」，也就是偵測到煙就自動作響的警報器，正好符合題目「對煙敏感的電子火災警報器」的描述，所以填 detector，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`Let’s go shopping at the Hilton hotel _____.`, opts:[`boutique`, `capsule`, `memorial`, `accessory`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 boutique 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/boutique
+【說明】字典把 boutique 解釋為「a small shop dealing in fashionable clothing or accessories」，也就是販售時尚服飾配件的小店。題目說去希爾頓飯店的精品店購物，填 boutique，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`We need to buy a _____ for our daughter.`, opts:[`pension`, `promotion`, `grease`, `souvenir`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 souvenir 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/souvenir
+【說明】字典把 souvenir 解釋為「something kept as a reminder (as of a place one has visited)」，例子有「a souvenir of her travels」和「a souvenir shop」。幫女兒買的是旅遊紀念品，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`What an expensive concert. The _____ was $100.`, opts:[`comedian`, `transfer`, `admission`, `parade`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 admission 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/admission
+【說明】字典把 admission 解釋為「a fee paid for entering a place (such as a theater or museum)」，也就是「the price of entrance」，例句是「What is the admission fee?」。音樂會很貴、入場費 100 元，填 admission，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`I can’t remember the taxi company’s phone number. You’d better look in the _____.`, opts:[`description`, `directory`, `subscription`, `inquiry`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 directory 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/directory
+【說明】字典把 directory 解釋為「an alphabetical or classified list (as of names and addresses)」，也就是按字母或分類排列的名錄，例如「a company directory」。記不得計程車行電話，就去查電話簿 directory，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`It’s faster and less expensive to take the _____ from the airport to the hotel.`, opts:[`concierge`, `taxi`, `venue`, `shuttle`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 shuttle 詞條、concierge 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/shuttle https://www.merriam-webster.com/dictionary/concierge
+【說明】字典 shuttle 的例句是「A shuttle takes people from the parking lot to the airport.」，並解釋為「a vehicle used in a shuttle」，也就是在短程固定路線往返的接駁車，例如「a shuttle bus」。從機場到飯店搭接駁車又快又便宜，答 D。選項 A 的 concierge 字典解釋為「a usually multilingual hotel staff member who handles luggage and mail, makes reservations, and arranges tours」，是飯店服務人員，不是交通工具。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`It is _____ to leave a tip for your maid.`, opts:[`challenging`, `supplementary`, `customary`, `demanding`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 customary 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/customary
+【說明】字典把 customary 解釋為「commonly practiced, used, or observed」，例句是「It is customary to hold the door open for someone who is entering a building behind you.」，句型和題目 It is customary to … 相同。留小費給房務員是慣例，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`Can I please have a _____ for my purchase?`, opts:[`receipt`, `turbulence`, `breakthrough`, `commitment`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 receipt 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/receipt
+【說明】字典把 receipt 解釋為「a writing acknowledging the receiving of goods or money」，例句是「Keep your receipt in case you need to return anything.」。購物後要的是收據，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`The service was terrible at the restaurant, so we didn’t leave a _____.`, opts:[`upscale`, `refuge`, `elegance`, `gratuity`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 gratuity 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/gratuity
+【說明】字典把 gratuity 解釋為「something given voluntarily or beyond obligation usually for some service; especially : tip」，例子是「added a gratuity for the server」。餐廳服務很差所以沒留小費，填 gratuity，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`For my _____, I will have the T-bone steak, please.`, opts:[`entrée`, `brochure`, `appetizer`, `vessel`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 entrée 詞條、appetizer 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/entr%C3%A9e https://www.merriam-webster.com/dictionary/appetizer
+【說明】字典把 entrée 解釋為「the main course of a meal in the U.S.」，例句是「We had steak as an entrée.」，和題目點 T 骨牛排當主菜相符，答 A。選項 C 的 appetizer 字典解釋為「a food or drink that stimulates the appetite and is usually served before a meal」，是餐前開胃菜，不是主菜。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`After taking in the rock formations of the Northeast Coast, it’s time to head to the _____ gold mining town of Jinguashi.`, opts:[`opposite`, `legendary`, `suspected`, `unconscious`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 legendary 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/legendary
+【說明】字典把 legendary 解釋為「of, relating to, or characteristic of legend or a legend」，也有「well-known, famous」的意思，例子是「a legendary football player」。東北角傳說般、赫赫有名的奇岩地形就是 legendary rock formations，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`Our next stop is to Jiufen to enjoy the hillside town’s famous cuisine and laid back _____.`, opts:[`toughness`, `attraction`, `atmosphere`, `pollution`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 atmosphere 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/atmosphere
+【說明】字典 atmosphere 有「a surrounding influence or environment」和「an intriguing or singular tone, effect, or appeal」的意思，例句有「a country inn with lots of atmosphere」和「The food was good but the restaurant has no atmosphere.」。九份山城悠閒的氛圍就是 laid-back atmosphere，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`At Juming Museum, you may see many _____ of Taiwanese sculptor Ju Ming.`, opts:[`portals`, `specialties`, `masterpieces`, `coastlines`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 masterpiece 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/masterpiece
+【說明】字典把 masterpiece 解釋為「a work done with extraordinary skill; especially: a supreme intellectual or artistic achievement」，例句是「The painting was immediately recognized as a masterpiece.」。朱銘美術館可看到雕刻家朱銘的許多傑作，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`Taiping Mountain is home to a rare _____ forest and a rich animal and plant ecology.`, opts:[`mutuality`, `ceremony`, `digestion`, `virgin`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 virgin 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/virgin
+【說明】字典 virgin 的形容詞義之一指新鮮、未受破壞，特別是未受人類活動改變的狀態，例子是「a virgin forest」，另有「the state's only remaining virgin forest」。太平山有珍稀的原始森林，填 virgin forest，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`The Formosan landlocked salmon is Taiwan’s national _____ fish.`, opts:[`flourishing`, `treasure`, `prosperous`, `blooming`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 treasure 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/treasure
+【說明】字典把 treasure 解釋為「something of great worth or value」，例句有「Central Park is one of New York City's many treasures.」，詞條的片語欄也列有 national treasure。櫻花鉤吻鮭是台灣珍貴的國寶魚，填 treasure，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`Wuling Farm is a must-see _____ with attractions of spring cherry blossoms and autumn maples.`, opts:[`destination`, `imagination`, `conservation`, `reputation`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 destination 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/destination
+【說明】字典把 destination 解釋為「a place to which one is journeying or to which something is sent」，例句是「We traveled through three states before reaching our final destination.」。武陵農場是必訪的旅遊目的地，must-see destination，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`An earthly _____ awaits you in the alpine forests of Shei-Pa National Park.`, opts:[`departure`, `paradise`, `interference`, `parade`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 paradise 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/paradise
+【說明】字典把 paradise 解釋為「a place or state of bliss, felicity, or delight」，例子是「a marsh that is a birdwatcher's paradise」。雪霸國家公園的高山森林是人間天堂，an earthly paradise，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`Sorry for the inconvenience of the tap dripping in the room; _____ will be by shortly to fix the problem.`, opts:[`complaint`, `request`, `attendance`, `maintenance`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 maintenance 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/maintenance
+【說明】字典把 maintenance 解釋為「the upkeep of property or equipment」，例子有「workers in charge of maintenance」。房間水龍頭漏水，會由維修人員來修理，填 maintenance，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`If you want to find the cheapest airline tickets, _____ can usually be found online for best fares.`, opts:[`reservations`, `destinations`, `bargains`, `itinerary`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 bargain 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/bargain
+【說明】字典把 bargain 解釋為「something bought or offered for sale at a desirable price」，例句是「We got a bargain on the plane tickets.」。想找最便宜的機票，特價優惠通常在網路上找得到，填 bargains，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`When you arrive at the destination airport, you must go through _____ for a routine inspection.`, opts:[`the arrival lounge`, `the check-in desk`, `the arrival desk`, `the Customs`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 customs 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/customs
+【說明】字典把 customs 解釋為「the agency, establishment, or procedure for collecting such customs」，例句是「We went through customs at the airport without any difficulty.」，和題目 go through the Customs 的用法一致。抵達目的地機場要通過海關例行檢查，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`Taiwan, also known as Formosa, and mainland China _____ the Taiwan Strait.`, opts:[`are symbolized by`, `are separated by`, `are identified by`, `are abandoned from`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 separate 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/separate
+【說明】字典 separate 的及物動詞義有使分開、隔開的意思，例句是「A great distance separated the sisters from each other.」，也有「widely separated homesteads」。台灣和中國大陸被台灣海峽隔開，用被動 are separated by，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`Visitors sometimes experience earthquakes during their stay in Taiwan and may _____ from power cuts and hampered transportation and communications.`, opts:[`frighten`, `scare`, `astonish`, `suffer`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 suffer 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/suffer
+【說明】字典 suffer 的不及物動詞義有「to sustain loss or damage」和「to endure death, pain, or distress」，例句是「Their relationship suffered because of her work.」。遊客可能因停電、交通通訊受阻而受苦，suffer 可以不接受詞，後面再接 from 說明原因，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`Many tourists _____ relaxing activities by participating in outdoor sports such as diving, cycling, and hiking.`, opts:[`take visit of`, `take advantage of`, `make use of`, `take notice of`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 take advantage of 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/take%20advantage%20of
+【說明】字典把 take advantage of 解釋為「to make good use of (something) : to profit by (something)」，例句是「We took advantage of the warm weather and did some yard work.」。許多遊客藉著參加潛水、單車、健行等戶外運動，善用這些放鬆活動，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`In Taiwan, there are many extinct or _____ volcanoes, which provide hot water for Taiwan’s health-promoting hot springs.`, opts:[`dormant`, `fertile`, `dynamic`, `eccentric`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 dormant 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/dormant
+【說明】字典 dormant 的一個義項是「temporarily devoid of external activity」，例子正是「a dormant volcano」。題目說台灣有許多死火山（extinct）或休火山，提供溫泉熱水，填 dormant，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`Through holding many festivals and exhibitions, the government _____ promoting Taiwanese traditional crafts and performing arts.`, opts:[`is deducted to`, `is dedicated to`, `is deformed to`, `is degraded to`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 dedicated 詞條、deduct 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/dedicated https://www.merriam-webster.com/dictionary/deduct
+【說明】字典把 dedicated 解釋為「devoted to a cause, ideal, or purpose : zealous」，例子有「a platform called Pregnantish dedicated to people struggling with fertility」。政府致力於推廣傳統工藝與表演藝術，用 is dedicated to，答 B。選項 A 的 deduct 字典解釋為「to take away (an amount) from a total : subtract」，是扣除，意思不合。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`On the MRT of Taiwan, visitors carrying bicycles can get on and off the train only at _____ stations.`, opts:[`designated`, `detour`, `domestic`, `disposed`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 designate 詞條、detour 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/designate https://www.merriam-webster.com/dictionary/detour
+【說明】字典把 designate 解釋為「to indicate and set apart for a specific purpose, office, or duty」，例子是「land designated as a wildlife refuge」。帶自行車搭捷運只能在指定的車站進出，designated stations，答 A。選項 B 的 detour 字典解釋為「a roundabout way temporarily replacing part of a route」，是繞道，不能修飾車站。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`Launched in 2017, a new government sponsored TV station provides a variety of _____ programming on folk music, dance, handicraft, and so on.`, opts:[`extraneous`, `indigenous`, `circumstantial`, `inessential`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 indigenous 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/indigenous
+【說明】字典 indigenous 的義項有「of, relating to, or descended from the earliest known inhabitants of a place and especially of a place that was colonized」，例句有「There are several indigenous groups that still live in the area.」。題目指 2017 年開播、介紹民俗音樂舞蹈與手工藝的原住民族電視台，填 indigenous，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`Oyster omelets _____ eggs, oysters, and vegetables and are eaten with special sauce. Sometimes, oysters are replaced with shrimp or squid.`, opts:[`are made up of`, `are made from`, `are made for`, `are made into`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 make up 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/make%20up
+【說明】字典 make up 有「constitute, compose」的意思，例子是「10 chapters make up this volume」，被動用法的例句是「the book is made up of 20 chapters」。蚵仔煎是由蛋、蚵仔和蔬菜組成，用 are made up of，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`Unlike western-style ice cream, shaved ice is a distinctive Taiwanese dessert. People enjoy ice _____ fruit or other tasty toppings.`, opts:[`covering with`, `covered of`, `covering of`, `covered with`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 cover 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/cover
+【說明】字典 cover 有「to lay or spread something over」的意思，例句有「tables covered with white linen」和「She covered her head with a scarf.」，可見覆蓋物用 with 帶出，被覆蓋的東西用過去分詞 covered 修飾。冰上鋪了水果或配料，ice covered with fruit，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`Taiwan is home to several _____ bird species such as the Taiwan Blue Magpie, which can only be seen in Taiwan. Fortunate tourists may encounter these eye-catching birds.`, opts:[`gorgeous`, `prehistoric`, `unique`, `feeble`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 unique 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/unique
+【說明】字典 unique 有「distinctively characteristic : peculiar sense 1」的意思，例子是「a species unique to a region」，也有「being without a like or equal : unlike anything or anyone else : unequaled」。台灣藍鵲只在台灣看得到，是台灣特有種，填 unique，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`Confucius was a great _____ and teacher in ancient China. Today, Confucian temples are seen in Taiwan in honor of this great mentor.`, opts:[`philosopher`, `physician`, `patriot`, `patron`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 philosopher 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/philosopher
+【說明】字典把 philosopher 解釋為「a person who seeks wisdom or enlightenment」，也就是追求智慧的思想家。孔子是中國古代偉大的哲學家和老師，填 philosopher，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`In addition to native festivals, Taiwan hosts many modern cultural festivals as well. The Taiwan International Festival of the Art and Spring Scream is one of the _____.`, opts:[`commissioners`, `messengers`, `representatives`, `mouthpieces`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 representative 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/representative
+【說明】字典 representative 的名詞義有「a typical example of a group, class, or quality; specimen」，形容詞例句有「The paintings are representative of English art in the early 19th century.」。台灣國際藝術節和春天吶喊是現代文化節慶的代表之一，one of the representatives，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`The statue of divinity, dancing lions and dragons, performing teams, and exploding firecrackers all form a big part of religious _____ processions in Taiwan.`, opts:[`funeral`, `mourner`, `nuptial`, `pilgrimage`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 pilgrimage 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/pilgrimage
+【說明】字典把 pilgrimage 解釋為「a journey of a pilgrim; especially: one to a shrine or a sacred place」，例句有「The tradition of pilgrimage is important in Islam.」。神像、舞龍舞獅、陣頭和鞭炮組成的是宗教進香遶境的隊伍，pilgrimage processions，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`During Chinese New Year, houses _____ fresh flowers, Spring Festival Couplets and traditional lucky knots.`, opts:[`are garnished for`, `are ornamenting with`, `are embellished for`, `are decorated with`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 decorate 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/decorate
+【說明】字典把 decorate 解釋為「to furnish with something ornamental」，例子是「decorate a room with artwork」，裝飾品用 with 帶出。過年時房子以鮮花、春聯和中國結裝飾，被動用 are decorated with，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`To celebrate traditional festivals, various activities are held in streets and in temples. Firecrackers are _____ and people go out to enjoy the folk performances.`, opts:[`set on`, `set off`, `let on`, `let off`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 set off 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/set%20off
+【說明】字典 set off 的動詞義有「to cause to explode」，例子有「set off a bomb」，兒童版例句正是「set off a firecracker」。慶祝節日時燃放鞭炮，被動 Firecrackers are set off，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`Visitors love to experience the Lantern Festival in Taipei. Organizers use modern _____ to provide an exciting light display in addition to hanging elaborate traditional lanterns.`, opts:[`textile`, `technology`, `texture`, `temperament`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 technology 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/technology
+【說明】字典 technology 指科學知識的實際應用，以及依此造出的機器、設備或方法，例子有「equipped with the newest technology」和「Recent advances in medical technology have saved countless lives.」。主辦單位用現代科技打造燈光秀，modern technology，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`A crazy Lantern Festival takes place in Yanshui. Rockets and fireworks are aimed at the crowds and explode around them. _____ must wear a helmet and protective clothing to prevent injury.`, opts:[`Pedestrians`, `Predecessors`, `Participants`, `Providers`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 participant 詞條、pedestrian 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/participant https://www.merriam-webster.com/dictionary/pedestrian
+【說明】字典把 participant 解釋為「one that participates」，例子是「he seemed to be a willing participant in the prank」。鹽水蜂炮的參加者必須戴安全帽、穿防護衣，填 Participants，答 C。選項 A 的 pedestrian 字典解釋為「going or performed on foot」，指步行者，不是參與活動的人。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`Some people think it is _____, but many people believe that the doors of the underworld open once a year during Chinese Ghost Month.`, opts:[`suspensory`, `suppressive`, `suppressible`, `superstitious`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 superstitious 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/superstitious
+【說明】字典把 superstitious 解釋為「of, relating to, or swayed by superstition」，例句是「He's very superstitious and won't pitch without his lucky mitt.」。有人認為鬼月鬼門開是迷信，填 superstitious，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`We found your spectacles, but they are at the _____ department.`, opts:[`currency exchange`, `baggage claim`, `elevators`, `lost and found`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 lost and found 詞條、baggage claim 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/lost%20and%20found https://www.merriam-webster.com/dictionary/baggage%20claim
+【說明】字典把 lost and found 解釋為「a repository for items that have been lost by their owners」，也就是失物招領處。找到你的眼鏡，放在失物招領處，答 D。選項 B 的 baggage claim 字典解釋為「the area in an airport where arriving passengers pick up their checked baggage」，是領取託運行李的地方，不是存放失物的地方。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`Never make jokes about bombing, terrorism, smuggling, etc., as policemen of the airport are required to take all _____ seriously.`, opts:[`treats`, `threats`, `tempts`, `taunts`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 threat 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/threat
+【說明】字典把 threat 解釋為「one that threatens」，例子是「a country under threat of civil war」。開炸彈、恐怖攻擊、走私的玩笑會被機場警察當成威脅認真處理，take all threats seriously，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`_____ of strangers at the airport and do not leave your personal items unattended.`, opts:[`Affirm`, `Confirm`, `Beware`, `Guarantee`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 beware 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/beware
+【說明】字典把 beware 解釋為「to be on one's guard」，例子是「beware of the dog」，用法是 beware of 加要提防的對象。在機場要提防陌生人，Beware of strangers，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`Although giving gifts is quite popular in Taiwan, it is rude to bring _____ gifts such as a clock, umbrella, shoes, and so on.`, opts:[`inefficient`, `inconvenient`, `inappropriate`, `inexpensive`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 inappropriate 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/inappropriate
+【說明】字典把 inappropriate 解釋為「not appropriate : unsuitable」，例句有「The movie's subject matter is inappropriate for small children.」。在台灣送時鐘、雨傘、鞋子等不恰當的禮物很失禮，填 inappropriate，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`At wedding _____, guests bless the newlyweds by giving them red envelopes filled with money.`, opts:[`budgets`, `projects`, `requests`, `receptions`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 reception 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/reception
+【說明】字典把 reception 解釋為「a social gathering often for the purpose of extending a formal welcome」，例子正是「a wedding reception」。賓客在婚宴上包紅包祝福新人，填 receptions，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`Please put your suitcase _____. The baggage allowance for economy class is 20 kilos. Overweight baggage will incur an additional fee.`, opts:[`on the trail`, `on the track`, `on the weight`, `on the scale`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 scale 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/scale
+【說明】字典 scale 的一個義項是「an instrument or machine for weighing」，例句是「I hate getting on the bathroom scale」。託運行李要放到磅秤上秤重，put your suitcase on the scale，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`For some passengers, browsing the duty-free _____ during the flight is a highlight of the journey.`, opts:[`pamphlet`, `flyer`, `catalogue`, `brochure`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 catalog 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/catalogue
+【說明】字典 catalog 有「a complete enumeration of items arranged systematically with descriptive details」的意思，例子有「a catalog of the company's products」和「a mail-order catalog」。機上翻閱的免稅商品型錄就是 duty-free catalogue，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`When a passenger’s _____ exceeds a certain amount at the airport, he or she may receive a significant discount or bonus gift.`, opts:[`spieling`, `speeding`, `spearing`, `spending`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 spend 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/spending
+【說明】查 spending 時字典顯示 spend 詞條，解釋為「to use up or pay out: expend」，例句有「I spent $30 on his birthday gift.」和「Among that group, 52% reported spending less on groceries, compared with 35% of all respondents.」。旅客在機場的消費金額超過一定數目可獲折扣或贈品，填 spending，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`After leaving the aircraft, follow signs for arrivals and go through _____. You must follow the correct signs and show all your travel documents.`, opts:[`customs`, `baggage claim area`, `lost and found counter`, `passport control`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 passport 詞條、customs 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/passport https://www.merriam-webster.com/dictionary/customs
+【說明】字典把 passport 解釋為「a formal document issued by an authorized official of a country to one of its citizens that is usually necessary for exit from and reentry into the country」，所以護照查驗是出入境時查驗旅行證件的關卡，符合題目「出示所有旅行證件」，答 D。選項 A 的 customs 字典解釋為「the agency, establishment, or procedure for collecting such customs」，是徵收關稅的海關，重點不在查驗證件。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`If you want to _____ your traveler’s checks, you must pay a handling charge. We charge a 2% commission on each traveler’s check.`, opts:[`change`, `exchange`, `buy`, `cash`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 cash 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/cash
+【說明】字典 cash 的動詞義是「to pay or obtain cash for」，例子是「cash a check」，例句有「He cashed his paycheck at the bank.」。把旅行支票兌換成現金要付手續費，填 cash，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`_____ is a venue to where travelers can relax. Accordingly, they emphasize recreational amenities such as saunas, swimming pools, etc.`, opts:[`A B&B`, `A youth hostel`, `An apartment hotel`, `A resort hotel`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 resort 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/resort
+【說明】字典 resort 有「a place designed to provide recreation, entertainment, and accommodation especially to vacationers」的意思，網路例句有「This is a small, intimate resort with very attentive service.」。強調三溫暖、游泳池等休閒設施、讓旅客放鬆的是度假飯店，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`In Taiwan, guests of the hotel cannot drink the _____ water. The hotel usually provides two complimentary bottles of water instead.`, opts:[`tab`, `tap`, `tip`, `tub`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 tap water 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/tap%20water
+【說明】字典把 tap water 解釋為「water as it comes from a tap (as in a home)」，也就是水龍頭流出的自來水。在台灣飯店房客不能直接喝自來水，所以飯店另附兩瓶免費瓶裝水，填 tap，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`If you need dry-cleaning service, please leave your clothing items in the laundry bag and fill out _____ located in your room.`, opts:[`the slip`, `the post`, `the flyer`, `the form`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 form 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/form
+【說明】字典 form 的一個義項是「a printed or typed document with blank spaces for insertion of required or requested information」，例子是「tax forms」。送洗衣物要填寫房內的表格，fill out the form，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`To meet customers’ _____ and to improve the quality of the meals, a restaurant must obtain feedback from its patrons.`, opts:[`satisfy`, `expectations`, `suspense`, `apprehensions`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 expectation 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/expectation
+【說明】字典 expectation 有「something expected」的意思，例句是「I found it hard to live up to/meet/match their expectations.」，可見 meet expectations 是固定搭配。餐廳要符合顧客期待、提升餐點品質，填 expectations，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`Meals from fast food restaurants may be the easiest and cheapest _____ for a traveler.`, opts:[`alternatives`, `alternants`, `alternators`, `alternivores`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 alternative 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/alternative
+【說明】字典 alternative 的名詞義有「something which can be chosen instead」和「one of two or more things, courses, or propositions to be chosen」，例句是「The menu offered several vegetarian alternatives.」。速食對旅客來說可能是最簡單便宜的選擇，填 alternatives，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`Stinky tofu is a distinctive snack in the night market. The tofu is left in _____ milk and some ingredients for months, making it pungent and tasty.`, opts:[`fascinated`, `fertilized`, `filtered`, `fermented`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 ferment 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/ferment
+【說明】字典 ferment 的動詞義有「to undergo fermentation」和「to cause to undergo fermentation」，例句有「fish offcuts are fermented with koji to produce a savory garum.」。臭豆腐浸在滷水中發酵數月才有濃烈氣味，填 fermented，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`The communists strategically targeted Kinmen during their military operations. Since the _____ of the conflict over two decades ago, many people have visited the island, which boasts famous specialties and souvenirs.`, opts:[`turnover`, `continuation`, `cessation`, `disclosure`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 cessation 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/cessation
+【說明】字典把 cessation 解釋為「a temporary or final ceasing (as of action) : stop」，例子有「mutually agreed to a cessation of fighting」和「The Navy has used the cessation of hostilities to restock ships with munitions and supplies,」。金門衝突停止二十多年來，許多人造訪該島，填 cessation，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`Shilin Official Residence, which is surrounded by a vibrant, ecological garden, was _____ the home of the former president, Chiang Kai-Shek.`, opts:[`currently`, `previously`, `contemporarily`, `latently`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 previously 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/previously
+【說明】字典把 previously 解釋為「beforehand, hitherto, antecedently」，例子是「had served previously in the army」。士林官邸以前是前總統蔣中正的住所，填 previously，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`The Penghu Islands are full of surprises and local tales. Legend has it that the mark of a _____ on the peak of Wan-an Island is evidence that a fairy once visited this land.`, opts:[`footstep`, `landscape`, `buddha`, `limestone`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 footstep 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/footstep
+【說明】字典 footstep 的第一義是「the mark of the foot : track」，也就是腳印。望安島山頂上的腳印被傳說為仙女曾經造訪的證據，填 footstep，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`Brilliant sunshine, strong wind, and sapphire oceans create an ideal environment for a variety of water activities, except _____.`, opts:[`windsurfing`, `snorkeling`, `hang gliding`, `scuba diving`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 hang gliding 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/hang%20gliding
+【說明】字典把 hang gliding 解釋為「the act or action of soaring (as from a slope or cliff) using a hang glider」，也就是從山坡或懸崖起飛的滑翔翼運動，不是水上活動。題目說這裡適合各種水上活動，唯一的例外是 hang gliding，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`Taroko National Park is a well-known natural attraction. We will drive along the gorge road to enjoy the breathtaking beauty of this _____ canyon.`, opts:[`granite`, `cement`, `shrine`, `marble`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 marble 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/marble
+【說明】字典把 marble 解釋為「limestone that is more or less crystallized by metamorphism, that ranges from granular to compact in texture」，例句是「The statue is made of marble.」。太魯閣峽谷是大理石峽谷，填 marble，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`Many people enjoy the Flower Festival at Yangmingshan National Park. During the festival, an incredible variety of elegant flowers _____ throughout the well-kept grounds.`, opts:[`blossomed`, `blossoming`, `blossom`, `to blossom`], ans:2, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`I love the roll-neck sweater in blue, but I don’t know what my size is. Could you please take my _____?`, opts:[`allocations`, `adjustments`, `measurements`, `weight`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 measurement 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/measurement
+【說明】字典把 measurement 解釋為「a figure, extent, or amount obtained by measuring」，例句是「The tailor took his measurements, and his waist measurement is 36 inches.」，take one's measurements 就是幫人量尺寸。不知道自己的尺碼，請店員幫忙量，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`_____ is a common affliction that sometimes strikes tourists a few days after their arrival in an unfamiliar country.`, opts:[`Diabetes`, `Hypertension`, `Diarrhea`, `Appendicitis`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 diarrhea 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/diarrhea
+【說明】字典把 diarrhea 解釋為「abnormally frequent intestinal evacuations with more or less fluid stools」，也就是腹瀉，詞條的片語欄也列有 traveler's diarrhea。抵達陌生國家幾天後常襲擊遊客的毛病就是腹瀉，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`Although you are afraid of _____ and taking medicine, don’t make any excuses when you are sick.`, opts:[`injections`, `prescriptions`, `appointments`, `ambulances`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 injection 詞條、prescription 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/injection https://www.merriam-webster.com/dictionary/prescription
+【說明】字典 injection 的例句有「The medicine cannot be taken orally; it must be given by injection.」和「an injection of a painkiller」，也就是打針。題目說雖然怕打針和吃藥，生病時也不要找藉口，填 injections，答 A。選項 B 的 prescription 字典解釋為「a written direction for a therapeutic or corrective agent」，是處方箋，和「怕」不搭。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`According to the article, which of the following does not explain why Taiwan is disadvantageous for the development of large-scale, internationally competitive hot spring resort centers?`, opts:[`Most of the hot springs are in high mountain areas`, `Because of its late start, the scale of the industry is small`, `seasonal consumption habits`, `Population is not as good as Europe and Japan`], ans:3, passage:`請閱讀下文，回答第 71 題至第 75 題：
+
+Natural hot springs enrich the development of tourism within a country. Local and national governments can endorse a “hot spring international brand” and advocate the health benefits of hot springs to promote their tourism policy. After the legislation of the Taiwan Hot Spring Act, Taiwanese hot springs have become a popular tourist attraction and an important asset for local governments. However, Taiwan’s hot spring tourism is limited by seasonal consumption habits. In addition, mountainous land accounts for about 75% of Taiwan’s total land area, and most of the hot springs originate in high mountains. Furthermore, Taiwan’s hot spring development started after Japan and European countries and the scale of the industry was relatively small. Therefore, Taiwan is not conducive to the development of large-scale, internationally competitive hot spring resort centers. Still, Taiwan possesses a near-flawless hot spring law as well as progressive technological conditions in medicine, tourism, and information services, which will help promote innovation and deliver a more optimistic advantage for the development of an international hot spring brand.
+
+Over the history of the development of therapeutic spas, hot springs have been regarded as a valuable resource for preventive health care in many countries. People can combine hot springs with natural and human resources for relieving stress, rehabilitation, and recuperation. In 1993, approximately 1,700 resorts in Europe had healing spas. Japan currently has 3,000 spa resorts of various sizes and styles. In 2008, tourists from all over the world visited Japanese hot springs for leisure and holiday purposes. Meanwhile, European countries considered hot spring resorts as a place for health promotion and disease rehabilitation. There are many similarities between Taiwan and Japan, such as culture and resources. The booming hot spring and hotel industries make up a significant part of the strategy for tourism development in Taiwan. Nearby countries such as Thailand, Malaysia, and India are also actively expanding their hot spring industry and striving to incorporate hot springs into the medical tourism industry to create an internationally renowned brand.`, exp:`【資料依據】108 年試題第 71 題至第 75 題閱讀文章（考選部公布試題）
+【說明】文章列出台灣不利發展大型國際溫泉度假中心的原因：「However, Taiwan’s hot spring tourism is limited by seasonal consumption habits.」、「most of the hot springs originate in high mountains」，以及「the scale of the industry was relatively small」，分別對應 C、A、B。文中完全沒有提到人口比不上歐洲和日本，所以 D 不是文中的理由。所以答 D。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`The optimistic advantage of Taiwan’s development of its international hot springs brand is:`, opts:[`good geographical location`, `high industrial innovation technology`, `high international cooperation`, `friendly local customs`], ans:1, exp:`【資料依據】108 年試題第 71 題至第 75 題閱讀文章（考選部公布試題）
+【說明】文中說「Still, Taiwan possesses a near-flawless hot spring law as well as progressive technological conditions in medicine, tourism, and information services, which will help promote innovation and deliver a more optimistic advantage for the development of an international hot spring brand.」，樂觀的優勢來自進步的醫療、觀光、資訊技術條件與創新，也就是 B 的高產業創新技術。A 地理位置反而是劣勢（多在高山）；C 國際合作、D 民情友善，文中都沒有提到。所以答 B。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`According to the history of spa medical development, which of the following was not the purpose of hot springs?`, opts:[`beauty`, `relaxation`, `rehabilitation`, `recuperation`], ans:0, exp:`【資料依據】108 年試題第 71 題至第 75 題閱讀文章（考選部公布試題）
+【說明】談到溫泉療養的歷史時，文中說人們把溫泉結合自然與人文資源「for relieving stress, rehabilitation, and recuperation」，也就是紓壓（relaxation）、復健（rehabilitation）、療養（recuperation），分別對應 B、C、D。美容（beauty）不在文中列出的用途裡。所以答 A。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`The pattern of Taiwan’s hot spring tourism development was dissimilar to:`, opts:[`Japan`, `Thailand`, `Malaysia`, `Europe`], ans:3, exp:`【資料依據】108 年試題第 71 題至第 75 題閱讀文章（考選部公布試題）
+【說明】文中說「There are many similarities between Taiwan and Japan, such as culture and resources.」，而且台灣是把溫泉和旅館業當作觀光發展策略（「The booming hot spring and hotel industries make up a significant part of the strategy for tourism development in Taiwan.」）；歐洲則是「considered hot spring resorts as a place for health promotion and disease rehabilitation」，走的是健康與復健路線，和台灣以觀光為主的模式不同。日本與台灣相似，泰國、馬來西亞是鄰近國家。所以答 D。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`European countries regarded hot spring resorts as a place for:`, opts:[`vacation`, `health care`, `stress relieving`, `beauty`], ans:1, exp:`【資料依據】108 年試題第 71 題至第 75 題閱讀文章（考選部公布試題）
+【說明】文中說「Meanwhile, European countries considered hot spring resorts as a place for health promotion and disease rehabilitation.」，歐洲國家把溫泉度假村當作促進健康和疾病復健的地方，也就是健康照護（health care）。A 休閒度假是文中講日本的部分；C 紓壓是泛指溫泉的用途之一，不是講歐洲；D 美容文中沒有提到。所以答 B。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`This article mentions tourism businesses can use robots to provide which of the following services:`, opts:[`language support`, `guided tour`, `checked baggage`, `promoting tourism`], ans:0, passage:`請閱讀下文，回答第 76 題至第 80 題：
+
+Technological advancements have resulted in rapid changes within the tourism industry. Applications of technologies such as VR (Virtual Reality), AR (Augmented Reality) and MR (Mixed Reality) in tourism have expanded the market and created revolutionary business opportunities. These technologies can provide remote support to enhance visitors’ travel experience. Microsoft, for example, developed HoloTour to create a whole new travel experience. The tourism industry can communicate with visitors in several ways: 1) Allow the tourists feel that they are experiencing travel through virtual reality; 2) Tourists can travel through time and space while visiting historical sites such as a Roman arena and connect to history by witnessing the battles from the perspective of the emperor; and 3) Tourism businesses can use AR technology to provide personalized virtual tour guide services in museums or other sightseeing spots.
+
+From the perspective of the tourism industry, big data plus travel technologies means huge business opportunities. Mobile devices, social media, and government or commercial databases have contributed to the accumulation of massive volumes of data. In 2011, with the hope of improving planning and the allocation of tourism resources, the Tourism Bureau of the Ministry of Transportation and Communications set up a tourism database to obtain information from local governments and upload a common format to the government’s open platform. The big data database also changes the way businesses interact with tourists and supports the development of opportunities for future sightseeing. Like the collaboration between PATA (Pacific Asia Travel Association) and Microsoft, businesses can collect big data to improve tourism resources, to develop smart sightseeing, and to better serve their customers.
+
+Another hot topic in travel technology is AI (Artificial Intelligence). By interacting with the film, the sales representative and the customer can arrange travel plans via several virtual assistants through the Conversation As A Platform (CAAP) dialogue platform and simultaneously book tickets and hotels. Moreover, AI technology can plan itineraries and recommend items. Tourism businesses can also use robots to provide services to tourists, such as translation or answering questions. Undoubtedly, competent robots will become one of the main salespeople of future sales packages.`, exp:`【資料依據】108 年試題第 76 題至第 80 題閱讀文章（考選部公布試題）
+【說明】文中說「Tourism businesses can also use robots to provide services to tourists, such as translation or answering questions.」，機器人提供翻譯、回答問題，也就是語言上的協助（language support）。B 個人化導覽是文中講 AR 的部分；C 託運行李、D 推廣觀光，文中都沒有說是機器人的服務。所以答 A。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`What kind of technology does the tour trader use to provide a personalized virtual tour guide service in a museum or any other sightseeing place?`, opts:[`VR (Virtual Reality)`, `AR (Augmented Reality)`, `AI (Artificial Intelligence)`, `MR (Mixed Reality)`], ans:1, exp:`【資料依據】108 年試題第 76 題至第 80 題閱讀文章（考選部公布試題）
+【說明】文中直接說「Tourism businesses can use AR technology to provide personalized virtual tour guide services in museums or other sightseeing spots.」，在博物館等景點提供個人化虛擬導覽的是 AR（擴增實境）。VR、AI、MR 在文中各有其他用途。所以答 B。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`By using travel technology, what kind of sightseeing experience visitors cannot achieve through visuals?`, opts:[`moon sightseeing`, `tour of Ancient Roman Arena`, `roundabout sightseeing`, `tour of strawberry picking`], ans:3, exp:`【資料依據】108 年試題第 76 題至第 80 題閱讀文章（考選部公布試題）
+【說明】文中說旅遊科技可以讓遊客透過虛擬實境體驗旅行，甚至「travel through time and space while visiting historical sites such as a Roman arena」，可見像參觀羅馬競技場、月球、環繞景點這類以「看」為主的體驗都能用影像達成。採草莓要親手摘、親口嚐，靠視覺影像無法真正達成。所以答 D。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`What kind of tool do people in the tourism industry use to analyze travelers’ behavior patterns, change the way they interact with tourists, and seize the business opportunities of future sightseeing?`, opts:[`robot`, `big data`, `innovation service`, `artificial intelligence`], ans:1, exp:`【資料依據】108 年試題第 76 題至第 80 題閱讀文章（考選部公布試題）
+【說明】文中說「The big data database also changes the way businesses interact with tourists and supports the development of opportunities for future sightseeing.」，改變業者與遊客互動方式、掌握未來觀光商機的是大數據（big data），與題幹描述一致。機器人（A）、創新服務（C）、人工智慧（D）在文中都沒有這樣的描述。所以答 B。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`},
+  {q:`Which kind of technology enables tourism businesses and visitors to use video to interact and provide services through the virtual assistant platform?`, opts:[`mobile device`, `database bank`, `artificial intelligence`, `MR (Mixed Reality)`], ans:3, exp:`【資料依據】108 年試題第 76 題至第 80 題閱讀文章（考選部公布試題）
+【說明】題幹描述的是文中「By interacting with the film, the sales representative and the customer can arrange travel plans via several virtual assistants through the Conversation As A Platform (CAAP) dialogue platform」這段：業者與遊客透過影片互動，經由虛擬助理平台安排行程。官方答案 D，可視為把這種結合影像與真人互動的方式歸為混合實境（MR）的應用。行動裝置（A）和資料庫（B）在文中是大數據的資料來源。所以答 D。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2019&e=108040`}
 ];
 const KEYS=['A','B','C','D'];
 // ans：數字＝單一答案；陣列＝考選部更正後列出的選項皆給分；-1＝考選部更正一律給分
@@ -244,6 +483,7 @@ function buildQuiz(){
     const card=document.createElement('div');
     card.className='q-card';card.id=`q${i}`;
     card.innerHTML=`<div class="q-num">第 ${i+1} 題</div><div class="q-text">${q.q}</div><div class="options" id="opts${i}">${q.opts.map((opt,j)=>`<label class="option-label" id="lbl${i}_${j}" onclick="selectOption(${i},${j})"><input type="radio" name="q${i}" value="${j}"><span class="option-key">${KEYS[j]}</span><span>${opt}</span></label>`).join('')}</div>`;
+    if(q.passage){const pd=document.createElement('div');pd.className='q-passage';pd.textContent=q.passage;card.insertBefore(pd,card.querySelector('.q-text'));}
     form.appendChild(card);
   });
 }

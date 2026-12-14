@@ -32,6 +32,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
 .q-card.result-wrong{border-color:#fc8181;background:#fff5f5}
 .q-num{font-size:.8rem;color:#718096;margin-bottom:6px;font-weight:600}
 .q-text{font-size:1rem;color:#2d3748;margin-bottom:14px;line-height:1.6}
+.q-passage{white-space:pre-wrap;font-size:.95rem;color:#2d3748;line-height:1.7;background:#f7fafc;border-left:3px solid #cbd5e0;border-radius:6px;padding:12px 14px;margin-bottom:14px}
 .options{display:flex;flex-direction:column;gap:8px}
 .option-label{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:8px;border:1.5px solid #e2e8f0;cursor:pointer;transition:all .2s;line-height:1.5}
 .option-label:hover{background:#ebf8ff;border-color:#90cdf4}
@@ -141,86 +142,325 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
 </div>
 <script>
 const QUESTIONS = [
-  {q:`The traveling office 10 locations to offer people multiple choices to enjoy the magnificent sunsets in a relaxing way.`, opts:[`criticized`, `prevented`, `recommended`, `warned`], ans:2},
-  {q:`Be prepared to your country, because many foreigners will expect you to know a lot about history and culture in your home country.`, opts:[`elect`, `govern`, `represent`, `split`], ans:2},
-  {q:`Birdwatchers in Taiwan are eager to see spoonbills and photographs.`, opts:[`shoot`, `pose`, `blow`, `crop`], ans:0},
-  {q:`Your flight could be for many reasons, such as terrible weather, mechanical issues with the aircraft, and many other reasons.`, opts:[`delayed`, `enforced`, `narrated`, `obtained`], ans:0},
-  {q:`National Taichung Theater was by the internationally acclaimed Japanese architect, Toyo Ito.`, opts:[`assigned`, `designed`, `resigned`, `signed`], ans:1},
-  {q:`One of the most things about Taiwan is the overwhelming friendliness of its people.`, opts:[`amazing`, `crossing`, `daring`, `guarding`], ans:0},
-  {q:`In hotel terminology, rooms refer to those which provide two beds.`, opts:[`double`, `single`, `trip le`, `twin`], ans:3},
-  {q:`Tour guides will meet guests from all over the globe and all walks of life, so the best guides need to be to cultural differences.`, opts:[`critical`, `humorous`, `respective`, `sensitive`], ans:3},
-  {q:`Taiwan has some fruit that you are not going to see anywhere else, such as pink guava, wax apples, and “Buddha’s head.”`, opts:[`plastic`, `precise`, `special`, `straight`], ans:2},
-  {q:`Always keep one backup credit card and bank card with you in case of .`, opts:[`emergencies`, `processes`, `resolutions`, `successes`], ans:0},
-  {q:`A tour guide needs to be people-friendly, about travel, and able to work in stressful circumstances.`, opts:[`adorable`, `favorite`, `lovable`, `passionate`], ans:3},
-  {q:`Most people using both verbal and nonverbal communications, so paying attention to facial expressions can help you read a situation.`, opts:[`commute`, `inter act`, `spear`, `tangle`], ans:1},
-  {q:`Wang Ye and Matsu are two of the most common gods according to folk belief in Taiwan, but the rituals of these gods differ.`, opts:[`praying`, `devoting`, `worshipping`, `appealing`], ans:2},
-  {q:`Many historical stores and buildings have been into fantastic restaurants.`, opts:[`transformed`, `convinced`, `preserved`, `transported`], ans:0},
-  {q:`He always keeps promises and never breaks his .`, opts:[`ground`, `stride`, `word`, `zone`], ans:2},
-  {q:`You can a little before deciding what to buy.`, opts:[`fall apart`, `look out`, `pass out`, `shop around`], ans:3},
-  {q:`The hot at Guanziling are located on the side of Zhentou Mountain in southern Taiwan, and due to subterranean rocks, their water is abundant in minerals.`, opts:[`mud`, `tubs`, `springs`, `soups`], ans:2},
-  {q:`Along the routes, you will a number of famous temples.`, opts:[`bend over`, `give in`, `hand i n`, `pass by`], ans:3},
-  {q:`The forest resource in Taiwan up to around 58 percent of the size of the island.`, opts:[`adds`, `beats`, `looks`, `pulls`], ans:0},
-  {q:`You will have to plan where the tour goes and what is seen by the passengers if you are in of the tour.`, opts:[`addition`, `charge`, `honor`, `order`], ans:1},
-  {q:`No trip to Kaohsiung is complete without the city’s night markets a visit.`, opts:[`arriving`, `beginning`, `paying`, `renting`], ans:2},
-  {q:`Bubble tea has been popular in Taiwan, and the city is tea stores.`, opts:[`carried out`, `filled with`, `looked around`, `passed on`], ans:1},
-  {q:`Pineapple cake, one of Taiwan's best food souvenirs, is pineapples or winter melon.`, opts:[`fed up`, `held on`, `made with`, `paid off`], ans:2},
-  {q:`Many people have tried to bad habits at some point in their lives.`, opts:[`sum up`, `queue up`, `get up`, `give up`], ans:3},
-  {q:`Is the luggage yours or ?`, opts:[`her`, `mine`, `our`, `their`], ans:1},
-  {q:`Taiwan allows visa-free entry for certain passport holders. To be approved for visa-free entry, the passport should have at least six months of remaining.`, opts:[`expiration`, `quality`, `validity`, `activity`], ans:2},
-  {q:`Hualien is a small city, but even , it attracts many tourists.`, opts:[`as`, `if`, `though`, `so`], ans:3},
-  {q:`Miaoli offers a wide of classic souvenirs ranging from wood craft, Tung blossom art, and Hakka cuisine.`, opts:[`account`, `pluralist`, `variety`, `weight`], ans:2},
-  {q:`A: There are a lot of good restaurants near National Taiwan Museum of Fine Arts. B: Great! How can we the Museum from here?`, opts:[`arrive in`, `come at`, `get to`, `depart at`], ans:2},
-  {q:`A: What time do we have to tomorrow? B: We will have to leave our room by 9 in the morning.`, opts:[`check out`, `check in`, `check it`, `check off`], ans:0},
-  {q:`Customs: ? Tourist: I am on a business trip.`, opts:[`How do you like your trip`, `How long is the business`, `What do you do`, `What is the purpose of your visit`], ans:3},
-  {q:`A: How long does it take to walk through the National Palace Museum? B: .`, opts:[`Around four hours`, `At 2: 00 PM`, `It's $30 per hour`, `It's right there, next to that park`], ans:0},
-  {q:`A: Where are we headed now? B: .`, opts:[`Let’s break it down`, `Let’s get a head start`, `We are going to the airport`, `We are headed off at the airport`], ans:2},
-  {q:`A: Do you know where the nearest washroom is? B: .`, opts:[`It’s my pleasure to be here`, `It’s right around the corner`, `No, I don’t have the process`, `Yes, I have the authority`], ans:1},
-  {q:`A: Are we allowed to take pictures once we get inside the museum? B: .`, opts:[`Yes, you can frame your own pictures there`, `No, no local museums are displaying pictures`, `Pictures in the museum are not allowed to touch`, `Taking pictures inside the museum is prohibited`], ans:3},
-  {q:`A: What do you do in your spare time? B: .`, opts:[`I’ll have a ham sandwich`, `I go hiking with friends`, `You really love pasta a lo t`, `You shouldn’t swim alone`], ans:1},
-  {q:`A: Are you going to drive all the way to Taitung? B: .`, opts:[`No, we’ll stop by in Kaoshiung for a night`, `No, we’re going to take the highway`, `Yes, it’s a beautiful sightseeing spot`, `Yes, it’s on my way to Taitung`], ans:0},
-  {q:`Would you mind around here for a few minutes?`, opts:[`waited`, `waiting`, `of wait`, `to wait`], ans:1},
-  {q:`I didn’t know what time .`, opts:[`the bus would get there`, `would the bus get there`, `the bus is getting there`, `is the bus getting there`], ans:0},
-  {q:`All the tour group members are .`, opts:[`on upstairs`, `in upstairs`, `at upstairs`, `upstairs`], ans:3},
-  {q:`Even if I drive the tour bus, I wouldn’t. Let’s wait for the driver.`, opts:[`can`, `shall`, `could`, `will`], ans:2},
-  {q:`Let’s call it a day, ?`, opts:[`shall we`, `will you`, `isn’t it`, `won’t you`], ans:0},
-  {q:`One of the issues that come up in the modern life is people using their electronic devices while walking. When they do so, it is very difficult to be of what is going on around them.`, opts:[`filled`, `astonished`, `aware`, `unconscious`], ans:2},
-  {q:`The bus service is unavailable eight o’clock on Monday morning.`, opts:[`in`, `until`, `while`, `for`], ans:1},
-  {q:`The city government legislated an increase in fines for those who do not their seat belts. The new rule becomes effective next month.`, opts:[`tie`, `swipe`, `obsess`, `fasten`], ans:3},
-  {q:`If all of us travel to Penghu ferry as opposed to flying, we could save up to 10,000 dollars.`, opts:[`in`, `at`, `by`, `of`], ans:2},
-  {q:`This website introduces the best travel planning apps which could help you plan your , and make sure your tickets and connections are all lined up.`, opts:[`organization`, `itin erary`, `proposal`, `diary`], ans:1},
-  {q:`The store adjacent to the hotel is a convenience store which provides a range of everyday items such as , snacks, or drinks.`, opts:[`groceries`, `techniques`, `glossaries`, `luxuries`], ans:0},
-  {q:`One between a turtle and a tortoise is that tortoises live only on land.`, opts:[`distinction`, `indifference`, `characteristic`, `direction`], ans:0},
-  {q:`A person whose job is to translate information from one language to another is called an .`, opts:[`interviewer`, `counselor`, `interpreter`, `leader`], ans:2},
-  {q:`When the athlete one of his greatest performances, he received a standing ovation from the audience.`, opts:[`referred to`, `pulled off`, `pulled over`, `handed in`], ans:1},
-  {q:`The Michelin Guide Taipei, also known as the bible for global fine , will be available in Taiwan in the first quarter of 2018.`, opts:[`cruise`, `supper`, `cuisine`, `shopping`], ans:2},
-  {q:`Some people spent years saving up money to take a long-term dream trip.`, opts:[`in order`, `in tune`, `on duty`, `on top`], ans:0},
-  {q:`The National Palace Museum provides a special children’s audio guide to allow children to learn more about the on display.`, opts:[`presentations`, `exhibitions`, `concerts`, `participations`], ans:1},
-  {q:`The museum audio guide is available in several languages, such as English, Japanese and Spanish, at a cost of NT$150 per .`, opts:[`inventor`, `value`, `receipt`, `rental`], ans:3},
-  {q:`Even though a rising population and booming economy have brought great benefits to Southeast Asian countries, the major problem of traffic has resulted, leading to pollution and delays.`, opts:[`conjunction`, `congestion`, `intersection`, `connection`], ans:1},
-  {q:`Located in the northeast part of Chiayi County in Taiwan, Alishan is home to some of Taiwan’s most astonishing natural and landscapes.`, opts:[`regard`, `scenery`, `tour`, `shore`], ans:1},
-  {q:`Nature are established to protect iconic, special, and endangered species of plants and animals.`, opts:[`conserves`, `conventions`, `reserves`, `ligions re`], ans:2},
-  {q:`One of the most famous traditional arts in Taiwan is glove . Even though the dummies have no obvious expressions on their wooden heads, professional performers use their hands and voices to embody them with the lively appearance of human actions and emotions.`, opts:[`doll`, `weaving`, `puppetry`, `topping`], ans:2},
-  {q:`One tip for dealing with difficult customers is to put your emotions aside when listening to their or concerns and sincerely thank them for sharing.`, opts:[`complaints`, `compliments`, `supplements`, `commitments`], ans:0},
-  {q:`Violators will be for eating or drinking on Taipei MRT trains or platforms.`, opts:[`fined`, `encouraged`, `allowed`, `involved`], ans:0},
-  {q:`If you want to pay with a credit card, you can directly the card on the device.`, opts:[`snipe`, `stripe`, `spike`, `swipe`], ans:3},
-  {q:`This historical site was largely rebuilt the years of 1990 and 1995.`, opts:[`for`, `since`, `between`, `on`], ans:2},
-  {q:`The Hakka town of Meinong in southern Taiwan is famous for its , which not only provide shelter from the sun but also symbolize good fortune.`, opts:[`oil paper umbrellas`, `Chinese knots`, `cented s sachets`, `calligraphy`], ans:0},
-  {q:`Due to increased competition from foreign travel agencies, local travel agencies were forced to the prices of package tours to attract tourists.`, opts:[`rise`, `lower`, `enlarge`, `worsen`], ans:1},
-  {q:`This building is renowned for its design. For example, people with injuries or in wheelchairs can use the elevator to reach the observatory.`, opts:[`fragile`, `sturdy`, `glorious`, `accessible`], ans:3},
-  {q:`If you want to use the hotel service, you need to fill out the attached card indicating which items of clothing have been placed in the bag.`, opts:[`laundry`, `entertainment`, `utility`, `accommodation`], ans:0},
-  {q:`is considered not just a form of writing, but rather is viewed as the most appreciated visual form of all Chinese art.`, opts:[`Drama`, `Calligraphy`, `Sketch`, `Diabolo`], ans:1},
-  {q:`Please take the free , which begins its route at North Park Station, so that we can keep the air in the park as clean and pure as possible.`, opts:[`shelter`, `butler`, `cabinet`, `shuttle`], ans:3},
-  {q:`The meal only costs NT$200 but the receipt shows NT$ 250. I think I was .`, opts:[`overcharged`, `underestim ated`, `expected`, `undercharged Five Swedish designers have worked with artisans in Taiwan to explore different lacquer techniques, and presented their works in an exhibition –“A New Layer.” The exhibition shows contemporary objects made with an ancient technique. Lacquer has been used in East Asia for over 7000 years and encompasses a variety of techniques and applications. The title “A New Layer” refers to how the lacquer is applied in several layers until the desired surface sheen occurs. Historically, China and Japan have been the primary regions for the development of the lacquer art form. Artisans have not only mastered a single method, but developed a variety of ways in which the coating is used, both as a functional and a decorative material. Despite the long history of craftsmanship, it is not tied to tradition but is constantly changing. Taiwan is a geographical and cultural crossroads for China and Japan but also a region with influences from Southeast Asia and Polynesia. This variegated culture is visible in Taiwan's craft traditions and has significantly colored the material that appears in “A New Layer.” The exhibition shows a broad palette of materials such as ceramics, wood, metal, wicker bamboo, fabric, pearl and stone, all of it accompanied by lacquer work applied on the objects in various ways. “A New Layer” is a collaboration between the designers Carina Seth Andersson, Matti Klenell, Stina Löfgren, Gabriella Gustafson, Mattias Ståhlbom, National Taiwan Craft Research and Development Institute (NTCRI) and the Museum of Far Eastern Antiquities.`], ans:0},
-  {q:`What is this passage mainly about?`, opts:[`the beauty of traditional Swedish art`, `the news about an exhibition`, `the history of lacquer art`, `the conflict between eastern and western cultures`], ans:1},
-  {q:`What does the title “A New Layer” refer to?`, opts:[`how the lacquer is put on in several coatings`, `how the lacquer is painted by several artisans`, `how the lacquer is hidden in several regions`, `how the lacquer is approved by several institutes`], ans:0},
-  {q:`Who collaborates to present the exhibition “A New Layer”?`, opts:[`people in China and Japan`, `people in Southeast Asia and Polynesia`, `people in Sweden only`, `people in Sweden and Taiwan`], ans:3},
-  {q:`According to the passage, which of the following statement is true?`, opts:[`Lacquer has been used in East Europe for more than 7000 years.`, `Lacquer is originated in both Sweden and Taiwan.`, `Japan is one of the main regions for the development of the lacquer art form.`, `There is only one single application possible for lacquer.`], ans:2},
-  {q:`Where is this passage most likely from?`, opts:[`a research journal`, `a news report`, `a science fiction`, `a recipe book If there is one main characteristics of the modern world that make our lives different from our grandparents’, it is probably speed. We are always on the move, and we don’t have much patience with slow systems of transportation. We want to get there, and we want to do it fast! Car makers, airline owners, and the planners of mass transit systems all share a common goal. They are trying to provide us with faster and faster ways to reach our destinations. Nonetheless, many of us actually want to slow down. Although we complain when our plane isn’t on schedule or when we have to wait in a traffic jam, we also complain about always being in a hurry. Every once in a while, we think of the sound of a train whistle – clear and high in the air – we feel sad. There is a strong sense of nostalgia for other places and other times, when life was slower and, perhaps, better. Why does a train whistle bring on a feeling of nostalgia? Perhaps it’s because many of us remember a favorite novel or movie that took place on a train, and the story told of danger and excitement. There’s a sense of romance about a train that simply doesn’t exist on a modern jet plane. Several railroad companies are taking advantage of the nostalgia for train travel: They are offering unique tours for travelers who aren’t in a hurry and who enjoy the romance of the past.`], ans:1},
-  {q:`What is the main purpose of this passage?`, opts:[`to compare the transportation in the past and the present`, `to give an overall look at modern transportation systems`, `to explain why train travel becomes an option for travelers`, `to show why people prefer fast systems of transportation`], ans:2},
-  {q:`According to the passage, what is one main characteristics of the modern world?`, opts:[`fast pace`, `bold move`, `major delay`, `much patience`], ans:0},
-  {q:`According to the passage, what is the possible reason for the love of train travel?`, opts:[`train schedules`, `fond memories`, `high speed`, `luxurious facilities`], ans:1},
-  {q:`Which is closest in meaning to the word “nostalgia” in the second paragraph?`, opts:[`achievement`, `fantasy`, `satisfaction`, `yearning`], ans:3},
-  {q:`According to the passage, which of the following statement is true?`, opts:[`Most people want to travel on trains because they are fast.`, `There is a sense of romance about a modern jet plane.`, `Airlines offer tours for those who aren’t in a rush and enjoy the love of the past.`, `Many excitin g stories in books and in movies happened on trains.`], ans:3}
+  {q:`The traveling office ______ 10 locations to offer people multiple choices to enjoy the magnificent sunsets in a relaxing way.`, opts:[`criticized`, `prevented`, `recommended`, `warned`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 recommend 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/recommend
+【說明】字典把 recommend 解釋為「to present (something) as worthy of acceptance or trial」，也就是推薦，例句是「Can you recommend a good restaurant?」。題目說旅遊服務處推薦了 10 個地點，讓人可以輕鬆欣賞美麗的夕陽，空格要填「推薦」，所以答 C recommended。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`Be prepared to ______ your country, because many foreigners will expect you to know a lot about history and culture in your home country.`, opts:[`elect`, `govern`, `represent`, `split`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 represent 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/represent
+【說明】字典 represent 的義項有「to take the place of in some respect」「to act in the place of or for usually by legal right」，也有「to be part of a sporting event or other competition for (a country, city, school, etc.)」，例句是「represented the U.S. in the snowboarding competition」，意思是代表某個國家。題目說要準備好代表你的國家，因為外國人會期待你很懂自己國家的歷史和文化，所以答 C represent。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`Birdwatchers in Taiwan are eager to see spoonbills and ______ photographs.`, opts:[`shoot`, `pose`, `blow`, `crop`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 shoot 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/shoot
+【說明】字典 shoot 有一個義項是「to take a picture or series of pictures or television images of」，也就是拍照、拍攝。題目說台灣的賞鳥人士很想看到琵鷺並拍照，shoot photographs 就是拍照片，所以答 A shoot。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`Your flight could be ______ for many reasons, such as terrible weather, mechanical issues with the aircraft, and many other reasons.`, opts:[`delayed`, `enforced`, `narrated`, `obtained`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 delay 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/delay
+【說明】字典把動詞 delay 解釋為「to stop, detain, or hinder for a time」，例句正是「Many flights were delayed by the bad weather.」。題目說班機可能因為天候惡劣、飛機機械問題等原因而延誤，所以答 A delayed。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`National Taichung Theater was ______ by the internationally acclaimed Japanese architect, Toyo Ito.`, opts:[`assigned`, `designed`, `resigned`, `signed`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 design 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/design
+【說明】字典把 design 解釋為「to draw the plans for」，例子是「design a building」，也就是設計建築物。題目說台中國家歌劇院是由日本建築師伊東豊雄設計的，所以答 B designed。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`One of the most ______ things about Taiwan is the overwhelming friendliness of its people.`, opts:[`amazing`, `crossing`, `daring`, `guarding`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 amazing 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/amazing
+【說明】字典把 amazing 解釋為「causing astonishment, great wonder, or surprise」，例句有「The amazing thing is that no one knows where it came from.」。題目說台灣最令人驚豔的事之一是人民極為友善，the most amazing things 就是「最令人驚奇的事」，所以答 A amazing。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`In hotel terminology, ______ rooms refer to those which provide two beds.`, opts:[`double`, `single`, `triple`, `twin`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 twin bed 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/twin%20bed
+【說明】字典把 twin bed 解釋為「one of a pair of matching single beds」，例句是「Do you want a room with a double bed or twin beds?」，可見 twin 指的是兩張成對的單人床，和一張雙人床的 double 不同。題目說旅館用語中指提供兩張床的房間，就是 twin rooms，所以答 D twin。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`Tour guides will meet guests from all over the globe and all walks of life, so the best guides need to be ______ to cultural differences.`, opts:[`critical`, `humorous`, `respective`, `sensitive`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 sensitive 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/simple/sensitive
+【說明】字典簡明版 sensitive 有一個義項是「aware of and understanding the feelings of other people」，也就是能體察、顧及別人的感受。題目說導遊會遇到來自世界各地、各行各業的旅客，所以好導遊要對文化差異敏感，be sensitive to cultural differences 正是這個意思，所以答 D sensitive。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`Taiwan has some ______ fruit that you are not going to see anywhere else, such as pink guava, wax apples, and “Buddha’s head.”`, opts:[`plastic`, `precise`, `special`, `straight`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 special 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/special
+【說明】字典把 special 解釋為「distinguished by some unusual quality」，另一個義項是「readily distinguishable from others of the same category : unique」，也就是特別、獨有的。題目說台灣有一些在別處看不到的特別水果，例如紅心芭樂、蓮霧和釋迦，所以答 C special。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`Always keep one backup credit card and bank card with you in case of ______.`, opts:[`emergencies`, `processes`, `resolutions`, `successes`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 emergency 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/emergency
+【說明】字典把 emergency 解釋為「an unforeseen combination of circumstances or the resulting state that calls for immediate action」，也就是需要立即處理的突發狀況，例句是「Her quick thinking in an emergency saved the baby's life.」。題目說身上隨時留一張備用信用卡和金融卡，以防緊急狀況，in case of emergencies 就是「以備不時之需」，所以答 A emergencies。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`A tour guide needs to be people-friendly, ______ about travel, and able to work in stressful circumstances.`, opts:[`adorable`, `favorite`, `lovable`, `passionate`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 passionate 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/passionate
+【說明】字典把 passionate 解釋為「enthusiastic, ardent」，例子是「is passionate about basketball」，例句還有「She is passionate about art.」，也就是對某事充滿熱情。題目說導遊要親切、對旅遊充滿熱情、能在壓力下工作，passionate about travel 正是「熱愛旅遊」，所以答 D passionate。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`Most people ______ using both verbal and nonverbal communications, so paying attention to facial expressions can help you read a situation.`, opts:[`commute`, `interact`, `spear`, `tangle`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 interact 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/interact
+【說明】字典把 interact 解釋為「to act upon one another」，例句是「They're quiet children who don't interact much.」，也就是彼此互動。題目說大多數人用語言和非語言的方式互動，所以注意臉部表情有助於判讀情況，所以答 B interact。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`Wang Ye and Matsu are two of the most common gods according to folk belief in Taiwan, but the rituals of ______ these gods differ.`, opts:[`praying`, `devoting`, `worshipping`, `appealing`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 worship 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/worship
+【說明】字典把 worship 解釋為「to honor or show reverence for as a divine being or supernatural power」，例句有「They worship at this temple.」；名詞義項也有「a form of religious practice with its creed and ritual」。題目說王爺和媽祖是台灣民間信仰最常見的神明，但祭拜這兩位神明的儀式不同，the rituals of worshipping these gods 就是「祭拜這些神明的儀式」，所以答 C worshipping。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`Many historical stores and buildings have been ______ into fantastic restaurants.`, opts:[`transformed`, `convinced`, `preserved`, `transported`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 transform 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/transform
+【說明】字典把 transform 解釋為「to change in character or condition」，例句是「The old factory has been transformed into an art gallery.」，句型和題目完全相同。題目說許多老店和歷史建築已經被改造成很棒的餐廳，所以答 A transformed。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`He always keeps promises and never breaks his ______.`, opts:[`ground`, `stride`, `word`, `zone`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 word 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/word
+【說明】字典 word 有一個義項是「promise, declaration」，例子有「kept their word」和「I won't go back on my word.」，也就是 word 可以指承諾。題目說他總是遵守承諾、從不食言，never breaks his word 就是「從不違背自己的承諾」，所以答 C word。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`You can ______ a little before deciding what to buy.`, opts:[`fall apart`, `look out`, `pass out`, `shop around`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 shop around 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/shop%20around
+【說明】字典把 shop around 解釋為「to look for the most suitable item or service for the lowest price」，例句是「Shop around first before you buy a car.」，也就是買之前先到處比較。題目說決定買什麼之前可以先四處逛逛比較，所以答 D shop around。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`The hot ______ at Guanziling are located on the side of Zhentou Mountain in southern Taiwan, and due to subterranean rocks, their water is abundant in minerals.`, opts:[`mud`, `tubs`, `springs`, `soups`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 hot spring 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/hot%20spring
+【說明】字典把 hot spring 解釋為「a spring whose water issues at a temperature higher than that of its surroundings」，也就是溫泉。題目說關子嶺溫泉位於枕頭山邊，因為地底岩層，泉水富含礦物質，hot springs 就是溫泉，所以答 C springs。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`Along the routes, you will ______ a number of famous temples.`, opts:[`bend over`, `give in`, `hand in`, `pass by`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 pass 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/pass
+【說明】字典 pass 有一個義項是「to go by」「proceed or extend beyond」，例子是「pass the school on their way to work」，例句還有「They pass the library every morning on their way to school.」，也就是途中經過某地。題目說沿著路線會經過許多有名的廟宇，pass by 就是「經過」，所以答 D pass by。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`The forest resource in Taiwan ______ up to around 58 percent of the size of the island.`, opts:[`adds`, `beats`, `looks`, `pulls`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 add up 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/add%20up
+【說明】字典說 add up 有「amount」的意思，「used with "to"」，例子是「the play adds up to a lot of laughs」，例句還有「even if we pool all our money, it won't add up to enough to rent a beach house for a week」，也就是加總起來達到某個數量。題目說台灣的森林資源加起來約占全島面積的 58%，adds up to 就是「總計達到」，所以答 A adds。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`You will have to plan where the tour goes and what is seen by the passengers if you are in ______ of the tour.`, opts:[`addition`, `charge`, `honor`, `order`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 in charge 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/in%20charge
+【說明】字典把 in charge 解釋為「having control or custody of something」，例句是「He is in charge of the training program.」，也就是負責、主管某事。題目說如果你負責這個行程，就得規劃行程去哪裡、讓旅客看什麼，in charge of the tour 就是「負責這趟行程」，所以答 B charge。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`No trip to Kaohsiung is complete without ______ the city’s night markets a visit.`, opts:[`arriving`, `beginning`, `paying`, `renting`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 pay a visit 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/pay%20a%20visit
+【說明】字典把 pay a visit 解釋為「to go somewhere to visit (someone)」，例句是「She paid me a visit while I was in the hospital.」，也就是去拜訪。題目說到高雄沒去逛逛夜市就不算完整，paying the city's night markets a visit 就是「去造訪夜市」，所以答 C paying。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`Bubble tea has been popular in Taiwan, and the city is ______ tea stores.`, opts:[`carried out`, `filled with`, `looked around`, `passed on`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 fill 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/fill
+【說明】字典 fill 有義項「to occupy the whole of」，例句是「Smoke filled the room.」，例子還有「a vase filled with flowers」「stadiums filled with cheering fans」，be filled with 就是「充滿了」。題目說珍珠奶茶在台灣很受歡迎，城市裡到處都是飲料店，所以答 B filled with。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`Pineapple cake, one of Taiwan's best food souvenirs, is ______ pineapples or winter melon.`, opts:[`fed up`, `held on`, `made with`, `paid off`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 make 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/make
+【說明】字典 make 有義項「to bring into being by forming, shaping, or altering material」和「to put together from components : constitute」，例句是「She used cheese and a mixture of other ingredients to make a delicious sauce.」，也就是用材料做成某樣東西。題目說鳳梨酥是台灣最好的伴手禮之一，用鳳梨或冬瓜做成，be made with 就是「用……做成」，所以答 C made with。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`Many people have tried to ______ bad habits at some point in their lives.`, opts:[`sum up`, `queue up`, `get up`, `give up`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 give up 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/give%20up
+【說明】字典 give up 有義項「to desist from : abandon」，例句有「I hope you won't give up playing the piano.」，也就是停止、放棄做某事。題目說很多人一生中某個時候都試過戒掉壞習慣，give up bad habits 就是「戒除壞習慣」，所以答 D give up。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`Is the luggage yours or ______?`, opts:[`her`, `mine`, `our`, `their`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 mine 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/mine
+【說明】字典說代名詞 mine 是「that which belongs to me」，而且「used without a following noun as a pronoun equivalent in meaning to the adjective my」，例句是「Your eyes are brown and mine are green.」。題目「Is the luggage yours or ___?」空格後面沒有名詞，要用所有格代名詞，和 yours 對應，所以答 B mine；her、our、their 都要接名詞才能用。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`Taiwan allows visa-free entry for certain passport holders. To be approved for visa-free entry, the passport should have at least six months of ______ remaining.`, opts:[`expiration`, `quality`, `validity`, `activity`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 validity 詞條、valid 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/validity https://www.merriam-webster.com/dictionary/valid
+【說明】字典把 validity 解釋為「the quality or state of being valid」和「the state of being acceptable according to the law」，而 valid 是「having legal efficacy or force」，例句是「You must present valid identification.」，也就是證件有效。題目說護照要有至少六個月的剩餘效期才能免簽入境，months of validity remaining 就是「剩餘有效期」，所以答 C validity。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`Hualien is a small city, but even ______, it attracts many tourists.`, opts:[`as`, `if`, `though`, `so`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 even so 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/even%20so
+【說明】字典把 even so 解釋為「in spite of that : nevertheless」，例句是「I know you claim not to care about the breakup; even so, you keep talking about it.」，也就是「儘管如此」。題目說花蓮是個小城市，但儘管如此仍吸引很多遊客，所以答 D so。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`Miaoli offers a wide ______ of classic souvenirs ranging from wood craft, Tung blossom art, and Hakka cuisine.`, opts:[`account`, `pluralist`, `variety`, `weight`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 variety 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/variety
+【說明】字典 variety 有義項「a number or collection of different things especially of a particular class : assortment」，例句有「I was surprised by the variety of the choices that were available.」，也就是各式各樣。題目說苗栗提供各式各樣的經典伴手禮，從木雕、桐花藝品到客家美食都有，a wide variety of 就是「種類繁多的」，所以答 C variety。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`A: There are a lot of good restaurants near National Taiwan Museum of Fine Arts. B: Great! How can we ______ the Museum from here?`, opts:[`arrive in`, `come at`, `get to`, `depart at`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 get 詞條、get to 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/get https://www.merriam-webster.com/dictionary/get%20to
+【說明】字典 get 有義項「to succeed in coming or going」，兒童版例子有「got home early」；get to 詞條的例句有「People get to the island on their boats or a 20-minute passenger ferry ride」，get to 某地就是「到達某地」。B 問「我們要怎麼從這裡到美術館？」，How can we get to the Museum 正是問路的說法，所以答 C get to。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`A: What time do we have to ______ tomorrow? B: We will have to leave our room by 9 in the morning.`, opts:[`check out`, `check in`, `check it`, `check off`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 check out 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/check%20out
+【說明】字典把 check out 解釋為「to vacate and pay for one's lodging (as at a hotel)」，也就是退房，另一義項是「the time at which a lodger must vacate a room (as in a hotel) or be charged for retaining it」。A 問明天幾點要退房，B 回答早上 9 點前要離開房間，所以答 A check out。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`Customs: ______? Tourist: I am on a business trip.`, opts:[`How do you like your trip`, `How long is the business`, `What do you do`, `What is the purpose of your visit`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 purpose 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/purpose
+【說明】字典把 purpose 解釋為「the reason something is done or used : intention」，例句是「The purpose of the new resort is to attract more tourists.」，也就是做某事的目的、原因。海關問話後旅客回答「我是來出差的」，回答的是來訪的原因，所以海關問的是 What is the purpose of your visit（你來訪的目的是什麼），答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`A: How long does it take to walk through the National Palace Museum? B: ______.`, opts:[`Around four hours`, `At 2: 00 PM`, `It's $30 per hour`, `It's right there, next to that park`], ans:0, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`A: Where are we headed now? B: ______.`, opts:[`Let’s break it down`, `Let’s get a head start`, `We are going to the airport`, `We are headed off at the airport`], ans:2, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`A: Do you know where the nearest washroom is? B: ______.`, opts:[`It’s my pleasure to be here`, `It’s right around the corner`, `No, I don’t have the process`, `Yes, I have the authority`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 corner 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/corner
+【說明】字典 corner 有義項「the place of intersection of two streets or roads」，例句是「He went to the grocery store around the corner from the bank.」，around the corner 就是在轉角處、就在附近。A 問最近的洗手間在哪裡，B 回答 It's right around the corner（就在轉角那邊），是回答地點，所以答 B。其他選項都沒有回答位置。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`A: Are we allowed to take pictures once we get inside the museum? B: ______.`, opts:[`Yes, you can frame your own pictures there`, `No, no local museums are displaying pictures`, `Pictures in the museum are not allowed to touch`, `Taking pictures inside the museum is prohibited`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 prohibit 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/prohibit
+【說明】字典把 prohibit 解釋為「to forbid by authority」，例句是「The rules prohibit dating a coworker.」，也就是明令禁止。A 問進博物館後可不可以拍照，B 回答館內禁止拍照，Taking pictures inside the museum is prohibited 正面回答了可不可以拍照的問題，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`A: What do you do in your spare time? B: ______.`, opts:[`I’ll have a ham sandwich`, `I go hiking with friends`, `You really love pasta a lot`, `You shouldn’t swim alone`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 spare time 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/spare%20time
+【說明】字典把 spare time 解釋為「the time when one is not working : free time」，例句是「He likes to ski in his spare time.」，回答方式就是說自己閒暇時做什麼活動。A 問你空閒時都做什麼，B 回答我和朋友去健行，所以答 B I go hiking with friends。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`A: Are you going to drive all the way to Taitung? B: ______.`, opts:[`No, we’ll stop by in Kaoshiung for a night`, `No, we’re going to take the highway`, `Yes, it’s a beautiful sightseeing spot`, `Yes, it’s on my way to Taitung`], ans:0, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`Would you mind ______ around here for a few minutes?`, opts:[`waited`, `waiting`, `of wait`, `to wait`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 mind 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/mind
+【說明】字典 mind 有義項「used to make a polite request」，例句是「Would you mind me/my sitting here?」，另一義項「dislike」的例句是「I don't mind going.」，可見 mind 後面接動名詞（V-ing）。題目 Would you mind ___ around here for a few minutes? 是客氣地請對方在這裡等幾分鐘，要用動名詞 waiting，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`I didn’t know what time ______.`, opts:[`the bus would get there`, `would the bus get there`, `the bus is getting there`, `is the bus getting there`], ans:0, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`All the tour group members are ______.`, opts:[`on upstairs`, `in upstairs`, `at upstairs`, `upstairs`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 upstairs 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/upstairs
+【說明】字典把副詞 upstairs 解釋為「up the stairs : on or to a higher floor」，例句有「She was on her way upstairs when she heard a car drive up.」「When you go upstairs, bring these towels with you.」，upstairs 本身就是副詞，前面不用再加介系詞。題目說所有團員都在樓上，直接用 are upstairs 即可，所以答 D upstairs。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`Even if I ______ drive the tour bus, I wouldn’t. Let’s wait for the driver.`, opts:[`can`, `shall`, `could`, `will`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 could 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/could
+【說明】字典說 could 可用於「in the past conditional」，例句是「We said we would go if we could.」，另一例句「If you could come, we would be pleased.」也是 if 子句用 could、主要子句用 would 的假設語氣。題目 Even if I ___ drive the tour bus, I wouldn't. 主要子句用 wouldn't，是與現在事實相反的假設，if 子句要用過去式助動詞 could，意思是「就算我會開遊覽車，我也不會開」，所以答 C could。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`Let’s call it a day, ______?`, opts:[`shall we`, `will you`, `isn’t it`, `won’t you`], ans:0, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`One of the issues that come up in the modern life is people using their electronic devices while walking. When they do so, it is very difficult to be ______ of what is going on around them.`, opts:[`filled`, `astonished`, `aware`, `unconscious`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 aware 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/aware
+【說明】字典把 aware 解釋為「having or showing realization, perception, or knowledge」，例子是「be aware of the danger」，be aware of 就是「察覺到、意識到」。題目說人們邊走路邊用電子產品時，很難察覺周遭發生的事，be aware of what is going on around them 正是這個用法，所以答 C aware。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`The bus service is unavailable ______ eight o’clock on Monday morning.`, opts:[`in`, `until`, `while`, `for`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 until 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/until
+【說明】字典 until 作介系詞有義項「before」，例子是「not available until tomorrow」和「we don't open until ten」，也就是「直到某時才……」。題目 The bus service is unavailable until eight o'clock on Monday morning 意思是公車服務要到週一早上八點才開始，句型和字典例子 not available until tomorrow 相同，所以答 B until。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`The city government legislated an increase in fines for those who do not ______ their seat belts. The new rule becomes effective next month.`, opts:[`tie`, `swipe`, `obsess`, `fasten`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 fasten 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/fasten
+【說明】字典把 fasten 解釋為「to make fast and secure」，例句是「Pilots still ask passengers to keep their seat belts fastened while seated」，fasten seat belts 就是繫上安全帶。題目說市政府立法提高沒有繫安全帶的罰款，所以答 D fasten。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`If all of us travel to Penghu ______ ferry as opposed to flying, we could save up to 10,000 dollars.`, opts:[`in`, `at`, `by`, `of`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 by 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/simple/by
+【說明】字典簡明版 by 有義項「used to indicate the method used to go somewhere, send something, etc.」，例句是「Some people came by [=via] train while others came by car.」，也就是用 by 加交通工具表示交通方式。題目說如果大家搭渡輪去澎湖而不是搭飛機，最多可以省一萬元，by ferry 就是「搭渡輪」，所以答 C by。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`This website introduces the best travel planning apps which could help you plan your ______, and make sure your tickets and connections are all lined up.`, opts:[`organization`, `itinerary`, `proposal`, `diary`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 itinerary 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/itinerary
+【說明】字典把 itinerary 解釋為「the route of a journey or tour or the proposed outline of one」，例句是「We planned a detailed itinerary.」，也就是旅行的行程表。題目說這個網站介紹最好的旅遊規劃 App，可以幫你規劃行程、確認車票和轉乘都安排好，plan your itinerary 就是「規劃行程」，所以答 B itinerary。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`The store adjacent to the hotel is a convenience store which provides a range of everyday items such as ______, snacks, or drinks.`, opts:[`groceries`, `techniques`, `glossaries`, `luxuries`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 grocery 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/grocery
+【說明】字典把 grocery 解釋為「the food and supplies sold by a grocer」，例句是「She stopped to pick up some groceries for supper.」，也就是食品雜貨。題目說飯店旁的便利商店販售各種日常用品，例如食品雜貨、零食或飲料，所以答 A groceries。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`One ______ between a turtle and a tortoise is that tortoises live only on land.`, opts:[`distinction`, `indifference`, `characteristic`, `direction`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 distinction 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/distinction
+【說明】字典把 distinction 解釋為「the distinguishing of a difference」，也指「the difference distinguished」，例子是「the distinction between imply and infer」，也就是兩者之間的區別。題目說烏龜（turtle）和陸龜（tortoise）的一個區別是陸龜只住在陸地上，one distinction between A and B 就是「A 和 B 的一個差別」，所以答 A distinction。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`A person whose job is to translate information from one language to another is called an ______.`, opts:[`interviewer`, `counselor`, `interpreter`, `leader`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 interpreter 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/interpreter
+【說明】字典把 interpreter 解釋為「someone who translates for individuals or groups conversing in different languages」，例句是「He has now learned English well enough that he can conduct interviews without an interpreter.」，也就是口譯員。題目說工作是把資訊從一種語言翻成另一種語言的人叫做 interpreter，所以答 C interpreter。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`When the athlete ______ one of his greatest performances, he received a standing ovation from the audience.`, opts:[`referred to`, `pulled off`, `pulled over`, `handed in`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 pull off 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/pull%20off
+【說明】字典把 pull off 解釋為「to carry out despite difficulties : accomplish successfully against odds」，例子是「the team pulled off an upset」，也就是克服困難成功完成。題目說這位運動員完成了他最精彩的演出之一，觀眾起立鼓掌，pulled off one of his greatest performances 就是「成功完成一次精彩表現」，所以答 B pulled off。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`The Michelin Guide Taipei, also known as the bible for global fine ______, will be available in Taiwan in the first quarter of 2018.`, opts:[`cruise`, `supper`, `cuisine`, `shopping`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 cuisine 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/cuisine
+【說明】字典把 cuisine 解釋為「manner of preparing food : style of cooking」，也指「the food prepared」，例句有「This restaurant is famous for its spicy cuisine.」，也就是料理、菜餚。題目說台北米其林指南被視為全球高級料理的聖經，fine cuisine 就是「精緻美食」，所以答 C cuisine。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`Some people spent years saving up money ______ to take a long-term dream trip.`, opts:[`in order`, `in tune`, `on duty`, `on top`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 in order to 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/in%20order%20to
+【說明】字典把 in order to 解釋為「for the purpose of」，也就是「為了」。題目說有些人花好幾年存錢，為了去一趟長途的夢想旅行，in order to take a long-term dream trip 表示存錢的目的，所以答 A in order。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`The National Palace Museum provides a special children’s audio guide to allow children to learn more about the ______ on display.`, opts:[`presentations`, `exhibitions`, `concerts`, `participations`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 exhibition 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/exhibition
+【說明】字典把 exhibition 解釋為「a public showing (as of works of art, objects of manufacture, or athletic skill)」，例句是「There were several famous paintings at the exhibition.」，也就是展覽。題目說故宮提供兒童語音導覽，讓孩子更了解正在展出的展覽，the exhibitions on display 就是「展出中的展覽」，所以答 B exhibitions。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`The museum audio guide is available in several languages, such as English, Japanese and Spanish, at a cost of NT$150 per ______.`, opts:[`inventor`, `value`, `receipt`, `rental`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 rental 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/rental
+【說明】字典 rental 的義項有「an act of renting」「something that is rented」，例句有「Boat rentals are available on the island.」，也就是租借、租用一次。題目說博物館語音導覽有英、日、西等多種語言，每次租借費用新台幣 150 元，per rental 就是「每次租借」，所以答 D rental。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`Even though a rising population and booming economy have brought great benefits to Southeast Asian countries, the major problem of traffic ______ has resulted, leading to pollution and delays.`, opts:[`conjunction`, `congestion`, `intersection`, `connection`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 congestion 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/congestion
+【說明】打開 congestion 詞條所看到的是動詞 congest 的釋義，其中一義是「clog」，例句是「Holiday traffic congested the highways.」，另有例句「all northbound lanes were congested with traffic」，也就是交通堵塞。題目說人口增加、經濟繁榮雖然帶來好處，卻也造成交通壅塞的大問題，導致污染和延誤，traffic congestion 就是「交通壅塞」，所以答 B congestion。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`Located in the northeast part of Chiayi County in Taiwan, Alishan is home to some of Taiwan’s most astonishing natural ______ and landscapes.`, opts:[`regard`, `scenery`, `tour`, `shore`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 scenery 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/scenery
+【說明】字典 scenery 有義項「a picturesque view or landscape」，例句是「We went for a drive to enjoy the scenery.」，也就是風景、景色。題目說阿里山擁有台灣最令人驚嘆的自然景色和地景，natural scenery and landscapes 就是「自然風景與地景」，所以答 B scenery。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`Nature ______ are established to protect iconic, special, and endangered species of plants and animals.`, opts:[`conserves`, `conventions`, `reserves`, `religions`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 nature reserve 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/nature%20reserve
+【說明】字典把 nature reserve 解釋為「an area where animals and plants are protected and that has few buildings or homes」，也就是自然保護區。題目說自然保護區是為了保護具代表性、特殊和瀕危的動植物而設立的，所以答 C reserves。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`One of the most famous traditional arts in Taiwan is glove ______. Even though the dummies have no obvious expressions on their wooden heads, professional performers use their hands and voices to embody them with the lively appearance of human actions and emotions.`, opts:[`doll`, `weaving`, `puppetry`, `topping`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 puppetry 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/puppetry
+【說明】字典把 puppetry 解釋為「the production or creation of puppets or puppet shows」和「the art of manipulating puppets」，也就是操作木偶的戲偶藝術。題目說台灣最有名的傳統藝術之一是 glove puppetry（布袋戲），木偶頭雖然沒有明顯表情，表演者用手和聲音賦予它們生動的動作和情感，所以答 C puppetry。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`One tip for dealing with difficult customers is to put your emotions aside when listening to their ______ or concerns and sincerely thank them for sharing.`, opts:[`complaints`, `compliments`, `supplements`, `commitments`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 complaint 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/complaint
+【說明】字典把 complaint 解釋為「expression of grief, pain, or dissatisfaction」，例句有「The company has a system to handle customer complaints.」，也就是抱怨、投訴。題目說應對難纏客人的一個訣竅，是在聽他們的抱怨或疑慮時先把情緒放一邊，並真誠感謝他們提出，所以答 A complaints。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`Violators will be ______ for eating or drinking on Taipei MRT trains or platforms.`, opts:[`fined`, `encouraged`, `allowed`, `involved`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 fine 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/fine
+【說明】字典把動詞 fine 解釋為「to impose a fine on」「punish by a fine」，例句是「the police will fine you for driving with one headlight out」，名詞 fine 是「a sum imposed as punishment for an offense」，也就是罰款。題目說在台北捷運車廂或月台上飲食的違規者會被罰款，be fined for 就是「因……被罰款」，所以答 A fined。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`If you want to pay with a credit card, you can directly ______ the card on the device.`, opts:[`snipe`, `stripe`, `spike`, `swipe`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 swipe 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/swipe
+【說明】字典 swipe 有義項「to slide (a card with a magnetic strip or bar code) through a slot in a reading device」，用於「as in making a purchase」，例句是「The cashier swiped the credit card and gave it back to me.」，也就是刷卡。題目說如果要用信用卡付款，可以直接在機器上刷卡，所以答 D swipe。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`This historical site was largely rebuilt ______ the years of 1990 and 1995.`, opts:[`for`, `since`, `between`, `on`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 between 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/between
+【說明】字典 between 有義項「in the time, space, or interval that separates」，例句是「We should arrive between 9 and 10 o'clock.」，between A and B 表示兩個時間點之間。題目說這個古蹟在 1990 年到 1995 年之間大幅重建，between the years of 1990 and 1995 正是這個用法，所以答 C between。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`The Hakka town of Meinong in southern Taiwan is famous for its ______, which not only provide shelter from the sun but also symbolize good fortune.`, opts:[`oil paper umbrellas`, `Chinese knots`, `scented sachets`, `calligraphy`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 umbrella 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/umbrella
+【說明】字典把 umbrella 解釋為「a collapsible shade for protection against weather consisting of fabric stretched over hinged ribs」，也就是可以遮陽擋雨的傘。題目說美濃這個客家小鎮以某樣東西聞名，它不但能遮陽，還象徵好運，四個選項中只有傘能提供遮蔽，所以答 A oil paper umbrellas（油紙傘）。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`Due to increased competition from foreign travel agencies, local travel agencies were forced to ______ the prices of package tours to attract tourists.`, opts:[`rise`, `lower`, `enlarge`, `worsen`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 lower 詞條、rise 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/lower https://www.merriam-webster.com/dictionary/rise
+【說明】字典把動詞 lower 解釋為「to reduce in value, number, or amount」，例句是「prices of the new type of televisions lowered considerably as competition and sales increased」，正是因競爭而降價的情境。題目說因為外國旅行社競爭加劇，本地旅行社被迫降低套裝行程價格來吸引遊客，所以答 B lower。至於 rise，字典解釋為「to increase in quantity or number」，例句是「prices were rising」，價格是當主詞自己上漲，不能接受詞 the prices，意思也和題意相反。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`This building is renowned for its ______ design. For example, people with injuries or in wheelchairs can use the elevator to reach the observatory.`, opts:[`fragile`, `sturdy`, `glorious`, `accessible`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 accessible 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/accessible
+【說明】字典 accessible 有義項「easily used or accessed by people with disabilities」和「adapted for use by people with disabilities」，例子是「accessible bathrooms/doorways/seating/parking」，也就是無障礙的。題目說這棟建築以無障礙設計聞名，例如受傷或坐輪椅的人也能搭電梯到觀景台，所以答 D accessible。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`If you want to use the hotel ______ service, you need to fill out the attached card indicating which items of clothing have been placed in the bag.`, opts:[`laundry`, `entertainment`, `utility`, `accommodation`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 laundry 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/laundry
+【說明】字典 laundry 有義項「clothes or linens that have been or are to be laundered」和「a commercial laundering establishment」，例句是「There's a pile of dirty laundry in the laundry basket.」，也就是待洗的衣物、洗衣服務。題目說要用飯店的洗衣服務，就要填寫附上的卡片，註明袋子裡放了哪些衣物，laundry service 就是「洗衣服務」，所以答 A laundry。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`______ is considered not just a form of writing, but rather is viewed as the most appreciated visual form of all Chinese art.`, opts:[`Drama`, `Calligraphy`, `Sketch`, `Diabolo`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 calligraphy 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/calligraphy
+【說明】字典把 calligraphy 解釋為「artistic, stylized, or elegant handwriting or lettering」，也指「the art of producing such writing」，也就是書法。題目說它不只是一種書寫方式，更被視為中華藝術中最受推崇的視覺形式，說的就是書法，所以答 B Calligraphy。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`Please take the free ______, which begins its route at North Park Station, so that we can keep the air in the park as clean and pure as possible.`, opts:[`shelter`, `butler`, `cabinet`, `shuttle`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 shuttle 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/shuttle
+【說明】字典 shuttle 的義項有「a going back and forth regularly over an often short route by a vehicle」和「a vehicle used in a shuttle」，例句是「A shuttle takes people from the parking lot to the airport.」，也就是固定路線來回的接駁車。題目說請搭乘從北園站出發的免費接駁車，讓園區空氣保持清新，所以答 D shuttle。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`The meal only costs NT$200 but the receipt shows NT$ 250. I think I was ______.`, opts:[`overcharged`, `underestimated`, `expected`, `undercharged`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 overcharge 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/overcharge
+【說明】字典把 overcharge 解釋為「to charge too much or too fully」，例句是「The store overcharged me for my skirt.」，也就是多收錢。題目說餐點只要 200 元，收據卻寫 250 元，所以是被多收了錢，I was overcharged，答 A overcharged。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`What is this passage mainly about?`, opts:[`the beauty of traditional Swedish art`, `the news about an exhibition`, `the history of lacquer art`, `the conflict between eastern and western cultures`], ans:1, passage:`請閱讀下文，回答第 71 題至第 75 題：
+
+Five Swedish designers have worked with artisans in Taiwan to explore different lacquer techniques, and presented their works in an exhibition –“A New Layer.” The exhibition shows contemporary objects made with an ancient technique. Lacquer has been used in East Asia for over 7000 years and encompasses a variety of techniques and applications. The title “A New Layer” refers to how the lacquer is applied in several layers until the desired surface sheen occurs.
+
+Historically, China and Japan have been the primary regions for the development of the lacquer art form. Artisans have not only mastered a single method, but developed a variety of ways in which the coating is used, both as a functional and a decorative material. Despite the long history of craftsmanship, it is not tied to tradition but is constantly changing.
+
+Taiwan is a geographical and cultural crossroads for China and Japan but also a region with influences from Southeast Asia and Polynesia. This variegated culture is visible in Taiwan's craft traditions and has significantly colored the material that appears in “A New Layer.” The exhibition shows a broad palette of materials such as ceramics, wood, metal, wicker bamboo, fabric, pearl and stone, all of it accompanied by lacquer work applied on the objects in various ways.
+
+“A New Layer” is a collaboration between the designers Carina Seth Andersson, Matti Klenell, Stina Löfgren, Gabriella Gustafson, Mattias Ståhlbom, National Taiwan Craft Research and Development Institute (NTCRI) and the Museum of Far Eastern Antiquities.`, exp:`【資料依據】107 年試題第 71 題至第 75 題閱讀文章（考選部公布試題）
+【說明】文章開頭就說五位瑞典設計師與台灣工藝師合作，「presented their works in an exhibition –“A New Layer.”」，後面介紹展名的由來、展出的材料和合作單位，整篇是在報導一個展覽的消息。A 文章談的是漆藝而不是瑞典傳統藝術；C 漆藝歷史只是背景；D 東西方文化衝突文中沒有提到。所以答 B。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`What does the title “A New Layer” refer to?`, opts:[`how the lacquer is put on in several coatings`, `how the lacquer is painted by several artisans`, `how the lacquer is hidden in several regions`, `how the lacquer is approved by several institutes`], ans:0, exp:`【資料依據】107 年試題第 71 題至第 75 題閱讀文章（考選部公布試題）
+【說明】文中直接說明「The title “A New Layer” refers to how the lacquer is applied in several layers until the desired surface sheen occurs.」，也就是漆要一層一層塗上，直到出現想要的光澤，與 A 選項說的「分好幾層塗上」相同。B 多位工藝師上漆、C 漆藏在多個地區、D 多個機構認可，文中都沒有這樣說。所以答 A。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`Who collaborates to present the exhibition “A New Layer”?`, opts:[`people in China and Japan`, `people in Southeast Asia and Polynesia`, `people in Sweden only`, `people in Sweden and Taiwan`], ans:3, exp:`【資料依據】107 年試題第 71 題至第 75 題閱讀文章（考選部公布試題）
+【說明】文章說「Five Swedish designers have worked with artisans in Taiwan」，最後一段也說這個展覽是「a collaboration between the designers」與「National Taiwan Craft Research and Development Institute (NTCRI)」等單位的合作，所以合作者是瑞典和台灣的人。中國、日本（A）和東南亞、玻里尼西亞（B）只是談漆藝發展或台灣文化影響時提到；C 只說瑞典，漏了台灣。所以答 D。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`According to the passage, which of the following statement is true?`, opts:[`Lacquer has been used in East Europe for more than 7000 years.`, `Lacquer is originated in both Sweden and Taiwan.`, `Japan is one of the main regions for the development of the lacquer art form.`, `There is only one single application possible for lacquer.`], ans:2, exp:`【資料依據】107 年試題第 71 題至第 75 題閱讀文章（考選部公布試題）
+【說明】文中說「Historically, China and Japan have been the primary regions for the development of the lacquer art form.」，所以日本是漆藝發展的主要地區之一。A 錯在文中是「Lacquer has been used in East Asia for over 7000 years」，是東亞不是東歐；B 文中沒說漆源自瑞典和台灣；D 與「developed a variety of ways in which the coating is used」相反。所以答 C。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`Where is this passage most likely from?`, opts:[`a research journal`, `a news report`, `a science fiction`, `a recipe book`], ans:1, exp:`【資料依據】107 年試題第 71 題至第 75 題閱讀文章（考選部公布試題）
+【說明】文章介紹展覽名稱、展出內容（「The exhibition shows a broad palette of materials such as ceramics, wood, metal」等）和合作單位，是典型的展覽新聞報導寫法。它沒有研究方法或數據，不像研究期刊（A），也不是科幻小說（C）或食譜（D）。所以答 B。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`What is the main purpose of this passage?`, opts:[`to compare the transportation in the past and the present`, `to give an overall look at modern transportation systems`, `to explain why train travel becomes an option for travelers`, `to show why people prefer fast systems of transportation`], ans:2, passage:`請閱讀下文，回答第 76 題至第 80 題：
+
+If there is one main characteristics of the modern world that make our lives different from our grandparents’, it is probably speed. We are always on the move, and we don’t have much patience with slow systems of transportation. We want to get there, and we want to do it fast! Car makers, airline owners, and the planners of mass transit systems all share a common goal. They are trying to provide us with faster and faster ways to reach our destinations.
+
+Nonetheless, many of us actually want to slow down. Although we complain when our plane isn’t on schedule or when we have to wait in a traffic jam, we also complain about always being in a hurry. Every once in a while, we think of the sound of a train whistle – clear and high in the air – we feel sad. There is a strong sense of nostalgia for other places and other times, when life was slower and, perhaps, better.
+
+Why does a train whistle bring on a feeling of nostalgia? Perhaps it’s because many of us remember a favorite novel or movie that took place on a train, and the story told of danger and excitement. There’s a sense of romance about a train that simply doesn’t exist on a modern jet plane. Several railroad companies are taking advantage of the nostalgia for train travel: They are offering unique tours for travelers who aren’t in a hurry and who enjoy the romance of the past.`, exp:`【資料依據】107 年試題第 76 題至第 80 題閱讀文章（考選部公布試題）
+【說明】文章先說現代人追求速度，接著說「Nonetheless, many of us actually want to slow down.」，再解釋火車汽笛為何引起懷舊之情，最後說「Several railroad companies are taking advantage of the nostalgia for train travel」，推出給不趕時間旅客的行程。全文是在說明火車旅行為何成為旅客的選擇。A、B 不是重點；D 只是第一段的鋪陳。所以答 C。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`According to the passage, what is one main characteristics of the modern world?`, opts:[`fast pace`, `bold move`, `major delay`, `much patience`], ans:0, exp:`【資料依據】107 年試題第 76 題至第 80 題閱讀文章（考選部公布試題）
+【說明】文章第一句說「If there is one main characteristics of the modern world that make our lives different from our grandparents’, it is probably speed.」，現代世界的主要特徵是速度，也就是快節奏（fast pace）。B 大膽行動、C 嚴重延誤都不是文中說的特徵；D 正好相反，文中說「we don’t have much patience with slow systems of transportation」。所以答 A。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`According to the passage, what is the possible reason for the love of train travel?`, opts:[`train schedules`, `fond memories`, `high speed`, `luxurious facilities`], ans:1, exp:`【資料依據】107 年試題第 76 題至第 80 題閱讀文章（考選部公布試題）
+【說明】文章說火車汽笛讓人懷舊，「Perhaps it’s because many of us remember a favorite novel or movie that took place on a train」，人們喜歡火車旅行是因為對過去的美好回憶，也就是 fond memories。A 火車時刻表、C 高速、D 豪華設施，文中都沒有當作喜愛火車旅行的原因。所以答 B。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`Which is closest in meaning to the word “nostalgia” in the second paragraph?`, opts:[`achievement`, `fantasy`, `satisfaction`, `yearning`], ans:3, exp:`【資料依據】107 年試題第 76 題至第 80 題閱讀文章；Merriam-Webster 英英字典 nostalgia 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/nostalgia
+【說明】第二段說「There is a strong sense of nostalgia for other places and other times, when life was slower and, perhaps, better.」，指懷念過去較慢、較好的時光。字典把 nostalgia 解釋為「a wistful or sentimental yearning for a return to or the return of some real or romanticized past period」，核心就是 yearning（渴望、思念）。achievement（成就）、fantasy（幻想）、satisfaction（滿足）都不是這個意思。所以答 D。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`},
+  {q:`According to the passage, which of the following statement is true?`, opts:[`Most people want to travel on trains because they are fast.`, `There is a sense of romance about a modern jet plane.`, `Airlines offer tours for those who aren’t in a rush and enjoy the love of the past.`, `Many exciting stories in books and in movies happened on trains.`], ans:3, exp:`【資料依據】107 年試題第 76 題至第 80 題閱讀文章（考選部公布試題）
+【說明】文中說許多人記得發生在火車上的小說或電影，「and the story told of danger and excitement」，與 D 選項「書中和電影裡許多刺激的故事發生在火車上」相符。A 錯在文中沒說人們搭火車是因為快；B 與「There’s a sense of romance about a train that simply doesn’t exist on a modern jet plane.」相反；C 推出行程的是鐵路公司（railroad companies），不是航空公司。所以答 D。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2018&e=107040`}
 ];
 const KEYS=['A','B','C','D'];
 // ans：數字＝單一答案；陣列＝考選部更正後列出的選項皆給分；-1＝考選部更正一律給分
@@ -243,6 +483,7 @@ function buildQuiz(){
     const card=document.createElement('div');
     card.className='q-card';card.id=`q${i}`;
     card.innerHTML=`<div class="q-num">第 ${i+1} 題</div><div class="q-text">${q.q}</div><div class="options" id="opts${i}">${q.opts.map((opt,j)=>`<label class="option-label" id="lbl${i}_${j}" onclick="selectOption(${i},${j})"><input type="radio" name="q${i}" value="${j}"><span class="option-key">${KEYS[j]}</span><span>${opt}</span></label>`).join('')}</div>`;
+    if(q.passage){const pd=document.createElement('div');pd.className='q-passage';pd.textContent=q.passage;card.insertBefore(pd,card.querySelector('.q-text'));}
     form.appendChild(card);
   });
 }

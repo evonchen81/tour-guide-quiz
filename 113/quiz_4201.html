@@ -32,6 +32,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
 .q-card.result-wrong{border-color:#fc8181;background:#fff5f5}
 .q-num{font-size:.8rem;color:#718096;margin-bottom:6px;font-weight:600}
 .q-text{font-size:1rem;color:#2d3748;margin-bottom:14px;line-height:1.6}
+.q-passage{white-space:pre-wrap;font-size:.95rem;color:#2d3748;line-height:1.7;background:#f7fafc;border-left:3px solid #cbd5e0;border-radius:6px;padding:12px 14px;margin-bottom:14px}
 .options{display:flex;flex-direction:column;gap:8px}
 .option-label{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:8px;border:1.5px solid #e2e8f0;cursor:pointer;transition:all .2s;line-height:1.5}
 .option-label:hover{background:#ebf8ff;border-color:#90cdf4}
@@ -141,86 +142,325 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
 </div>
 <script>
 const QUESTIONS = [
-  {q:`Wife: Did you make the airline reservation for our trip yet? Husband: ______`, opts:[`Sure, anytime.`, `Great, I’m looking forward to it.`, `Yes, I did that online.`, `Sure, it is my pleasure.`], ans:2},
-  {q:`To protect the houses from air pollution, a special coating was applied on the ______ surface of the walls for all the houses in the town.`, opts:[`exterior`, `revision`, `insanity`, `diarrhea`], ans:0},
-  {q:`During the tea-picking and making season, the ______ of tea permeates tea factories in the mountain.`, opts:[`freshness`, `flimsiness`, `fragrance`, `feature`], ans:2},
-  {q:`Waitress: How would you like your steak? ______ , medium or well done? Guest: Medium, please.`, opts:[`Rough`, `Softened`, `Rare`, `Smoked`], ans:2},
-  {q:`Caller: How much are your single rooms? Front Desk Clerk: The ______ vary depending upon the season and type of single rooms.`, opts:[`specials`, `rates`, `services`, `ranges`], ans:1},
-  {q:`Driver: We’re all set to go, sir. It’ll be about a 20-minute ______ to the hotel. Have you visited Taipei before? Guest: No, this is my first visit.`, opts:[`ride`, `race`, `passage`, `process`], ans:0},
-  {q:`Airports with international flights have customs and ______ facilities, which allow right of entry into a country.`, opts:[`authoritarian`, `immigration`, `segregation`, `sanitation`], ans:1},
-  {q:`The spiritual center of Japan’s culture and ______ , Kyoto is renowned for its abundance of green tea.`, opts:[`heritage`, `vintage`, `courage`, `pilgrimage`], ans:0},
-  {q:`The park’s landscape ______ unique coastal rock formations shaped by natural forces over several million years.`, opts:[`features`, `indulges`, `bargains`, `entreats`], ans:0},
-  {q:`The city was ______ by an exceptional high tide, which caused severe flood damage to bridges and roadways.`, opts:[`struck`, `sponged`, `elicited`, `objected`], ans:0},
-  {q:`The city of Kaohsiung in Taiwan has been performing a ______ job in enhancing its network of off-road bicycle trails, providing ample chances for leisure activities, family outings, and daily commutes.`, opts:[`terrible`, `mediocre`, `horrific`, `fantastic`], ans:3},
-  {q:`When you are faced with a ______ , raising your voice is never a successful way to settle the disagreement.`, opts:[`conflict`, `duration`, `lavatory`, `pamphlet`], ans:0},
-  {q:`When traveling to popular tourist destinations during peak season, encountering crowds is ______ a part of the experience.`, opts:[`rarely`, `inevitably`, `surprisingly`, `randomly`], ans:1},
-  {q:`When driving on curvy or ______ roads, do not fidget with phones and radios. It only takes a moment of inattention before we are out of the lane.`, opts:[`crooked`, `haughty`, `bullish`, `roasted`], ans:0},
-  {q:`The ______ of jungles and rainforests is critical to the survival of many species.`, opts:[`conservation`, `cancellation`, `consultation`, `condensation`], ans:0},
-  {q:`Due to increased demand, the national park started ______ more permits for overnight camping to accommodate more hikers.`, opts:[`collecting`, `issuing`, `engaging`, `decreasing`], ans:1},
-  {q:`Tourism is one of the city’s economic ______ and an important driver of economic growth that provides more employment opportunities to people.`, opts:[`mainstays`, `downturns`, `barbarians`, `reproaches`], ans:0},
-  {q:`Customs and Border Protection officers ______ three shipments containing various luxury items, which were deemed to be counterfeits.`, opts:[`seized`, `averted`, `groaned`, `eroded`], ans:0},
-  {q:`The view from the mountain peak was absolutely ______ , offering a panorama that took my breath away.`, opts:[`rotary`, `lame`, `sublime`, `prompt`], ans:2},
-  {q:`Travelers who bring food and other organic material back to their countries can often ______ carry pests and other risks.`, opts:[`unintentionally`, `disrespectfully`, `institutionally`, `sympathetically`], ans:0},
-  {q:`Dear guests, you are leaving Taiwan tomorrow morning. As your tour guide, I would like to inform you a few things concerning your ______ . First, your baggage pick-up time is 9:00 a.m. tomorrow morning, and please have all your baggage ready and put them outside your room by 9:00 a.m.`, opts:[`departure`, `department`, `compartment`, `apartment`], ans:0},
-  {q:`Those items in this show room are ______ in price and quality, so it’s really a matter of what your own preference is in weight and color.`, opts:[`comparable`, `compare`, `comparing`, `comparison`], ans:0},
-  {q:`Guest: Where is the fitness center? Front Desk Clerk: Go pass the sauna and turn right. The signs will ______ you there. You can’t miss it.`, opts:[`direct`, `detect`, `deduct`, `induct`], ans:0},
-  {q:`It is a good habit for students to keep a diary every day. However, it will be a ______ task for their teachers to review the diary and make some comments on it every week.`, opts:[`timekeeping`, `time-consuming`, `timesaving`, `time-releasing`], ans:1},
-  {q:`Tourist: Do you have any information on city tours? Front Desk Clerk: Certainly. Here is a guidebook and some ______ providing detailed information about the city and the city tours.`, opts:[`prescriptions`, `preferences`, `belongings`, `brochures`], ans:3},
-  {q:`Ladies and Gentlemen, as we are encountering some ______ , the cruising is not stable. Please return to your seat and fasten your seatbelt.`, opts:[`turbulence`, `vacancy`, `congestion`, `attention`], ans:0},
-  {q:`The new luxury hotel boasts a ______ of 500 guests, offering them unparalleled comfort and amenities.`, opts:[`capacity`, `bargain`, `structure`, `design`], ans:0},
-  {q:`Aaron is a gourmet. He likes to try ______ food whenever he travels in foreign countries.`, opts:[`critic`, `extrovert`, `negative`, `exotic`], ans:3},
-  {q:`If you’re traveling to the airport, the shuttle bus will only stop up to two more times after your pickup. By reducing the number of stops, we ______ to provide a safer, more efficient, and more pleasant transportation experience.`, opts:[`suggest`, `strive`, `support`, `saunter`], ans:1},
-  {q:`The controversial art exhibit was designed to ______ thought and discussion among its viewers.`, opts:[`provoke`, `rotate`, `quench`, `numb`], ans:0},
-  {q:`In the unfortunate event of a group member's accidental demise during a foreign trip, it is necessary to obtain an official ______ from local authorities. This document is crucial for legal and administrative purposes and is often required by the deceased person's home country.`, opts:[`quitting report`, `discovery statement`, `death certificate`, `morality declaration`], ans:2},
-  {q:`Taiwan is listed as one of the top 15 hot spring sites, possessing an impressive ______ of springs such as warm, cool, mud, and even underwater hot springs.`, opts:[`variety`, `scarcity`, `monotony`, `uniformity`], ans:0},
-  {q:`Experienced wine tasters can ______ subtle flavors and aromas that a casual drinker might miss.`, opts:[`ignore`, `forget`, `confuse`, `detect`], ans:3},
-  {q:`Airport security rules state that passengers can only bring ______ items no larger than 100ml in their hand luggage.`, opts:[`liquid`, `lengthy`, `explosive`, `loose`], ans:0},
-  {q:`When you come to Penghu, you may sign up for an island-hopping tour with everything from half-day to multi-day ______ available.`, opts:[`initiatives`, `itineraries`, `intuitions`, `insurances`], ans:1},
-  {q:`Taiwan is totally open for travel. All COVID-related travel restrictions are finished. You just need to find out if your country is ______ for visa-free entry.`, opts:[`changeable`, `eligible`, `capable`, `valuable`], ans:1},
-  {q:`Riding a scooter is one of the best ways to explore Taiwan. ______ the offshore islands, going around ______ scooter is practically essential.`, opts:[`In… on`, `At … with`, `For … on`, `On…by`], ans:3},
-  {q:`Seniors can get a ______ card which gives them some small discounts when transferring trains rides.`, opts:[`credit`, `business`, `concessionaire`, `debit`], ans:2},
-  {q:`The documents required for applications of working holidays in Taiwan are based on the respective ______ agreements between countries.`, opts:[`unrelated`, `bilateral`, `independent`, `autonomous`], ans:1},
-  {q:`In Taiwan, Youbike is virtually ______ with public bike sharing.`, opts:[`similar`, `same`, `documentary`, `synonymous`], ans:3},
-  {q:`Don’t forget to fill the ______ before returning the car. This will save you extra fuel and service fees.`, opts:[`gas tank`, `credit card`, `water bottle`, `application form`], ans:0},
-  {q:`The politician proposed the loosening of restrictions ______ foreigners serving in the hospitality and logistics sectors.`, opts:[`at`, `with`, `on`, `to`], ans:2},
-  {q:`We decided to escape the city’s hustle and bustle by booking a luxurious beachfront ______ .`, opts:[`luggage`, `resort`, `seaside`, `tourism`], ans:1},
-  {q:`The restaurant’s ______ , including crispy calamari, stuffed mushrooms, and savory sliders, left us eagerly anticipating the main course.`, opts:[`appetizers`, `experiences`, `illusions`, `desserts`], ans:0},
-  {q:`With ______ boarding, my parents were among the first to step onto the plane, ensuring a stress-free start on their journey.`, opts:[`denied`, `hindered`, `priority`, `regular`], ans:2},
-  {q:`More and more governments are making commitments to ______ tourism by providing eco-friendly accommodations, conservation efforts, and community engagement initiatives.`, opts:[`fallacious`, `intuitive`, `sustainable`, `territorial`], ans:2},
-  {q:`A: Is there a ______ meal on the flight? B: No, but there’s a selection of refreshments available for a small fee.`, opts:[`supportive`, `complimentary`, `domestic`, `laboratory`], ans:1},
-  {q:`English became the dominant language in international business, ______ communication among people from diverse linguistic backgrounds in the global market.`, opts:[`affiliating`, `circulating`, `eliminating`, `facilitating`], ans:3},
-  {q:`Parks and recreation staff received numerous calls over the weekend regarding ______ and damage at The Central Park.`, opts:[`feminism`, `imperialism`, `skepticism`, `vandalism`], ans:3},
-  {q:`In the travel industry, smart investors might ______ more budget to those months with holidays and summer vacation.`, opts:[`allocate`, `conceal`, `obscure`, `suppress`], ans:0},
-  {q:`The manager tried very hard to squeeze us in for a delightful dinner ______ the restaurant was fully booked, showing exceptional customer service.`, opts:[`as such`, `but`, `even if`, `unless`], ans:2},
-  {q:`A: I heard the natural beauty of Hawaii is under threat due to its booming travel industry. How is this issue addressed? B: ______`, opts:[`It may be useful if the authorities set laws to reduce the permanent residents.`, `I think it’s high time that the government lure more tourists to visit the islands.`, `One approach is to balance economic benefits with protecting the unique environment and culture.`, `Perhaps they suffer from the rapidly changing climate along with homelessness in the near future.`], ans:2},
-  {q:`Passenger: Hi, I’d like to check in for my flight to New York, please. Check-in Agent: Of course, may I have your ______ , please?`, opts:[`hotel reservation`, `driver’s license`, `passport and e-ticket`, `shopping receipts`], ans:2},
-  {q:`Tour Leader: One of our guests absolutely loved the steak tonight. Is it possible to order an extra ______ for him? Waiter: Of course! I’d be happy to assist. How would he like it cooked?`, opts:[`offering`, `serving`, `dish`, `ratio`], ans:1},
-  {q:`Airline regulations insist on passengers using ______ plastic bags for carrying personal belongings through security checkpoints, ensuring swift inspection and compliance with safety measures.`, opts:[`transparent`, `biodegradable`, `resealable`, `composed`], ans:0},
-  {q:`Captain: We’re thrilled to have you with us today and hope you’re as excited as we are for this journey ahead. Our flight time today is ______ to be approximately five hours.`, opts:[`estimated`, `prepared`, `previewed`, `enabled`], ans:0},
-  {q:`The ______ is where you can fill your prescriptions and purchase over-the-counter medications and health-related products.`, opts:[`supermarket`, `gymnasium`, `emergency`, `pharmacy`], ans:3},
-  {q:`Understanding social ______ is crucial when attending formal events to ensure one behaves appropriately.`, opts:[`wellness`, `description`, `merits`, `etiquette`], ans:3},
-  {q:`During the tour, the guide highlighted the ______ in case the group got separated in the crowded area.`, opts:[`assembly point`, `resemblance place`, `junction area`, `unity zone`], ans:0},
-  {q:`Many people are ______ to pollen, and they experience symptoms like sneezing and itchy eyes during spring.`, opts:[`immune`, `committed`, `subject`, `allergic`], ans:3},
-  {q:`In Taiwan, you don’t need to worry about traveling far to find eateries that ______ inexpensive food.`, opts:[`offer`, `offers`, `offering`, `are offered`], ans:0},
-  {q:`Hotels operated by chains normally provide ______ ranging from budget to luxurious ones. However, there are still many privately owned inns and hotels that provide much less expensive rooms and meals than chain hotels.`, opts:[`arrangements`, `adaptations`, `affiliations`, `accommodations`], ans:3},
-  {q:`Taiwanese night markets have evolved over the years from small, local gatherings to noisy streets lined with ______ who must adhere to regulations placed on their goods and activities.`, opts:[`buyers`, `salespersons`, `monitors`, `vendors`], ans:3},
-  {q:`Customer: Hello, can you send someone to look at the air conditioning in my room. It’s too noisy and it doesn’t seem to be working properly. Receptionist: I’m sorry, sir. I’ll speak to the ______ department.`, opts:[`compliance`, `indulgence`, `maintenance`, `negligence`], ans:2},
-  {q:`Clerk: Please mind the ______ between the train and the platform when leaving the train.`, opts:[`bag`, `exit`, `curb`, `gap`], ans:3},
-  {q:`Guests must not interfere with the electrical network in the hotel rooms without the ______ consent of the management department.`, opts:[`principal`, `princely`, `prior`, `prospect`], ans:2},
-  {q:`What time do people usually have to ______ out of the hotel if they don’t want to pay for another day?`, opts:[`take`, `check`, `pay`, `run`], ans:1},
-  {q:`Women are more ______ by spa holidays than men. While spa usage among men is increasing, it was estimated that over 65% of spa customers are female.`, opts:[`attracted`, `attiring`, `advised`, `attempted`], ans:0},
-  {q:`Many cities in Japan are quite popular vacation destinations because of their ______ to Taiwan.`, opts:[`extremity`, `proximity`, `facility`, `ambiguity`], ans:1},
-  {q:`Passenger: Excuse me, sir. Are there two empty seats next to each other? My husband and I want to sit together. Flight Attendant: Hold on a moment, please. Let me check the seating chart. Passenger: That’s fine. Please take your time. Flight Attendant: I am sorry, Madame, but all the seats are ______ in this flight.`, opts:[`enjoyed`, `detected`, `emptied`, `occupied`], ans:3},
-  {q:`Which of the following is closest in meaning to the word restored ______ in the first paragraph?`, opts:[`Rebuilt`, `Destroyed`, `Deserted`, `Rejected`], ans:0},
-  {q:`According to the passage, which of the following statements best explains “The complex sports a classical hipped roof with double-eave style” in the second paragraph?`, opts:[`The hipped roof with double-eave style of the complex is used for sports.`, `The complex boasts of its classical hipped roof with double-eave style.`, `The complex hides its classical hipped roof with double-eave style.`, `The complex exercises its classical hipped roof with two eaves.`], ans:1},
-  {q:`According to the passage, which of the following statements is NOT true about Longshan Temple?`, opts:[`It is located in Wanhua, Taipei.`, `It has three decorated gates.`, `Its façade wall is made of stones.`, `It has been preserved intact since it was first built in 1738.`], ans:3},
-  {q:`According to the passage, which of the following statements is true?`, opts:[`The temple is among the richest due to inexhaustible donations by devotees.`, `There are richly painted gorgons that guard the entrance of each of the temple gates.`, `The temple’s carvings can be characterized as slipshod and amateurish.`, `Delicate sculptures, wood carvings and vivid-colored buddha statues sit in the central chamber.`], ans:3},
-  {q:`Which of the following is NOT mentioned in the passage? Culinary tourism is a cornerstone of the modern travel industry. It directly contributes to both the hospitality industry and the overall economy. The development of food culture can help a tourist destination draw new visitors. Since food often reflects an entire nation’s eating habits, culinary tourism can teach visitors valuable cultural lessons. Countries are often associated with particular foods—people will travel across the world to eat the best pizza in Italy or the best ramen in Japan. Every country and culture is an opportunity to try new and different foods. Culinary tourists are eager to learn more about different cultures through their foods. Travel has been trending increasingly towards authentic experiences. A recent report from World Food Travel found that 81 percent of surveyed tourists believe that local food helps them understand the culture of their travel destination. Eighty-two percent admit to spending more on food while on vacation than at home. Eighty-three percent say food helps create a lasting impression of a country. People are more eager than ever to connect with the real roots of their visiting places. Food is always a significant aspect of any trip—no matter how tired tourists might be, they’re going to sit down and have something to eat. And if they dine at a restaurant and enjoy local street food, they’re likely to take photos and capture the experience to share with friends. Looking back on their trip, they’ll never forget the food they tasted and the adventure surrounding it.`, opts:[`Paintings and carvings of Longshan Temple`, `The structure of the Longshan Temple complex`, `The historical value of Longshan Temple`, `The cost of building the temple`], ans:3},
-  {q:`Which of the following best describes the purpose of this passage?`, opts:[`To provide evidence showing how food is more important than the economy.`, `To demonstrate the significance of the travelers’ culinary skills in cooking.`, `To interpret how authentic and well-cooked local foods may win tourists’ hearts.`, `To compromise the value of domestic food in popular travel destinations.`], ans:2},
-  {q:`According to the passage, which of the following is true?`, opts:[`More and more people travel to see historic sights or to search souvenirs.`, `More than eighty percent of the surveyed tourists connect local food to culture.`, `Most tourists still believe that touring to new and well-known places is nonnegotiable.`, `Culinary tourism contributes much to the hospitality industry, but not to the overall economy.`], ans:1},
-  {q:`In the sentence “People are more eager than ever to connect with the real roots of their visiting places,” what does “the real root” refer to?`, opts:[`Local food`, `Imported food`, `Historical sites`, `Recreational centers`], ans:0},
-  {q:`Which of the following has the closest meaning to the word gastronomic in the first paragraph?`, opts:[`Anorexia`, `Carnivorous`, `Fruitarian`, `Gourmet`], ans:3},
-  {q:`According to the passage, which of the following explains why the local food has been intoxicating?`, opts:[`The tourists, tired as they are, are going to sit down and have something to stop hunger.`, `Tourists have chances to travel adventurously and seek out novel cultural experiences.`, `Culinary tourists are eager to learn more about different cultures through their foods.`, `Culinary tourism is solely spending lavishly on the food or the luxurious restaurants.`], ans:2}
+  {q:`Wife: Did you make the airline reservation for our trip yet? Husband: ______`, opts:[`Sure, anytime.`, `Great, I’m looking forward to it.`, `Yes, I did that online.`, `Sure, it is my pleasure.`], ans:2, exp:`【資料依據】依交通部觀光署公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`To protect the houses from air pollution, a special coating was applied on the ______ surface of the walls for all the houses in the town.`, opts:[`exterior`, `revision`, `insanity`, `diarrhea`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 exterior 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/exterior
+【說明】字典把形容詞 exterior 解釋為「being on an outside surface : situated on the outside」，也就是「外部的、在外表面的」，例句是「the house's exterior walls badly need to be painted」。題目說為了保護房屋不受空氣汙染，在牆壁的「外」表面塗上特殊塗層，exterior surface 就是外表面，所以答 A exterior。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`During the tea-picking and making season, the ______ of tea permeates tea factories in the mountain.`, opts:[`freshness`, `flimsiness`, `fragrance`, `feature`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 fragrance 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/fragrance
+【說明】字典把 fragrance 解釋為「a sweet or delicate odor (as of fresh flowers, pine trees, or perfume)」，也就是香氣，例句有「the fragrance of lilac trees in full bloom」。題目說採茶製茶季節，茶的「香氣」瀰漫（permeates）整個山上的茶廠，能瀰漫的是氣味，所以答 C fragrance。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Waitress: How would you like your steak? ______ , medium or well done? Guest: Medium, please.`, opts:[`Rough`, `Softened`, `Rare`, `Smoked`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 rare 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/rare
+【說明】字典 rare 的另一個形容詞詞條解釋為「cooked so that the inside is still red」，也就是肉煮到裡面還是紅的（一分熟、生的程度），例句是「rare roast beef」。服務生問牛排要幾分熟，rare、medium、well done 是由生到熟的三種程度，所以答 C Rare。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Caller: How much are your single rooms? Front Desk Clerk: The ______ vary depending upon the season and type of single rooms.`, opts:[`specials`, `rates`, `services`, `ranges`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 rate 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/rate
+【說明】字典 rate 名詞有一個義項是「a charge, payment, or price fixed according to a ratio, scale, or standard」，兒童版解釋為「a price or charge set according to a scale or standard」，例子正是「hotel rates」。來電者問單人房多少錢，櫃台回答「房價」依季節和房型而不同，所以答 B rates。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Driver: We’re all set to go, sir. It’ll be about a 20-minute ______ to the hotel. Have you visited Taipei before? Guest: No, this is my first visit.`, opts:[`ride`, `race`, `passage`, `process`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 ride 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/ride
+【說明】字典 ride 名詞指行程，特別是「a trip on horseback or by vehicle」，也就是搭交通工具的一趟路程，例句有「I need a ride to work.」、「We went for a ride in the country.」。司機說到飯店大約是 20 分鐘的「車程」，a 20-minute ride 就是搭車 20 分鐘，所以答 A ride。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Airports with international flights have customs and ______ facilities, which allow right of entry into a country.`, opts:[`authoritarian`, `immigration`, `segregation`, `sanitation`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 immigration 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/immigration
+【說明】字典把 immigration 解釋為「an act or instance of immigrating; specifically : travel into a country for the purpose of permanent residence there」，也就是進入一個國家，例句有「immigration reform/policy/law」。題目說有國際航班的機場設有海關（customs）和「入境」設施，讓人可以進入一個國家（right of entry into a country），customs and immigration 是機場的海關與入境檢查，所以答 B immigration。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`The spiritual center of Japan’s culture and ______ , Kyoto is renowned for its abundance of green tea.`, opts:[`heritage`, `vintage`, `courage`, `pilgrimage`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 heritage 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/heritage
+【說明】字典把 heritage 解釋為「the traditions, achievements, beliefs, etc., that are part of the history of a group or nation」，也就是一個民族或國家歷史上傳下來的傳統與成就（文化遺產），例句有「a rich heritage of folklore」、「proud of her Chinese heritage」。題目說京都是日本文化與「傳統遺產」的精神中心，所以答 A heritage。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`The park’s landscape ______ unique coastal rock formations shaped by natural forces over several million years.`, opts:[`features`, `indulges`, `bargains`, `entreats`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 feature 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/feature
+【說明】字典 feature 動詞有「to have as a characteristic or feature」的義項，也就是「以……為特色、具有……」，例句有「a menu featuring many options」、「The building features a state-of-the-art security system.」。題目說公園的地景「以」數百萬年自然力量形成的獨特海岸岩石地形「為特色」，主詞是地景、受詞是岩石地形，正是這個用法，所以答 A features。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`The city was ______ by an exceptional high tide, which caused severe flood damage to bridges and roadways.`, opts:[`struck`, `sponged`, `elicited`, `objected`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 strike 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/strike
+【說明】字典 strike 有「to afflict suddenly」（突然侵襲）的義項，例句是「stricken by a heart attack」；不及物用法也有「to arrive with detrimental effect」，例句是「disaster struck」。strike 的過去分詞是 struck。題目說這座城市「遭到」異常大潮侵襲，造成橋樑與道路嚴重淹水損害，be struck by 就是「被……侵襲」，所以答 A struck。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`The city of Kaohsiung in Taiwan has been performing a ______ job in enhancing its network of off-road bicycle trails, providing ample chances for leisure activities, family outings, and daily commutes.`, opts:[`terrible`, `mediocre`, `horrific`, `fantastic`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 fantastic 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/fantastic
+【說明】字典 fantastic 有一個義項解釋為「excellent」、「superlative」，也就是極好的，例句是「a fantastic meal」。題目後半說高雄的自行車道提供了休閒、家庭出遊和通勤的充分機會，是正面評價，所以「做得非常好」要用 fantastic，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`When you are faced with a ______ , raising your voice is never a successful way to settle the disagreement.`, opts:[`conflict`, `duration`, `lavatory`, `pamphlet`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 conflict 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/conflict
+【說明】字典把 conflict 解釋為「a difference that prevents agreement : antagonistic state or action (as of divergent ideas, interests, or persons)」，也就是使雙方無法達成一致的分歧、衝突。題目說面對「衝突」時，提高音量從來不是解決歧見（settle the disagreement）的好方法，後文的 disagreement 正呼應 conflict 的釋義，所以答 A conflict。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`When traveling to popular tourist destinations during peak season, encountering crowds is ______ a part of the experience.`, opts:[`rarely`, `inevitably`, `surprisingly`, `randomly`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 inevitably 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/inevitably
+【說明】字典把 inevitably 解釋為「in an inevitable way」以及「as is to be expected」，也就是「不可避免地、可想而知地」，例句有「inevitably, it rained」、「we must inevitably make some sacrifices if we are going to save money」。題目說旺季去熱門景點，遇到人潮「無可避免地」是旅程的一部分，所以答 B inevitably。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`When driving on curvy or ______ roads, do not fidget with phones and radios. It only takes a moment of inattention before we are out of the lane.`, opts:[`crooked`, `haughty`, `bullish`, `roasted`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 crooked 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/crooked
+【說明】字典把 crooked 解釋為「not straight」，例句正是「a crooked road」；兒童版解釋為「having bends and curves」，例句「a crooked path」。題目說在彎曲（curvy）或「彎彎曲曲」的路上開車不要分心玩手機，curvy or crooked roads 意思相近，所以答 A crooked。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`The ______ of jungles and rainforests is critical to the survival of many species.`, opts:[`conservation`, `cancellation`, `consultation`, `condensation`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 conservation 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/conservation
+【說明】字典把 conservation 解釋為「a careful preservation and protection of something」，特別指「planned management of a natural resource to prevent exploitation, destruction, or neglect」，也就是保育、保護，例句有「the conservation of the environment」。題目說叢林和雨林的「保育」對許多物種的存活至關重要，所以答 A conservation。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Due to increased demand, the national park started ______ more permits for overnight camping to accommodate more hikers.`, opts:[`collecting`, `issuing`, `engaging`, `decreasing`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 issue 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/issue
+【說明】字典 issue 動詞解釋為「to put forth or distribute usually officially」，也就是（通常是官方）發出、核發，例句有「Each employee will be issued an identification card.」、「The bank will be issuing a new credit card.」。題目說因需求增加，國家公園開始「核發」更多過夜露營許可證，許可證是由公園官方發出的，所以答 B issuing。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Tourism is one of the city’s economic ______ and an important driver of economic growth that provides more employment opportunities to people.`, opts:[`mainstays`, `downturns`, `barbarians`, `reproaches`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 mainstay 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/mainstay
+【說明】字典把 mainstay 解釋為「someone or something that is a principal or reliable support or resource」，也就是主要支柱，例句幾乎和題目一樣：「Tourism is one of the city's economic mainstays.」、「Tourism is a mainstay of the city's economy.」。題目說觀光是這座城市的經濟「支柱」之一，也是經濟成長的重要動力，所以答 A mainstays。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Customs and Border Protection officers ______ three shipments containing various luxury items, which were deemed to be counterfeits.`, opts:[`seized`, `averted`, `groaned`, `eroded`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 seize 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/seize
+【說明】字典 seize 法律用語義項解釋為「to take possession or custody of (property) especially by lawful authority」，也就是依法扣押、查扣財物，例句有「seize drugs as evidence」。題目說海關與邊境保護人員「查扣」了三批被認定為仿冒品的奢侈品貨物，是官方依法沒收，所以答 A seized。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`The view from the mountain peak was absolutely ______ , offering a panorama that took my breath away.`, opts:[`rotary`, `lame`, `sublime`, `prompt`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 sublime 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/sublime
+【說明】字典 sublime 有一個義項解釋為「tending to inspire awe usually because of elevated quality (as of beauty, nobility, or grandeur) or transcendent excellence」，也就是壯麗得令人讚嘆，例句有「the sublime beauty of the canyon」。題目說山頂的景色「壯麗極了」，全景美得讓我屏息（took my breath away），所以答 C sublime。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Travelers who bring food and other organic material back to their countries can often ______ carry pests and other risks.`, opts:[`unintentionally`, `disrespectfully`, `institutionally`, `sympathetically`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 unintentionally 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/unintentionally
+【說明】字典把 unintentional 解釋為「not done by intention or design : not intentional」，也就是「不是故意的」，例句有「an unintentionally offensive remark」。題目說把食物和其他有機物帶回自己國家的旅客，常常「無意中」夾帶了害蟲等風險，旅客並不是故意的，所以答 A unintentionally。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Dear guests, you are leaving Taiwan tomorrow morning. As your tour guide, I would like to inform you a few things concerning your ______ . First, your baggage pick-up time is 9:00 a.m. tomorrow morning, and please have all your baggage ready and put them outside your room by 9:00 a.m.`, opts:[`departure`, `department`, `compartment`, `apartment`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 departure 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/departure
+【說明】字典把 departure 解釋為「the act or an instance of departing」，也就是離開、出發，例句有「What is your time of departure?」、「You should plan to arrive at the airport an hour before departure.」。導遊說各位明天早上就要離開台灣，要告知幾件關於「離境、出發」的事，接著說明收行李的時間，所以答 A departure。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Those items in this show room are ______ in price and quality, so it’s really a matter of what your own preference is in weight and color.`, opts:[`comparable`, `compare`, `comparing`, `comparison`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 comparable 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/comparable
+【說明】字典把形容詞 comparable 解釋為「similar, like」，也就是相當、差不多，例句有「fabrics of comparable quality」、「The two houses are comparable in size.」。題目 are ___ in price and quality 是 be 動詞後接形容詞，句型和例句 comparable in size 完全相同，意思是這些商品在價格和品質上都差不多，所以只看個人對重量和顏色的偏好，答 A comparable。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Guest: Where is the fitness center? Front Desk Clerk: Go pass the sauna and turn right. The signs will ______ you there. You can’t miss it.`, opts:[`direct`, `detect`, `deduct`, `induct`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 direct 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/direct
+【說明】字典 direct 動詞有「to show or point out the way for」的義項，也就是替人指路，例句是「signs directing us to the entrance」。櫃台人員說經過三溫暖後右轉，指示牌會「指引」你到健身中心，主詞正好是 signs，和例句用法一致，所以答 A direct。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`It is a good habit for students to keep a diary every day. However, it will be a ______ task for their teachers to review the diary and make some comments on it every week.`, opts:[`timekeeping`, `time-consuming`, `timesaving`, `time-releasing`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 time-consuming 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/time-consuming
+【說明】字典把 time-consuming 解釋為「using or taking up a great deal of time」，也就是很花時間的，例子有「time-consuming chores」。題目說學生每天寫日記是好習慣，但（However）老師每週批改日記、寫評語會是一件「很耗時」的工作，所以答 B time-consuming。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Tourist: Do you have any information on city tours? Front Desk Clerk: Certainly. Here is a guidebook and some ______ providing detailed information about the city and the city tours.`, opts:[`prescriptions`, `preferences`, `belongings`, `brochures`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 brochure 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/brochure
+【說明】字典把 brochure 解釋為「pamphlet, booklet; especially : one containing descriptive or advertising material」，也就是含介紹或廣告內容的小冊子，例子有「a travel brochure」。旅客問市區觀光的資訊，櫃台給了一本旅遊指南和一些提供城市與市區觀光詳細資訊的「小冊子」，所以答 D brochures。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Ladies and Gentlemen, as we are encountering some ______ , the cruising is not stable. Please return to your seat and fasten your seatbelt.`, opts:[`turbulence`, `vacancy`, `congestion`, `attention`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 turbulence 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/turbulence
+【說明】字典把 turbulence 解釋為「irregular atmospheric motion especially when characterized by up-and-down currents」，也就是大氣中上下起伏的不規則氣流（亂流），例句是「The plane hit quite a bit of turbulence during our flight.」。機上廣播說因為遇到「亂流」，飛行不穩定，請回座繫好安全帶，所以答 A turbulence。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`The new luxury hotel boasts a ______ of 500 guests, offering them unparalleled comfort and amenities.`, opts:[`capacity`, `bargain`, `structure`, `design`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 capacity 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/capacity
+【說明】字典把 capacity 解釋為「the maximum amount or number that can be contained or accommodated」，也就是最多能容納的數量，例句有「The nightclub has a 1,000-person capacity.」。題目說新的豪華飯店可容納 500 位房客，a capacity of 500 guests 就是「容量為 500 人」，所以答 A capacity。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Aaron is a gourmet. He likes to try ______ food whenever he travels in foreign countries.`, opts:[`critic`, `extrovert`, `negative`, `exotic`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 exotic 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/exotic
+【說明】字典把 exotic 解釋為「introduced from another country : not native to the place where found」，也有「strikingly, excitingly, or mysteriously different or unusual」的意思，例子是「exotic flavors」。題目說 Aaron 是美食家，到國外旅行時喜歡嘗試「異國的、新奇的」食物，所以答 D exotic。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`If you’re traveling to the airport, the shuttle bus will only stop up to two more times after your pickup. By reducing the number of stops, we ______ to provide a safer, more efficient, and more pleasant transportation experience.`, opts:[`suggest`, `strive`, `support`, `saunter`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 strive 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/strive
+【說明】字典把 strive 解釋為「to devote serious effort or energy : endeavor」，也就是努力、致力於，例句有「strive to finish a project」、「We must all strive to do better.」。題目說藉由減少停靠站數，我們「努力」提供更安全、更有效率、更舒適的接駁體驗，strive to + 動詞原形正是例句的用法，所以答 B strive。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`The controversial art exhibit was designed to ______ thought and discussion among its viewers.`, opts:[`provoke`, `rotate`, `quench`, `numb`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 provoke 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/provoke
+【說明】字典 provoke 有「to call forth (a feeling, an action, etc.) : evoke」和「to provide the needed stimulus for」的義項，也就是引發、激起，例子有「will provoke a lot of discussion」。題目說這場有爭議的藝術展是為了「激發」觀眾的思考與討論，provoke thought and discussion 和字典例子幾乎一樣，所以答 A provoke。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`In the unfortunate event of a group member's accidental demise during a foreign trip, it is necessary to obtain an official ______ from local authorities. This document is crucial for legal and administrative purposes and is often required by the deceased person's home country.`, opts:[`quitting report`, `discovery statement`, `death certificate`, `morality declaration`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 death certificate 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/death%20certificate
+【說明】字典把 death certificate 解釋為「an official document that gives information about a person's death (such as when and how the death happened)」，也就是記載死亡時間、原因等資訊的官方文件（死亡證明書）。題目說團員在國外旅途中意外身故，必須向當地主管機關取得一份官方的「死亡證明書」，後文也說這份文件對法律與行政程序很重要，所以答 C death certificate。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Taiwan is listed as one of the top 15 hot spring sites, possessing an impressive ______ of springs such as warm, cool, mud, and even underwater hot springs.`, opts:[`variety`, `scarcity`, `monotony`, `uniformity`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 variety 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/variety
+【說明】字典 variety 有「the quality or state of having different forms or types」和「a number or collection of different things especially of a particular class : assortment」的義項，也就是多樣、各式各樣，例句有「I was surprised by the variety of the choices that were available.」。題目說台灣擁有令人驚豔的「多種」溫泉，接著列出溫泉、冷泉、泥漿溫泉、海底溫泉等不同種類，所以答 A variety。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Experienced wine tasters can ______ subtle flavors and aromas that a casual drinker might miss.`, opts:[`ignore`, `forget`, `confuse`, `detect`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 detect 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/detect
+【說明】字典把 detect 解釋為「to discover or determine the existence, presence, or fact of」，也就是察覺、偵測到某物的存在，例句有「Do I detect a note of sarcasm in your voice?」。題目說經驗豐富的品酒師能「察覺」一般飲酒者可能錯過的細微風味與香氣，所以答 D detect。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Airport security rules state that passengers can only bring ______ items no larger than 100ml in their hand luggage.`, opts:[`liquid`, `lengthy`, `explosive`, `loose`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 liquid 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/liquid
+【說明】字典把 liquid 解釋為「a fluid (such as water) that has no independent shape but has a definite volume」，也就是液體，例句有「Water and milk are liquids.」。題目說機場安檢規定手提行李只能帶不超過 100 毫升的「液體」物品，以毫升計量的正是液體，所以答 A liquid。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`When you come to Penghu, you may sign up for an island-hopping tour with everything from half-day to multi-day ______ available.`, opts:[`initiatives`, `itineraries`, `intuitions`, `insurances`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 itinerary 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/itinerary
+【說明】字典把 itinerary 解釋為「the route of a journey or tour or the proposed outline of one」，也就是旅程路線或行程規劃，例句是「We planned a detailed itinerary.」。題目說到澎湖可以報名跳島遊，從半日到多日的「行程」都有，所以答 B itineraries。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Taiwan is totally open for travel. All COVID-related travel restrictions are finished. You just need to find out if your country is ______ for visa-free entry.`, opts:[`changeable`, `eligible`, `capable`, `valuable`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 eligible 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/eligible
+【說明】字典把 eligible 解釋為「qualified to participate or be chosen」，也就是有資格的，例句有「I'd like to join but I'm not eligible yet.」、「eligible to vote」。題目說你只需要查明你的國家是否「符合」免簽入境的資格，be eligible for 就是有資格享有，所以答 B eligible。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Riding a scooter is one of the best ways to explore Taiwan. ______ the offshore islands, going around ______ scooter is practically essential.`, opts:[`In… on`, `At … with`, `For … on`, `On…by`], ans:3, exp:`【資料依據】依交通部觀光署公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Seniors can get a ______ card which gives them some small discounts when transferring trains rides.`, opts:[`credit`, `business`, `concessionaire`, `debit`], ans:2, exp:`【資料依據】依交通部觀光署公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`The documents required for applications of working holidays in Taiwan are based on the respective ______ agreements between countries.`, opts:[`unrelated`, `bilateral`, `independent`, `autonomous`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 bilateral 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/bilateral
+【說明】字典把 bilateral 解釋為「affecting reciprocally two nations or parties」，也就是雙邊的、兩國之間互相的，例子有「a bilateral treaty」、「a bilateral trade agreement」。題目說申請台灣打工度假所需文件，依各國之間的「雙邊」協定而定，between countries 正對應 two nations，所以答 B bilateral。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`In Taiwan, Youbike is virtually ______ with public bike sharing.`, opts:[`similar`, `same`, `documentary`, `synonymous`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 synonymous 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/synonymous
+【說明】字典 synonymous 有「having the same connotations, implications, or reference」的義項，例句是「To runners, Boston is synonymous with marathon …」，be synonymous with 就是「幾乎等同於、是……的代名詞」。題目說在台灣，YouBike 幾乎就「等同於」公共自行車共享，只有 synonymous 能接 with 表示這個意思，所以答 D synonymous。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Don’t forget to fill the ______ before returning the car. This will save you extra fuel and service fees.`, opts:[`gas tank`, `credit card`, `water bottle`, `application form`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 gas tank 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/gas%20tank
+【說明】字典 gas tank 有一個義項解釋為「the fuel tank supplying a gasoline engine」，也就是汽油引擎的油箱。題目說還車前別忘了把「油箱」加滿，這樣可以省下額外的油錢和服務費，後文提到 fuel（燃料），正對應油箱，所以答 A gas tank。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`The politician proposed the loosening of restrictions ______ foreigners serving in the hospitality and logistics sectors.`, opts:[`at`, `with`, `on`, `to`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 restriction 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/restriction
+【說明】字典把 restriction 解釋為「a regulation that restricts or restrains」，也就是限制性的規定，例句有「They placed restrictions on smoking indoors.」、「They will lift export restrictions.」，可見限制的對象用介系詞 on 帶出。題目說這位政治人物提議放寬對外籍人士從事餐旅和物流業的限制，restrictions on foreigners 就是「對外國人的限制」，所以答 C on。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`We decided to escape the city’s hustle and bustle by booking a luxurious beachfront ______ .`, opts:[`luggage`, `resort`, `seaside`, `tourism`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 resort 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/resort
+【說明】字典 resort 名詞有一個義項解釋為「a place designed to provide recreation, entertainment, and accommodation especially to vacationers」，也就是提供休閒、娛樂與住宿的度假勝地、度假村，例句有「This is a small, intimate resort with very attentive service.」。題目說為了逃離城市的喧囂，我們訂了一間豪華的海濱「度假村」，booking 的對象是可以住宿的地方，所以答 B resort。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`The restaurant’s ______ , including crispy calamari, stuffed mushrooms, and savory sliders, left us eagerly anticipating the main course.`, opts:[`appetizers`, `experiences`, `illusions`, `desserts`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 appetizer 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/appetizer
+【說明】字典把 appetizer 解釋為「a food or drink that stimulates the appetite and is usually served before a meal」，也就是在正餐前上、用來開胃的食物（開胃菜），例句是「The appetizers included shrimp with cocktail sauce, vegetables and dips, cheeses, and fruits.」。題目說餐廳的炸魷魚、鑲蘑菇等「開胃菜」讓我們很期待接下來的主菜（main course），正是在主菜之前上的菜，所以答 A appetizers。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`With ______ boarding, my parents were among the first to step onto the plane, ensuring a stress-free start on their journey.`, opts:[`denied`, `hindered`, `priority`, `regular`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 priority 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/priority
+【說明】字典 priority 有「superiority in rank, position, or privilege」的義項，兒童版解釋為「the quality or state of coming before another in time or importance」和「a condition of being given attention before others」，也就是優先、比別人先。題目說因為「優先」登機，我父母是最先上飛機的一批人，among the first to step onto the plane 正對應 coming before another，所以答 C priority。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`More and more governments are making commitments to ______ tourism by providing eco-friendly accommodations, conservation efforts, and community engagement initiatives.`, opts:[`fallacious`, `intuitive`, `sustainable`, `territorial`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 sustainable 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/sustainable
+【說明】字典 sustainable 解釋為「of, relating to, or being a method of harvesting or using a resource so that the resource is not depleted or permanently damaged」，也就是使用資源而不使其耗盡或永久受損（永續的），例子有「a sustainable future」、「sustainable agriculture」。題目說各國政府透過環保住宿、保育工作和社區參與，致力於推動「永續」觀光，所以答 C sustainable。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`A: Is there a ______ meal on the flight? B: No, but there’s a selection of refreshments available for a small fee.`, opts:[`supportive`, `complimentary`, `domestic`, `laboratory`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 complimentary 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/complimentary
+【說明】字典 complimentary 有一個義項解釋為「given free as a courtesy or favor」，也就是免費招待的，例句有「The restaurant offers valet parking as a complimentary service.」、「complimentary tickets」。A 問飛機上有沒有「免費」餐點，B 回答沒有，但有茶點可以付少許費用購買（for a small fee），和「免費」形成對比，所以答 B complimentary。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`English became the dominant language in international business, ______ communication among people from diverse linguistic backgrounds in the global market.`, opts:[`affiliating`, `circulating`, `eliminating`, `facilitating`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 facilitate 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/facilitate
+【說明】字典把 facilitate 解釋為「to make (something) easier」，也就是使……更容易、促進，例句有「programs that facilitate access to health care」，另一義項「to help (something) run more smoothly and effectively」的例句是「The moderator's role is to facilitate the discussion by asking appropriate questions.」。題目說英語成為國際商業的主要語言，「促進」了全球市場中不同語言背景的人之間的溝通，所以答 D facilitating。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Parks and recreation staff received numerous calls over the weekend regarding ______ and damage at The Central Park.`, opts:[`feminism`, `imperialism`, `skepticism`, `vandalism`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 vandalism 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/vandalism
+【說明】字典把 vandalism 解釋為「willful or malicious destruction or defacement of public or private property」，也就是故意破壞公共或私人財物，例句是「He was arrested for vandalism.」。題目說公園管理人員週末接到許多關於中央公園「蓄意破壞」和損壞（damage）的電話，所以答 D vandalism。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`In the travel industry, smart investors might ______ more budget to those months with holidays and summer vacation.`, opts:[`allocate`, `conceal`, `obscure`, `suppress`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 allocate 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/allocate
+【說明】字典把 allocate 解釋為「to apportion for a specific purpose or to particular persons or things : distribute」，也就是為特定用途分配，例句有「We need to determine the best way to allocate our resources.」、「Have enough funds been allocated to finance the project?」。題目說旅遊業精明的投資人可能會「分配」更多預算給有假期和暑假的月份，allocate budget to 正是分配經費的用法，所以答 A allocate。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`The manager tried very hard to squeeze us in for a delightful dinner ______ the restaurant was fully booked, showing exceptional customer service.`, opts:[`as such`, `but`, `even if`, `unless`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 even if 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/even%20if
+【說明】字典說 even if「used to stress that something will happen despite something else that might prevent it」，也就是強調某事即使遇到可能阻礙它的情況仍然會發生（即使），例句是「I'm going to the party even if it rains.」。題目說餐廳雖然已經客滿，經理「即使」如此還是盡力把我們塞進去享用晚餐，客滿是可能阻止用餐的情況，所以答 C even if。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`A: I heard the natural beauty of Hawaii is under threat due to its booming travel industry. How is this issue addressed? B: ______`, opts:[`It may be useful if the authorities set laws to reduce the permanent residents.`, `I think it’s high time that the government lure more tourists to visit the islands.`, `One approach is to balance economic benefits with protecting the unique environment and culture.`, `Perhaps they suffer from the rapidly changing climate along with homelessness in the near future.`], ans:2, exp:`【資料依據】依交通部觀光署公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Passenger: Hi, I’d like to check in for my flight to New York, please. Check-in Agent: Of course, may I have your ______ , please?`, opts:[`hotel reservation`, `driver’s license`, `passport and e-ticket`, `shopping receipts`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 passport 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/passport
+【說明】字典把 passport 解釋為「a formal document issued by an authorized official of a country to one of its citizens that is usually necessary for exit from and reentry into the country」，也就是出入境通常必備的正式文件。旅客要報到搭飛往紐約的國際航班，櫃台人員要查看的是出入境必備的護照，以及電子機票，所以答 C passport and e-ticket。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Tour Leader: One of our guests absolutely loved the steak tonight. Is it possible to order an extra ______ for him? Waiter: Of course! I’d be happy to assist. How would he like it cooked?`, opts:[`offering`, `serving`, `dish`, `ratio`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 serving 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/serving
+【說明】字典把 serving 解釋為「a helping of food or drink」，也就是一份（食物或飲料），例句是「This is my third serving of mashed potatoes.」。領隊說有位團員很喜歡今晚的牛排，想替他再點一「份」，服務生接著問要幾分熟，所以答 B serving。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Airline regulations insist on passengers using ______ plastic bags for carrying personal belongings through security checkpoints, ensuring swift inspection and compliance with safety measures.`, opts:[`transparent`, `biodegradable`, `resealable`, `composed`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 transparent 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/transparent
+【說明】字典把 transparent 解釋為「having the property of transmitting light without appreciable scattering so that bodies lying beyond are seen clearly」，以及「fine or sheer enough to be seen through」，也就是透明、看得穿的，例子有「bottles of blue transparent glass」。題目說航空規定旅客通過安檢時要用「透明」塑膠袋裝隨身物品，以便快速檢查（swift inspection），看得見裡面的東西才能快速檢查，所以答 A transparent。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Captain: We’re thrilled to have you with us today and hope you’re as excited as we are for this journey ahead. Our flight time today is ______ to be approximately five hours.`, opts:[`estimated`, `prepared`, `previewed`, `enabled`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 estimate 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/estimate
+【說明】字典 estimate 動詞有「to determine roughly the size, extent, or nature of」的義項，也就是大約估算，例句有「They estimated the distance at about three miles.」，被動用法如「is estimated to total around $7 billion」。機長廣播說今天的飛行時間「預估」約五小時，approximately 也表示大約，be estimated to be 就是「估計為」，所以答 A estimated。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`The ______ is where you can fill your prescriptions and purchase over-the-counter medications and health-related products.`, opts:[`supermarket`, `gymnasium`, `emergency`, `pharmacy`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 pharmacy 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/pharmacy
+【說明】字典 pharmacy 有「a place where medicines are compounded or dispensed」和「drugstore」的義項，也就是調配、發放藥品的地方（藥局），例句是「There's a pharmacy in our grocery store now.」。題目說這裡可以領處方藥，也能買成藥和保健產品，正是藥局，所以答 D pharmacy。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Understanding social ______ is crucial when attending formal events to ensure one behaves appropriately.`, opts:[`wellness`, `description`, `merits`, `etiquette`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 etiquette 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/etiquette
+【說明】字典把 etiquette 解釋為「the conduct or procedure required by good breeding or prescribed by authority to be observed in social or official life」，兒童版解釋為「the rules governing the proper way to behave」，也就是社交禮儀，例句有「Her failure to respond to the invitation was a serious breach of etiquette.」。題目說參加正式場合時，了解社交「禮儀」很重要，才能確保舉止得體（behaves appropriately），正對應 proper way to behave，所以答 D etiquette。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`During the tour, the guide highlighted the ______ in case the group got separated in the crowded area.`, opts:[`assembly point`, `resemblance place`, `junction area`, `unity zone`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 assembly 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/assembly
+【說明】字典把 assembly 解釋為「a company of persons gathered for deliberation and legislation, worship, or entertainment」，也就是聚集在一起的一群人，另有例子「a place of public assembly」，指大家聚集的地方。題目說導遊特別說明萬一團員在擁擠的地方走散時的「集合地點」，assembly point 就是大家聚集會合的地點，所以答 A assembly point。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Many people are ______ to pollen, and they experience symptoms like sneezing and itchy eyes during spring.`, opts:[`immune`, `committed`, `subject`, `allergic`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 allergic 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/allergic
+【說明】字典把 allergic 解釋為「of, relating to, affected with, or caused by allergy」，也就是過敏的，例句有「The first proof-of-concept study, with patients allergic to eggs, was published in 2007.」，be allergic to 就是對……過敏。題目說很多人對花粉「過敏」，春天會打噴嚏、眼睛癢，所以答 D allergic。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`In Taiwan, you don’t need to worry about traveling far to find eateries that ______ inexpensive food.`, opts:[`offer`, `offers`, `offering`, `are offered`], ans:0, exp:`【資料依據】依交通部觀光署公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Hotels operated by chains normally provide ______ ranging from budget to luxurious ones. However, there are still many privately owned inns and hotels that provide much less expensive rooms and meals than chain hotels.`, opts:[`arrangements`, `adaptations`, `affiliations`, `accommodations`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 accommodation 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/accommodation
+【說明】字典 accommodation 解釋為「lodging, food, and services or traveling space and related services」，也就是住宿、餐飲與相關服務，例子有「overnight accommodations」、「tourist accommodations on the boat」。題目說連鎖飯店通常提供從平價到豪華的各種「住宿」，下一句再拿私人旅館提供的客房和餐點來比較，所以答 D accommodations。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Taiwanese night markets have evolved over the years from small, local gatherings to noisy streets lined with ______ who must adhere to regulations placed on their goods and activities.`, opts:[`buyers`, `salespersons`, `monitors`, `vendors`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 vendor 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/vendor
+【說明】字典把 vendor 解釋為「one that vends : seller」，也就是販賣東西的人（攤販），例句是「a petty quarrel between a market vendor and a customer turned violent.」。題目說台灣夜市從小型在地聚集發展成街道兩旁排滿「攤販」的熱鬧街道，而這些人販售的商品和活動都要遵守規定，所以答 D vendors。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Customer: Hello, can you send someone to look at the air conditioning in my room. It’s too noisy and it doesn’t seem to be working properly. Receptionist: I’m sorry, sir. I’ll speak to the ______ department.`, opts:[`compliance`, `indulgence`, `maintenance`, `negligence`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 maintenance 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/maintenance
+【說明】字典把 maintenance 解釋為「the upkeep of property or equipment」，也就是財產或設備的維護保養，例子有「workers in charge of maintenance」。客人抱怨房間冷氣太吵又好像壞了，櫃台說會通知「維修」部門，負責維修設備的正是 maintenance department，所以答 C maintenance。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Clerk: Please mind the ______ between the train and the platform when leaving the train.`, opts:[`bag`, `exit`, `curb`, `gap`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 gap 詞條、mind 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/gap https://www.merriam-webster.com/dictionary/mind
+【說明】字典 gap 名詞有「a separation in space」的義項，也就是兩物之間的空隙，例句有「The child had a gap between her two front teeth.」；mind 動詞有「to be cautious about」的義項，例句是「mind the icy stairs」。題目說下車時請「小心」列車與月台之間的「空隙」，between the train and the platform 正是兩物之間的空隙，所以答 D gap。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Guests must not interfere with the electrical network in the hotel rooms without the ______ consent of the management department.`, opts:[`principal`, `princely`, `prior`, `prospect`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 prior 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/prior
+【說明】字典把形容詞 prior 解釋為「earlier in time or order」，也就是事先的、在前的，例句有「In fact, the judge said Sanders cannot have contact with any child under 18 at her home without prior authorization.」。題目說未經管理部門「事先」同意，房客不得擅自更動房內電路，without the prior consent 和例句 without prior authorization 用法相同，所以答 C prior。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`What time do people usually have to ______ out of the hotel if they don’t want to pay for another day?`, opts:[`take`, `check`, `pay`, `run`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 check out 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/check%20out
+【說明】字典把 check out 解釋為「to vacate and pay for one's lodging (as at a hotel)」，也就是結帳退房；相關的名詞釋義是「the time at which a lodger must vacate a room (as in a hotel) or be charged for retaining it」，也就是房客必須退房、否則要多付費的時間。題目問如果不想多付一天的錢，通常要幾點「退房」，正好對應這個釋義，所以答 B check。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Women are more ______ by spa holidays than men. While spa usage among men is increasing, it was estimated that over 65% of spa customers are female.`, opts:[`attracted`, `attiring`, `advised`, `attempted`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 attract 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/attract
+【說明】字典把 attract 解釋為「to draw by appeal to natural or excited interest, emotion, or aesthetic sense」，也就是吸引，被動用法的例句有「Certain insects are attracted by the scent.」。題目說女性比男性更「受」水療假期「吸引」，下一句也說超過 65% 的水療客人是女性，be more attracted by 和例句的被動句型相同，所以答 A attracted。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Many cities in Japan are quite popular vacation destinations because of their ______ to Taiwan.`, opts:[`extremity`, `proximity`, `facility`, `ambiguity`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 proximity 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/proximity
+【說明】字典把 proximity 解釋為「the quality or state of being proximate : closeness」，也就是鄰近、距離近，例句有「Shenzhen has become a popular destination for Hong Kongers to spend the weekend, thanks to its proximity」。題目說日本許多城市因為「鄰近」台灣而成為熱門度假地，和例句深圳因為鄰近香港而成為熱門週末去處的邏輯一樣，所以答 B proximity。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Passenger: Excuse me, sir. Are there two empty seats next to each other? My husband and I want to sit together. Flight Attendant: Hold on a moment, please. Let me check the seating chart. Passenger: That’s fine. Please take your time. Flight Attendant: I am sorry, Madame, but all the seats are ______ in this flight.`, opts:[`enjoyed`, `detected`, `emptied`, `occupied`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 occupied 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/occupied
+【說明】字典 occupy 有「to take up (a place or extent in space)」的義項，也就是佔用某個位置，例句正是「this chair is occupied」（這張椅子有人坐了）。乘客想找兩個相鄰的空位，空服員查完座位表後說抱歉，這班飛機所有座位都「有人坐了」，所以答 D occupied。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Which of the following is closest in meaning to the word restored in the first paragraph?`, opts:[`Rebuilt`, `Destroyed`, `Deserted`, `Rejected`], ans:0, passage:`請閱讀下文，回答第 71 題至第 75 題：
+
+Longshan Temple, built in 1738, is located in Wanhua, Taipei. It is one of Taipei’s most famous and busiest temples and finest examples of Taiwan’s historical, architectural, and artistic heritage. Due to natural disaster and damages caused by humans, the temple has been restored several times. Its trove includes priceless paintings, carvings, and other skilled work of great artistic value. It is regarded as one of the oldest and resplendent Buddhist temples in Taiwan.
+
+In Longshan Temple, there are three halls lined up back to back with the main hall in the middle of the temple complex, and two covered galleries running down either side. In total, the modular space is composed of 11 units. The complex sports a classical hipped roof with double-eave style. The restored façade wall is constructed of stones hauled all the way from Mt. Guanyin on the north coast along the Tamsui River. As with many East Asian temples, it has three decorated gates, one inside the next. In the first courtyard is a waterfall stand, a point of ablution. Carved, richly painted dragons guard the entrances. The main hall was built with bronze dragons on right and left pillars symbolizing protections to the hall, and decorations of delicate sculptures, detailed wood carvings and gorgeous buddha statues settle in the main chamber with an explosion of brilliant color.
+
+The temple is settled north facing south, worshipping the Guanshiyin Buddha and other divine spirits. Religious devotees, local believers, and general tourists come in great numbers, especially during the Lunar New Year period. It is an important place of worship and historical value.`, exp:`【資料依據】113 年試題第 71 題至第 75 題閱讀文章；Merriam-Webster 英英字典 restore 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/restore
+【說明】文章說「Due to natural disaster and damages caused by humans, the temple has been restored several times.」，意思是寺廟因天災人禍受損後被整修重建了好幾次。Merriam-Webster 把 restore 解釋為「to bring back to or put back into a former or original state : renew」，也就是恢復原狀，例句是「restore an old house」，和 Rebuilt（重建）最接近；Destroyed（摧毀）、Deserted（遺棄）、Rejected（拒絕）意思都不對。所以答 A。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`According to the passage, which of the following statements best explains “The complex sports a classical hipped roof with double-eave style” in the second paragraph?`, opts:[`The hipped roof with double-eave style of the complex is used for sports.`, `The complex boasts of its classical hipped roof with double-eave style.`, `The complex hides its classical hipped roof with double-eave style.`, `The complex exercises its classical hipped roof with two eaves.`], ans:1, exp:`【資料依據】113 年試題第 71 題至第 75 題閱讀文章；Merriam-Webster 英英字典 sport 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/sport
+【說明】原句是「The complex sports a classical hipped roof with double-eave style.」，這裡的 sports 是動詞，不是「運動」。Merriam-Webster 對 sport 及物動詞的解釋是「to display or wear usually ostentatiously : boast」，也就是展示、炫耀，所以整句是說這座建築群擁有並展現古典的重簷廡殿式屋頂，和 B 的 boasts of 意思相同。A 誤解成用來運動，C 說隱藏，D 的 exercises 也是誤當成運動。所以答 B。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`According to the passage, which of the following statements is NOT true about Longshan Temple?`, opts:[`It is located in Wanhua, Taipei.`, `It has three decorated gates.`, `Its façade wall is made of stones.`, `It has been preserved intact since it was first built in 1738.`], ans:3, exp:`【資料依據】113 年試題第 71 題至第 75 題閱讀文章（交通部觀光署公布試題）
+【說明】文章開頭說龍山寺「built in 1738」，但接著說「Due to natural disaster and damages caused by humans, the temple has been restored several times.」，可見它歷經多次整修，並不是自 1738 年起就完整保存，D 不正確。A 對應「is located in Wanhua, Taipei」，B 對應「it has three decorated gates, one inside the next」，C 對應「The restored façade wall is constructed of stones」，都是正確敘述。題目問哪一項不正確，所以答 D。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`According to the passage, which of the following statements is true?`, opts:[`The temple is among the richest due to inexhaustible donations by devotees.`, `There are richly painted gorgons that guard the entrance of each of the temple gates.`, `The temple’s carvings can be characterized as slipshod and amateurish.`, `Delicate sculptures, wood carvings and vivid-colored buddha statues sit in the central chamber.`], ans:3, exp:`【資料依據】113 年試題第 71 題至第 75 題閱讀文章（交通部觀光署公布試題）
+【說明】文章說「decorations of delicate sculptures, detailed wood carvings and gorgeous buddha statues settle in the main chamber with an explosion of brilliant color」，也就是主殿裡有精緻雕塑、木雕和色彩鮮豔的佛像，與 D 相符。A 的信徒捐款文章沒提到；B 文章說守護入口的是「Carved, richly painted dragons」，是龍不是 gorgons；C 說雕刻粗糙業餘，與文章說的「skilled work of great artistic value」相反。所以答 D。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Which of the following is NOT mentioned in the passage?`, opts:[`Paintings and carvings of Longshan Temple`, `The structure of the Longshan Temple complex`, `The historical value of Longshan Temple`, `The cost of building the temple`], ans:3, exp:`【資料依據】113 年試題第 71 題至第 75 題閱讀文章（交通部觀光署公布試題）
+【說明】文章提到繪畫與雕刻（「Its trove includes priceless paintings, carvings, and other skilled work of great artistic value.」）、建築群的配置（「In total, the modular space is composed of 11 units.」）以及歷史價值（「It is an important place of worship and historical value.」），分別對應 A、B、C。文章完全沒有提到建廟花了多少錢。所以答 D。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Which of the following best describes the purpose of this passage?`, opts:[`To provide evidence showing how food is more important than the economy.`, `To demonstrate the significance of the travelers’ culinary skills in cooking.`, `To interpret how authentic and well-cooked local foods may win tourists’ hearts.`, `To compromise the value of domestic food in popular travel destinations.`], ans:2, passage:`請閱讀下文，回答第 76 題至第 80 題：
+
+Culinary tourism is one of the hottest trends in travel. Simply put, culinary tourism is the act of traveling to find great food, which includes any experience where tourists learn about, appreciate, consume, or indulge in food or drinks that reflect the local culture. While some people travel to see historic sights or hit the road in search of boutiques and souvenirs, more and more people are getting bit by the culinary travel bug. It is not hard to see why; culinary tourism allows visitors to engage in a sensory, artistic expression of a destination’s culture. Experts estimate interest in gastronomic tours will increase more than 16 percent a year for the next ten years.
+
+Whether people plan to travel solely for delicious eats or just hope to pepper some delectable restaurants into their itinerary, culinary tourism is essential to modern travel. Culinary tourism isn’t solely about tourists’ food or the luxurious restaurants they splurge on. Instead, it’s about eating adventurously and seeking out novel culinary experiences. The further the distance traveled, the more comprehensive the range of culinary opportunities.
+
+Culinary tourism is a cornerstone of the modern travel industry. It directly contributes to both the hospitality industry and the overall economy. The development of food culture can help a tourist destination draw new visitors. Since food often reflects an entire nation’s eating habits, culinary tourism can teach visitors valuable cultural lessons. Countries are often associated with particular foods—people will travel across the world to eat the best pizza in Italy or the best ramen in Japan. Every country and culture is an opportunity to try new and different foods. Culinary tourists are eager to learn more about different cultures through their foods.
+
+Travel has been trending increasingly towards authentic experiences. A recent report from World Food Travel found that 81 percent of surveyed tourists believe that local food helps them understand the culture of their travel destination. Eighty-two percent admit to spending more on food while on vacation than at home. Eighty-three percent say food helps create a lasting impression of a country. People are more eager than ever to connect with the real roots of their visiting places. Food is always a significant aspect of any trip—no matter how tired tourists might be, they’re going to sit down and have something to eat. And if they dine at a restaurant and enjoy local street food, they’re likely to take photos and capture the experience to share with friends. Looking back on their trip, they’ll never forget the food they tasted and the adventure surrounding it.`, exp:`【資料依據】113 年試題第 76 題至第 80 題閱讀文章（交通部觀光署公布試題）
+【說明】全文在介紹美食觀光，說它「allows visitors to engage in a sensory, artistic expression of a destination’s culture」，最後一段又說旅遊越來越重視道地體驗，遊客回想旅程時「they’ll never forget the food they tasted and the adventure surrounding it」，主旨是道地在地美食如何打動遊客，與 C 相符。A 說食物比經濟重要、B 說遊客自己的烹飪技巧、D 說貶低在地食物，都不是文章要表達的。所以答 C。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`According to the passage, which of the following is true?`, opts:[`More and more people travel to see historic sights or to search souvenirs.`, `More than eighty percent of the surveyed tourists connect local food to culture.`, `Most tourists still believe that touring to new and well-known places is nonnegotiable.`, `Culinary tourism contributes much to the hospitality industry, but not to the overall economy.`], ans:1, exp:`【資料依據】113 年試題第 76 題至第 80 題閱讀文章（交通部觀光署公布試題）
+【說明】文章說「A recent report from World Food Travel found that 81 percent of surveyed tourists believe that local food helps them understand the culture of their travel destination.」，81% 就是超過八成的受訪遊客把在地食物和文化連在一起，與 B 相符。A 文章說的是越來越多人愛上美食旅遊，而非看古蹟、買紀念品；C 文章沒有這種說法；D 與「It directly contributes to both the hospitality industry and the overall economy.」相反。所以答 B。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`In the sentence “People are more eager than ever to connect with the real roots of their visiting places,” what does “the real root” refer to?`, opts:[`Local food`, `Imported food`, `Historical sites`, `Recreational centers`], ans:0, exp:`【資料依據】113 年試題第 76 題至第 80 題閱讀文章（交通部觀光署公布試題）
+【說明】這句話出現在一連串關於在地食物的調查數字之後，前面說「Eighty-three percent say food helps create a lasting impression of a country.」，後面接著說「Food is always a significant aspect of any trip」，可見遊客想接觸的「real roots」指的是當地的在地食物。文章沒有談進口食物、古蹟或休閒中心。所以答 A。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`Which of the following has the closest meaning to the word gastronomic in the first paragraph?`, opts:[`Anorexia`, `Carnivorous`, `Fruitarian`, `Gourmet`], ans:3, exp:`【資料依據】113 年試題第 76 題至第 80 題閱讀文章；Merriam-Webster 英英字典 gastronomic 詞條、gastronomy 詞條、gourmet 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/gastronomic https://www.merriam-webster.com/dictionary/gastronomy https://www.merriam-webster.com/dictionary/gourmet
+【說明】原句是「Experts estimate interest in gastronomic tours will increase more than 16 percent a year for the next ten years.」，gastronomic tours 就是文章談的美食之旅。Merriam-Webster 把 gastronomic 解釋為「of or relating to gastronomy」，而 gastronomy 是「the art or science of good eating」；gourmet 當形容詞則是「of, relating to, or being high quality, expensive, or specialty food typically requiring elaborate and expert preparation」，兩者都和講究美食有關。Anorexia 是厭食症，Carnivorous 是肉食性的，Fruitarian 是只吃水果的人，都不對。所以答 D。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`},
+  {q:`According to the passage, which of the following explains why the local food has been intoxicating?`, opts:[`The tourists, tired as they are, are going to sit down and have something to stop hunger.`, `Tourists have chances to travel adventurously and seek out novel cultural experiences.`, `Culinary tourists are eager to learn more about different cultures through their foods.`, `Culinary tourism is solely spending lavishly on the food or the luxurious restaurants.`], ans:2, exp:`【資料依據】113 年試題第 76 題至第 80 題閱讀文章（交通部觀光署公布試題）
+【說明】文章說「Culinary tourists are eager to learn more about different cultures through their foods.」，與 C 幾乎一字不差，說明在地食物吸引人的原因是遊客想透過食物認識不同文化。A 改寫了「they’re going to sit down and have something to eat」，但那只是說吃東西是旅程的一部分，不是迷人的原因；B 把文章的「eating adventurously and seeking out novel culinary experiences」改成旅行與文化體驗；D 與「Culinary tourism isn’t solely about tourists’ food or the luxurious restaurants they splurge on.」相反。所以答 C。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=113`}
 ];
 const KEYS=['A','B','C','D'];
 // ans：數字＝單一答案；陣列＝考選部更正後列出的選項皆給分；-1＝考選部更正一律給分
@@ -243,6 +483,7 @@ function buildQuiz(){
     const card=document.createElement('div');
     card.className='q-card';card.id=`q${i}`;
     card.innerHTML=`<div class="q-num">第 ${i+1} 題</div><div class="q-text">${q.q}</div><div class="options" id="opts${i}">${q.opts.map((opt,j)=>`<label class="option-label" id="lbl${i}_${j}" onclick="selectOption(${i},${j})"><input type="radio" name="q${i}" value="${j}"><span class="option-key">${KEYS[j]}</span><span>${opt}</span></label>`).join('')}</div>`;
+    if(q.passage){const pd=document.createElement('div');pd.className='q-passage';pd.textContent=q.passage;card.insertBefore(pd,card.querySelector('.q-text'));}
     form.appendChild(card);
   });
 }

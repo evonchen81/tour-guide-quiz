@@ -32,6 +32,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
 .q-card.result-wrong{border-color:#fc8181;background:#fff5f5}
 .q-num{font-size:.8rem;color:#718096;margin-bottom:6px;font-weight:600}
 .q-text{font-size:1rem;color:#2d3748;margin-bottom:14px;line-height:1.6}
+.q-passage{white-space:pre-wrap;font-size:.95rem;color:#2d3748;line-height:1.7;background:#f7fafc;border-left:3px solid #cbd5e0;border-radius:6px;padding:12px 14px;margin-bottom:14px}
 .options{display:flex;flex-direction:column;gap:8px}
 .option-label{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:8px;border:1.5px solid #e2e8f0;cursor:pointer;transition:all .2s;line-height:1.5}
 .option-label:hover{background:#ebf8ff;border-color:#90cdf4}
@@ -141,86 +142,330 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
 </div>
 <script>
 const QUESTIONS = [
-  {q:`Kaohsiung Port has been a key ______ for the city’s growth and modernization with many opportunities.`, opts:[`obstruction`, `hindrance`, `asset`, `challenge`], ans:2},
-  {q:`The river basins that converge in Kaohsiung have been crucial for its early ______ .`, opts:[`depression`, `isolation`, `civilization`, `dilemma`], ans:2},
-  {q:`Kaohsiung, which ______ from a small village to a major port city, has a rich history.`, opts:[`accelerated`, `separated`, `diminished`, `evolved`], ans:3},
-  {q:`The museum holds events to ______ the significance of the February 28 Incident in Taiwan’s history.`, opts:[`ignore`, `dispute`, `decorate`, `commemorate`], ans:3},
-  {q:`The historical value of the museum lies in its exterior design which ______ the architectural trends of the early 20th century.`, opts:[`ignores`, `preserves`, `transforms`, `challenges`], ans:1},
-  {q:`The museum offers personal audio guides in Japanese, English, and Korean. Please ______ at the service desk.`, opts:[`inquired`, `inquire`, `inquiring`, `inquires`], ans:1},
-  {q:`In Japan, the society is known as a(n) ______ structure, with respect for seniority.`, opts:[`individualistic`, `flexible`, `hierarchical`, `random`], ans:2},
-  {q:`The Japanese use ______ titles as a form of respect in addressing others.`, opts:[`scientific`, `political`, `religious`, `honorific`], ans:3},
-  {q:`Tour guides should be ______ in the local history, landmarks, culture, and regulations.`, opts:[`well-built`, `well-coordinated`, `well-versed`, `well-known`], ans:2},
-  {q:`Good interpersonal skills in guiding include understanding and respecting ______ .`, opts:[`local regulations`, `personal boundaries`, `historical details`, `financial incentives`], ans:1},
-  {q:`An important part of guiding is building ______ with tourists to enhance their experience.`, opts:[`rapport`, `report`, `distance`, `silence`], ans:0},
-  {q:`I’d like to take some time to ______ you with today’s schedule and discuss some brief safety precautions.`, opts:[`offend`, `generalize`, `familiarize`, `refer`], ans:2},
-  {q:`Let’s cross our ______ that the worst of the storm misses us.`, opts:[`legs`, `hands`, `arms`, `fingers`], ans:3},
-  {q:`Foreign travelers who make purchases of at least NT$2,000 on the same day from the same designated stores with the “Taiwan Tax Refund”-label are ______ to request the refund.`, opts:[`required`, `obligated`, `waived`, `eligible`], ans:3},
-  {q:`Taiwan uses electric current of 110 volts at 60 cycles, so appliances from Europe, Australia or South- East Asia will need an ______ or transformer.`, opts:[`adapter`, `alternator`, `amplifier`, `inverter`], ans:0},
-  {q:`______ by all safety rules when enjoying theme-park facilities. To stay safe, listen to what staff members say and follow their instructions.`, opts:[`Conform`, `Abide`, `Obey`, `Follow`], ans:1},
-  {q:`The people who previously ______ Taiwan also left many cultural remnants that can still be found around the island today, including traditional architecture, relics of prehistoric civilizations, folk art, and traditions.`, opts:[`anticipated`, `traveled`, `visited`, `inhabited`], ans:3},
-  {q:`The medical assistive devices used by passengers may not ______ 125 cm in length, 90 cm in width, and 185 cm in height.`, opts:[`exceed`, `extend`, `enlarge`, `expand`], ans:0},
-  {q:`Taipei 101 is a ______ of Taiwan. It is Taiwan’s tallest building as well as a great place for shopping, dining and seeing sights.`, opts:[`footmark`, `landmark`, `bookmark`, `postmark`], ans:1},
-  {q:`Lukang lies along the west coast of Taiwan. It had the largest ______ in Taiwan during the Qing period.`, opts:[`population`, `solution`, `exaction`, `eviction`], ans:0},
-  {q:`Taroko National Park is a popular destination for international travelers because of its ______ landscapes.`, opts:[`laboratory`, `history`, `distraction`, `spectacular`], ans:3},
-  {q:`Qixingtan in Hualien County is known for its unique ______ beach where visitors can create art works with small stones.`, opts:[`pebble`, `mystery`, `seawall`, `whale`], ans:0},
-  {q:`We recommend exchanging your money at the bank because you get a ______ rate.`, opts:[`pure`, `fair`, `fast`, `dairy`], ans:1},
-  {q:`Xiaoyoukeng, located in Yangmingshan National Park, is probably one of the best places to feel the pulsation of the ______ under your feet.`, opts:[`people`, `star`, `beat`, `volcano`], ans:3},
-  {q:`If you are staying near the coast in Taiwan, some homestays might offer activities like ______ in the sea.`, opts:[`skateboarding`, `snorkeling`, `skydiving`, `gliding`], ans:1},
-  {q:`Common ingredients of Taiwanese ______ are pork, seafood, rice, soy, and chicken.`, opts:[`cuisine`, `tofu`, `noodles`, `hamburger`], ans:0},
-  {q:`The Mazu ______ , which lasts over a week and covers hundreds of kilometers, is one of Taiwan’s religious festivals. It is like an enormous birthday celebration for the “Goddess of the Sea.”`, opts:[`introduction`, `temple`, `palace`, `pilgrimage`], ans:3},
-  {q:`The Pingxi Lantern Festival in New Taipei City is known as one of the best festivals in Taiwan. Thousands of lanterns are sent into the air as a form of prayer for good luck and ______ .`, opts:[`blessings`, `misfortune`, `objection`, `mystery`], ans:0},
-  {q:`Alishan Forest Railway is a hot spot in Chiayi County. The railway was used for delivering logs. Now many tourists come here to experience the ______ .`, opts:[`race`, `ride`, `raft`, `rags`], ans:1},
-  {q:`Taiwan’s metro system has been praised by locals for its effectiveness in relieving growing traffic ______ in Taipei and its surrounding satellite towns.`, opts:[`speed`, `mileage`, `congestion`, `popularity`], ans:2},
-  {q:`Taiwan is a food lover’s paradise. Restaurants and food stalls fill the roads in any built-up area. It is said that one of the great strengths of its culinary landscape is its ______ .`, opts:[`possibility`, `immunity`, `reality`, `accessibility`], ans:3},
-  {q:`The ______ of the Old Taichung Train Station is a mix of traditional Japanese and late Renaissance themes. It is now listed as a national monument.`, opts:[`architecture`, `history`, `texture`, `gallery`], ans:0},
-  {q:`The National Palace Museum is home to hundreds of thousands of ancient Chinese ______ and artwork, which are of great historical value.`, opts:[`ventifacts`, `artifacts`, `abstracts`, `impacts`], ans:1},
-  {q:`A palm puppet museum has been established in Yunlin County, which is the “hometown of ______ puppetry.” In the museum, you can admire beautifully crafted palm puppets, costumes, and headgear.`, opts:[`glove`, `groove`, `hoof`, `hood`], ans:0},
-  {q:`Drink stores can be found practically anywhere in built-up areas in Taiwan. Most of the ______ at these places involve tea.`, opts:[`cakes`, `sweets`, `beverages`, `oranges`], ans:2},
-  {q:`When in central Taiwan, railroad ______ can plan a railway journey to Changhua Sector Garage. It has a round platform with 12 tracks that spread out like a fan—a breathtaking sight!`, opts:[`enginemen`, `employees`, `enthusiasts`, `conductors`], ans:2},
-  {q:`Chu Lu Ranch in Taitung County is the largest hillside ______ in Taiwan. Herds of dairy cows roam leisurely on the grassland.`, opts:[`exposure`, `treasure`, `pasture`, `vulture`], ans:2},
-  {q:`Tongpan Island in Penghu features a typical basalt mesa landform with a ______ bounded by cliffs made up of well-developed, neatly stacked basalt columns.`, opts:[`storyline`, `shoreline`, `storey`, `showtime`], ans:1},
-  {q:`The indigenous tribes of Taiwan form the most northern branch of the Austronesia language group and ______ belong to the Malay race.`, opts:[`completely`, `radically`, `ethnically`, `religiously`], ans:2},
-  {q:`Immigration is the place where government officials check travelers to make sure they can ______ get in or get out of the country.`, opts:[`illegally`, `secretly`, `informally`, `legally`], ans:3},
-  {q:`You must declare or dispose of any ______ or restricted goods before you reach customs.`, opts:[`projected`, `prohibited`, `progressed`, `proceeded`], ans:1},
-  {q:`Cryptocurrencies are ______ currencies that can be used to buy goods and services, or even traded for profit.`, opts:[`digital`, `token`, `coin`, `foreign`], ans:0},
-  {q:`An interpreter is a person who ______ a thought or expression of a source language into an expression with a comparable meaning in a target language.`, opts:[`compares`, `concludes`, `converts`, `conducts`], ans:2},
-  {q:`The travel business has shown clearly that the largest ______ came among the relatively cheap package tour operators, and especially with tours that have a low foreign currency content.`, opts:[`services`, `setbacks`, `settings`, `settlements`], ans:1},
-  {q:`To access the business class ______ in the Taoyuan International Airport, all passengers must have already checked in for their onward flight and be in possession of a valid boarding pass.`, opts:[`carousels`, `airways`, `lounges`, `runways`], ans:2},
-  {q:`Many explorer travelers ______ to spiritual or transcendental motivations for seeking out risky and far-away places.`, opts:[`dodge`, `allude`, `evade`, `elude`], ans:1},
-  {q:`Today, health tourism is seen as one of the ______ service areas for elderly consumers.`, opts:[`indispensable`, `indestructible`, `baffled`, `bewildered`], ans:0},
-  {q:`The evolution of modern tourism owes much to the ______ in transportation as a mode of mobility.`, opts:[`degrations`, `demotions`, `advancements`, `abasements`], ans:2},
-  {q:`Make sure that your luggage has successfully passed through X-ray ______ before you leave the check-in area.`, opts:[`inspection`, `reflection`, `rendition`, `injection`], ans:0},
-  {q:`______ refers to the ability to successfully adapt to stressors, maintaining psychological well-being in the face of adversity.`, opts:[`Despair`, `Indifference`, `Resilience`, `Complacency`], ans:2},
-  {q:`Earthquakes happen often and may ______ train services. Get advice on being in an earthquake- prone region.`, opts:[`erupt`, `abrupt`, `sculpt`, `disrupt`], ans:3},
-  {q:`If you do not have appropriate ______ before you travel, you could be liable for emergency expenses.`, opts:[`subsidy`, `incentive`, `insurance`, `assurance`], ans:2},
-  {q:`Pig’s blood cake is a popular Taiwanese street food snack made with pork blood ______ with sticky rice.`, opts:[`congealed`, `parched`, `coated`, `decorated`], ans:0},
-  {q:`Shilin Night Market has a fun, carnival-like atmosphere with arguably the best mix of food, games, and shopping stalls, but just be prepared to ______ your way through the crowds.`, opts:[`elbow`, `stretch`, `pave`, `glow`], ans:0},
-  {q:`A no-show fee will be ______ on passengers who do not cancel their reservations 3 hours before the flights take off, or do not board their flights after completion of the check-in process.`, opts:[`exerted`, `assigned`, `imposed`, `granted`], ans:2},
-  {q:`Ladies and Gentlemen, we will soon make a brief stop at Tainan Station. Please make sure you have all your personal belongings with you, and mind the platform gap when ______ .`, opts:[`alighting`, `descending`, `halting`, `bumping`], ans:0},
-  {q:`Climbing over 2KM, the famous Alishan forest railway passes through several climate zones, including tropical, subtropical, ______ , and high-mountain forest ranges.`, opts:[`temperate`, `medium`, `arid`, `plain`], ans:0},
-  {q:`A biometric passport includes various security features such as embedded chips, biometric data, and digital signatures, making it harder to ______ .`, opts:[`reclaim`, `cyberattack`, `misinform`, `counterfeit`], ans:3},
-  {q:`Featuring the most local and complex flavors, the coffee served in most of the coffee shops at Alishan is grown and ______ by the owner.`, opts:[`soaked`, `roasted`, `toasted`, `smoked`], ans:1},
-  {q:`The growing customer and employee expectations are driving the hotel industry to prioritize decarbonization ______ and sound environmental stewardship.`, opts:[`contrivances`, `privileges`, `authentications`, `initiatives`], ans:3},
-  {q:`Taiwan is known for its ______ festivals and holidays, and participating in them may prove to be some of your most memorable Taiwan experiences.`, opts:[`numeric`, `myriad`, `infinitive`, `communicable`], ans:1},
-  {q:`Ladies and Gentlemen, welcome to Taiwan High Speed Rail. This train is bound for Nangang. The train will also ______ Hsinchu, Taoyuan, and Banqiao.`, opts:[`stay in`, `drop by`, `call at`, `take off`], ans:2},
-  {q:`To ensure flight safety, passengers are to safely ______ their carry-on baggage under the seat or in the overhead baggage compartment to prevent them from sliding or falling off.`, opts:[`spread`, `preserve`, `stow`, `posit`], ans:2},
-  {q:`To improve the service quality, some airlines offer passengers ______ seat selection service, allowing them to pre-select their seats online.`, opts:[`complementary`, `precocious`, `advance`, `qualifying`], ans:2},
-  {q:`Uplifting, followed by ______ by rivers, caused the formation of most of the geological features of Taroko Gorge.`, opts:[`erosion`, `rotation`, `conversion`, `saturation`], ans:0},
-  {q:`Yenshui Fireworks Festival ______ in the past when people would ask the gods for help to get rid of the epidemic in Yenshui, and they would set off firecrackers to welcome the arrival of the gods.`, opts:[`descended`, `escaped`, `incurred`, `originated`], ans:3},
-  {q:`Every year, there will be a major display of Taiwan Lantern Festival, usually by the representative animals of the Chinese ______ of the year to display.`, opts:[`ellipse`, `calendar`, `compass`, `zodiac`], ans:3},
-  {q:`The lowlands of Taiwan, especially the coasts, are important ______ for seabirds and for wildlife associated with the few remaining undisturbed patches of tropical strand or mangrove trees.`, opts:[`harbingers`, `habitats`, `supplies`, `origins`], ans:1},
-  {q:`You can check in your baggage smoothly in the airport by using a self-service check-in ______ , which issues a bag tag for you to attach to your baggage, and then go to the Self Baggage Drop.`, opts:[`stall`, `pavilion`, `cube`, `kiosk`], ans:3},
-  {q:`In international practice, most countries and territories may refuse entry to a foreign visitor if their passport will ______ less than six months after the date of arrival.`, opts:[`hold`, `expire`, `perspire`, `validate`], ans:1},
-  {q:`Which of the following best summarizes the overall theme of the passage?`, opts:[`Tourism’s importance in boosting the economy`, `Risks associated with the tourism industry`, `Strategies for attracting more tourists`, `The need for effective, sustainable tourism management`], ans:3},
-  {q:`Which of the following is NOT mentioned as a focus area for sustainable tourism development?`, opts:[`Workforce capacity building`, `Enhancing social media marketing`, `Environmental impact reduction`, `Infrastructure development`], ans:1},
-  {q:`What risk does the tourism sector face as it returns to pre-pandemic levels?`, opts:[`Reduced funding from international agencies`, `Overemphasis on environmental issues`, `Decline in tourism activities`, `Losing priority on national policy agendas`], ans:3},
-  {q:`What is a likely reason why effective governance practices are emphasized in the passage?`, opts:[`To ensure all tourism revenue is used for public benefit`, `To control tourism without any public input`, `To co-ordinate efforts across government levels`, `To create more restrictions on tourism development`], ans:2},
-  {q:`Why is “more granular, timely and robust evidence” important for tourism management? AI’s remarkable capacity to analyze vast datasets, forecast trends, and make intelligent decisions is fundamentally reshaping how hospitality businesses operate. AI solutions have the potential to enhance guest services, optimize operations, and improve security and safety within the hospitality sector. By leveraging AI technologies, hotels and other hospitality establishments can provide personalized recommendations to guests based on their preferences, automate routine tasks through virtual assistants and chatbots, and implement voice recognition systems for seamless control of room amenities. By harnessing the power of AI, organizations can now streamline operations for maximum efficiency, and fortify security measures to an unprecedented degree. Additionally, AI can contribute to revenue management through dynamic pricing strategies, facilitate predictive maintenance to minimize downtime and provide valuable insights through data analytics for better decision-making. As per IndustryARC, the travel and hospitality AI Market is projected to exceed the $1.2 billion milestone by 2026, with an expected Compound Annual Growth Rate (CAGR) of over 9.7% throughout the forecast period from 2021 to 2026. Yet, this is merely the tip of the iceberg. A wealth of insights and discoveries await us as we delve deeper into the role of artificial intelligence in the hospitality industry. This article discusses AI use cases in hospitality, the benefits of AI in the industry, future trends and some real-world examples.`, opts:[`To attract more tourists`, `To manage and track progress on tourism impacts`, `To keep pace with rapid technological developments`, `To develop a strong and sustainable workforce`], ans:1},
-  {q:`According to the passage, which of the following statements is TRUE?`, opts:[`With its role being further examined, more potentials of AI in the hospitality industry are yet to be uncovered.`, `AI is anticipated to indirectly take on the challenges facing the hospitality industry.`, `The challenges confronting the hospitality sector seem negligible.`, `The hospitality sector is facing universal challenges across industries.`], ans:0},
-  {q:`According to the passage, which of the following is NOT a potential capability of AI?`, opts:[`Boosting interpersonal networking skills`, `Shoring up security measures`, `Helping to make intelligent decision`, `Automating routine tasks`], ans:0},
-  {q:`Which of the following is closest in meaning to the word leveraging in the third paragraph?`, opts:[`Simulating`, `Exploiting`, `Weighing`, `Overlapping`], ans:1},
-  {q:`Which of the following can be inferred from the passage?`, opts:[`Social media and review sites help hotel guests to become desirous for material feedback.`, `Active pricing strategies help to improve the human resource management in the hospitability sector.`, `The hospitality AI market is optimistic about its growth of value by 2026.`, `The AI potential capabilities in the hospitality industry can seamlessly apply to other industries.`], ans:2},
-  {q:`This passage will most likely continue to discuss the following issues EXCEPT _____.`, opts:[`benefits of AI in hospitality`, `future trends of AI`, `examples of AI development`, `downsides of AI`], ans:3}
+  {q:`Kaohsiung Port has been a key ______ for the city’s growth and modernization with many opportunities.`, opts:[`obstruction`, `hindrance`, `asset`, `challenge`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 asset 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/asset
+【說明】字典把 asset 解釋為「a quality or thing that can be used to advantage」，也就是可以帶來好處、可以善加利用的資源，例句有「a real asset to the team」。題目說高雄港對城市的成長和現代化帶來許多機會，是城市的重要資產，所以填 asset，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`The river basins that converge in Kaohsiung have been crucial for its early ______ .`, opts:[`depression`, `isolation`, `civilization`, `dilemma`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 civilization 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/civilization
+【說明】字典把 civilization 解釋為「a relatively high level of cultural and technological development」，也可指「the beliefs, customs, arts, etc. characteristic of a particular time or place」，例句有「ancient/modern civilizations」。題目說匯集在高雄的各流域對當地早期的文明發展非常重要，所以填 civilization，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Kaohsiung, which ______ from a small village to a major port city, has a rich history.`, opts:[`accelerated`, `separated`, `diminished`, `evolved`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 evolve 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/evolve
+【說明】字典把 evolve 的不及物用法解釋為「to undergo evolutionary change」，例句「Her company has evolved from a hobby into a thriving business.」正是 evolve from A into B 的用法，表示從某個狀態逐步發展成另一個狀態。題目說高雄從小村落發展成大港市，所以填 evolved，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`The museum holds events to ______ the significance of the February 28 Incident in Taiwan’s history.`, opts:[`ignore`, `dispute`, `decorate`, `commemorate`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 commemorate 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/commemorate
+【說明】字典把 commemorate 解釋為「to call to remembrance」和「to mark by some ceremony or observation : observe」，例句有「Each year on this date we commemorate our ancestors with a special ceremony.」。題目說博物館舉辦活動來紀念二二八事件在台灣歷史上的意義，所以填 commemorate，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`The historical value of the museum lies in its exterior design which ______ the architectural trends of the early 20th century.`, opts:[`ignores`, `preserves`, `transforms`, `challenges`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 preserve 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/preserve
+【說明】字典把 preserve 解釋為「to keep alive, intact, or free from decay」和「maintain」，例句有「The fossil was well preserved.」。題目說博物館的歷史價值在於它的外觀設計保留了二十世紀初的建築風格，所以填 preserves，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`The museum offers personal audio guides in Japanese, English, and Korean. Please ______ at the service desk.`, opts:[`inquired`, `inquire`, `inquiring`, `inquires`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 inquire 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/inquire
+【說明】字典把 inquire 解釋為「to put a question : seek for information by questioning」，例句有「When I inquired, they told me she was not here.」，表示詢問、打聽。題目請遊客到服務台詢問語音導覽，Please 開頭的請求句（祈使句）後面接原形動詞，所以用 inquire，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`In Japan, the society is known as a(n) ______ structure, with respect for seniority.`, opts:[`individualistic`, `flexible`, `hierarchical`, `random`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 hierarchical 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/hierarchical
+【說明】字典把 hierarchical 解釋為「of, relating to, or arranged in a hierarchy」，例句有「a hierarchical society」。題目說日本社會尊重長幼輩分，是一種階級分明的結構，所以填 hierarchical，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`The Japanese use ______ titles as a form of respect in addressing others.`, opts:[`scientific`, `political`, `religious`, `honorific`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 honorific 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/honorific
+【說明】字典把 honorific 解釋為「conferring or conveying honor」，以及「belonging to or constituting a class of grammatical forms used in speaking to or about a social superior」，也就是表示尊敬的稱呼或語法形式。題目說日本人稱呼別人時用敬稱來表示尊重，所以填 honorific，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Tour guides should be ______ in the local history, landmarks, culture, and regulations.`, opts:[`well-built`, `well-coordinated`, `well-versed`, `well-known`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 well-versed 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/well-versed
+【說明】字典把 well-versed 解釋為「having knowledge gained by close association, study, or experience : versed—usually used with in」，例句有「She is well-versed in the classics.」，也就是對某方面很熟悉、很精通，後面常接 in。題目說導遊應該精通當地的歷史、地標、文化和法規，空格後正好接 in，所以填 well-versed，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Good interpersonal skills in guiding include understanding and respecting ______ .`, opts:[`local regulations`, `personal boundaries`, `historical details`, `financial incentives`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 boundary 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/boundary
+【說明】字典把 boundary 解釋為「something that indicates or fixes a limit or extent」，例句有「You need to set boundaries with your children.」和「Did he violate the boundaries of the doctor-patient relationship?」，可用來指人與人相處時的界線。題目說導覽時良好的人際技巧包括理解並尊重個人界線，所以選 personal boundaries，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`An important part of guiding is building ______ with tourists to enhance their experience.`, opts:[`rapport`, `report`, `distance`, `silence`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 rapport 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/rapport
+【說明】字典把 rapport 解釋為「a friendly, harmonious relationship characterized especially by agreement, mutual understanding, or empathy」，例句有「She works hard to build rapport with her patients.」，正是 build rapport with 的搭配。題目說導覽的重要部分是和遊客建立融洽關係，所以填 rapport，答 A。選項 B report 拼法相近但意思不同，是陷阱選項。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`I’d like to take some time to ______ you with today’s schedule and discuss some brief safety precautions.`, opts:[`offend`, `generalize`, `familiarize`, `refer`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 familiarize 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/familiarize
+【說明】字典把 familiarize 解釋為「to make well acquainted」，例句有「familiarize students with good literature」，是 familiarize 某人 with 某事的用法，意思是讓某人熟悉某事。題目說導遊要花點時間讓大家熟悉今天的行程，空格後正是 you with today's schedule，所以填 familiarize，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Let’s cross our ______ that the worst of the storm misses us.`, opts:[`legs`, `hands`, `arms`, `fingers`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 cross one's fingers 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/cross%20one's%20fingers
+【說明】字典把 cross one's fingers 解釋為「to hope for a particular or stated outcome」，例句有「Keep your fingers crossed that something will be worked out.」。題目說我們祈禱暴風雨最嚴重的部分不要掃到我們，慣用語是 cross our fingers，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Foreign travelers who make purchases of at least NT$2,000 on the same day from the same designated stores with the “Taiwan Tax Refund”-label are ______ to request the refund.`, opts:[`required`, `obligated`, `waived`, `eligible`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 eligible 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/eligible
+【說明】字典把 eligible 解釋為「qualified to participate or be chosen」，例句有「eligible to vote」，是 be eligible to 加動詞的用法，表示有資格做某事。題目說同日在同一家標示退稅的特約商店消費滿新台幣兩千元的外籍旅客有資格申請退稅，所以填 eligible，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Taiwan uses electric current of 110 volts at 60 cycles, so appliances from Europe, Australia or South-East Asia will need an ______ or transformer.`, opts:[`adapter`, `alternator`, `amplifier`, `inverter`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 adapter 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/adapter
+【說明】字典把 adapter 解釋為「a device for connecting two parts (as of different diameters) of an apparatus」和「an attachment for adapting apparatus for uses not originally intended」，網路例句也提到「a handy travel adapter」。題目說台灣電壓是一百一十伏特，從歐洲、澳洲或東南亞帶來的電器需要轉接頭或變壓器，所以填 adapter，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`______ by all safety rules when enjoying theme-park facilities. To stay safe, listen to what staff members say and follow their instructions.`, opts:[`Conform`, `Abide`, `Obey`, `Follow`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 abide by 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/abide%20by
+【說明】字典把 abide by 解釋為「to accept or conform to without objection」，例句有「abide by the rules/law」。題目空格後面接 by all safety rules，意思是在遊樂園玩設施時要遵守所有安全規定，和字典的 abide by the rules 搭配一致，所以填 Abide，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`The people who previously ______ Taiwan also left many cultural remnants that can still be found around the island today, including traditional architecture, relics of prehistoric civilizations, folk art, and traditions.`, opts:[`anticipated`, `traveled`, `visited`, `inhabited`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 inhabit 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/inhabit
+【說明】字典把 inhabit 解釋為「to occupy as a place of settled residence or habitat : live in」，例句有「Several hundred species of birds inhabit the island.」和「This part of the country is inhabited by native tribes.」。題目說以前居住在台灣的人留下許多文化遺跡，是長期定居的意思，所以填 inhabited，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`The medical assistive devices used by passengers may not ______ 125 cm in length, 90 cm in width, and 185 cm in height.`, opts:[`exceed`, `extend`, `enlarge`, `expand`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 exceed 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/exceed
+【說明】字典把 exceed 解釋為「to go beyond a limit set by」，例句有「The cost must not exceed 10 dollars.」，和題目 may not exceed 加上限數字的句型相同。題目說旅客使用的醫療輔具長寬高不得超過規定尺寸，所以填 exceed，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Taipei 101 is a ______ of Taiwan. It is Taiwan’s tallest building as well as a great place for shopping, dining and seeing sights.`, opts:[`footmark`, `landmark`, `bookmark`, `postmark`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 landmark 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/landmark
+【說明】字典把 landmark 解釋為「a conspicuous object on land that marks a locality」，例句有「The Golden Gate Bridge is a famous landmark in San Francisco.」。題目說台北101是台灣最高的建築，是台灣的地標，所以填 landmark，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Lukang lies along the west coast of Taiwan. It had the largest ______ in Taiwan during the Qing period.`, opts:[`population`, `solution`, `exaction`, `eviction`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 population 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/population
+【說明】字典把 population 解釋為「the whole number of people or inhabitants in a country or region」，例句有「The city has experienced an increase in population.」。題目說鹿港在清朝時期是台灣人口最多的地方，用 the largest population 表示人口最多，所以填 population，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Taroko National Park is a popular destination for international travelers because of its ______ landscapes.`, opts:[`laboratory`, `history`, `distraction`, `spectacular`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 spectacular 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/spectacular
+【說明】字典把 spectacular 解釋為「of, relating to, or being a spectacle : striking, sensational」，例句有「The autumn foliage was spectacular.」，意思是壯觀、令人驚嘆的。空格在 its 和名詞 landscapes 之間，需要形容詞，題目說太魯閣國家公園因為壯觀的地景而吸引國際旅客，所以填 spectacular，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Qixingtan in Hualien County is known for its unique ______ beach where visitors can create art works with small stones.`, opts:[`pebble`, `mystery`, `seawall`, `whale`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 pebble 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/pebble
+【說明】字典把 pebble 解釋為「a small usually rounded stone especially when worn by the action of water」，也就是被水流磨圓的小石頭。題目說花蓮七星潭以獨特的礫石海灘聞名，遊客可以用小石頭創作，所以填 pebble，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`We recommend exchanging your money at the bank because you get a ______ rate.`, opts:[`pure`, `fair`, `fast`, `dairy`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 fair 詞條、dairy 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/fair https://www.merriam-webster.com/dictionary/dairy
+【說明】字典把 fair 解釋為「being or involving an equitable exchange」，例句有「a fair bargain/deal/trade」，也就是公平、合理的交易。題目說建議到銀行換錢，因為匯率比較合理，所以填 fair，答 B。選項 D dairy 在字典的意思是「food (such as ice cream, cheese, or yogurt) made primarily of or from milk」，指乳製品，和匯率無關。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Xiaoyoukeng, located in Yangmingshan National Park, is probably one of the best places to feel the pulsation of the ______ under your feet.`, opts:[`people`, `star`, `beat`, `volcano`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 volcano 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/volcano
+【說明】字典把 volcano 解釋為「a vent in the crust of the earth or another planet or a moon from which usually molten or hot rock and steam issue」，也就是地殼上會冒出熔岩與蒸氣的出口。題目說陽明山的小油坑大概是最能感受到腳下火山脈動的地方之一，所以填 volcano，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`If you are staying near the coast in Taiwan, some homestays might offer activities like ______ in the sea.`, opts:[`skateboarding`, `snorkeling`, `skydiving`, `gliding`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 snorkeling 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/snorkeling
+【說明】字典把 snorkeling 解釋為「the activity of swimming with the face submerged while using a snorkel」，也就是戴呼吸管把臉浸在水裡游泳的浮潛活動。題目說住在台灣海邊的民宿可能提供在海裡進行的活動，所以填 snorkeling，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Common ingredients of Taiwanese ______ are pork, seafood, rice, soy, and chicken.`, opts:[`cuisine`, `tofu`, `noodles`, `hamburger`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 cuisine 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/cuisine
+【說明】字典把 cuisine 解釋為「manner of preparing food : style of cooking」，也可指「the food prepared」，例句有「a cuisine based on local ingredients」。題目說台灣料理常見的食材有豬肉、海鮮、米、黃豆和雞肉，說的是整體的飲食料理，所以填 cuisine，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`The Mazu ______ , which lasts over a week and covers hundreds of kilometers, is one of Taiwan’s religious festivals. It is like an enormous birthday celebration for the “Goddess of the Sea.”`, opts:[`introduction`, `temple`, `palace`, `pilgrimage`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 pilgrimage 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/pilgrimage
+【說明】字典把 pilgrimage 解釋為「a journey of a pilgrim; especially : one to a shrine or a sacred place」，例句有「He made a pilgrimage to Mecca.」，也就是到聖地或廟宇的朝聖之旅。題目說媽祖這個活動持續一週以上、走好幾百公里，是台灣的宗教節慶，指的是媽祖遶境進香，所以填 pilgrimage，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`The Pingxi Lantern Festival in New Taipei City is known as one of the best festivals in Taiwan. Thousands of lanterns are sent into the air as a form of prayer for good luck and ______ .`, opts:[`blessings`, `misfortune`, `objection`, `mystery`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 blessing 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/blessing
+【說明】字典把 blessing 解釋為「a thing conducive to happiness or welfare」，例句有「Count your blessings.」，也可指「the act or words of one that blesses」。題目說平溪天燈節放上天空的天燈是祈求好運和福氣的方式，和 good luck 並列的應是正面的祝福，所以填 blessings，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Alishan Forest Railway is a hot spot in Chiayi County. The railway was used for delivering logs. Now many tourists come here to experience the ______ .`, opts:[`race`, `ride`, `raft`, `rags`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 ride 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/ride
+【說明】字典把名詞 ride 解釋為「an act of riding」「especially a trip on horseback or by vehicle」，例句有「I had my first ride in a limousine.」和「We went for a ride in the country.」，也就是搭乘交通工具的一趟旅程。題目說阿里山林業鐵路過去用來運木材，現在許多遊客來體驗搭乘火車，所以填 ride，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Taiwan’s metro system has been praised by locals for its effectiveness in relieving growing traffic ______ in Taipei and its surrounding satellite towns.`, opts:[`speed`, `mileage`, `congestion`, `popularity`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 congestion 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/congestion
+【說明】字典此詞條列出「to concentrate in a small or narrow space」和「clog」的意思，例句有「Holiday traffic congested the highways.」，也就是車流擠在有限的道路空間造成堵塞。traffic congestion 就是交通壅塞，題目說台灣的捷運系統有效紓解台北及周邊衛星城鎮日益嚴重的交通壅塞，所以填 congestion，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Taiwan is a food lover’s paradise. Restaurants and food stalls fill the roads in any built-up area. It is said that one of the great strengths of its culinary landscape is its ______ .`, opts:[`possibility`, `immunity`, `reality`, `accessibility`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 accessibility 詞條、accessible 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/accessibility https://www.merriam-webster.com/dictionary/accessible
+【說明】字典把 accessibility 解釋為「the quality or state of being accessible」，而 accessible 的意思是「capable of being reached」「being within reach」，例句有「The inn is accessible by train and bus.」。題目說台灣是美食天堂，餐廳和小吃攤遍布所有市區，所以美食版圖的一大優勢是容易取得、隨處可及，填 accessibility，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`The ______ of the Old Taichung Train Station is a mix of traditional Japanese and late Renaissance themes. It is now listed as a national monument.`, opts:[`architecture`, `history`, `texture`, `gallery`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 architecture 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/architecture
+【說明】字典把 architecture 解釋為「a method or style of building」，例句有「The architecture of the building is modern.」。題目說台中舊火車站的建築風格融合了日本傳統與晚期文藝復興風格，現在是國定古蹟，說的是建築的樣式，所以填 architecture，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`The National Palace Museum is home to hundreds of thousands of ancient Chinese ______ and artwork, which are of great historical value.`, opts:[`ventifacts`, `artifacts`, `abstracts`, `impacts`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 artifact 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/artifact
+【說明】字典把 artifact 解釋為「a usually simple object (such as a tool or ornament) showing human workmanship or modification」，「especially : an object remaining from a particular period」，例句有「an artifact from the Colonial period」。題目說故宮收藏數十萬件具有高度歷史價值的中國古代文物和藝術品，所以填 artifacts，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`A palm puppet museum has been established in Yunlin County, which is the “hometown of ______ puppetry.” In the museum, you can admire beautifully crafted palm puppets, costumes, and headgear.`, opts:[`glove`, `groove`, `hoof`, `hood`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 glove puppet 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/glove%20puppet
+【說明】字典把 glove puppet 解釋為「a puppet that fits over the hand like a glove and is moved by the fingers and hand of its wearer : hand puppet」，也就是像手套一樣套在手上、用手指操作的布偶，正是布袋戲偶。題目說雲林是布袋戲的故鄉，所以 glove puppetry 就是布袋戲，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Drink stores can be found practically anywhere in built-up areas in Taiwan. Most of the ______ at these places involve tea.`, opts:[`cakes`, `sweets`, `beverages`, `oranges`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 beverage 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/beverage
+【說明】字典把 beverage 解釋為「a drinkable liquid」，例句有「Beverages are listed on the back of the menu.」。題目說台灣的飲料店到處都是，這些店賣的飲品大多和茶有關，所以填 beverages，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`When in central Taiwan, railroad ______ can plan a railway journey to Changhua Sector Garage. It has a round platform with 12 tracks that spread out like a fan—a breathtaking sight!`, opts:[`enginemen`, `employees`, `enthusiasts`, `conductors`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 enthusiast 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/enthusiast
+【說明】字典把 enthusiast 解釋為「one who is ardently attached to a cause, object, or pursuit」，例句有「a sports car enthusiast」和「skiing enthusiasts can't wait for the first snowfall of the season」，也就是熱衷某事物的愛好者。題目說到台灣中部時，鐵道迷可以安排火車之旅去彰化扇形車庫，所以填 enthusiasts，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Chu Lu Ranch in Taitung County is the largest hillside ______ in Taiwan. Herds of dairy cows roam leisurely on the grassland.`, opts:[`exposure`, `treasure`, `pasture`, `vulture`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 pasture 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/pasture
+【說明】字典把 pasture 解釋為「land or a plot of land used for grazing」，例句有「The horses were grazing in the pasture.」。題目說台東初鹿牧場是台灣最大的坡地牧場，乳牛悠閒地在草地上漫步，所以填 pasture，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Tongpan Island in Penghu features a typical basalt mesa landform with a ______ bounded by cliffs made up of well-developed, neatly stacked basalt columns.`, opts:[`storyline`, `shoreline`, `storey`, `showtime`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 shoreline 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/shoreline
+【說明】字典把 shoreline 解釋為「the line where a body of water and the shore meet」，也可指「the strip of land along the shoreline」，例句有「The road runs along the shoreline.」。題目說澎湖桶盤嶼是典型的玄武岩方山地形，海岸線被整齊堆疊的玄武岩柱所構成的崖壁包圍，所以填 shoreline，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`The indigenous tribes of Taiwan form the most northern branch of the Austronesia language group and ______ belong to the Malay race.`, opts:[`completely`, `radically`, `ethnically`, `religiously`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 ethnically 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/ethnically
+【說明】字典把 ethnically 解釋為「from an ethnic or ethnologic point of view : racially」，也就是從民族、種族的角度來說。題目說台灣原住民屬於南島語系最北的一支，在種族上屬於馬來人種，和後面的 belong to the Malay race 相呼應，所以填 ethnically，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Immigration is the place where government officials check travelers to make sure they can ______ get in or get out of the country.`, opts:[`illegally`, `secretly`, `informally`, `legally`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 legally 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/legally
+【說明】字典把 legally 解釋為「in a legal manner : in accordance with the law」，例句有「a drug that can now be legally bought and sold in many countries」。題目說移民署官員檢查旅客，確認他們可以合法入境或出境，所以填 legally，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`You must declare or dispose of any ______ or restricted goods before you reach customs.`, opts:[`projected`, `prohibited`, `progressed`, `proceeded`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 prohibit 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/prohibit
+【說明】字典把 prohibit 解釋為「to forbid by authority」，例句有「The rules prohibit dating a coworker.」，所以 prohibited goods 就是依規定禁止攜帶的物品。題目說抵達海關前必須申報或丟棄任何違禁品或管制物品，和 restricted goods 並列，所以填 prohibited，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Cryptocurrencies are ______ currencies that can be used to buy goods and services, or even traded for profit.`, opts:[`digital`, `token`, `coin`, `foreign`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 digital 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/digital
+【說明】字典把 digital 解釋為「of, relating to, or utilizing devices constructed or working by the methods or principles of electronics : electronic」，也可指「done, conveyed, or promoted by means of computerized technology and especially in an online context」。加密貨幣是透過電腦網路技術產生和流通的貨幣，題目說加密貨幣是可以購買商品服務、甚至交易獲利的數位貨幣，所以填 digital，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`An interpreter is a person who ______ a thought or expression of a source language into an expression with a comparable meaning in a target language.`, opts:[`compares`, `concludes`, `converts`, `conducts`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 convert 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/convert
+【說明】字典把 convert 解釋為「to change from one form or function to another」，例句有「converted the attic into a bedroom」，另一義「to exchange for an equivalent」的例句是「convert foreign currency into dollars」，都是 convert A into B 的用法。題目說口譯員是把來源語的想法或表達轉換成目標語中意思相當的表達的人，所以填 converts，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`The travel business has shown clearly that the largest ______ came among the relatively cheap package tour operators, and especially with tours that have a low foreign currency content.`, opts:[`services`, `setbacks`, `settings`, `settlements`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 setback 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/setback
+【說明】字典把 setback 解釋為「a checking of progress」和「defeat, reverse」，例句有「Despite some early setbacks, they eventually became a successful company.」，也就是挫折、倒退。題目說旅遊業的情況清楚顯示，最大的挫折出現在相對便宜的團體旅遊業者，所以填 setbacks，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`To access the business class ______ in the Taoyuan International Airport, all passengers must have already checked in for their onward flight and be in possession of a valid boarding pass.`, opts:[`carousels`, `airways`, `lounges`, `runways`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 lounge 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/lounge
+【說明】字典把名詞 lounge 解釋為「a room in a private home or public building for leisure activities」，例句有「We gathered in the hotel lounge for a couple of drinks.」，也就是供人休息的休息室、貴賓室。題目說要進入桃園機場的商務艙貴賓室，旅客必須已辦好轉機航班報到並持有有效登機證，所以填 lounges，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Many explorer travelers ______ to spiritual or transcendental motivations for seeking out risky and far-away places.`, opts:[`dodge`, `allude`, `evade`, `elude`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 allude 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/allude
+【說明】字典把 allude 解釋為「to make indirect reference」，例句有「Mrs. Simons alluded to some health problems, without being specific.」，是 allude to 的用法，表示提及、暗指。題目說許多探險型旅客提到精神或超脫層面的動機，作為他們尋找危險、遙遠地方的原因，空格後接 to，所以填 allude，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Today, health tourism is seen as one of the ______ service areas for elderly consumers.`, opts:[`indispensable`, `indestructible`, `baffled`, `bewildered`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 indispensable 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/indispensable
+【說明】字典把 indispensable 解釋為「absolutely necessary : essential」，例句有「fully aware that he was an indispensable assistant, he decided that it was high time that he be paid what he was worth」。題目說現今健康旅遊被視為年長消費者不可或缺的服務領域之一，所以填 indispensable，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`The evolution of modern tourism owes much to the ______ in transportation as a mode of mobility.`, opts:[`degrations`, `demotions`, `advancements`, `abasements`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 advancement 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/advancement
+【說明】字典把 advancement 解釋為「progression to a higher stage of development」和「an improved feature : improvement」，例句有「This new method is a great advancement over past techniques.」。題目說現代觀光的演進大大歸功於交通運輸作為移動方式的進步，所以填 advancements，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Make sure that your luggage has successfully passed through X-ray ______ before you leave the check-in area.`, opts:[`inspection`, `reflection`, `rendition`, `injection`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 inspection 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/inspection
+【說明】字典把 inspection 解釋為「the act of inspecting」和「a checking or testing of an individual against established standards」，例句有「Close inspection of the candles revealed some small defects.」。題目說離開報到區之前，要確認行李已經順利通過 X 光檢查，所以填 inspection，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`______ refers to the ability to successfully adapt to stressors, maintaining psychological well-being in the face of adversity.`, opts:[`Despair`, `Indifference`, `Resilience`, `Complacency`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 resilience 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/resilience
+【說明】字典把 resilience 解釋為「an ability to recover from or adjust easily to misfortune or change」，例句有「The rescue workers showed remarkable resilience in dealing with the difficult conditions.」。題目說這個詞指的是成功適應壓力、在逆境中維持心理健康的能力，和字典釋義相符，所以填 Resilience，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Earthquakes happen often and may ______ train services. Get advice on being in an earthquake-prone region.`, opts:[`erupt`, `abrupt`, `sculpt`, `disrupt`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 disrupt 詞條、erupt 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/disrupt https://www.merriam-webster.com/dictionary/erupt
+【說明】字典把 disrupt 解釋為「to interrupt the normal course or unity of」，例句有「The weather disrupted our travel plans.」，也就是打亂、中斷正常運作。題目說地震經常發生，可能會中斷火車服務，所以填 disrupt，答 D。選項 A erupt 在字典的意思是「to force out or release suddenly and often violently something (such as lava or steam) that is pent up」，指火山噴發之類的爆發，不能接 train services 當受詞。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`If you do not have appropriate ______ before you travel, you could be liable for emergency expenses.`, opts:[`subsidy`, `incentive`, `insurance`, `assurance`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 insurance 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/insurance
+【說明】字典把 insurance 解釋為「coverage by contract whereby one party undertakes to indemnify or guarantee another against loss」，例句有「insurance against theft or damage」，也就是保險。題目說出發前若沒有適當的保險，你可能要自行負擔緊急狀況的費用，所以填 insurance，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Pig’s blood cake is a popular Taiwanese street food snack made with pork blood ______ with sticky rice.`, opts:[`congealed`, `parched`, `coated`, `decorated`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 congeal 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/congeal
+【說明】字典把 congeal 解釋為「to change from a fluid to a solid state by or as if by cold」和「to make viscid or curdled : coagulate」，例句有「The gravy began to congeal in the pan.」，也就是由液體凝結成固體。題目說豬血糕是用豬血和糯米凝固製成的台灣街頭小吃，所以填 congealed，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Shilin Night Market has a fun, carnival-like atmosphere with arguably the best mix of food, games, and shopping stalls, but just be prepared to ______ your way through the crowds.`, opts:[`elbow`, `stretch`, `pave`, `glow`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 elbow 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/elbow
+【說明】字典把動詞 elbow 解釋為「to force (one's way) by pushing with or as if with the elbow」，例句有「elbowing our way through the crowd」，和題目 your way through the crowds 的句型完全相同。題目說士林夜市很好玩，但要有心理準備得在人潮中擠來擠去，所以填 elbow，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`A no-show fee will be ______ on passengers who do not cancel their reservations 3 hours before the flights take off, or do not board their flights after completion of the check-in process.`, opts:[`exerted`, `assigned`, `imposed`, `granted`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 impose 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/impose
+【說明】字典把 impose 解釋為「to establish or apply by authority」，例句有「impose a tax」和「impose penalties」，也就是依規定施加稅金、罰則等。題目說班機起飛前三小時未取消訂位、或完成報到卻沒登機的旅客會被收取未到費用（no-show fee），fee 被 imposed on 旅客，所以填 imposed，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Ladies and Gentlemen, we will soon make a brief stop at Tainan Station. Please make sure you have all your personal belongings with you, and mind the platform gap when ______ .`, opts:[`alighting`, `descending`, `halting`, `bumping`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 alight 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/alight
+【說明】字典把動詞 alight 解釋為「to come down from something (such as a vehicle)」，例句有「They alighted from the bus.」，也就是下車。題目是火車廣播，提醒乘客即將停靠台南站，請帶好隨身物品，下車時注意月台間隙，所以填 alighting，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Climbing over 2KM, the famous Alishan forest railway passes through several climate zones, including tropical, subtropical, ______ , and high-mountain forest ranges.`, opts:[`temperate`, `medium`, `arid`, `plain`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 temperate 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/temperate
+【說明】字典把 temperate 解釋為「having a moderate climate which especially lacks extremes in temperature」，也就是氣候溫和的溫帶。題目說阿里山森林鐵路爬升超過兩公里，經過熱帶、亞熱帶、溫帶和高山森林等氣候帶，排在亞熱帶和高山之間的是溫帶，所以填 temperate，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`A biometric passport includes various security features such as embedded chips, biometric data, and digital signatures, making it harder to ______ .`, opts:[`reclaim`, `cyberattack`, `misinform`, `counterfeit`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 counterfeit 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/counterfeit
+【說明】字典把動詞 counterfeit 解釋為「to imitate or feign especially with intent to deceive」，也就是「to make a fraudulent replica of」，例句有「They were counterfeiting money in his garage.」，意思是偽造。題目說生物辨識護照有內嵌晶片、生物特徵資料和數位簽章等防偽設計，讓護照更難被偽造，所以填 counterfeit，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Featuring the most local and complex flavors, the coffee served in most of the coffee shops at Alishan is grown and ______ by the owner.`, opts:[`soaked`, `roasted`, `toasted`, `smoked`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 roast 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/roast
+【說明】字典 roast 詞條有專門講咖啡的義項：「to process a raw coffee bean by drying, heating to temperatures typically between 380-450°F (190-230°C)」，例句有「roasting coffee brings out flavor, aroma, and character; it also evaporates moisture.」，也就是烘焙咖啡豆。題目說阿里山多數咖啡店的咖啡是店主自己種植、自己烘焙的，所以填 roasted，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`The growing customer and employee expectations are driving the hotel industry to prioritize decarbonization ______ and sound environmental stewardship.`, opts:[`contrivances`, `privileges`, `authentications`, `initiatives`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 initiative 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/initiative
+【說明】字典把 initiative 解釋為「an introductory step」，例句有「took the initiative in attempting to settle the issue」，也就是為了解決問題而率先採取的行動。題目說顧客和員工的期待日益提高，推動飯店業優先推行減碳行動和良好的環境管理，所以填 initiatives，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Taiwan is known for its ______ festivals and holidays, and participating in them may prove to be some of your most memorable Taiwan experiences.`, opts:[`numeric`, `myriad`, `infinitive`, `communicable`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 myriad 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/myriad
+【說明】字典把形容詞 myriad 解釋為「innumerable」，也就是「both numerous and diverse」，例句有「the myriad ways she helped others」。題目說台灣以眾多的節慶和假日聞名，參加這些活動可能會成為你在台灣最難忘的經驗，所以填 myriad，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Ladies and Gentlemen, welcome to Taiwan High Speed Rail. This train is bound for Nangang. The train will also ______ Hsinchu, Taoyuan, and Banqiao.`, opts:[`stay in`, `drop by`, `call at`, `take off`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 call at 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/call%20at
+【說明】字典把 call at 解釋為「to stop at (a place) briefly」，例句有「The ship called at the port.」，也就是中途短暫停靠某地。題目是高鐵廣播，說本列車開往南港，途中也會停靠新竹、桃園和板橋，所以填 call at，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`To ensure flight safety, passengers are to safely ______ their carry-on baggage under the seat or in the overhead baggage compartment to prevent them from sliding or falling off.`, opts:[`spread`, `preserve`, `stow`, `posit`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 stow 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/stow
+【說明】字典把 stow 解釋為「to dispose in an orderly fashion: arrange, pack」和「to put away for future use: store」，例句有「Luggage may be stowed under the seat.」，和題目的情境幾乎一樣。題目說為了飛行安全，旅客要把隨身行李妥善收放在座位下方或上方置物櫃，避免滑動或掉落，所以填 stow，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`To improve the service quality, some airlines offer passengers ______ seat selection service, allowing them to pre-select their seats online.`, opts:[`complementary`, `precocious`, `advance`, `qualifying`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 advance 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/advance
+【說明】字典把形容詞 advance 解釋為「made, sent, or furnished ahead of time」，例句有「advance sales」和「all projects require advance approval from staff」，也就是事先的、預先的。題目說有些航空公司提供預先選位服務，讓旅客可以上網預選座位，後面 pre-select 也呼應事先的意思，所以填 advance，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Uplifting, followed by ______ by rivers, caused the formation of most of the geological features of Taroko Gorge.`, opts:[`erosion`, `rotation`, `conversion`, `saturation`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 erosion 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/erosion
+【說明】字典把 erosion 解釋為「the action or process of eroding」，例句有「Centuries of erosion by wind have carved grooves in the rocks.」，正是 erosion by 加自然力量的用法。題目說地殼抬升之後再經過河流侵蝕，形成太魯閣峽谷大部分的地質景觀，所以填 erosion，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Yenshui Fireworks Festival ______ in the past when people would ask the gods for help to get rid of the epidemic in Yenshui, and they would set off firecrackers to welcome the arrival of the gods.`, opts:[`descended`, `escaped`, `incurred`, `originated`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 originate 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/originate
+【說明】字典把 originate 解釋為「to take or have origin : begin」，例句有「These stories originated during earlier times.」和「The custom is believed to have originated in the western U.S.」。題目說鹽水蜂炮起源於過去人們請神明幫忙驅除瘟疫、放鞭炮迎接神明的時候，所以填 originated，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Every year, there will be a major display of Taiwan Lantern Festival, usually by the representative animals of the Chinese ______ of the year to display.`, opts:[`ellipse`, `calendar`, `compass`, `zodiac`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 zodiac 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/zodiac
+【說明】字典 zodiac 詞條的網路例句有「According to the Chinese zodiac, 2026 is the year of the fire horse」，可見 the Chinese zodiac 指的是十二生肖，每一年對應一種生肖動物。題目說每年台灣燈會的主燈通常以當年生肖的代表動物來呈現，所以填 zodiac，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`The lowlands of Taiwan, especially the coasts, are important ______ for seabirds and for wildlife associated with the few remaining undisturbed patches of tropical strand or mangrove trees.`, opts:[`harbingers`, `habitats`, `supplies`, `origins`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 habitat 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/habitat
+【說明】字典把 habitat 解釋為「the place or environment where a plant or animal naturally or normally lives and grows」，也就是動植物的棲息地。題目說台灣的低地、尤其是海岸，是海鳥以及與殘存熱帶海岸林或紅樹林相關的野生動物的重要棲息地，所以填 habitats，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`You can check in your baggage smoothly in the airport by using a self-service check-in ______ , which issues a bag tag for you to attach to your baggage, and then go to the Self Baggage Drop.`, opts:[`stall`, `pavilion`, `cube`, `kiosk`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 kiosk 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/kiosk
+【說明】字典把 kiosk 解釋為「a small stand-alone device providing information and services on a computer screen」，例句有「Travelers use self-service kiosks in the Delta check-in area at San Francisco International Airport」。題目說在機場可以用自助報到機辦理行李托運，機器會列印行李條，再到自助行李托運處，所以填 kiosk，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`In international practice, most countries and territories may refuse entry to a foreign visitor if their passport will ______ less than six months after the date of arrival.`, opts:[`hold`, `expire`, `perspire`, `validate`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 expire 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/expire
+【說明】字典把 expire 解釋為「to exceed its period of validity」，例句有「My driver's license has expired.」，也就是證件到期失效。題目說依照國際慣例，如果外國旅客的護照在入境日後不到六個月就到期，多數國家可能拒絕其入境，所以填 expire，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Which of the following best summarizes the overall theme of the passage?`, opts:[`Tourism’s importance in boosting the economy`, `Risks associated with the tourism industry`, `Strategies for attracting more tourists`, `The need for effective, sustainable tourism management`], ans:3, passage:`請閱讀下文，回答第 71 題至第 75 題：
+
+Governments took exceptional measures to support tourism as recent crises raised awareness of the sector’s importance as an economic and social force. The strong recovery is providing a new wakeup call for governments and the sector as a whole, as destinations struggle to manage demand and the impacts on the environment and local communities. This is putting pressure on the social license for tourism and has highlighted the need to rebalance the impacts, understand the trade-offs and manage tourism sustainably, so the benefits outweigh the costs. At the same time, tourism offers untapped potential for many people, businesses, and places.
+
+Governments, at all levels, have a role to play in shaping tourism development to respond to these challenges, capitalize on opportunities, and deliver better outcomes. Many countries have updated or developed tourism strategies to reflect the post-pandemic context and priorities. These strategies look to build on recent momentum to shift to more sustainable models of tourism, to adapt to an increasingly dynamic environment and engage stakeholders around a common vision for the future of the sector. Diversifying the tourism offer and attracting new source markets and segments to emerging destinations and outside of peak periods underpins many tourism strategies, to better spread the benefits and tourist flows. Significant investments are needed to reduce the environmental impact of tourism activities, while adapting to the impacts from climate change. Tourism destinations and businesses need support to keep pace with rapid technological developments, while resources are also required to develop the transport and other infrastructure needed to better manage tourism development. Boosting the capacity of the sector to attract, retain and develop a strong and sustainable workforce is a further area of ongoing focus.
+
+However, implementation remains an issue and there is a risk that tourism slips down national policy agendas as the sector returns to pre-pandemic levels and growth paths. Effective governance practices and co-ordinated policy action are needed to deliver on these ambitions, supported by sufficient resources at national, regional, and local level. Action at destination level has an increasingly important role to play in driving momentum for change, guided by an overarching national vision for the future of tourism that in turn considers local needs and priorities, and supported by effective co-ordination mechanisms across levels of government. More granular, timely and robust evidence is also needed to manage and track progress on potential trade-offs, determine “what works” and identify emerging policy impacts and risks, as well as the costs of inaction.`, exp:`【資料依據】114 年試題第 71 題至第 75 題閱讀文章（交通部觀光署公布試題）
+【說明】文章一開始就說觀光的強勁復甦帶來壓力，「has highlighted the need to rebalance the impacts, understand the trade-offs and manage tourism sustainably, so the benefits outweigh the costs」，後面再談政府的策略、治理與證據，整篇重點是有效且永續地管理觀光，與 D 相符。A 只是開頭提到的背景，B、C 都只是文中的部分細節，不是全文主旨。所以答 D。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Which of the following is NOT mentioned as a focus area for sustainable tourism development?`, opts:[`Workforce capacity building`, `Enhancing social media marketing`, `Environmental impact reduction`, `Infrastructure development`], ans:1, exp:`【資料依據】114 年試題第 71 題至第 75 題閱讀文章（交通部觀光署公布試題）
+【說明】文章列出的發展重點包括減少環境衝擊（「Significant investments are needed to reduce the environmental impact of tourism activities」）、基礎建設（「resources are also required to develop the transport and other infrastructure」）和人力（「Boosting the capacity of the sector to attract, retain and develop a strong and sustainable workforce is a further area of ongoing focus.」），分別對應 C、D、A。文章完全沒提到社群媒體行銷。所以答 B。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`What risk does the tourism sector face as it returns to pre-pandemic levels?`, opts:[`Reduced funding from international agencies`, `Overemphasis on environmental issues`, `Decline in tourism activities`, `Losing priority on national policy agendas`], ans:3, exp:`【資料依據】114 年試題第 71 題至第 75 題閱讀文章（交通部觀光署公布試題）
+【說明】文章說「there is a risk that tourism slips down national policy agendas as the sector returns to pre-pandemic levels and growth paths」，也就是觀光回到疫情前水準後，可能在國家政策議程上被排到後面，與 D 相符。文章沒提到國際機構減少資金（A），也沒說過度重視環境（B），C 說觀光活動減少則與「returns to pre-pandemic levels」相反。所以答 D。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`What is a likely reason why effective governance practices are emphasized in the passage?`, opts:[`To ensure all tourism revenue is used for public benefit`, `To control tourism without any public input`, `To co-ordinate efforts across government levels`, `To create more restrictions on tourism development`], ans:2, exp:`【資料依據】114 年試題第 71 題至第 75 題閱讀文章（交通部觀光署公布試題）
+【說明】文章說「Effective governance practices and co-ordinated policy action are needed to deliver on these ambitions, supported by sufficient resources at national, regional, and local level.」，又說要有「effective co-ordination mechanisms across levels of government」，可見強調有效治理是為了讓中央、區域、地方各級政府協調一致，與 C 相符。A 的收入用途、B 的排除民眾參與、D 的增加限制，文章都沒有提到。所以答 C。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Why is “more granular, timely and robust evidence” important for tourism management?`, opts:[`To attract more tourists`, `To manage and track progress on tourism impacts`, `To keep pace with rapid technological developments`, `To develop a strong and sustainable workforce`], ans:1, exp:`【資料依據】114 年試題第 71 題至第 75 題閱讀文章（交通部觀光署公布試題）
+【說明】文章說「More granular, timely and robust evidence is also needed to manage and track progress on potential trade-offs, determine “what works” and identify emerging policy impacts and risks」，也就是更細緻、即時、可靠的證據是用來管理和追蹤觀光影響與取捨的進展，與 B 相符。C 的「keep pace with rapid technological developments」和 D 的發展人力，雖然文中都有出現，但說的是其他政策重點，不是證據的用途；A 吸引更多遊客文中也沒有這樣說。所以答 B。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`According to the passage, which of the following statements is TRUE?`, opts:[`With its role being further examined, more potentials of AI in the hospitality industry are yet to be uncovered.`, `AI is anticipated to indirectly take on the challenges facing the hospitality industry.`, `The challenges confronting the hospitality sector seem negligible.`, `The hospitality sector is facing universal challenges across industries.`], ans:0, passage:`請閱讀下文，回答第 76 題至第 80 題：
+
+In the fast-paced and highly competitive world of hospitality, where customer expectations are sky-high, the industry faces a multitude of challenges. These obstacles can appear overwhelming, from the need to tailor experiences to effectively managing operations in the face of constantly shifting demand. However, the advent of Artificial Intelligence (AI) marks the dawn of a new era, offering promising solutions with the potential to tackle these challenges head-on. AI is poised to automate processes, boost efficiency, and elevate decision-making in the industry by emulating human intelligence.
+
+The hospitality industry, which encompasses hotels, resorts, restaurants, and travel services, faces unique challenges in meeting the ever-increasing expectations of modern guests. With the rise of online booking platforms, social media, and review sites, guests have become more discerning and demanding. They expect personalized experiences, seamless interactions, and efficient services. This is where AI can play a vital role in transforming the hospitality industry.
+
+AI’s remarkable capacity to analyze vast datasets, forecast trends, and make intelligent decisions is fundamentally reshaping how hospitality businesses operate. AI solutions have the potential to enhance guest services, optimize operations, and improve security and safety within the hospitality sector. By leveraging AI technologies, hotels and other hospitality establishments can provide personalized recommendations to guests based on their preferences, automate routine tasks through virtual assistants and chatbots, and implement voice recognition systems for seamless control of room amenities. By harnessing the power of AI, organizations can now streamline operations for maximum efficiency, and fortify security measures to an unprecedented degree. Additionally, AI can contribute to revenue management through dynamic pricing strategies, facilitate predictive maintenance to minimize downtime and provide valuable insights through data analytics for better decision-making. As per IndustryARC, the travel and hospitality AI Market is projected to exceed the $1.2 billion milestone by 2026, with an expected Compound Annual Growth Rate (CAGR) of over 9.7% throughout the forecast period from 2021 to 2026.
+
+Yet, this is merely the tip of the iceberg. A wealth of insights and discoveries await us as we delve deeper into the role of artificial intelligence in the hospitality industry. This article discusses AI use cases in hospitality, the benefits of AI in the industry, future trends and some real-world examples.`, exp:`【資料依據】114 年試題第 76 題至第 80 題閱讀文章（交通部觀光署公布試題）
+【說明】最後一段說「Yet, this is merely the tip of the iceberg. A wealth of insights and discoveries await us as we delve deeper into the role of artificial intelligence in the hospitality industry.」，意思是隨著深入探討 AI 的角色，還有更多潛力有待發掘，與 A 相符。B 與文章說 AI 能「tackle these challenges head-on」（正面迎擊）相反；C 與「These obstacles can appear overwhelming」相反；D 與文章說餐旅業面對「unique challenges」不符。所以答 A。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`According to the passage, which of the following is NOT a potential capability of AI?`, opts:[`Boosting interpersonal networking skills`, `Shoring up security measures`, `Helping to make intelligent decision`, `Automating routine tasks`], ans:0, exp:`【資料依據】114 年試題第 76 題至第 80 題閱讀文章（交通部觀光署公布試題）
+【說明】文章提到 AI 可以「automate routine tasks through virtual assistants and chatbots」（D）、「fortify security measures to an unprecedented degree」（B），也有「make intelligent decisions」的能力（C）。文章沒有說 AI 能提升人際交流能力。題目問哪一項不是 AI 的潛在能力，所以答 A。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Which of the following is closest in meaning to the word leveraging in the third paragraph?`, opts:[`Simulating`, `Exploiting`, `Weighing`, `Overlapping`], ans:1, exp:`【資料依據】114 年試題第 76 題至第 80 題閱讀文章；Merriam-Webster 英英字典 leverage 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/leverage
+【說明】原句是「By leveraging AI technologies, hotels and other hospitality establishments can provide personalized recommendations to guests」，意思是飯店善用 AI 技術來提供個人化推薦。Merriam-Webster 對動詞 leverage 的解釋有「to use (something, such as skills or influence) to achieve or enhance a desired result」和「to use for gain」，也就是利用某樣東西來取得好處，並把 exploit 列為同義詞，所以和 Exploiting（利用）最接近。Simulating（模擬）、Weighing（權衡）、Overlapping（重疊）意思都不對。所以答 B。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Which of the following can be inferred from the passage?`, opts:[`Social media and review sites help hotel guests to become desirous for material feedback.`, `Active pricing strategies help to improve the human resource management in the hospitability sector.`, `The hospitality AI market is optimistic about its growth of value by 2026.`, `The AI potential capabilities in the hospitality industry can seamlessly apply to other industries.`], ans:2, exp:`【資料依據】114 年試題第 76 題至第 80 題閱讀文章（交通部觀光署公布試題）
+【說明】文章說「the travel and hospitality AI Market is projected to exceed the $1.2 billion milestone by 2026, with an expected Compound Annual Growth Rate (CAGR) of over 9.7%」，可以推論餐旅 AI 市場對 2026 年的價值成長抱持樂觀，與 C 相符。A 文章只說客人「have become more discerning and demanding」，沒有說他們渴望物質回饋；B 文章說動態定價有助於「revenue management」，不是人力資源管理；D 文章沒有說這些能力可以無縫套用到其他產業。所以答 C。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`This passage will most likely continue to discuss the following issues EXCEPT _____.`, opts:[`benefits of AI in hospitality`, `future trends of AI`, `examples of AI development`, `downsides of AI`], ans:3, exp:`【資料依據】114 年試題第 76 題至第 80 題閱讀文章（交通部觀光署公布試題）
+【說明】文章最後一句預告接下來的內容：「This article discusses AI use cases in hospitality, the benefits of AI in the industry, future trends and some real-world examples.」，包含 AI 的好處（A）、未來趨勢（B）和實際例子（C），沒有提到 AI 的缺點。題目問哪一項不會接著討論，所以答 D。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`}
 ];
 const KEYS=['A','B','C','D'];
 // ans：數字＝單一答案；陣列＝考選部更正後列出的選項皆給分；-1＝考選部更正一律給分
@@ -243,6 +488,7 @@ function buildQuiz(){
     const card=document.createElement('div');
     card.className='q-card';card.id=`q${i}`;
     card.innerHTML=`<div class="q-num">第 ${i+1} 題</div><div class="q-text">${q.q}</div><div class="options" id="opts${i}">${q.opts.map((opt,j)=>`<label class="option-label" id="lbl${i}_${j}" onclick="selectOption(${i},${j})"><input type="radio" name="q${i}" value="${j}"><span class="option-key">${KEYS[j]}</span><span>${opt}</span></label>`).join('')}</div>`;
+    if(q.passage){const pd=document.createElement('div');pd.className='q-passage';pd.textContent=q.passage;card.insertBefore(pd,card.querySelector('.q-text'));}
     form.appendChild(card);
   });
 }

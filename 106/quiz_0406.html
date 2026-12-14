@@ -32,6 +32,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
 .q-card.result-wrong{border-color:#fc8181;background:#fff5f5}
 .q-num{font-size:.8rem;color:#718096;margin-bottom:6px;font-weight:600}
 .q-text{font-size:1rem;color:#2d3748;margin-bottom:14px;line-height:1.6}
+.q-passage{white-space:pre-wrap;font-size:.95rem;color:#2d3748;line-height:1.7;background:#f7fafc;border-left:3px solid #cbd5e0;border-radius:6px;padding:12px 14px;margin-bottom:14px}
 .options{display:flex;flex-direction:column;gap:8px}
 .option-label{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:8px;border:1.5px solid #e2e8f0;cursor:pointer;transition:all .2s;line-height:1.5}
 .option-label:hover{background:#ebf8ff;border-color:#90cdf4}
@@ -141,86 +142,327 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
 </div>
 <script>
 const QUESTIONS = [
-  {q:`If the claimer is a proxy ______ the owner, the proxy should present a Proxy for Collection form signed by the owner and identification certificates of the proxy and the owner.`, opts:[`in space of`, `instead of`, `in spite of`, `in terms of`], ans:1},
-  {q:`PayPal is a fast and safe way to pay and get paid online, via a mobile ______ and in store.`, opts:[`apparatus`, `employment`, `expedient`, `atmosphere`], ans:0},
-  {q:`The service of PayPal gives people simpler ways to ______ money without sharing financial information, and with the flexibility to pay using their account balances, bank accounts, credit cards or promotional financing.`, opts:[`make`, `send`, `find`, `transform`], ans:1},
-  {q:`With 143 million active accounts in 193 markets and 26 currencies around the world, PayPal enables global commerce, processing more than 9 million payments every day. Because PayPal helps people _______ anytime, anywhere and in any way, the company is a driving force behind the growth of mobile commerce and processed $27 billion in mobile payments in 2013.`, opts:[`transact`, `implement`, `release`, `discharge`], ans:0},
-  {q:`On multi-lane highways (e.g. freeways, expressways, city streets, etc.), usually traffic shifts can be utilized in lieu of a detour as turn lanes can often be ______ with detours.`, opts:[`completed`, `filled`, `congested`, `mobbed`], ans:2},
-  {q:`If you are one of those people who enjoys neither the holiday season nor the singing of children, you will be glad to know that our earliest example of “noel” used to mean “Christmas carol” is a(n) ______ about the urchins who sing them.`, opts:[`complaint`, `supplement`, `compliment`, `implement`], ans:0},
-  {q:`Tour buses with ______ brakes should be inspected immediately because safety matters the most.`, opts:[`faulty`, `fabulous`, `faint`, `tender`], ans:0},
-  {q:`Taipei Pass cards are good for a(n) ______ number of rides during the period of validity. Your Taipei Pass is valid for travel on public buses in Taipei City and New Taipei City and on Taipei MRT system.`, opts:[`unlimited`, `impertinent`, `certain`, `assured`], ans:0},
-  {q:`The major culprits from transportation sources are carbon monoxide (CO), nitrogen oxides (NO and NOx), volatile organic compounds, sulfur dioxide, and hydrocarbons. These molecules react with sunlight, heat, ammonia, moisture, and other compounds to form the noxious vapors, ground level ozone, and particles that comprise ______.`, opts:[`population`, `smog`, `toxicities`, `malaria`], ans:1},
-  {q:`It makes sense because texting is more _______ and can’t be overheard.`, opts:[`discrete`, `discreet`, `discover`, `distinct`], ans:1},
-  {q:`Strolling in the lush woods with the murmuring brooks and bathing in the warm breeze can ______ your anxiety and pressure.`, opts:[`remain`, `relieve`, `revere`, `recruit`], ans:1},
-  {q:`The Taj Mahal was ______ as a UNESCO World Heritage Site in 1983 for being “the jewel of Muslim art in India and one of the universally admired masterpieces of the world’s heritage.”`, opts:[`awarded`, `rewarded`, `designated`, `contructed`], ans:2},
-  {q:`As the mountains of Taiwan are a barrier to coast-to-coast transportation, vehicular travel is vulnerable to traffic and crowding. The high speed and capacity of the Puyuma Express helps to ______ this problem.`, opts:[`soften`, `alleviate`, `exacerbate`, `aggravate`], ans:1},
-  {q:`It is a common perception that the best quality teas are the high mountain teas found in Nantou and Alishan. Grown at an ______ of 1,600m or higher, the colder weather, cleaner water and constant mist are said to provide optimal growing conditions for tea trees.`, opts:[`altitude`, `attitude`, `aloft`, `attribute`], ans:0},
-  {q:`In 2007, Machu Picchu was voted one of the New Seven Wonders of the World in a worldwide internet ______.`, opts:[`selection`, `valuation`, `poll`, `study`], ans:2},
-  {q:`Tourist deaths have been linked to altitude sickness, floods, and hiking ______ over the past decades at Machu Picchu.`, opts:[`incidents`, `accidents`, `occasions`, `instances`], ans:1},
-  {q:`Taiwanese aborigines are Austronesian peoples, with linguistic and ______ ties to other Austronesian ethnic groups, which include those of the Philippines, Malaysia, Indonesia, Madagascar and Oceania.`, opts:[`territorial`, `international`, `genetic`, `spiritual`], ans:2},
-  {q:`Standing on the observation deck to enjoy the ______ view is a must when you visit this National Park because this mountain top is surrounded by many beautiful mountains.`, opts:[`indispensable`, `breathtaking`, `irrepressible`, `responsible`], ans:1},
-  {q:`After watching Steven Spielberg’s new movie, one would agree that new 3D movie theatre technology has put older 3D movie technology in the ______.`, opts:[`contract`, `shortage`, `preview`, `shade`], ans:3},
-  {q:`A newborn kangaroo can find its mother’s pouch ______ its eyes are not yet open.`, opts:[`because`, `even though`, `since`, `if`], ans:1},
-  {q:`______ the other passengers get on the bus, we’ll leave.`, opts:[`While`, `As soon as`, `At last`, `No matter`], ans:1},
-  {q:`The next time Paul ______ to New York, he will visit the Metropolitan Museum’s famous collection of international musical instruments.`, opts:[`will fly`, `flies`, `has flown`, `will have flown`], ans:1},
-  {q:`If I hadn’t slipped on the stairs, I ______ my arm.`, opts:[`would not break`, `did not break`, `would not have broken`, `have not broken`], ans:2},
-  {q:`People in this tourist group come from many countries. One of them is from Mexico. Another is from Iraq. ______ are from China.`, opts:[`The other`, `Others`, `Other`, `Another`], ans:1},
-  {q:`Recycling is important. Regular _______ will typically contain many things that can be recycled: magazine, envelope, cardboard box, old phone book, glass bottle, jar, copper, brass, tin can, etc.`, opts:[`mess`, `leftover`, `necessity`, `rubbish`], ans:3},
-  {q:`Hawaii, which _______ eight principle islands, is a favorite vacation spot.`, opts:[`is made of`, `consists of`, `contains of`, `is having`], ans:1},
-  {q:`_______ to be tender with the young, compassionate with the aged, understanding of those who are wrong, and generous to the poor. Sometime in your life, you will have been all of these.`, opts:[`Revolve`, `Reserve`, `Resolve`, `Reverse`], ans:2},
-  {q:`Different countries have different taboos. So, you cannot be more ______ with what you do when travelling alone in a country with which you are not so familiar.`, opts:[`satisfied`, `cautious`, `ignorant`, `confused`], ans:1},
-  {q:`All of a sudden, the plane was out of ______. It eventually crashed into the sea, killing the crew and all the passengers.`, opts:[`word`, `question`, `shape`, `control`], ans:3},
-  {q:`______ the terrorist attack on the Christmas market in Germany several days before, thousands of people still gathered at the Brandenburg Gate to celebrate the arrival of 2017.`, opts:[`Except`, `Unless`, `Despite`, `In addition`], ans:2},
-  {q:`Small as it was, the inn could ______ up to two hundred tourists.`, opts:[`accelerate`, `accommodate`, `accomplish`, `associate`], ans:1},
-  {q:`The recent ______ of the flu virus has prompted scientists to develop new vaccines.`, opts:[`mutation`, `concentration`, `submission`, `elevation`], ans:0},
-  {q:`The lofty monument at the center of this city was erected about one hundred years ago in ______ of a saint who devoted his entire life to charity.`, opts:[`memory`, `spite`, `advance`, `place`], ans:0},
-  {q:`The ticket is ______. You can get your money back by filling out this online application form and sending your ticket to the following address.`, opts:[`reusable`, `disposable`, `economical`, `refundable`], ans:3},
-  {q:`Due to the blizzard, all the guests had no choice but to stay in the hotel and eat together in the ______ dining hall.`, opts:[`actual`, `influential`, `communal`, `nocturnal`], ans:2},
-  {q:`It took the team of experts three weeks to ______ a fresco of Jesus that had been ruined by a rude tourist. Fortunately, the repair was quite successful.`, opts:[`restore`, `review`, `reflect`, `reject`], ans:0},
-  {q:`Famous for being the oldest tree in Taiwan, the Alishan Sacred Tree is ______ to be about 3,000 years old.`, opts:[`extended`, `estimated`, `scheduled`, `intended`], ans:1},
-  {q:`Items such as glass bottles and ceramic vases are ______. Be careful if you have them in your luggage.`, opts:[`sluggish`, `fragile`, `circular`, `scruffy`], ans:1},
-  {q:`Confucius’ Birthday is celebrated ______ on September 28th. On that day, there will be a ceremony held to pay homage to Confucius.`, opts:[`curiously`, `rarely`, `daily`, `annually`], ans:3},
-  {q:`Lucy began to ______ and cry as she realized that her passport and money might have been stolen.`, opts:[`imply`, `rejoice`, `panic`, `relax`], ans:2},
-  {q:`Tom was quite annoyed by the beef curry stew in his meal box because he had already told the flight attendant that he was a ______.`, opts:[`vegetarian`, `physician`, `civilian`, `politician`], ans:0},
-  {q:`Though Mandarin Chinese is the ______ language of Taiwan, many people use Taiwanese in daily life.`, opts:[`extinct`, `official`, `inferior`, `developing`], ans:1},
-  {q:`Unfortunately, all John could do on his two-day trip to Beijing was to stay in the hotel: the air outside was so polluted that it would ______ his asthma.`, opts:[`condition`, `endanger`, `aggravate`, `penalize`], ans:2},
-  {q:`Without a permit, a group of cyclists made a bold attempt to ______ into the protected area. Nevertheless, they were soon stopped by the wildlife patrol.`, opts:[`transmit`, `transform`, `transpire`, `transgress`], ans:3},
-  {q:`The number of refugees in European countries such as Germany and France has _______ so drastically over the past few years that the refugee problems are making the public opinions divided.`, opts:[`resulted`, `reached`, `soared`, `selected`], ans:2},
-  {q:`Not knowing when the flight was going to take off, some tourists had lost their ______ and started yelling at the ground staff.`, opts:[`patience`, `identity`, `frugality`, `attention`], ans:0},
-  {q:`The college students volunteered to help children in the poor countries of Thailand. They were not paid for what they had done, but they took a great ______ in teaching the children.`, opts:[`petition`, `politeness`, `pleasure`, `performance`], ans:2},
-  {q:`A: We should have reached Taichung by three p.m. Right? B: Yeah. But it’s ten past three now and we’re still in Tainan. We’re ______.`, opts:[`in advance`, `behind schedule`, `out of context`, `beyond recognition`], ans:1},
-  {q:`Since the park became a popular tourist destination, there have been more than thirty reported cases of ______: the facilities were scratched, dented, or graffitied with offensive words.`, opts:[`plagiarism`, `vandalism`, `enthusiasm`, `racism`], ans:1},
-  {q:`To use the services provided on our website, you have to ______ an account first.`, opts:[`import`, `extract`, `encode`, `register`], ans:3},
-  {q:`If you’ve bought fresh fruit from those vendors, you’d better ______ it with cold water before you eat it.`, opts:[`marinate`, `expose`, `rinse`, `spill`], ans:2},
-  {q:`Non-native species may be a disastrous threat to ______ plants and animals that are native to Taiwan.`, opts:[`variable`, `historical`, `indigenous`, `alien`], ans:2},
-  {q:`______ from talking when someone is giving a lecture on a stage.`, opts:[`Refrain`, `Ensure`, `Avoid`, `Presume`], ans:0},
-  {q:`The Maldives ______ tourism as a main source of income; many local people would do their best to cater to the needs of foreign visitors.`, opts:[`fits in`, `consists of`, `stems from`, `depends on`], ans:3},
-  {q:`According to the news report, the US has evacuated all the ambassadors and diplomatic staff because that country is on the ______ of civil war.`, opts:[`side`, `strength`, `verge`, `aspect`], ans:2},
-  {q:`Mary knew a lot about Spain and was ______ in Spanish, so we let her be our tour guide when we were traveling in Barcelona.`, opts:[`fluent`, `efficient`, `beneficial`, `consistent`], ans:0},
-  {q:`At the top of this skyscraper, you will have a(n) ______ view of the New York City.`, opts:[`academic`, `epidemic`, `scientific`, `panoramic`], ans:3},
-  {q:`The employees all provided different ideas for the company trip, but they eventually reached consensus and accepted Daniel’s ______.`, opts:[`concern`, `proposal`, `regulation`, `entry`], ans:1},
-  {q:`Dave checked out the ______ on the restaurant’s Facebook page, only to find that most of them were negative.`, opts:[`comments`, `contracts`, `subscriptions`, `settings`], ans:0},
-  {q:`______ but happy, the children soon fell into sleep on the bus after playing for a whole day in the amusement park.`, opts:[`Confused`, `Delighted`, `Exhausted`, `Terrified`], ans:2},
-  {q:`While he was strolling on a beach in Kenting, he casually took a picture of a couple kissing against the ______ of the setting sun.`, opts:[`orbit`, `surface`, `foreground`, `backdrop`], ans:3},
-  {q:`Chihkan Tower, also known as Fort Provintia, is one of the historic buildings in Tainan that can be ______ back to the period of Dutch colonization.`, opts:[`transported`, `sent`, `converted`, `traced`], ans:3},
-  {q:`The scientists used tiny GPS receivers to track the ______ routes of black-faced spoonbills—birds that fly thousands of kilometers to places like Taiwan and Hong Kong and spend the winter months there.`, opts:[`development`, `communication`, `migration`, `concentration`], ans:2},
-  {q:`The monkey became ______ and started making angry hissing sounds after one of his friends made a face at it.`, opts:[`aggressive`, `embarrassing`, `ambitious`, `enlightened`], ans:0},
-  {q:`The volcano on the island has been unusually active over the past few days; many residents are afraid that it is going to ______ in no time.`, opts:[`freeze`, `erupt`, `creep`, `perish`], ans:1},
-  {q:`Some analysts worry that the decline in the number of Chinese tourists will have severe ______ for the tourism industry.`, opts:[`repercussions`, `verifications`, `investigations`, `consolidations`], ans:0},
-  {q:`The theory proposed by the distinguished geologist can reasonably ______ the formation of this type of landscapes.`, opts:[`amount to`, `wear out`, `account for`, `engage in`], ans:2},
-  {q:`The letter A in ATM ______ “automatic.”`, opts:[`calls off`, `stands for`, `appeals to`, `ends in`], ans:1},
-  {q:`My Japanese friend found Taiwanese food too ______ for her. As a result, she usually cooked by herself so that she could control the amount of oil in her meals.`, opts:[`crunchy`, `homemade`, `unfavorable`, `greasy`], ans:3},
-  {q:`Compared with its competitor, CATE Travel is undoubtedly a ______ travel agency. It is successful because it manages to provide excellent services at affordable prices.`, opts:[`leading`, `mediocre`, `disturbing`, `secondary The Tour de France has cycling on many people’s minds, and for luxury travelers, there has never been a better time to tour the world on two wheels. When the 2016 edition of the popular Travel + Leisure Magazine World’s Best Awards came out recently, tour operators were stunned. A little known company that had never appeared in the rankings before took the coveted Number One spot as the World’s Best Tour Operator. Gray & Co. is a high end, 100% custom road and mountain bike (and hike) tour operator out of Canada, created in 2009 by a longtime industry veteran specifically to address the demands of deep-pocketed, experienced travelers who had “been there and done that.” Owner Cari Gray’s forte is finding awesome places to ride, with great scenery, hotels, food, and most of all, fantastic pavement with little traffic. She raves about places that are off of many traveling cyclists’ radar, such as northern Argentina, parts of Australia and the Canary Islands, or Chile’s Atacama desert for mountain biking enthusiasts, all handpicked because of the quality of the cycling. Before running a tour to a new area, she gathers her team of guides, support drivers and mechanics, and does the trip, in advance of paying clients, to make sure everything from road conditions to the hotels is perfect. While it is hard to beat this level of white glove service, Gray & Co. is not alone—the private and bespoke bike vacation business is booming at all sorts of price points. This year marks the 50th anniversary of the entire guided cycling industry, which was pioneered by Butterfield & Robinson, whose slogan is “Slow Down to See the World,” and started taking customers on luxury journeys in 1966. For decades, B&R, as its ultra-loyal fans know it, has been the widely acclaimed, award-winning world leader in luxury scheduled cycling trips, and over the years added hiking, kayaking, sailing and “multi-sport” departures. But they have also vastly grown their bespoke business—so much that it now accounts for at least half their volume. In other words, while B&R is an awesome company, the only thing better than their regular trips is their private trips. They are ranked Number Two in the new Travel + Leisure list (which despite the number of cycling specialists, included tour operators from many other fields).`], ans:0},
-  {q:`What is the best title for the passage?`, opts:[`Gary & Co. conquered Butterfield and Robinson`, `luxury travel’s hot trend: biking and hiking vacations`, `package tour and private tour`, `slow down to see the world`], ans:1},
-  {q:`What does the word “coveted” mean?`, opts:[`generous`, `competitive`, `desired`, `honorable`], ans:2},
-  {q:`What is the meaning of “white glove service”?`, opts:[`careful service`, `first come first serve`, `dedicated service from best breed support agents`, `budget service`], ans:2},
-  {q:`What is the main idea of this passage?`, opts:[`The 2016 Travel + Leisure Magazine World’s Best Awards`, `luxury scheduled cycling trips`, `bespoke business`, `leisure and pleasure`], ans:0},
-  {q:`What does the phrase “a high end, 100% custom road and mountain bike (and hike) tour operator” mean?`, opts:[`It means a bike and hike tour guide friendly and functional.`, `It means a 100% satisfactory itinerary.`, `It means a tour worker appealing to sophisticated and discerning customers.`, `It means a cheap custom-made tour program. There are still a few people in northern Europe who think that global warming might not be such a bad thing. In Britain, where summer can sometimes seem to last little more than a few weeks, many would welcome the idea of it getting a bit hotter. Unfortunately, things are not so simple. Global warming doesn't just mean that the world will slowly get warmer. Paradoxically, it could cause certain areas to get colder—a lot colder. The latest predictions are that northern Europe could even be plunged into an ice age. While areas of southeastern Europe, such as Greece, would continue to get hotter and drier, Britain could find itself, in the winter months at least, surrounded by sea ice. The reason for this concerns the Greenland ice sheet. This is one of the biggest expanses of ice in the world—around 1,500 km long and 600 km wide. It is so big that if it all melted, sea levels would rise by 7 meters. Due to rising emissions of greenhouse gases, such as carbon dioxide from the combustion of fossil fuels, this ice sheet is melting at an alarming rate. But how could the melting of the Greenland ice sheet threaten to plunge northern Europe into a new ice age? The link in the chain of events is what some call the Gulf Stream and others call the Atlantic Conveyor. This is the stream of warm water that comes up from Central America and flows across the Atlantic to northern Europe. It is this huge mass of warm water which accounts for the relatively high temperatures enjoyed by Britain, for instance, compared with parts of Canada and Russia which are equally far north of the equator. Warm water is conveyed across to Europe near the surface of the Atlantic, and, at its northernmost point, it cools and sinks because the water from the tropics has a higher salt content, making it denser and heavier than the water near the arctic. The cold and dense water then flows south close to the ocean floor and back towards Central and South America to complete the cycle. Scientists are beginning to make bleak predictions of an impending ice age in the northern hemisphere because they have observed that the water flowing from the melting Greenland ice sheet is flowing into the path of the Gulf Stream. The water from the melted ice will reduce the density of the water in the Gulf Stream, stopping the water sinking in the north and thereby cutting off the deep southerly current, which, in turn, will cut off the northerly flow of warmer water. At that point, the seas around Britain will begin to freeze.`], ans:2},
-  {q:`What is the main purpose of the passage?`, opts:[`to provide evidence for global warming`, `to predict when the next ice age will begin`, `to explain how global warming brings about an ice age`, `to show how the density of the water in the Gulf Stream has changed over time`], ans:2},
-  {q:`Where is the passage most likely from?`, opts:[`a book review`, `a literary fiction`, `a furniture catalogue`, `a popular science magazine`], ans:3},
-  {q:`Which of the following is closest in meaning to the word “paradoxically” in the second paragraph?`, opts:[`Strangely`, `Inevitably`, `Apparently`, `Ideally`], ans:0},
-  {q:`According to the passage, why will Britain become colder if global warming is not stopped?`, opts:[`Because the increasing amount of greenhouse gases will cool down the sea water around Britain`, `Because the Gulf Stream will stop carrying warmer water to Britain`, `Because the water in the seas of Central America will be frozen`, `Because the melted ice from the Greenland ice sheet will flow south to Britain`], ans:1},
-  {q:`Which of the following can be inferred from the passage?`, opts:[`The author assumes that human activities do not actually contribute to the increase of greenhouse gases.`, `Britain would be as cold as any other region at the same altitude if the Gulf Stream did not exist.`, `The Gulf Stream is the largest ocean current in the world.`, `Russia and Canada will be much colder than they are now if global warming continues.`], ans:1}
+  {q:`If the claimer is a proxy ______ the owner, the proxy should present a Proxy for Collection form signed by the owner and identification certificates of the proxy and the owner.`, opts:[`in space of`, `instead of`, `in spite of`, `in terms of`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 instead of 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/instead%20of
+【說明】字典把 instead of 解釋為「in place of : as a substitute for or alternative to」，也就是「代替、取代」。題目說領取人若是「代替」物主前來的代理人，就要出示物主簽名的委託書，所以填 instead of，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`PayPal is a fast and safe way to pay and get paid online, via a mobile ______ and in store.`, opts:[`apparatus`, `employment`, `expedient`, `atmosphere`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 apparatus 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/apparatus
+【說明】字典把 apparatus 解釋為「an instrument or appliance designed for a specific operation」，也可指「a set of materials or equipment designed for a particular use」，也就是為特定用途設計的器具、裝置。題目說可以透過行動裝置（a mobile apparatus）或在店內用 PayPal 付款收款，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`The service of PayPal gives people simpler ways to ______ money without sharing financial information, and with the flexibility to pay using their account balances, bank accounts, credit cards or promotional financing.`, opts:[`make`, `send`, `find`, `transform`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 send 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/simple/send
+【說明】字典簡明版把 send 解釋為「to cause (a letter, an e-mail, a package, etc.) to go or to be carried from one place or person to another」，例句有「I sent [=mailed] the letter/package/check to her.」，可見寄出、送出支票這類付款工具都用 send。題目說 PayPal 讓人不必透露財務資料就能更簡單地「送錢、付款」給別人，所以 send money，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`With 143 million active accounts in 193 markets and 26 currencies around the world, PayPal enables global commerce, processing more than 9 million payments every day. Because PayPal helps people _______ anytime, anywhere and in any way, the company is a driving force behind the growth of mobile commerce and processed $27 billion in mobile payments in 2013.`, opts:[`transact`, `implement`, `release`, `discharge`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 transact 詞條、implement 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/transact https://www.merriam-webster.com/dictionary/implement
+【說明】字典把 transact 的不及物用法解釋為「to carry on business」，也就是進行交易；網路例句有「Over half of Kenya's GDP is transacted on its mobile money service, M-Pesa, which in 2022 expanded into Ethiopia.」，正是行動支付的交易情境。題目說 PayPal 讓人隨時隨地以任何方式「進行交易」，空格後面沒有受詞，transact 可當不及物動詞用，所以答 A。implement 是「to take steps to put into practice : carry out, accomplish」，例句「implement a plan」顯示它要接計畫之類的受詞，不合題意。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`On multi-lane highways (e.g. freeways, expressways, city streets, etc.), usually traffic shifts can be utilized in lieu of a detour as turn lanes can often be ______ with detours.`, opts:[`completed`, `filled`, `congested`, `mobbed`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 congestion 詞條、detour 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/congestion https://www.merriam-webster.com/dictionary/detour
+【說明】字典在 congestion 詞條收的動詞用法解釋為「to concentrate in a small or narrow space」、「clog」，例句是「Holiday traffic congested the highways.」，也就是車流塞住道路。detour 是「a roundabout way temporarily replacing part of a route」，即臨時改道。題目說多車道道路常用車道偏移取代改道，因為改道時轉彎車道常常會「壅塞」，所以 be congested with detours，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`If you are one of those people who enjoys neither the holiday season nor the singing of children, you will be glad to know that our earliest example of “noel” used to mean “Christmas carol” is a(n) ______ about the urchins who sing them.`, opts:[`complaint`, `supplement`, `compliment`, `implement`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 complaint 詞條、complement 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/complaint https://www.merriam-webster.com/dictionary/complement
+【說明】字典把 complaint 解釋為「expression of grief, pain, or dissatisfaction」，也就是抱怨、表達不滿，例句有「The board has received a number of complaints about the new policy.」。題目前半說如果你既不喜歡節慶也不喜歡小孩唱歌，你會很高興知道 noel 最早當「聖誕頌歌」用的例子，是一則「抱怨」唱歌頑童的文字，前後語氣一致，所以答 A。compliment（讚美）意思相反；字典在 complement 詞條也提醒「Do not confuse complement with compliment.」，三個字拼法相近但意思不同。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Tour buses with ______ brakes should be inspected immediately because safety matters the most.`, opts:[`faulty`, `fabulous`, `faint`, `tender`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 faulty 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/faulty
+【說明】字典把 faulty 解釋為「marked by fault or defect : imperfect」，例句是「the cause of the plane crash was traced to faulty wiring」，也就是有瑕疵、故障的。題目說煞車「有問題」的遊覽車應該立刻檢修，因為安全最重要，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Taipei Pass cards are good for a(n) ______ number of rides during the period of validity. Your Taipei Pass is valid for travel on public buses in Taipei City and New Taipei City and on Taipei MRT system.`, opts:[`unlimited`, `impertinent`, `certain`, `assured`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 unlimited 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/unlimited
+【說明】字典把 unlimited 解釋為「lacking any controls : unrestricted」，例句有「This ticket is good for unlimited travel on all trains.」和「This plan allows you to make an unlimited number of phone calls to anywhere in the U.S.」，正好是票卡在效期內不限次數搭乘的用法。所以 Taipei Pass 在有效期間內可「不限次數」搭乘，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`The major culprits from transportation sources are carbon monoxide (CO), nitrogen oxides (NO and NOx), volatile organic compounds, sulfur dioxide, and hydrocarbons. These molecules react with sunlight, heat, ammonia, moisture, and other compounds to form the noxious vapors, ground level ozone, and particles that comprise ______.`, opts:[`population`, `smog`, `toxicities`, `malaria`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 smog 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/smog
+【說明】字典把 smog 解釋為「a fog made heavier and darker by smoke and chemical fumes」，另一義是「a photochemical haze caused by the action of solar ultraviolet radiation on atmosphere polluted with hydrocarbons」，並說明是「and oxides of nitrogen especially from automobile exhaust」。題目說交通排放的一氧化碳、氮氧化物、碳氫化合物等和陽光、熱等作用，形成有毒氣體、地面臭氧和微粒，這些組成的就是「霧霾」，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`It makes sense because texting is more _______ and can’t be overheard.`, opts:[`discrete`, `discreet`, `discover`, `distinct`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 discreet 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/discreet
+【說明】字典把 discreet 解釋為「cautious and restrained (as in revealing information)」，另一義是「unobtrusive, unnoticeable」，也就是低調、不張揚、不易被察覺。題目說傳簡訊比較「低調」，也不會被旁人聽到，所以答 B。字典也特別提醒「Do not confuse discreet with discrete, which typically means "separate" or "individually distinct."」，所以拼法相近的 A discrete（分離的）不對。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Strolling in the lush woods with the murmuring brooks and bathing in the warm breeze can ______ your anxiety and pressure.`, opts:[`remain`, `relieve`, `revere`, `recruit`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 relieve 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/relieve
+【說明】字典把 relieve 解釋為「to bring about the removal or alleviation of (pain or discomfort)」，例句是「I took a pill to relieve my headache.」，也就是減輕、緩解不適。題目說在溪水潺潺的林間散步、吹著暖風，可以「紓解」焦慮和壓力，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`The Taj Mahal was ______ as a UNESCO World Heritage Site in 1983 for being “the jewel of Muslim art in India and one of the universally admired masterpieces of the world’s heritage.”`, opts:[`awarded`, `rewarded`, `designated`, `contructed`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 designate 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/designate
+【說明】字典把 designate 解釋為「to indicate and set apart for a specific purpose, office, or duty」，例句是「land designated as a wildlife refuge」，也就是被指定、劃定為某種身分。題目說泰姬瑪哈陵在 1983 年「被指定為」聯合國教科文組織世界遺產，be designated as，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`As the mountains of Taiwan are a barrier to coast-to-coast transportation, vehicular travel is vulnerable to traffic and crowding. The high speed and capacity of the Puyuma Express helps to ______ this problem.`, opts:[`soften`, `alleviate`, `exacerbate`, `aggravate`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 alleviate 詞條、aggravate 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/alleviate https://www.merriam-webster.com/dictionary/aggravate
+【說明】字典 alleviate 詞條的例句有「a new traffic pattern designed to alleviate backups」，也就是減輕、紓解交通壅塞。題目說台灣的山脈阻礙東西向交通，車輛容易塞車擁擠，普悠瑪號的高速和運量有助於「紓解」這個問題，所以答 B。D 的 aggravate 字典解釋為「to make (something) worse, more serious, or more severe」，是讓情況更糟，意思相反。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`It is a common perception that the best quality teas are the high mountain teas found in Nantou and Alishan. Grown at an ______ of 1,600m or higher, the colder weather, cleaner water and constant mist are said to provide optimal growing conditions for tea trees.`, opts:[`altitude`, `attitude`, `aloft`, `attribute`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 altitude 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/altitude
+【說明】字典把 altitude 解釋為「the vertical elevation of an object above a surface」（以海平面或地表為基準的垂直高度），例句有「Some visitors find it difficult to adjust to the city's high altitude.」，也就是海拔。題目說高山茶種在「海拔」1,600 公尺以上，at an altitude of，答 A。attitude（態度）拼法相近但意思不同。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`In 2007, Machu Picchu was voted one of the New Seven Wonders of the World in a worldwide internet ______.`, opts:[`selection`, `valuation`, `poll`, `study`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 poll 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/poll
+【說明】字典把 poll 解釋為「the casting or recording of the votes of a body of persons」，也指「a questioning or canvassing of persons selected at random or by quota to obtain information or opinions to be analyzed」，例句有「The magazine conducted a poll to find out the favorite 100 movies of all time.」，也就是投票、民調。題目說 2007 年馬丘比丘在全球網路「投票」中被選為世界新七大奇景，前面有 voted，所以答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Tourist deaths have been linked to altitude sickness, floods, and hiking ______ over the past decades at Machu Picchu.`, opts:[`incidents`, `accidents`, `occasions`, `instances`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 accident 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/accident
+【說明】字典 accident 詞條在「不幸事件」的義項下舉例「was involved in a traffic accident」，指意外事故。題目說過去數十年馬丘比丘的遊客死亡和高山症、洪水和登山「意外」有關，hiking accidents 就是登山事故，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Taiwanese aborigines are Austronesian peoples, with linguistic and ______ ties to other Austronesian ethnic groups, which include those of the Philippines, Malaysia, Indonesia, Madagascar and Oceania.`, opts:[`territorial`, `international`, `genetic`, `spiritual`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 genetic 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/genetic
+【說明】字典把 genetic 解釋為「of, relating to, caused by, or controlled by genes」，也就是基因上的、遺傳的。題目說台灣原住民屬於南島民族，和菲律賓、馬來西亞、印尼、馬達加斯加及大洋洲的南島族群有語言上和「基因上」的關聯，所以答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Standing on the observation deck to enjoy the ______ view is a must when you visit this National Park because this mountain top is surrounded by many beautiful mountains.`, opts:[`indispensable`, `breathtaking`, `irrepressible`, `responsible`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 breathtaking 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/breathtaking
+【說明】字典把 breathtaking 解釋為「very great : astonishing」，例句是「The view of the mountains was breathtaking.」，正是形容山景壯觀得令人屏息。題目說這座山頂被許多美麗的山環繞，站在觀景台欣賞「令人屏息的」景色是必做的事，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`After watching Steven Spielberg’s new movie, one would agree that new 3D movie theatre technology has put older 3D movie technology in the ______.`, opts:[`contract`, `shortage`, `preview`, `shade`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 put in the shade 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/put%20in%20the%20shade
+【說明】字典把 put (someone or something) in the shade 解釋為「to be much better than (someone or something)」，例句是「Their performance really put ours in the shade.」，也就是遠遠勝過、使相形失色。題目說看完史蒂芬史匹柏的新片，會同意新的 3D 戲院技術讓舊的 3D 技術「相形失色」，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`A newborn kangaroo can find its mother’s pouch ______ its eyes are not yet open.`, opts:[`because`, `even though`, `since`, `if`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 even though 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/even%20though
+【說明】字典把 even though 解釋為「used as a stronger way to say 'though' or 'although'」，例句有「I'm going even though it may rain.」，也就是「即使、儘管」。題目說新生的袋鼠「即使」眼睛還沒張開，也能找到媽媽的育兒袋，前後是讓步關係，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`______ the other passengers get on the bus, we’ll leave.`, opts:[`While`, `As soon as`, `At last`, `No matter`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 as soon as 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/as%20soon%20as
+【說明】字典把 as soon as 解釋為「immediately at or shortly after the time that」，例句有「call as soon as you get there」，也就是「一……就……」。題目說其他乘客「一」上車，我們就出發，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`The next time Paul ______ to New York, he will visit the Metropolitan Museum’s famous collection of international musical instruments.`, opts:[`will fly`, `flies`, `has flown`, `will have flown`], ans:1, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`If I hadn’t slipped on the stairs, I ______ my arm.`, opts:[`would not break`, `did not break`, `would not have broken`, `have not broken`], ans:2, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`People in this tourist group come from many countries. One of them is from Mexico. Another is from Iraq. ______ are from China.`, opts:[`The other`, `Others`, `Other`, `Another`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 other 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/other
+【說明】字典 other 詞條的代名詞用法標註「sometimes plural in construction」，解釋為「a different or additional one」，名詞用法的例句有「the others came later」，網路例句有「The larger question has been left to others.」，可見 other 可以加 s 當複數代名詞，指「其他的人」。題目說團員來自許多國家，一位來自墨西哥，另一位來自伊拉克，「其他一些人」來自中國，動詞用 are 表示主詞是複數，所以用 Others，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Recycling is important. Regular _______ will typically contain many things that can be recycled: magazine, envelope, cardboard box, old phone book, glass bottle, jar, copper, brass, tin can, etc.`, opts:[`mess`, `leftover`, `necessity`, `rubbish`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 rubbish 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/rubbish
+【說明】字典把 rubbish 解釋為「useless waste or rejected matter : trash」，例句有「Please, pick the rubbish up off the ground.」，也就是垃圾、廢棄物。題目說一般「垃圾」裡通常有很多可回收的東西，像雜誌、信封、紙箱、玻璃瓶、鐵罐等，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Hawaii, which _______ eight principle islands, is a favorite vacation spot.`, opts:[`is made of`, `consists of`, `contains of`, `is having`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 consist of 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/consist%20of
+【說明】字典把 consist of 解釋為「to be formed or made up of (specified things or people)」，例句是「Breakfast consisted of cereal, fruit, and orange juice.」，也就是由……組成。題目說夏威夷「由」八個主要島嶼「組成」，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`_______ to be tender with the young, compassionate with the aged, understanding of those who are wrong, and generous to the poor. Sometime in your life, you will have been all of these.`, opts:[`Revolve`, `Reserve`, `Resolve`, `Reverse`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 resolve 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/resolve
+【說明】字典把 resolve 解釋為「to reach a firm decision about」，例句有「resolve to get more sleep」和「She resolved to quit smoking.」，也就是下定決心做某事，後面接 to 不定詞。題目是祈使句，要人「下定決心」對年輕人溫柔、對長者慈悲、對犯錯者體諒、對窮人慷慨，所以 Resolve to，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Different countries have different taboos. So, you cannot be more ______ with what you do when travelling alone in a country with which you are not so familiar.`, opts:[`satisfied`, `cautious`, `ignorant`, `confused`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 cautious 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/cautious
+【說明】字典把 cautious 解釋為「careful about avoiding danger or risk」，例句有「Any cautious tourist will guard her passport.」和「You cannot be overly cautious when you're driving in snow.」，也就是小心謹慎，而且 cannot be overly cautious 正是「再小心也不為過」的句型。題目說各國禁忌不同，在不熟悉的國家獨自旅行時，行事「再謹慎也不為過」，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`All of a sudden, the plane was out of ______. It eventually crashed into the sea, killing the crew and all the passengers.`, opts:[`word`, `question`, `shape`, `control`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 control 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/control
+【說明】字典 control 詞條的兒童版名詞例句是「the car went out of control」，也就是交通工具失去控制。題目說飛機突然「失控」，最後墜入海中，機組員和乘客全數罹難，所以 out of control，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`______ the terrorist attack on the Christmas market in Germany several days before, thousands of people still gathered at the Brandenburg Gate to celebrate the arrival of 2017.`, opts:[`Except`, `Unless`, `Despite`, `In addition`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 despite 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/despite
+【說明】字典把介系詞 despite 解釋為 in spite of（儘管），例句有「played despite an injury」和「we went to the party despite the bad weather outside」，後面直接接名詞片語。題目說「儘管」幾天前德國聖誕市集才發生恐攻，仍有數千人聚集在布蘭登堡門慶祝 2017 年到來，空格後是名詞片語 the terrorist attack，所以答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Small as it was, the inn could ______ up to two hundred tourists.`, opts:[`accelerate`, `accommodate`, `accomplish`, `associate`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 accommodate 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/accommodate
+【說明】字典 accommodate 詞條的例句有「a hotel that can accommodate about 100 people」和「Over 600 people can be accommodated on the cruise ship.」，也就是旅館、船隻能容納多少人。題目說這間旅店雖小，卻可「容納」多達兩百名旅客，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`The recent ______ of the flu virus has prompted scientists to develop new vaccines.`, opts:[`mutation`, `concentration`, `submission`, `elevation`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 mutation 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/mutation
+【說明】字典把 mutation 解釋為「a significant and basic alteration : change」，也指遺傳物質的變化「a relatively permanent change in hereditary material that involves either a change in chromosome structure or number」，例句有「The condition is caused by a genetic mutation.」，也就是突變。題目說流感病毒最近的「突變」促使科學家研發新疫苗，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`The lofty monument at the center of this city was erected about one hundred years ago in ______ of a saint who devoted his entire life to charity.`, opts:[`memory`, `spite`, `advance`, `place`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 in memory of 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/in%20memory%20of
+【說明】字典把 in memory of 解釋為「made or done to honor someone who has died」，例句是「The monument is in memory of the soldiers who died in battle on this field.」，正是為紀念逝者而立紀念碑的用法。題目說市中心的高聳紀念碑約百年前建立，是為了「紀念」一位一生奉獻慈善的聖人，所以 in memory of，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`The ticket is ______. You can get your money back by filling out this online application form and sending your ticket to the following address.`, opts:[`reusable`, `disposable`, `economical`, `refundable`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 refundable 詞條、refund 詞條、reusable 詞條、disposable 詞條、economical 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/refundable https://www.merriam-webster.com/dictionary/refund https://www.merriam-webster.com/dictionary/reusable https://www.merriam-webster.com/dictionary/disposable https://www.merriam-webster.com/dictionary/economical
+【說明】字典把 refundable 解釋為「capable of being refunded」，例句有「refundable deposit」；refund 則是「to return (money) in restitution, repayment, or balancing of accounts」，也就是退錢。題目第二句說填寫線上申請表並把票寄回就能拿回退款，所以票是「可退費的」，答 D。其他選項意思不合：reusable 是「capable of being used again or repeatedly」（可重複使用），disposable 是「designed to be used once or only a limited number of times and then thrown away」（用過即丟），economical 是「operating with little waste or at a saving」（節省的），都和拿回錢無關。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Due to the blizzard, all the guests had no choice but to stay in the hotel and eat together in the ______ dining hall.`, opts:[`actual`, `influential`, `communal`, `nocturnal`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 communal 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/communal
+【說明】字典把 communal 解釋為「participated in, shared, or used in common by members of a group or community」，例句有「a communal kitchen」和「gathered for a communal meal」，也就是大家共用的。題目說因為暴風雪，所有房客只能待在旅館裡，在「共用的」餐廳一起用餐，所以答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`It took the team of experts three weeks to ______ a fresco of Jesus that had been ruined by a rude tourist. Fortunately, the repair was quite successful.`, opts:[`restore`, `review`, `reflect`, `reject`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 restore 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/restore
+【說明】字典把 restore 解釋為「to bring back to or put back into a former or original state」，例句有「restore an old house」和「an antique car that is being carefully restored」，也就是修復回原本的樣子。題目說專家團隊花了三週「修復」被無禮遊客毀損的耶穌壁畫，後一句也說修復（the repair）很成功，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Famous for being the oldest tree in Taiwan, the Alishan Sacred Tree is ______ to be about 3,000 years old.`, opts:[`extended`, `estimated`, `scheduled`, `intended`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 estimate 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/estimate
+【說明】字典把 estimate 解釋為「to determine roughly the size, extent, or nature of」，也就是粗略估計，例句有被動用法「The cost of the project has been estimated at about 10 million dollars.」。題目說阿里山神木是台灣最老的樹，「估計」約有三千歲，be estimated to be，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Items such as glass bottles and ceramic vases are ______. Be careful if you have them in your luggage.`, opts:[`sluggish`, `fragile`, `circular`, `scruffy`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 fragile 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/fragile
+【說明】字典把 fragile 解釋為「easily broken or destroyed」，例句是「a fragile vase」，也就是易碎的。題目說玻璃瓶、陶瓷花瓶這類物品「易碎」，行李裡有的話要小心，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Confucius’ Birthday is celebrated ______ on September 28th. On that day, there will be a ceremony held to pay homage to Confucius.`, opts:[`curiously`, `rarely`, `daily`, `annually`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 annually 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/annually
+【說明】字典把 annually 解釋為「once a year : each year」，例句有「an event that occurs annually」，也就是每年一次。題目說孔子誕辰「每年」在 9 月 28 日慶祝，當天舉行祭孔典禮，固定日期的節日就是每年一次，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Lucy began to ______ and cry as she realized that her passport and money might have been stolen.`, opts:[`imply`, `rejoice`, `panic`, `relax`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 panic 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/panic
+【說明】字典把 panic 的不及物動詞解釋為「to be affected with panic」，例句是「If something goes wrong, don't panic.」，也就是驚慌失措。題目說 Lucy 發現護照和錢可能被偷，開始「驚慌」並哭了起來，所以答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Tom was quite annoyed by the beef curry stew in his meal box because he had already told the flight attendant that he was a ______.`, opts:[`vegetarian`, `physician`, `civilian`, `politician`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 vegetarian 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/vegetarian
+【說明】字典把 vegetarian 解釋為「a person who does not eat meat」，也就是素食者。題目說 Tom 已經告訴空服員自己吃素，餐盒裡卻是咖哩燉牛肉，所以很不高興，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Though Mandarin Chinese is the ______ language of Taiwan, many people use Taiwanese in daily life.`, opts:[`extinct`, `official`, `inferior`, `developing`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 official 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/official
+【說明】字典 official 形容詞「經規定或承認為正式的」義項下，直接舉例「an official language」，也就是官方語言。題目說雖然華語是台灣的「官方」語言，很多人日常生活中說台語，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Unfortunately, all John could do on his two-day trip to Beijing was to stay in the hotel: the air outside was so polluted that it would ______ his asthma.`, opts:[`condition`, `endanger`, `aggravate`, `penalize`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 aggravate 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/aggravate
+【說明】字典把 aggravate 解釋為「to make (something) worse, more serious, or more severe : to intensify (something) unpleasantly」，例句有「His back injury was aggravated by too much exercise.」和「The symptoms were aggravated by drinking alcohol.」，也就是使病情惡化。題目說北京外面空氣汙染嚴重，會「加重」John 的氣喘，所以他只能待在旅館，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Without a permit, a group of cyclists made a bold attempt to ______ into the protected area. Nevertheless, they were soon stopped by the wildlife patrol.`, opts:[`transmit`, `transform`, `transpire`, `transgress`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 transgress 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/transgress
+【說明】字典把 transgress 解釋為「to go beyond a boundary or limit」，及物用法是「to go beyond limits set or prescribed by : violate」，也就是越界、違反規定。題目說一群單車騎士沒有許可證就大膽試圖「越界」闖入保護區，很快被野生動物巡查員攔下，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`The number of refugees in European countries such as Germany and France has _______ so drastically over the past few years that the refugee problems are making the public opinions divided.`, opts:[`resulted`, `reached`, `soared`, `selected`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 soar 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/soar
+【說明】字典把 soar 解釋為「to rise or increase dramatically (as in position, value, or price)」，例句有「The temperature soared to 100 degrees.」，也就是數量急遽上升。題目說德國、法國等歐洲國家的難民人數過去幾年「激增」（soared so drastically），使輿論分歧，所以答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Not knowing when the flight was going to take off, some tourists had lost their ______ and started yelling at the ground staff.`, opts:[`patience`, `identity`, `frugality`, `attention`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 patience 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/patience
+【說明】字典把 patience 解釋為「the ability to act with calm or restraint under provocation or strain」，例句有「The team continues to play poorly, and many fans are starting to lose patience.」，lose patience 就是失去耐心。題目說不知道班機何時起飛，有些旅客「失去耐心」，開始對地勤人員大吼，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`The college students volunteered to help children in the poor countries of Thailand. They were not paid for what they had done, but they took a great ______ in teaching the children.`, opts:[`petition`, `politeness`, `pleasure`, `performance`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 pleasure 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/pleasure
+【說明】字典把 pleasure 解釋為「a state of gratification」，例句有「She takes pleasure in helping others.」和「His grandparents took great pleasure in seeing him graduate from college.」，take great pleasure in 就是「樂於、很享受做某事」。題目說大學生到泰國偏鄉當志工沒有報酬，但他們「很樂於」教孩子，所以答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`A: We should have reached Taichung by three p.m. Right? B: Yeah. But it’s ten past three now and we’re still in Tainan. We’re ______.`, opts:[`in advance`, `behind schedule`, `out of context`, `beyond recognition`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 behind schedule 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/behind%20schedule
+【說明】字典把 behind schedule 解釋為「not according to schedule : late」，例句是「We're running about five minutes behind schedule.」，也就是進度落後、誤點。對話中 A 說應該下午三點到台中，B 說現在已經三點十分，還在台南，所以「進度落後了」，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Since the park became a popular tourist destination, there have been more than thirty reported cases of ______: the facilities were scratched, dented, or graffitied with offensive words.`, opts:[`plagiarism`, `vandalism`, `enthusiasm`, `racism`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 vandalism 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/vandalism
+【說明】字典把 vandalism 解釋為「willful or malicious destruction or defacement of public or private property」，也就是蓄意破壞公共或私人財物。題目冒號後說明設施被刮傷、凹陷或被塗鴉寫上冒犯字眼，正是「蓄意破壞公物」，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`To use the services provided on our website, you have to ______ an account first.`, opts:[`import`, `extract`, `encode`, `register`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 register 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/register
+【說明】字典把 register 解釋為「to enroll one's name in a register」和「to make or secure official entry of in a register」，例句有「Did you register to vote?」和「registered at the hotel」，也就是登記、註冊。題目說要使用網站服務必須先「註冊」帳號，register an account，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`If you’ve bought fresh fruit from those vendors, you’d better ______ it with cold water before you eat it.`, opts:[`marinate`, `expose`, `rinse`, `spill`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 rinse 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/rinse
+【說明】字典把 rinse 解釋為「to cleanse by flushing with liquid (such as water)」，兒童版解釋為「to wash lightly with water」，例句正好是「rinse the apple before you eat it」，也就是用水沖洗。題目說向小販買了新鮮水果，吃之前最好用冷水「沖洗」一下，所以答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Non-native species may be a disastrous threat to ______ plants and animals that are native to Taiwan.`, opts:[`variable`, `historical`, `indigenous`, `alien`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 indigenous 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/indigenous
+【說明】字典把 indigenous 解釋為「produced, growing, living, or occurring natively or naturally in a particular region or environment」，也就是某地原生的、本土的。題目說外來種可能對台灣「原生」動植物造成災難性威脅，空格後也說明是 native to Taiwan，所以答 C。D 的 alien 是外來的，意思相反。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`______ from talking when someone is giving a lecture on a stage.`, opts:[`Refrain`, `Ensure`, `Avoid`, `Presume`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 refrain 詞條、avoid 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/refrain https://www.merriam-webster.com/dictionary/avoid
+【說明】字典把 refrain 的不及物用法解釋為「to keep oneself from doing, feeling, or indulging in something and especially from following a passing impulse」，例句是「refrained from having dessert」，也就是 refrain from 加動名詞表示「克制不做」。題目說有人在台上演講時，請「克制、不要」講話，空格後接 from talking，所以答 A。avoid 雖然字典解釋為「to refrain from」，但例句「avoid overeating」顯示它直接接動名詞，不接 from，所以 C 不合句型。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`The Maldives ______ tourism as a main source of income; many local people would do their best to cater to the needs of foreign visitors.`, opts:[`fits in`, `consists of`, `stems from`, `depends on`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 depend on 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/depend%20on
+【說明】字典把 depend on 解釋為「to need (someone or something) for support, help, etc.」，例句有「He no longer depends on his parents for money.」和「They depend heavily/largely/solely/entirely on her income to pay the bills.」，也就是依賴某來源維生。題目說馬爾地夫「依賴」觀光作為主要收入來源，當地人會盡力迎合外國遊客的需求，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`According to the news report, the US has evacuated all the ambassadors and diplomatic staff because that country is on the ______ of civil war.`, opts:[`side`, `strength`, `verge`, `aspect`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 verge 詞條、threat 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/verge https://www.merriam-webster.com/dictionary/threat
+【說明】字典把 verge 解釋為「brink, threshold」，例句有「… a country on the verge of destruction …」，on the verge of 就是「瀕臨、即將」。題目說美國撤離所有大使和外交人員，因為那個國家「瀕臨」內戰，on the verge of civil war，答 C。字典 threat 詞條也有類似情境的例句「a country under threat of civil war」。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Mary knew a lot about Spain and was ______ in Spanish, so we let her be our tour guide when we were traveling in Barcelona.`, opts:[`fluent`, `efficient`, `beneficial`, `consistent`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 fluent 詞條、efficient 詞條、beneficial 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/fluent https://www.merriam-webster.com/dictionary/efficient https://www.merriam-webster.com/dictionary/beneficial
+【說明】字典把 fluent 解釋為「capable of using a language easily and accurately」，例句正好是「fluent in Spanish」，也就是語言流利。題目說 Mary 很了解西班牙、西班牙語也很「流利」，所以在巴塞隆納旅行時請她當導遊，答 A。efficient 是「capable of producing desired results with little or no waste (as of time or materials)」（有效率的），beneficial 是「producing good results or helpful effects」（有益的），都不是形容語言能力。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`At the top of this skyscraper, you will have a(n) ______ view of the New York City.`, opts:[`academic`, `epidemic`, `scientific`, `panoramic`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 panoramic 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/panoramic
+【說明】字典把 panoramic 解釋為「showing a full or wide view」，例句有「panoramic views of the water」，也就是全景的、視野遼闊的。題目說在摩天大樓頂端可以欣賞紐約市的「全景」，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`The employees all provided different ideas for the company trip, but they eventually reached consensus and accepted Daniel’s ______.`, opts:[`concern`, `proposal`, `regulation`, `entry`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 proposal 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/proposal
+【說明】字典把 proposal 解釋為「something proposed : suggestion」，例句有「Everyone thought the proposal made sense.」，也就是提案、建議。題目說員工對公司旅遊各有不同點子，最後達成共識，接受了 Daniel 的「提案」，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Dave checked out the ______ on the restaurant’s Facebook page, only to find that most of them were negative.`, opts:[`comments`, `contracts`, `subscriptions`, `settings`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 comment 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/comment
+【說明】字典把 comment 解釋為「an observation or remark expressing an opinion or attitude」，網路例句有「Snowflake Village announced its return on Facebook and the comments were joyous.」，正是臉書貼文底下的留言、評論。題目說 Dave 查看餐廳臉書粉絲頁上的「評論」，結果發現大多是負評，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`______ but happy, the children soon fell into sleep on the bus after playing for a whole day in the amusement park.`, opts:[`Confused`, `Delighted`, `Exhausted`, `Terrified`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 exhausted 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/exhausted
+【說明】字典把 exhausted 解釋為「depleted of energy : extremely tired」，也就是筋疲力盡。題目說孩子們在遊樂園玩了一整天，雖然「累壞了」但很開心，很快就在車上睡著，所以答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`While he was strolling on a beach in Kenting, he casually took a picture of a couple kissing against the ______ of the setting sun.`, opts:[`orbit`, `surface`, `foreground`, `backdrop`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 backdrop 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/backdrop
+【說明】字典把 backdrop 解釋為「a painted cloth hung across the rear of a stage」，也引申為 background（背景），例句有「The mountains provided a perfect backdrop for the wedding photos.」，也就是拍照時的背景。題目說他在墾丁海邊散步時，隨手拍下一對情侶以夕陽為「背景」接吻的照片，against the backdrop of the setting sun，答 D。C 的 foreground 是前景，和夕陽在後方的位置不合。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Chihkan Tower, also known as Fort Provintia, is one of the historic buildings in Tainan that can be ______ back to the period of Dutch colonization.`, opts:[`transported`, `sent`, `converted`, `traced`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 trace 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/trace
+【說明】字典 trace 詞條的「追溯、研究」義項例句有「trace the history of the war」和「trace your ancestry」，片語列表也收了「(can) trace one's history (back) to」，也就是某事物的歷史可以「追溯到」某個時期。題目說赤崁樓（普羅民遮城）是台南可以「追溯」到荷蘭殖民時期的古蹟之一，be traced back to，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`The scientists used tiny GPS receivers to track the ______ routes of black-faced spoonbills—birds that fly thousands of kilometers to places like Taiwan and Hong Kong and spend the winter months there.`, opts:[`development`, `communication`, `migration`, `concentration`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 migration 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/migration
+【說明】字典把 migration 解釋為「the act, process, or an instance of migrating」，例句有「watched the migration of the birds overhead」，網路例句也有「migration routes grew visible」，也就是遷徙、遷徙路線。題目說科學家用小型 GPS 追蹤黑面琵鷺的「遷徙」路線，後面也說明牠們飛行數千公里到台灣、香港過冬，所以答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`The monkey became ______ and started making angry hissing sounds after one of his friends made a face at it.`, opts:[`aggressive`, `embarrassing`, `ambitious`, `enlightened`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 aggressive 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/aggressive
+【說明】字典把 aggressive 解釋為「tending toward or exhibiting aggression」，例句有「He started to get aggressive and began to shout.」，兒童版也有「an aggressive dog」，也就是具攻擊性的。題目說同伴對那隻猴子扮鬼臉後，牠變得「有攻擊性」，開始發出憤怒的嘶聲，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`The volcano on the island has been unusually active over the past few days; many residents are afraid that it is going to ______ in no time.`, opts:[`freeze`, `erupt`, `creep`, `perish`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 erupt 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/erupt
+【說明】字典把 erupt 解釋為「to force out or release suddenly and often violently something (such as lava or steam) that is pent up」，例句是「The volcano erupted with tremendous force.」，也就是火山爆發。題目說島上的火山這幾天異常活躍，許多居民擔心它很快就會「爆發」，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Some analysts worry that the decline in the number of Chinese tourists will have severe ______ for the tourism industry.`, opts:[`repercussions`, `verifications`, `investigations`, `consolidations`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 repercussion 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/repercussion
+【說明】字典把 repercussion 解釋為「a widespread, indirect, or unforeseen effect of an act, action, or event」，並註明通常用複數，例句有「your decision not to go to college will have repercussions you'll feel for years to come」，也就是某事帶來的廣泛影響、後果。題目說分析師擔心中國遊客減少會對觀光業造成嚴重「衝擊」，have severe repercussions for，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`The theory proposed by the distinguished geologist can reasonably ______ the formation of this type of landscapes.`, opts:[`amount to`, `wear out`, `account for`, `engage in`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 account for 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/account%20for
+【說明】字典把 account for 解釋為「to give a reason or explanation for (something)」，例句是「How do you account for your success?」，也就是解釋、說明原因。題目說這位知名地質學家提出的理論可以合理「解釋」這類地形的形成，所以答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`The letter A in ATM ______ “automatic.”`, opts:[`calls off`, `stands for`, `appeals to`, `ends in`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 stand for 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/stand%20for
+【說明】字典把 stand for 解釋為「to be a symbol for : represent」，例句是「The symbol @ stands for "at."」，也就是代表、是……的縮寫。題目說 ATM 裡的字母 A「代表」automatic，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`My Japanese friend found Taiwanese food too ______ for her. As a result, she usually cooked by herself so that she could control the amount of oil in her meals.`, opts:[`crunchy`, `homemade`, `unfavorable`, `greasy`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 greasy 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/greasy
+【說明】字典把 greasy 解釋為「containing an unusual amount of grease」，例句有「greasy food」和「My doctor told me to avoid greasy food.」，也就是油膩的。題目說日本朋友覺得台灣菜太「油膩」，所以常自己煮，好控制餐點的用油量，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Compared with its competitor, CATE Travel is undoubtedly a ______ travel agency. It is successful because it manages to provide excellent services at affordable prices.`, opts:[`leading`, `mediocre`, `disturbing`, `secondary`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 leading 詞條、mediocre 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/leading https://www.merriam-webster.com/dictionary/mediocre
+【說明】字典把 leading 解釋為「coming or ranking first : foremost」，例句有「She's one of the leading authorities on the stock market.」，也就是居領先地位的。題目說和競爭對手相比，CATE 旅行社無疑是一家「領先的」旅行社，因為它能以平價提供優質服務而成功，所以答 A。B 的 mediocre 字典解釋為「of moderate or low quality, value, ability, or performance : ordinary, so-so」，是平庸的，和後句說它很成功矛盾。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`What is the best title for the passage?`, opts:[`Gary & Co. conquered Butterfield and Robinson`, `luxury travel’s hot trend: biking and hiking vacations`, `package tour and private tour`, `slow down to see the world`], ans:1, passage:`請閱讀下文，回答第 71 題至第 75 題：
+
+The Tour de France has cycling on many people’s minds, and for luxury travelers, there has never been a better time to tour the world on two wheels. When the 2016 edition of the popular Travel + Leisure Magazine World’s Best Awards came out recently, tour operators were stunned. A little known company that had never appeared in the rankings before took the coveted Number One spot as the World’s Best Tour Operator. Gray & Co. is a high end, 100% custom road and mountain bike (and hike) tour operator out of Canada, created in 2009 by a longtime industry veteran specifically to address the demands of deep-pocketed, experienced travelers who had “been there and done that.” Owner Cari Gray’s forte is finding awesome places to ride, with great scenery, hotels, food, and most of all, fantastic pavement with little traffic. She raves about places that are off of many traveling cyclists’ radar, such as northern Argentina, parts of Australia and the Canary Islands, or Chile’s Atacama desert for mountain biking enthusiasts, all handpicked because of the quality of the cycling. Before running a tour to a new area, she gathers her team of guides, support drivers and mechanics, and does the trip, in advance of paying clients, to make sure everything from road conditions to the hotels is perfect.
+
+While it is hard to beat this level of white glove service, Gray & Co. is not alone—the private and bespoke bike vacation business is booming at all sorts of price points. This year marks the 50th anniversary of the entire guided cycling industry, which was pioneered by Butterfield & Robinson, whose slogan is “Slow Down to See the World,” and started taking customers on luxury journeys in 1966. For decades, B&R, as its ultra-loyal fans know it, has been the widely acclaimed, award-winning world leader in luxury scheduled cycling trips, and over the years added hiking, kayaking, sailing and “multi-sport” departures. But they have also vastly grown their bespoke business—so much that it now accounts for at least half their volume. In other words, while B&R is an awesome company, the only thing better than their regular trips is their private trips. They are ranked Number Two in the new Travel + Leisure list (which despite the number of cycling specialists, included tour operators from many other fields).`, exp:`【資料依據】106 年試題第 71 題至第 75 題閱讀文章（考選部公布試題）
+【說明】文章一開頭就說「there has never been a better time to tour the world on two wheels」，第二段又說「the private and bespoke bike vacation business is booming at all sorts of price points」，介紹的 Gray & Co. 和 B&R 都是高檔的單車、健行旅遊業者，可見主旨是「豪華旅遊的熱門趨勢：單車與健行假期」。A 的「Gary & Co. 打敗 B&R」只是排名細節（選項原文把 Gray 寫成 Gary），C 跟團與私人行程、D B&R 的標語都只是文中片段。所以答 B。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`What does the word “coveted” mean?`, opts:[`generous`, `competitive`, `desired`, `honorable`], ans:2, exp:`【資料依據】106 年試題第 71 題至第 75 題閱讀文章；Merriam-Webster 英英字典 coveted 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/coveted
+【說明】文中說這家公司「took the coveted Number One spot as the World’s Best Tour Operator」，也就是拿下大家都想要的第一名。字典把 coveted 解釋為「earnestly wished for or sought after」，例句有「a coveted prize/honor」，意思就是「令人渴望的」，和 desired 相同；generous（慷慨的）、competitive（競爭的）、honorable（光榮的）都不是這個字的意思。所以答 C。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`What is the meaning of “white glove service”?`, opts:[`careful service`, `first come first serve`, `dedicated service from best breed support agents`, `budget service`], ans:2, exp:`【資料依據】106 年試題第 71 題至第 75 題閱讀文章；Merriam-Webster 英英字典 white-glove 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/white-glove
+【說明】文章說老闆會先帶著「her team of guides, support drivers and mechanics」實地走一趟，確保「everything from road conditions to the hotels is perfect」，接著說「While it is hard to beat this level of white glove service」。字典把 white-glove 解釋為「marked by special care or attention : meticulous」，並舉「white-glove service」為例，指無微不至的服務；官方答案 C 是用文中那支由嚮導、司機、技師組成的專業團隊來說明這種用心的服務。B 先到先服務、D 平價服務都不符。所以答 C。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`What is the main idea of this passage?`, opts:[`The 2016 Travel + Leisure Magazine World’s Best Awards`, `luxury scheduled cycling trips`, `bespoke business`, `leisure and pleasure`], ans:0, exp:`【資料依據】106 年試題第 71 題至第 75 題閱讀文章（考選部公布試題）
+【說明】文章從「When the 2016 edition of the popular Travel + Leisure Magazine World’s Best Awards came out recently, tour operators were stunned.」開始，介紹拿下第一名的 Gray & Co.，最後再說 B&R「are ranked Number Two in the new Travel + Leisure list」，全篇是圍繞這次評選結果展開的。B 豪華定期單車行程、C 客製化業務都只是 B&R 的細節，D 休閒與娛樂太籠統。所以答 A。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`What does the phrase “a high end, 100% custom road and mountain bike (and hike) tour operator” mean?`, opts:[`It means a bike and hike tour guide friendly and functional.`, `It means a 100% satisfactory itinerary.`, `It means a tour worker appealing to sophisticated and discerning customers.`, `It means a cheap custom-made tour program.`], ans:2, exp:`【資料依據】106 年試題第 71 題至第 75 題閱讀文章；Merriam-Webster 英英字典 high-end 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/high-end
+【說明】文中說 Gray & Co. 是為了「address the demands of deep-pocketed, experienced travelers who had “been there and done that.”」而成立，客人是有錢又見多識廣的旅客。字典把 high-end 解釋為「of superior quality or sophistication and usually high in price」，所以這句話是指迎合品味講究、要求高的客人的高檔客製化業者。D 說便宜，與 high end 相反；A、B 文中都沒有提到。所以答 C。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`What is the main purpose of the passage?`, opts:[`to provide evidence for global warming`, `to predict when the next ice age will begin`, `to explain how global warming brings about an ice age`, `to show how the density of the water in the Gulf Stream has changed over time`], ans:2, passage:`請閱讀下文，回答第 76 題至第 80 題：
+
+There are still a few people in northern Europe who think that global warming might not be such a bad thing. In Britain, where summer can sometimes seem to last little more than a few weeks, many would welcome the idea of it getting a bit hotter.
+
+Unfortunately, things are not so simple. Global warming doesn't just mean that the world will slowly get warmer. Paradoxically, it could cause certain areas to get colder—a lot colder. The latest predictions are that northern Europe could even be plunged into an ice age. While areas of southeastern Europe, such as Greece, would continue to get hotter and drier, Britain could find itself, in the winter months at least, surrounded by sea ice.
+
+The reason for this concerns the Greenland ice sheet. This is one of the biggest expanses of ice in the world—around 1,500 km long and 600 km wide. It is so big that if it all melted, sea levels would rise by 7 meters. Due to rising emissions of greenhouse gases, such as carbon dioxide from the combustion of fossil fuels, this ice sheet is melting at an alarming rate. But how could the melting of the Greenland ice sheet threaten to plunge northern Europe into a new ice age?
+
+The link in the chain of events is what some call the Gulf Stream and others call the Atlantic Conveyor. This is the stream of warm water that comes up from Central America and flows across the Atlantic to northern Europe. It is this huge mass of warm water which accounts for the relatively high temperatures enjoyed by Britain, for instance, compared with parts of Canada and Russia which are equally far north of the equator. Warm water is conveyed across to Europe near the surface of the Atlantic, and, at its northernmost point, it cools and sinks because the water from the tropics has a higher salt content, making it denser and heavier than the water near the arctic. The cold and dense water then flows south close to the ocean floor and back towards Central and South America to complete the cycle.
+
+Scientists are beginning to make bleak predictions of an impending ice age in the northern hemisphere because they have observed that the water flowing from the melting Greenland ice sheet is flowing into the path of the Gulf Stream. The water from the melted ice will reduce the density of the water in the Gulf Stream, stopping the water sinking in the north and thereby cutting off the deep southerly current, which, in turn, will cut off the northerly flow of warmer water. At that point, the seas around Britain will begin to freeze.`, exp:`【資料依據】106 年試題第 76 題至第 80 題閱讀文章（考選部公布試題）
+【說明】文章先說「Paradoxically, it could cause certain areas to get colder—a lot colder.」，接著提問「But how could the melting of the Greenland ice sheet threaten to plunge northern Europe into a new ice age?」，後面兩段就逐步解釋全球暖化如何讓墨西哥灣流中斷、使北歐變冷。文章不是在證明全球暖化存在（A），也沒預測冰河期何時開始（B），灣流密度只是說明過程的一環（D）。所以答 C。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Where is the passage most likely from?`, opts:[`a book review`, `a literary fiction`, `a furniture catalogue`, `a popular science magazine`], ans:3, exp:`【資料依據】106 年試題第 76 題至第 80 題閱讀文章（考選部公布試題）
+【說明】文章用淺白方式說明科學現象，例如「This is one of the biggest expanses of ice in the world—around 1,500 km long and 600 km wide.」，並引用「Scientists are beginning to make bleak predictions」，這是給一般讀者看的科普文章寫法。它不是書評（A）、文學小說（B），更不是家具型錄（C）。所以答 D。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Which of the following is closest in meaning to the word “paradoxically” in the second paragraph?`, opts:[`Strangely`, `Inevitably`, `Apparently`, `Ideally`], ans:0, exp:`【資料依據】106 年試題第 76 題至第 80 題閱讀文章；Merriam-Webster 英英字典 paradoxically 詞條、paradox 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/paradoxically https://www.merriam-webster.com/dictionary/paradox
+【說明】原句是「Paradoxically, it could cause certain areas to get colder—a lot colder.」，全球暖化反而讓某些地方變冷，與常理相反。字典把 paradox 解釋為「a statement or sentiment that is seemingly contradictory or opposed to common sense and yet is perhaps true」，paradoxical 詞條的例句正好是「the paradoxical theory that global warming will lead to the next Ice Age」。所以 paradoxically 是「看似矛盾地、說來奇怪地」，最接近 Strangely；Inevitably（必然地）、Apparently（顯然地）、Ideally（理想地）都不對。所以答 A。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`According to the passage, why will Britain become colder if global warming is not stopped?`, opts:[`Because the increasing amount of greenhouse gases will cool down the sea water around Britain`, `Because the Gulf Stream will stop carrying warmer water to Britain`, `Because the water in the seas of Central America will be frozen`, `Because the melted ice from the Greenland ice sheet will flow south to Britain`], ans:1, exp:`【資料依據】106 年試題第 76 題至第 80 題閱讀文章（考選部公布試題）
+【說明】文章說融冰流入灣流，「The water from the melted ice will reduce the density of the water in the Gulf Stream, stopping the water sinking in the north and thereby cutting off the deep southerly current, which, in turn, will cut off the northerly flow of warmer water.」，也就是灣流不再把溫暖海水帶到英國，接著「the seas around Britain will begin to freeze」。A 說溫室氣體直接讓海水變冷、C 說中美洲海水結冰，文中都沒有；D 錯在融冰是流進灣流的路徑，不是往南流到英國。所以答 B。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Which of the following can be inferred from the passage?`, opts:[`The author assumes that human activities do not actually contribute to the increase of greenhouse gases.`, `Britain would be as cold as any other region at the same altitude if the Gulf Stream did not exist.`, `The Gulf Stream is the largest ocean current in the world.`, `Russia and Canada will be much colder than they are now if global warming continues.`], ans:1, exp:`【資料依據】106 年試題第 76 題至第 80 題閱讀文章（考選部公布試題）
+【說明】文中說灣流「accounts for the relatively high temperatures enjoyed by Britain, for instance, compared with parts of Canada and Russia which are equally far north of the equator」，可推知若沒有灣流，英國會和同樣緯度的地區一樣冷。A 與文中把融冰歸因於燃燒化石燃料的說法相反；C 文中沒說灣流是世界最大洋流；D 文中說的是北歐會變冷，沒有說俄羅斯和加拿大。所以答 B。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`}
 ];
 const KEYS=['A','B','C','D'];
 // ans：數字＝單一答案；陣列＝考選部更正後列出的選項皆給分；-1＝考選部更正一律給分
@@ -243,6 +485,7 @@ function buildQuiz(){
     const card=document.createElement('div');
     card.className='q-card';card.id=`q${i}`;
     card.innerHTML=`<div class="q-num">第 ${i+1} 題</div><div class="q-text">${q.q}</div><div class="options" id="opts${i}">${q.opts.map((opt,j)=>`<label class="option-label" id="lbl${i}_${j}" onclick="selectOption(${i},${j})"><input type="radio" name="q${i}" value="${j}"><span class="option-key">${KEYS[j]}</span><span>${opt}</span></label>`).join('')}</div>`;
+    if(q.passage){const pd=document.createElement('div');pd.className='q-passage';pd.textContent=q.passage;card.insertBefore(pd,card.querySelector('.q-text'));}
     form.appendChild(card);
   });
 }

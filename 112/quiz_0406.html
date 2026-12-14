@@ -32,6 +32,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
 .q-card.result-wrong{border-color:#fc8181;background:#fff5f5}
 .q-num{font-size:.8rem;color:#718096;margin-bottom:6px;font-weight:600}
 .q-text{font-size:1rem;color:#2d3748;margin-bottom:14px;line-height:1.6}
+.q-passage{white-space:pre-wrap;font-size:.95rem;color:#2d3748;line-height:1.7;background:#f7fafc;border-left:3px solid #cbd5e0;border-radius:6px;padding:12px 14px;margin-bottom:14px}
 .options{display:flex;flex-direction:column;gap:8px}
 .option-label{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:8px;border:1.5px solid #e2e8f0;cursor:pointer;transition:all .2s;line-height:1.5}
 .option-label:hover{background:#ebf8ff;border-color:#90cdf4}
@@ -141,86 +142,319 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
 </div>
 <script>
 const QUESTIONS = [
-  {q:`I’ll like the mixed green salad. What kind of ______ do you have?`, opts:[`seasonings`, `flavors`, `dressings`, `tastes`], ans:2},
-  {q:`Tourists may ______ themselves in the city if there is a giant map at the exit of each MRT station in Taipei.`, opts:[`attend`, `orient`, `pursue`, `strive`], ans:1},
-  {q:`______ all COVID-19 restrictions lifted, overseas visitors to Taiwan won’t be required to undergo any kind of quarantine.`, opts:[`As`, `While`, `Because`, `With`], ans:3},
-  {q:`Foreigners without an ROC (Taiwan) Resident Certificate are required to ______ an Arrival Card.`, opts:[`check in`, `fill in`, `settle down`, `look after`], ans:1},
-  {q:`Guabao, a steamed sandwich, ______ a hamburger that has a soft white bun filled with braised pork, pickled vegetables, peanut powder, and cilantro.`, opts:[`assembles`, `dissembles`, `resembles`, `accumulates`], ans:2},
-  {q:`Tomorrow morning, Clement will fly from Taoyuan International Airport and stop in Istanbul ______ to his country, Nigeria.`, opts:[`en masse`, `bon voyage`, `bon mot`, `en route`], ans:3},
-  {q:`She is now looking for ______ airline tickets in order to return to her homeland soon.`, opts:[`ludicrous`, `exorbitant`, `prevailing`, `affordable`], ans:3},
-  {q:`When traveling abroad, you should carefully choose the money changers to ____ currencies.`, opts:[`converge`, `convert`, `conduct`, `replace`], ans:1},
-  {q:`A day to Yilan is the ideal holiday ______ for you to stay away from the frenetic pace of life in Taipei.`, opts:[`portal`, `gateway`, `getaway`, `shortcut`], ans:2},
-  {q:`______ you have any questions regarding the loss of your wallet and passport abroad, feel free to contact us anytime during office hours.`, opts:[`Should`, `Had`, `Were`, `Would`], ans:0},
-  {q:`You must remain seated while the fasten-seat-belt signals are ______ during turbulence.`, opts:[`illustrated`, `impaired`, `intensified`, `illuminated`], ans:3},
-  {q:`Most premium airlines provide passengers with superior levels of comfort, seats, ______ , and luggage management.`, opts:[`amenities`, `immunity`, `lodging`, `intensity`], ans:0},
-  {q:`Do I need to dial the international ______ while making a call abroad?`, opts:[`zip code`, `barcode`, `QR code`, `area code`], ans:3},
-  {q:`Most foreigners find Taipei summertime intolerable because the majority of summer days are ______ .`, opts:[`placid`, `muggy`, `bleak`, `murky`], ans:1},
-  {q:`After days of nonstop rain, it finally ______ today.`, opts:[`lay up`, `lay on`, `let up`, `let on`], ans:2},
-  {q:`Simply give our customer service a call, and we will gladly ______ your trips to match any particular requirements or interests you may have.`, opts:[`accustom`, `assimilate`, `configure`, `customize`], ans:3},
-  {q:`Yingge District in New Taipei City has been renowned for its ______ for a long time, but recently, tourists have realized that this area offers so much more.`, opts:[`boutique`, `bazaar`, `fabric`, `pottery`], ans:3},
-  {q:`You can’t call a trip to Tainan complete without tasting the city’s two breakfast ______ : milkfish congee and beef soup.`, opts:[`crops`, `ingredients`, `staples`, `clips`], ans:2},
-  {q:`______ beef may seem like a great choice for holidays and other special occasions, some research suggests it may not be the healthiest option.`, opts:[`Since`, `While`, `When`, `What`], ans:1},
-  {q:`The Duomo di Milano in Italy has over 3,400 sculptures, making it the place with the most ______ in the world.`, opts:[`statures`, `statues`, `status`, `statutes`], ans:1},
-  {q:`In many countries, it is customary to leave a ______ while dining out.`, opts:[`tip-off`, `gratitude`, `gratuity`, `rip-off`], ans:2},
-  {q:`It is not uncommon to find street ______ selling tasty and inexpensive food on the streets in Taiwan.`, opts:[`donors`, `creditors`, `vendors`, `pitchers`], ans:2},
-  {q:`______ tourism is a sort of tourism in which tourists visit locations where they may learn family history and develop family connections.`, opts:[`Ecological`, `Ancestry`, `Collective`, `Spiritual`], ans:1},
-  {q:`Most tour guides earn ______ on sales in addition to their base salary.`, opts:[`dedication`, `remission`, `commitment`, `commission`], ans:3},
-  {q:`To compensate for the loss of foreign tourists caused by COVID-19 restrictions, Taiwanese travel businesses have shifted ______ towards domestic trips.`, opts:[`gears`, `commands`, `handles`, `wheels`], ans:0},
-  {q:`The Dragon Boat Festival ______ Qu-Yuan, an old poet who drowned himself when a ruler ignored his advice.`, opts:[`chastises`, `comforts`, `commemorates`, `appraises`], ans:2},
-  {q:`People in Taiwan like eating shaved ice with fruit or other delicious ______ .`, opts:[`accessories`, `chemicals`, `toppings`, `crops`], ans:2},
-  {q:`Taiwan’s ______ shows have reached a new level of creativity and artistic excellence through the hard work of the Huang family in Yuenlin.`, opts:[`figurine`, `dragon dancing`, `beehive`, `puppet`], ans:3},
-  {q:`Much of Taiwan’s natural beauty and wealth are ______ on the east coast of the island.`, opts:[`consumed`, `abandoned`, `persevered`, `conserved`], ans:3},
-  {q:`A: Does your restaurant supply a continental breakfast? B: ____`, opts:[`We serve it from 6:00 a.m. to 10:00 a.m.`, `Yes, it is.`, `Yes, we do, and it’s served in a buffet style.`, `It costs $9.99 for adults and is free for children under 12.`], ans:2},
-  {q:`A: How does Mexican cuisine taste? B: ______`, opts:[`Taco and burrito.`, `It has a spicy and heavy flavor.`, `I like it medium.`, `It has a lot of different fillings.`], ans:1},
-  {q:`A: Can I use my EasyCard to rent YouBikes? B: ______`, opts:[`Yes, it can be purchased at any convenience store.`, `It costs 5 dollars for the first 30 minutes.`, `Yes, you can use it on subways, buses and YouBikes.`, `Yes, it’s easy and convenient to ride a YouBike.`], ans:2},
-  {q:`A: I’m Emily Smith in 316. I’m checking out. B: ______`, opts:[`Very good. The invoice is included.`, `I’ll be right over, Ms. Smith.`, `Can I pay with a traveler’s check?`, `Just one moment. I’ll check on you later.`], ans:1},
-  {q:`A: I love this breeze. B: ______`, opts:[`Is there a tornado coming?`, `I didn’t know that.`, `I agree that a stuffy day would be best for an outing.`, `And it is cool. It is neither too hot nor too cold.`], ans:3},
-  {q:`A: You’ve traveled to Europe before. B: ______`, opts:[`Maybe. Where would you like to visit?`, `Yes, that’s true. Do you want to go on a trip?`, `How much time do you want to spend?`, `I appreciate your curiosity.`], ans:1},
-  {q:`A: Have you had any issues renewing your visa? B: ______`, opts:[`Good idea, I’m ready.`, `No, nothing worked out for me.`, `Yes, I’d like to find a dealer.`, `Not yet.`], ans:3},
-  {q:`The doctor wrote me a/an ______ . I need to get it filled at the pharmacy.`, opts:[`operation`, `reception`, `prescription`, `description`], ans:2},
-  {q:`Usually a ______ passenger will change from one plane to another and stop over at a midpoint for at most 24 hours before continuing the next journey.`, opts:[`transformed`, `transfer`, `transport`, `transplant`], ans:1},
-  {q:`All our VIP customers will receive a ______ bottle of wine without charge.`, opts:[`complimentary`, `complementary`, `contemplative`, `compensatory`], ans:0},
-  {q:`If passengers have anything that needs to be declared, they should go through ______ .`, opts:[`Quarantine`, `Airport Terminals`, `Transit Lounges`, `Customs`], ans:3},
-  {q:`Sir, we need your ______ for a confirmed and guaranteed reservation.`, opts:[`balance`, `arrival`, `deposit`, `consent`], ans:2},
-  {q:`Every time when I fly to London, I get serious ______ . It makes me uneasy.`, opts:[`jet lag`, `intention`, `occasion`, `affection`], ans:0},
-  {q:`Niagara Falls is an impressive natural wonder, and I enjoy its ______ view.`, opts:[`spectator`, `spectacular`, `spectacle`, `spectrum`], ans:1},
-  {q:`Only when David was stopped by a policeman for drunk driving did he realize that his passport had ______ and he was forced to return home.`, opts:[`inspired`, `expired`, `conspired`, `perspired`], ans:1},
-  {q:`We have been committed to delivering the best service and are always working to conduct business ______ as smoothly as possible.`, opts:[`implants`, `employments`, `discharges`, `transactions`], ans:3},
-  {q:`If you are not completely satisfied with our product, you can return it for a full ______ .`, opts:[`loan`, `premium`, `interest`, `refund`], ans:3},
-  {q:`In the travel ______ , you’ll find information about tours, itineraries, maps, discounts and coupons, or package holidays.`, opts:[`brochures`, `brides`, `brooks`, `brooches`], ans:0},
-  {q:`Mineral fields used to be a marvelous scenic spot but it has lost its ______ in recent years.`, opts:[`apparatus`, `approach`, `appeal`, `appendix`], ans:2},
-  {q:`The salespersons ______ that their organic foods do not have preservatives.`, opts:[`catered`, `guaranteed`, `deported`, `refrained`], ans:1},
-  {q:`You need to ______ your flight 72 hours prior to departure directly with the airline or simply check- in online at the applicable airline’s website.`, opts:[`forecast`, `withdraw`, `compensate`, `reconfirm`], ans:3},
-  {q:`Designed by British architects, the hotel can ______ more than 700 people.`, opts:[`accommodate`, `alienate`, `acquaint`, `apologize`], ans:0},
-  {q:`A: Good afternoon. May I help you? B: We have been waiting in the ______ for one and a half hours, but some of our group members still can’t find their luggage.`, opts:[`departure lounge`, `boarding gate`, `baggage claim area`, `the immigration counter`], ans:2},
-  {q:`Tourist: I’d like to make a long distance call to New York. Hotel Clerk: Yes. ______ Tourist: Yes, I would.`, opts:[`Would you mind holding for a moment?`, `Can you put me through to Peter Scott?`, `I’m afraid you’ve got the wrong number.`, `Would you like to make a direct-dial call?`], ans:3},
-  {q:`Tourist : Could you tell me the international country code for France, please? Hotel Clerk: ______`, opts:[`33 is the country calling code assigned to France.`, `There is no one by Tom Dunkley registered at this hotel.`, `I will transfer your call to Albert’s room.`, `Would you like to leave a message?`], ans:0},
-  {q:`Information Desk Clerk: Are you lost? How may I help you? Tourist: ______`, opts:[`I’d like to order take-out here.`, `A one-way ticket to Chicago, please.`, `Please show me how to get to Taiwan Taoyuan International Airport.`, `I’m very much obliged to you.`], ans:2},
-  {q:`Passenger: ______ John: Two dollars one way, three dollars round trip.`, opts:[`How often do the buses run?`, `What’s the bus fare to The Metropolitan Museum of Art?`, `How much do I owe you?`, `What’s the charge of the express package?`], ans:1},
-  {q:`Flight attendant: Ladies and gentlemen, soon we will be landing at O’Hare International Airport. Please fasten your seat belts and observe the ______ sign.`, opts:[`No Spitting`, `No Parking`, `No Admittance`, `No Smoking`], ans:3},
-  {q:`Patient: ______ Pharmacist: The directions are in the medicine bag. Read them carefully before you use it.`, opts:[`How much is the medicine?`, `How long have you been to the clinic?`, `How often do I have to go to the clinic?`, `How many times a day should I take this?`], ans:3},
-  {q:`Doctor: What are the ______ ? Tiffany: Well, I have an upset stomach. I also have a cold and fever.`, opts:[`signs`, `symptoms`, `signals`, `sights`], ans:1},
-  {q:`Doctor: Hello, Janet. What seems to be the problem? Janet: I ______ well since I joined a tour group last Monday.`, opts:[`didn’t feel`, `hadn’t been feeling`, `haven’t been feeling`, `haven’t been felt`], ans:2},
-  {q:`A ______ is someone who is employed in a hotel to help guests arrange things, such as local tours, theatre tickets and restaurant reservations.`, opts:[`concierge`, `security guard`, `maintenance worker`, `maid`], ans:0},
-  {q:`Before going abroad, you need to understand the current exchange rates and have some New Taiwan dollars ______ into U.S. dollars.`, opts:[`convert`, `converting`, `to convert`, `converted`], ans:3},
-  {q:`If you are not hungry, we can order one meal and share it. The ______ are very big.`, opts:[`elements`, `portions`, `flavors`, `categories`], ans:1},
-  {q:`Today’s special is steamed fish. You can ______ the lemon and salt on the fish.`, opts:[`spit`, `splash`, `spread`, `sprinkle`], ans:3},
-  {q:`The plastic vegetable leaves on the plate are for decoration only. They are not ______ .`, opts:[`fragile`, `edible`, `portable`, `appropriate`], ans:1},
-  {q:`Waiter: ______ Guest: Medium-well, please.`, opts:[`May I show you the dessert menu?`, `Would you like more?`, `What would you like to order, sir?`, `How would you like your steak cooked?`], ans:3},
-  {q:`Attendant: Oh, I’m afraid your bag has exceeded the maximum baggage ______ , so you’ll have to pay the excess fare. Mr. Brown: Oh, right.`, opts:[`allowance`, `receipt`, `surcharge`, `currency`], ans:0},
-  {q:`Customs: ______ Vincent: I’m visiting some friends and relatives.`, opts:[`How long do you plan to stay?`, `Where will you be staying?`, `Have you got anything to declare?`, `What’s the purpose of your visit?`], ans:3},
-  {q:`Ladies and gentlemen, please be careful while opening the overhead ______ as any items stowed inside might fall out, and take all your personal belongings with you.`, opts:[`aircraft`, `compartment`, `instrument`, `detector`], ans:1},
-  {q:`Hotel clerk: How may I help you? Guest: Yes. Could you tell me about your hotel ______ ? Hotel clerk: We have a bar, a gym, a swimming pool, tennis courts and a buffet restaurant. Guest: Great. Thanks for the information. In the past few years, most major airlines have announced their plans to use commercial electric airplanes. Travelers can soon travel to different places via an electric aircraft. Take United Airlines for example. They will offer fossil fuel-free domestic flights by 2026. In addition, Sweden and Denmark also declared their plans to use fossil fuel-free electric-powered airplanes by 2030. Electric air travel (i.e. traveling with an electric-powered aircraft) is going mainstream. There are various methods to supply electricity; however, the most common way is to use batteries. The climate crisis has been worsening these past few years. One of the major contributors to this environmental problem is air transportation. The aviation sector has released huge amounts of carbon dioxide (CO2) into the atmosphere every year. Unfortunately, airplanes are predicted to triple their CO2 emissions by 2050 if left unchecked now. Most major airlines have thus signed up to meet the targeted net-zero carbon emissions by 2050. Governments from many different countries are establishing policies to help protect the environment. Austria and France have enacted bans on short-haul domestic flights. In the United States of America, the government is also pushing to reduce CO2 emissions through clean-energy transportation. As presented, the use of small electric airplanes is the first step towards greener air travel. The development of larger electric planes may take several years. Still, you can expect to hear that electric air travel will be going mainstream in the coming years.`, opts:[`vacancies`, `appointments`, `facilities`, `chains`], ans:2},
-  {q:`What is the main idea of the passage?`, opts:[`As science develops, views of travel do not change.`, `Traveling with an electric-powered aircraft is going mainstream.`, `It does not suggest a different solution to a problem.`, `The climate crisis has been worsening these past few years.`], ans:1},
-  {q:`According to the passage, what is the most common way to supply electricity?`, opts:[`To use batteries.`, `To use ocean thermal energy.`, `To use solar energy.`, `To use wind energy.`], ans:0},
-  {q:`Which of the following is true about commercial electric airplanes?`, opts:[`United Airlines have announced that they will offer fossil fuel-free domestic flights by 2030.`, `Sweden and Denmark also declared their plans to use fossil fuel-free airplanes by 2026.`, `Air transportation is one of the major contributors to the worsening environmental problem.`, `The aviation sector has released huge amounts of oxygen into the atmosphere every year.`], ans:2},
-  {q:`Which of the following is true about helping protect the environment?`, opts:[`Austria and France have announced their plans to use electric air travel by 2030.`, `Sweden and Denmark have enacted bans on short-haul domestic flights.`, `Airplanes are predicted to double their CO2 emissions by 2050 if left unchecked now.`, `In the United States of America, the government is also pushing to reduce CO2 emissions through clean-energy transportation.`], ans:3},
-  {q:`What is the advantage of electric air travel? I was filled with excitement and awe as our vehicle jolted ______ down the muddy paths of the wildlife reserve. Incredible creatures roamed the savannah, and the sceneries itself were some of the most stunning I’ve ever seen. Safari traveling is a thrilling and one-of-a-kind opportunity to take in the splendor and variety of the natural world. In order to see and photograph wild creatures in their natural environment, safari vacationers often visit an African wildlife reserve or national park. In my experience, seeing iconic and endangered animals like lions, elephants, and gorillas in their natural habitats is expected to be a staple of a safari vacation. My favorite part of the trip was getting to see a group of wild canine animals in their natural habitat. I’d never had such a good look at these endangered creatures before. Aside from getting an up-close glimpse at the animals, tourists can receive insight into their habits and routines from knowledgeable guides on several safari programs that include guided drives within the park. Safaris sometimes involve more than just visits to zoos and sanctuaries to see animals; they often provide opportunities for hiking, birdwatching, and cultural immersion. Memories created on the safari journey will last a lifetime since it was truly once in a lifetime opportunity. I think a trip to Africa for a safari would be amazing if you have the chance to go. You won’t soon forget this incredible journey.`, opts:[`It is cheaper.`, `Electric air travel is the first step towards greener air travel.`, `Electric air travel does not help reduce CO2 emissions.`, `It is faster.`], ans:1},
-  {q:`Which is NOT a reason why the author suggests going on a safari vacation?`, opts:[`To achieve a serene vacation.`, `To discover the diversity of the natural world.`, `To see animals in their natural environment.`, `To observe some endangered creatures.`], ans:0},
-  {q:`What does the word “jolted” mean?`, opts:[`Shattered.`, `Shot.`, `Shook.`, `Shrank.`], ans:2},
-  {q:`What was the highlight of the author’s safari’s trip?`, opts:[`He was surrounded by the most breathtaking landscapes he had ever seen.`, `He had the chance to see a pack of wild dogs up close.`, `He could experience the beauty and diversity of the natural world.`, `He could get close to some of the most famous and endangered animals in the world, like lions and gorillas.`], ans:1},
-  {q:`According to this passage, what can tourists learn from these knowledgeable safari guides?`, opts:[`They can learn about the animals’ behavior and habits.`, `They can learn about endangered animal species.`, `They can learn about several African wildlife sanctuaries.`, `They can get knowledge about the splendor of nature.`], ans:0},
-  {q:`According to this passage, which of the following is NOT included in safari vacations besides animal sightings?`, opts:[`Hiking.`, `Observing birds.`, `Animal breeding.`, `Cultural encounters.`], ans:2}
+  {q:`I’ll like the mixed green salad. What kind of ______ do you have?`, opts:[`seasonings`, `flavors`, `dressings`, `tastes`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 dressing 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/dressing
+【說明】字典 dressing 有一個義項解釋為「a sauce for adding to a dish (such as a salad)」，也就是加在菜餚（例如沙拉）上的醬汁，也就是沙拉醬。題目說要點綜合生菜沙拉，接著問有哪幾種「沙拉醬」，所以答 C dressings。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`Tourists may ______ themselves in the city if there is a giant map at the exit of each MRT station in Taipei.`, opts:[`attend`, `orient`, `pursue`, `strive`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 orient 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/orient
+【說明】字典 orient 當動詞有一個義項是「to acquaint with the existing situation or environment」，也就是讓人熟悉所處的環境、搞清楚方位，另有「to ascertain the bearings of」（確定方位）的義項。題目說每個捷運站出口若有大地圖，遊客就能在城市裡「辨認方位」，orient themselves 就是讓自己弄清楚身在何處，所以答 B orient。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`______ all COVID-19 restrictions lifted, overseas visitors to Taiwan won’t be required to undergo any kind of quarantine.`, opts:[`As`, `While`, `Because`, `With`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 with 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/with
+【說明】字典 with 有一個用法是「used as a function word to indicate an attendant fact or circumstance」，也就是用來表示伴隨的事實或情況，例句是「stood there with his hat on」。題目 With all COVID-19 restrictions lifted 是「隨著所有防疫限制都解除」，是 with 加受詞再加過去分詞表示附帶情況的句型，後面主要子句說外國旅客不必再隔離，所以答 D With。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`Foreigners without an ROC (Taiwan) Resident Certificate are required to ______ an Arrival Card.`, opts:[`check in`, `fill in`, `settle down`, `look after`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 fill in 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/fill%20in
+【說明】字典 fill in 的兒童版釋義有「to furnish with specified information」，也就是填入指定的資料，例句是「fill in an application」（填申請表）。題目說沒有居留證的外國人必須「填寫」入境登記表（Arrival Card），所以答 B fill in。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`Guabao, a steamed sandwich, ______ a hamburger that has a soft white bun filled with braised pork, pickled vegetables, peanut powder, and cilantro.`, opts:[`assembles`, `dissembles`, `resembles`, `accumulates`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 resemble 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/resemble
+【說明】字典把 resemble 解釋為「to be like or similar to」，也就是和某物相像，例句是「he resembles his father」。題目說刈包是一種蒸的夾餅，「很像」一個漢堡，軟白的饅頭皮裡夾著滷肉、酸菜、花生粉和香菜，所以答 C resembles。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`Tomorrow morning, Clement will fly from Taoyuan International Airport and stop in Istanbul ______ to his country, Nigeria.`, opts:[`en masse`, `bon voyage`, `bon mot`, `en route`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 en route 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/en%20route
+【說明】字典把 en route 解釋為「on or along the way」，也就是在途中，例句「The train then cuts through northwestern Ontario's forests, en route to its final destination」。題目說 Clement 從桃園機場起飛，在「返回」奈及利亞的途中於伊斯坦堡停留，en route to his country 就是「在回國途中」，所以答 D en route。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`She is now looking for ______ airline tickets in order to return to her homeland soon.`, opts:[`ludicrous`, `exorbitant`, `prevailing`, `affordable`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 affordable 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/affordable
+【說明】字典把 affordable 解釋為「able to be afforded : having a cost that is not too high」，也就是價格不會太高、負擔得起，例句「products sold at affordable prices」。題目說她在找「負擔得起的」機票，好早日回國，所以答 D affordable。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`When traveling abroad, you should carefully choose the money changers to ____ currencies.`, opts:[`converge`, `convert`, `conduct`, `replace`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 convert 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/convert
+【說明】字典 convert 有一個義項是「to exchange for an equivalent」，例句正好是「convert foreign currency into dollars」，也就是把外幣換成美元。題目說出國時要慎選換匯商來「兌換」貨幣，所以答 B convert。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`A day to Yilan is the ideal holiday ______ for you to stay away from the frenetic pace of life in Taipei.`, opts:[`portal`, `gateway`, `getaway`, `shortcut`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 getaway 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/getaway
+【說明】字典 getaway 有兩個相關義項：「a place suitable for a vacation」（適合度假的地方）和「a vacation especially of brief duration」（通常為期不長的假期），例句「We're planning a weekend getaway to the mountains.」。題目說到宜蘭一日遊是讓你遠離台北忙亂步調的理想度假「小旅行」，所以答 C getaway。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`______ you have any questions regarding the loss of your wallet and passport abroad, feel free to contact us anytime during office hours.`, opts:[`Should`, `Had`, `Were`, `Would`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 should 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/should
+【說明】字典 should 第一個義項是「used in auxiliary function to express condition」，也就是用來表示條件，例句是「Should [=if] you change your mind, please let us know.」，括號說明 Should 就等於 if。題目 Should you have any questions… 就是「如果你有任何問題」，把 should 放到句首、省略 if 的倒裝條件句，後面接祈使句 feel free to contact us，所以答 A Should。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`You must remain seated while the fasten-seat-belt signals are ______ during turbulence.`, opts:[`illustrated`, `impaired`, `intensified`, `illuminated`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 illuminate 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/illuminate
+【說明】字典把 illuminate 解釋為「to supply or brighten with light」，也就是照亮、點亮，例句「candles illuminating a church」。題目說遇到亂流時，「繫緊安全帶」的燈號「亮著」的期間，你必須留在座位上，are illuminated 就是燈號亮起，所以答 D illuminated。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`Most premium airlines provide passengers with superior levels of comfort, seats, ______ , and luggage management.`, opts:[`amenities`, `immunity`, `lodging`, `intensity`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 amenity 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/amenity
+【說明】字典把 amenity 解釋為「something that helps to provide comfort, convenience, or enjoyment」，也就是提供舒適、便利或享受的東西，例句有「hotels with modern amenities」。題目說大多數高級航空公司在舒適度、座位、「便利設施」和行李處理上提供更好的水準，所以答 A amenities。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`Do I need to dial the international ______ while making a call abroad?`, opts:[`zip code`, `barcode`, `QR code`, `area code`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 area code 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/area%20code
+【說明】字典把 area code 解釋為「a usually 3-digit number that identifies a particular telephone service area in a country (such as the U.S. or Canada)」，也就是用來辨識某個電話服務區的號碼，也就是電話區碼。題目問從國外打電話時是否需要撥國際「區碼」，四個選項中只有 area code 是打電話時要撥的號碼，所以答 D area code。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`Most foreigners find Taipei summertime intolerable because the majority of summer days are ______ .`, opts:[`placid`, `muggy`, `bleak`, `murky`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 muggy 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/muggy
+【說明】字典把 muggy 解釋為「unpleasantly warm and humid」，也就是悶熱潮濕得讓人不舒服，例句「a muggy day in August」、「It's very muggy out today.」。題目說多數外國人覺得台北的夏天難以忍受，因為大部分夏日都「悶熱潮濕」，所以答 B muggy。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`After days of nonstop rain, it finally ______ today.`, opts:[`lay up`, `lay on`, `let up`, `let on`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 let up 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/let%20up
+【說明】字典 let up 解釋為「to diminish or slow down」以及「cease, stop」，也就是減弱、停止，例句正好是「the rain let up just as we reached the house」。題目說連下好幾天雨之後，今天雨終於「停了」，所以答 C let up。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`Simply give our customer service a call, and we will gladly ______ your trips to match any particular requirements or interests you may have.`, opts:[`accustom`, `assimilate`, `configure`, `customize`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 customize 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/customize
+【說明】字典把 customize 解釋為「to build, fit, or alter according to individual specifications」，也就是依個人需求打造或調整，例句「The telephone company has offered to customize a plan for our business.」。題目說只要打電話給客服，我們很樂意依你的特殊需求或興趣「量身規劃」行程，所以答 D customize。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`Yingge District in New Taipei City has been renowned for its ______ for a long time, but recently, tourists have realized that this area offers so much more.`, opts:[`boutique`, `bazaar`, `fabric`, `pottery`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 pottery 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/pottery
+【說明】字典 pottery 的義項有「the art or craft of the potter」（製陶的工藝）和「clayware」（陶器），例句「He has collected pottery for years.」。題目說新北市鶯歌區長久以來以「陶瓷」聞名，但最近遊客發現這裡還有更多可看，所以答 D pottery。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`You can’t call a trip to Tainan complete without tasting the city’s two breakfast ______ : milkfish congee and beef soup.`, opts:[`crops`, `ingredients`, `staples`, `clips`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 staple 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/staple
+【說明】字典 staple 名詞有「a commodity for which the demand is constant」（需求恆常的物品）和「a chief commodity or production of a place」（一個地方的主要產物）等義項，例句「Rice is a staple of their diet.」。題目說來台南一定要嚐嚐這座城市兩樣「招牌、必備的」早餐：虱目魚粥和牛肉湯，所以答 C staples。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`______ beef may seem like a great choice for holidays and other special occasions, some research suggests it may not be the healthiest option.`, opts:[`Since`, `While`, `When`, `What`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 while 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/while
+【說明】字典 while 當連接詞有一個義項是「in spite of the fact that」、「although」，也就是「雖然」，例句「while respected, he is not liked」、「While I think some parts of the plan are good, I don't think it's practical.」。題目說「雖然」牛肉看似是節日和特殊場合的好選擇，但有研究指出它可能不是最健康的選項，前後語意相反，所以答 B While。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`The Duomo di Milano in Italy has over 3,400 sculptures, making it the place with the most ______ in the world.`, opts:[`statures`, `statues`, `status`, `statutes`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 statue 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/statue
+【說明】字典把 statue 解釋為「a three-dimensional representation usually of a person, animal, or mythical being」、「that is produced by sculpturing, modeling, or casting」，也就是雕刻、塑造或鑄造出來的立體像，即雕像。題目說米蘭大教堂有超過 3,400 座雕塑，因此成為世界上「雕像」最多的地方，所以答 B statues。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`In many countries, it is customary to leave a ______ while dining out.`, opts:[`tip-off`, `gratitude`, `gratuity`, `rip-off`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 gratuity 詞條、tip 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/gratuity https://www.merriam-webster.com/dictionary/tip
+【說明】字典把 gratuity 解釋為「something given voluntarily or beyond obligation usually for some service」，並註明「especially : tip」，也就是為服務額外給的錢，即小費，例句「added a gratuity for the server」。tip 詞條也有「to give a gratuity to」的釋義。題目說在許多國家外出用餐時習慣留「小費」，所以答 C gratuity。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`It is not uncommon to find street ______ selling tasty and inexpensive food on the streets in Taiwan.`, opts:[`donors`, `creditors`, `vendors`, `pitchers`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 vendor 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/vendor
+【說明】字典把 vendor 解釋為「one that vends : seller」，也就是賣東西的人，例句「a petty quarrel between a market vendor and a customer turned violent.」。題目說在台灣街上常見賣好吃又便宜食物的街頭「小販」，street vendors 就是路邊攤販，所以答 C vendors。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`______ tourism is a sort of tourism in which tourists visit locations where they may learn family history and develop family connections.`, opts:[`Ecological`, `Ancestry`, `Collective`, `Spiritual`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 ancestry 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/ancestry
+【說明】字典把 ancestry 解釋為「line of descent : lineage」以及「persons initiating or comprising a line of descent : ancestors」，也就是血統、祖先，例句「She claims to be able to trace her ancestry all the way back to the earliest settlers.」。題目說有一種旅遊是讓遊客到能了解家族歷史、建立家族連結的地方，也就是追溯祖先的「尋根旅遊」，所以答 B Ancestry。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`Most tour guides earn ______ on sales in addition to their base salary.`, opts:[`dedication`, `remission`, `commitment`, `commission`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 commission 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/commission
+【說明】字典 commission 有一個義項是「a fee paid to an agent or employee for transacting a piece of business or performing a service」，特別指「a percentage of the money received from a total paid to the agent responsible for the business」，也就是佣金，例句「The salespeople get a commission for each car they sell.」。題目說多數導遊除了底薪之外，還會從銷售中賺取「佣金」，所以答 D commission。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`To compensate for the loss of foreign tourists caused by COVID-19 restrictions, Taiwanese travel businesses have shifted ______ towards domestic trips.`, opts:[`gears`, `commands`, `handles`, `wheels`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 shift gears 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/shift%20gears
+【說明】字典把 shift gears 解釋為「to make a change」，也就是轉換方向、改變做法，例句「shifted gears in the middle of the project」、「Tyler Perry is shifting gears after decades of working in the entertainment industry.」。題目說為了彌補疫情限制造成的外國旅客流失，台灣旅遊業已「轉向」國內旅遊，shifted gears towards domestic trips 就是轉換跑道做國旅，所以答 A gears。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`The Dragon Boat Festival ______ Qu-Yuan, an old poet who drowned himself when a ruler ignored his advice.`, opts:[`chastises`, `comforts`, `commemorates`, `appraises`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 commemorate 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/commemorate
+【說明】字典把 commemorate 解釋為「to call to remembrance」和「to mark by some ceremony or observation : observe」，也就是以儀式紀念，例句「The festival commemorates the town's founding.」。題目說端午節是「紀念」屈原，一位因君王不聽勸諫而投江的古代詩人，所以答 C commemorates。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`People in Taiwan like eating shaved ice with fruit or other delicious ______ .`, opts:[`accessories`, `chemicals`, `toppings`, `crops`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 topping 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/topping
+【說明】字典把 topping 解釋為「something that forms a top」，特別是「a garnish (such as a sauce, bread crumbs, or whipped cream) placed on top of a food for flavor or decoration」，也就是放在食物上面調味或裝飾的配料，例句「What toppings do you want on the pizza?」、「an ice-cream sundae with whipped-cream topping」。題目說台灣人喜歡吃加水果或其他美味「配料」的剉冰，所以答 C toppings。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`Taiwan’s ______ shows have reached a new level of creativity and artistic excellence through the hard work of the Huang family in Yuenlin.`, opts:[`figurine`, `dragon dancing`, `beehive`, `puppet`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 puppet 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/puppet
+【說明】字典 puppet 的第一個義項是「a small-scale figure (as of a person or animal) usually with a cloth body and hollow head」，後面說明是套在手上、用手操作的人偶；詞條收錄的例句也有「a puppet show」的用法，例如「In a space called the Moon Salon, Dzama has a puppet show of sorts.」。題目說經過雲林黃家的努力，台灣的「偶戲」（布袋戲）達到創意與藝術的新高度，puppet shows 就是偶戲表演，所以答 D puppet。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`Much of Taiwan’s natural beauty and wealth are ______ on the east coast of the island.`, opts:[`consumed`, `abandoned`, `persevered`, `conserved`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 conserve 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/conserve
+【說明】字典把 conserve 解釋為「to keep in a safe or sound state」，特別是「to avoid wasteful or destructive use of」，也就是保存、保護而不浪費或破壞，例句「We need to conserve our natural resources.」。題目說台灣許多自然美景和資源都「保存」在島嶼的東海岸，所以答 D conserved。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`A: Does your restaurant supply a continental breakfast? B: ____`, opts:[`We serve it from 6:00 a.m. to 10:00 a.m.`, `Yes, it is.`, `Yes, we do, and it’s served in a buffet style.`, `It costs $9.99 for adults and is free for children under 12.`], ans:2, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`A: How does Mexican cuisine taste? B: ______`, opts:[`Taco and burrito.`, `It has a spicy and heavy flavor.`, `I like it medium.`, `It has a lot of different fillings.`], ans:1, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`A: Can I use my EasyCard to rent YouBikes? B: ______`, opts:[`Yes, it can be purchased at any convenience store.`, `It costs 5 dollars for the first 30 minutes.`, `Yes, you can use it on subways, buses and YouBikes.`, `Yes, it’s easy and convenient to ride a YouBike.`], ans:2, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`A: I’m Emily Smith in 316. I’m checking out. B: ______`, opts:[`Very good. The invoice is included.`, `I’ll be right over, Ms. Smith.`, `Can I pay with a traveler’s check?`, `Just one moment. I’ll check on you later.`], ans:1, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`A: I love this breeze. B: ______`, opts:[`Is there a tornado coming?`, `I didn’t know that.`, `I agree that a stuffy day would be best for an outing.`, `And it is cool. It is neither too hot nor too cold.`], ans:3, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`A: You’ve traveled to Europe before. B: ______`, opts:[`Maybe. Where would you like to visit?`, `Yes, that’s true. Do you want to go on a trip?`, `How much time do you want to spend?`, `I appreciate your curiosity.`], ans:1, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`A: Have you had any issues renewing your visa? B: ______`, opts:[`Good idea, I’m ready.`, `No, nothing worked out for me.`, `Yes, I’d like to find a dealer.`, `Not yet.`], ans:3, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`The doctor wrote me a/an ______ . I need to get it filled at the pharmacy.`, opts:[`operation`, `reception`, `prescription`, `description`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 prescription 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/prescription
+【說明】字典把 prescription 解釋為「a written direction for a therapeutic or corrective agent」，特別是「one for the preparation and use of a medicine」，也就是醫師開的處方，例句「The drug is only sold with a prescription.」。題目說醫生幫我開了一張「處方箋」，我得去藥局領藥（get it filled），所以答 C prescription。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`Usually a ______ passenger will change from one plane to another and stop over at a midpoint for at most 24 hours before continuing the next journey.`, opts:[`transformed`, `transfer`, `transport`, `transplant`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 transfer 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/transfer
+【說明】字典 transfer 當名詞有「a ticket entitling a passenger on a public conveyance to continue the trip on another route」和「a place where a transfer is made (as of trains to ferries…)」等義項，都和乘客換乘有關；動詞則是「to convey from one person, place, or situation to another : move, shift」。題目說「轉機」旅客通常會從一架飛機換到另一架，在中途點停留最多 24 小時再繼續下一段旅程，transfer passenger 就是轉機旅客，所以答 B transfer。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`All our VIP customers will receive a ______ bottle of wine without charge.`, opts:[`complimentary`, `complementary`, `contemplative`, `compensatory`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 complimentary 詞條、complement 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/complimentary https://www.merriam-webster.com/dictionary/complement
+【說明】字典 complimentary 有一個義項是「given free as a courtesy or favor」，也就是免費招待的，例句「The restaurant offers valet parking as a complimentary service.」、「complimentary tickets」。題目說所有 VIP 顧客都會收到一瓶不收費的「招待」葡萄酒，without charge 正好呼應 given free，所以答 A complimentary。字典在 complement 詞條特別提醒「Do not confuse complement with compliment.」，complement 是「to complete or enhance by providing something additional」（補足、相輔相成），所以 B complementary 是不同的字，意思不符。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`If passengers have anything that needs to be declared, they should go through ______ .`, opts:[`Quarantine`, `Airport Terminals`, `Transit Lounges`, `Customs`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 customs 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/customs
+【說明】字典把 customs 解釋為「the agency, establishment, or procedure for collecting such customs」（指徵收關稅的機構或程序），也就是海關，例句「We went through customs at the airport without any difficulty.」。題目說旅客若有任何需要申報的物品，就應該走「海關」申報通道，go through customs 就是通關，所以答 D Customs。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`Sir, we need your ______ for a confirmed and guaranteed reservation.`, opts:[`balance`, `arrival`, `deposit`, `consent`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 deposit 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/deposit
+【說明】字典 deposit 名詞有一個義項是「money given as a pledge or down payment」，也就是作為保證或頭期款的錢，即訂金、押金，例句「put down a deposit on a new house」。題目說先生，我們需要您付「訂金」，才能確認並保證您的訂房，所以答 C deposit。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`Every time when I fly to London, I get serious ______ . It makes me uneasy.`, opts:[`jet lag`, `intention`, `occasion`, `affection`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 jet lag 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/jet%20lag
+【說明】字典把 jet lag 解釋為「a condition that is characterized by various psychological and physiological effects (such as fatigue and irritability),」「occurs following long flight through several time zones,」，也就是長途飛行跨越多個時區後出現疲倦、煩躁等症狀，即時差，例句「I had bad jet lag after that last trip overseas.」。題目說每次飛去倫敦都會有嚴重的「時差」，讓我很不舒服，所以答 A jet lag。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`Niagara Falls is an impressive natural wonder, and I enjoy its ______ view.`, opts:[`spectator`, `spectacular`, `spectacle`, `spectrum`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 spectacular 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/spectacular
+【說明】字典把 spectacular 解釋為「of, relating to, or being a spectacle : striking, sensational」，也就是壯觀、令人驚嘆的，是形容詞，例句「The autumn foliage was spectacular.」。題目空格在 its 和名詞 view 之間，需要形容詞修飾 view，說我很喜歡尼加拉瀑布「壯觀的」景色，所以答 B spectacular。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`Only when David was stopped by a policeman for drunk driving did he realize that his passport had ______ and he was forced to return home.`, opts:[`inspired`, `expired`, `conspired`, `perspired`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 expire 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/expire
+【說明】字典把 expire 解釋為「to come to an end」和「to exceed its period of validity」，也就是到期、失效，例句「My driver's license has expired.」。題目說 David 因酒駕被警察攔下，才發現護照已經「過期」，被迫回國，所以答 B expired。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`We have been committed to delivering the best service and are always working to conduct business ______ as smoothly as possible.`, opts:[`implants`, `employments`, `discharges`, `transactions`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 transaction 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/transaction
+【說明】字典把 transaction 解釋為「an exchange or transfer of goods, services, or funds」，也就是商品、服務或款項的交換，即交易，例句「a record of your recent banking transactions」。題目說我們致力提供最好的服務，並一直努力讓商業「交易」盡可能順利，所以答 D transactions。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`If you are not completely satisfied with our product, you can return it for a full ______ .`, opts:[`loan`, `premium`, `interest`, `refund`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 refund 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/refund
+【說明】字典 refund 名詞解釋為「a sum refunded」，動詞是「to return (money) in restitution, repayment, or balancing of accounts」，也就是退回的款項，例句「No refunds or exchanges are allowed.」。題目說如果你對產品不完全滿意，可以退貨並獲得全額「退款」，所以答 D refund。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`In the travel ______ , you’ll find information about tours, itineraries, maps, discounts and coupons, or package holidays.`, opts:[`brochures`, `brides`, `brooks`, `brooches`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 brochure 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/brochure
+【說明】字典把 brochure 解釋為「pamphlet, booklet; especially : one containing descriptive or advertising material」，也就是含有介紹或廣告內容的小冊子，例句正好是「a travel brochure」。題目說在旅遊「手冊」中可以找到行程、地圖、折扣券和套裝旅遊等資訊，所以答 A brochures。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`Mineral fields used to be a marvelous scenic spot but it has lost its ______ in recent years.`, opts:[`apparatus`, `approach`, `appeal`, `appendix`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 appeal 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/appeal
+【說明】字典 appeal 有一個義項是「the power of arousing a sympathetic response」，也就是吸引人的力量、魅力，例句「Her jokes are quickly losing their appeal.」，正好是 lose one's appeal 的用法。題目說礦區以前是很棒的景點，但近年已失去「吸引力」，所以答 C appeal。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`The salespersons ______ that their organic foods do not have preservatives.`, opts:[`catered`, `guaranteed`, `deported`, `refrained`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 guarantee 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/guarantee
+【說明】字典 guarantee 動詞有一個義項是「to assert confidently」，也就是很有把握地保證、斷言，例句「I guarantee that you'll be satisfied.」，後面接 that 子句。題目說銷售員「保證」他們的有機食品不含防腐劑，guaranteed 後面接 that 子句，所以答 B guaranteed。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`You need to ______ your flight 72 hours prior to departure directly with the airline or simply check-in online at the applicable airline’s website.`, opts:[`forecast`, `withdraw`, `compensate`, `reconfirm`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 reconfirm 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/reconfirm
+【說明】字典把 reconfirm 解釋為「to confirm again」，也就是再次確認。題目說你需要在出發前 72 小時直接向航空公司「再確認」班機，或直接在該航空公司網站線上報到，所以答 D reconfirm。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`Designed by British architects, the hotel can ______ more than 700 people.`, opts:[`accommodate`, `alienate`, `acquaint`, `apologize`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 accommodate 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/accommodate
+【說明】字典 accommodate 的例句有「a hotel that can accommodate about 100 people」和「Over 600 people can be accommodated on the cruise ship.」，也就是旅館、郵輪可以「容納」多少人。題目說這家由英國建築師設計的飯店可以「容納」超過 700 人，用法和字典例句一樣，所以答 A accommodate。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`A: Good afternoon. May I help you? B: We have been waiting in the ______ for one and a half hours, but some of our group members still can’t find their luggage.`, opts:[`departure lounge`, `boarding gate`, `baggage claim area`, `the immigration counter`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 baggage claim 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/baggage%20claim
+【說明】字典把 baggage claim 解釋為「the area in an airport where arriving passengers pick up their checked baggage」，也就是機場裡抵達旅客領取托運行李的區域。題目說我們已經在「行李提領區」等了一個半小時，有些團員還是找不到行李，所以答 C baggage claim area。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`Tourist: I’d like to make a long distance call to New York. Hotel Clerk: Yes. ______ Tourist: Yes, I would.`, opts:[`Would you mind holding for a moment?`, `Can you put me through to Peter Scott?`, `I’m afraid you’ve got the wrong number.`, `Would you like to make a direct-dial call?`], ans:3, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`Tourist : Could you tell me the international country code for France, please? Hotel Clerk: ______`, opts:[`33 is the country calling code assigned to France.`, `There is no one by Tom Dunkley registered at this hotel.`, `I will transfer your call to Albert’s room.`, `Would you like to leave a message?`], ans:0, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`Information Desk Clerk: Are you lost? How may I help you? Tourist: ______`, opts:[`I’d like to order take-out here.`, `A one-way ticket to Chicago, please.`, `Please show me how to get to Taiwan Taoyuan International Airport.`, `I’m very much obliged to you.`], ans:2, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`Passenger: ______ John: Two dollars one way, three dollars round trip.`, opts:[`How often do the buses run?`, `What’s the bus fare to The Metropolitan Museum of Art?`, `How much do I owe you?`, `What’s the charge of the express package?`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 fare 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/fare
+【說明】字典把 fare 解釋為「the price charged to transport a person」，也就是載運乘客所收的費用，即車資，例句「I need some coins for the bus fare.」。John 回答「單程兩元、來回三元」，說的是搭車的價錢，所以乘客問的是到大都會藝術博物館的公車「車資」多少，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`Flight attendant: Ladies and gentlemen, soon we will be landing at O’Hare International Airport. Please fasten your seat belts and observe the ______ sign.`, opts:[`No Spitting`, `No Parking`, `No Admittance`, `No Smoking`], ans:3, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`Patient: ______ Pharmacist: The directions are in the medicine bag. Read them carefully before you use it.`, opts:[`How much is the medicine?`, `How long have you been to the clinic?`, `How often do I have to go to the clinic?`, `How many times a day should I take this?`], ans:3, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`Doctor: What are the ______ ? Tiffany: Well, I have an upset stomach. I also have a cold and fever.`, opts:[`signs`, `symptoms`, `signals`, `sights`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 symptom 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/symptom
+【說明】字典把 symptom 解釋為「something that indicates the presence of bodily disorder」和「subjective evidence of disease or physical disturbance」，也就是顯示身體出問題的現象，即症狀。醫生問有什麼「症狀」，Tiffany 回答胃不舒服、感冒又發燒，正是在描述症狀，所以答 B symptoms。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`Doctor: Hello, Janet. What seems to be the problem? Janet: I ______ well since I joined a tour group last Monday.`, opts:[`didn’t feel`, `hadn’t been feeling`, `haven’t been feeling`, `haven’t been felt`], ans:2, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`A ______ is someone who is employed in a hotel to help guests arrange things, such as local tours, theatre tickets and restaurant reservations.`, opts:[`concierge`, `security guard`, `maintenance worker`, `maid`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 concierge 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/concierge
+【說明】字典把 concierge 解釋為「a usually multilingual hotel staff member who handles luggage and mail, makes reservations, and arranges tours」，也就是飯店裡負責處理行李郵件、代訂、安排旅遊的人員，即禮賓人員。題目描述受雇於飯店、幫客人安排當地旅遊、戲票和餐廳訂位的人，和字典的定義一致，所以答 A concierge。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`Before going abroad, you need to understand the current exchange rates and have some New Taiwan dollars ______ into U.S. dollars.`, opts:[`convert`, `converting`, `to convert`, `converted`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 have 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/have
+【說明】字典 have 的兒童版有一個義項是「to cause to do or be done」，也就是讓某事被做，例句「had my hair cut」，是 have 加受詞再加過去分詞的用法。題目 have some New Taiwan dollars converted into U.S. dollars 是「把一些新台幣換成美元」，新台幣是「被兌換」的，所以用過去分詞，答 D converted。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`If you are not hungry, we can order one meal and share it. The ______ are very big.`, opts:[`elements`, `portions`, `flavors`, `categories`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 portion 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/portion
+【說明】字典 portion 有一個義項是「enough food especially of one kind to serve one person at one meal」，也就是一人一餐的份量，例句正好是「The restaurant gives large portions.」。題目說如果你不餓，我們可以點一份分著吃，因為「份量」很大，所以答 B portions。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`Today’s special is steamed fish. You can ______ the lemon and salt on the fish.`, opts:[`spit`, `splash`, `spread`, `sprinkle`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 sprinkle 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/sprinkle
+【說明】字典把 sprinkle 解釋為「to scatter in drops or particles」，也就是以水滴或顆粒的形式撒上，例句「She topped the pasta with a sprinkle of parsley.」。題目說今日特餐是清蒸魚，你可以把檸檬（汁）和鹽「撒」在魚上，所以答 D sprinkle。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`The plastic vegetable leaves on the plate are for decoration only. They are not ______ .`, opts:[`fragile`, `edible`, `portable`, `appropriate`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 edible 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/edible
+【說明】字典把 edible 解釋為「fit to be eaten : eatable」，也就是可以吃的，例句「All of the decorations on the gingerbread house were edible.」。題目說盤子上的塑膠菜葉只是裝飾，「不能吃」，所以答 B edible。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`Waiter: ______ Guest: Medium-well, please.`, opts:[`May I show you the dessert menu?`, `Would you like more?`, `What would you like to order, sir?`, `How would you like your steak cooked?`], ans:3, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`Attendant: Oh, I’m afraid your bag has exceeded the maximum baggage ______ , so you’ll have to pay the excess fare. Mr. Brown: Oh, right.`, opts:[`allowance`, `receipt`, `surcharge`, `currency`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 allowance 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/allowance
+【說明】字典 allowance 有「a fixed or available amount」（固定或可用的額度）和「a share or portion allotted or granted」（分配給予的份額）等義項。題目說您的行李已經超過最高行李「限額」，所以必須付超重費，baggage allowance 就是可攜帶的行李額度，所以答 A allowance。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`Customs: ______ Vincent: I’m visiting some friends and relatives.`, opts:[`How long do you plan to stay?`, `Where will you be staying?`, `Have you got anything to declare?`, `What’s the purpose of your visit?`], ans:3, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`Ladies and gentlemen, please be careful while opening the overhead ______ as any items stowed inside might fall out, and take all your personal belongings with you.`, opts:[`aircraft`, `compartment`, `instrument`, `detector`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 compartment 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/compartment
+【說明】字典把 compartment 解釋為「a separate division or section」和「one of the parts into which an enclosed space is divided」，也就是隔開的分格、隔間，例句「The suitcase has a zippered compartment for personal items.」。題目說打開頭頂上方的置物「櫃」時要小心，裡面放的東西可能掉出來，overhead compartment 就是座位上方的行李置物櫃，所以答 B compartment。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`Hotel clerk: How may I help you? Guest: Yes. Could you tell me about your hotel ______ ? Hotel clerk: We have a bar, a gym, a swimming pool, tennis courts and a buffet restaurant. Guest: Great. Thanks for the information.`, opts:[`vacancies`, `appointments`, `facilities`, `chains`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 facility 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/facility
+【說明】字典 facility 有一個義項是「something (such as a hospital) that is built, installed, or established to serve a particular purpose」，也就是為特定用途而建的設施，例句「The resort has a wide range of facilities for young and old alike.」。房客問飯店有什麼「設施」，櫃檯回答有酒吧、健身房、游泳池、網球場和自助餐廳，正是各種設施，所以答 C facilities。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`What is the main idea of the passage?`, opts:[`As science develops, views of travel do not change.`, `Traveling with an electric-powered aircraft is going mainstream.`, `It does not suggest a different solution to a problem.`, `The climate crisis has been worsening these past few years.`], ans:1, passage:`請閱讀下文，回答第 71 題至第 75 題：
+
+In the past few years, most major airlines have announced their plans to use commercial electric airplanes. Travelers can soon travel to different places via an electric aircraft. Take United Airlines for example. They will offer fossil fuel-free domestic flights by 2026. In addition, Sweden and Denmark also declared their plans to use fossil fuel-free electric-powered airplanes by 2030. Electric air travel (i.e. traveling with an electric-powered aircraft) is going mainstream. There are various methods to supply electricity; however, the most common way is to use batteries.
+
+The climate crisis has been worsening these past few years. One of the major contributors to this environmental problem is air transportation. The aviation sector has released huge amounts of carbon dioxide (CO2) into the atmosphere every year. Unfortunately, airplanes are predicted to triple their CO2 emissions by 2050 if left unchecked now.
+
+Most major airlines have thus signed up to meet the targeted net-zero carbon emissions by 2050. Governments from many different countries are establishing policies to help protect the environment. Austria and France have enacted bans on short-haul domestic flights. In the United States of America, the government is also pushing to reduce CO2 emissions through clean-energy transportation.
+
+As presented, the use of small electric airplanes is the first step towards greener air travel. The development of larger electric planes may take several years. Still, you can expect to hear that electric air travel will be going mainstream in the coming years.`, exp:`【資料依據】112 年試題第 71 題至第 75 題閱讀文章（考選部公布試題）
+【說明】文章第一段說「Electric air travel (i.e. traveling with an electric-powered aircraft) is going mainstream.」，最後一段又說「Still, you can expect to hear that electric air travel will be going mainstream in the coming years.」，全文都在講電動飛機旅行逐漸成為主流。A 與文章相反；C 文章其實提出電動飛機作為解決方式；D 只是第二段的背景，不是主旨。所以答 B。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`According to the passage, what is the most common way to supply electricity?`, opts:[`To use batteries.`, `To use ocean thermal energy.`, `To use solar energy.`, `To use wind energy.`], ans:0, exp:`【資料依據】112 年試題第 71 題至第 75 題閱讀文章（考選部公布試題）
+【說明】文章說「There are various methods to supply electricity; however, the most common way is to use batteries.」，供電最常見的方式是使用電池。海洋溫差能、太陽能、風能文章都沒有提到。所以答 A。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`Which of the following is true about commercial electric airplanes?`, opts:[`United Airlines have announced that they will offer fossil fuel-free domestic flights by 2030.`, `Sweden and Denmark also declared their plans to use fossil fuel-free airplanes by 2026.`, `Air transportation is one of the major contributors to the worsening environmental problem.`, `The aviation sector has released huge amounts of oxygen into the atmosphere every year.`], ans:2, exp:`【資料依據】112 年試題第 71 題至第 75 題閱讀文章（考選部公布試題）
+【說明】文章說「One of the major contributors to this environmental problem is air transportation.」，與 C 相符。A 錯在年份，原文是「They will offer fossil fuel-free domestic flights by 2026.」；B 也錯在年份，瑞典和丹麥是「by 2030」；D 錯在排放物，原文是「The aviation sector has released huge amounts of carbon dioxide (CO2) into the atmosphere every year.」，不是氧氣。所以答 C。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`Which of the following is true about helping protect the environment?`, opts:[`Austria and France have announced their plans to use electric air travel by 2030.`, `Sweden and Denmark have enacted bans on short-haul domestic flights.`, `Airplanes are predicted to double their CO2 emissions by 2050 if left unchecked now.`, `In the United States of America, the government is also pushing to reduce CO2 emissions through clean-energy transportation.`], ans:3, exp:`【資料依據】112 年試題第 71 題至第 75 題閱讀文章（考選部公布試題）
+【說明】文章說「In the United States of America, the government is also pushing to reduce CO2 emissions through clean-energy transportation.」，與 D 相符。A、B 把國家和政策弄混了，原文是「Austria and France have enacted bans on short-haul domestic flights.」，而瑞典和丹麥是宣布 2030 年前使用電動飛機；C 錯在倍數，原文是「airplanes are predicted to triple their CO2 emissions by 2050 if left unchecked now」，是三倍不是兩倍。所以答 D。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`What is the advantage of electric air travel?`, opts:[`It is cheaper.`, `Electric air travel is the first step towards greener air travel.`, `Electric air travel does not help reduce CO2 emissions.`, `It is faster.`], ans:1, exp:`【資料依據】112 年試題第 71 題至第 75 題閱讀文章（考選部公布試題）
+【說明】最後一段說「As presented, the use of small electric airplanes is the first step towards greener air travel.」，電動飛機旅行的好處是邁向更環保航空旅行的第一步，與 B 相符。A 更便宜、D 更快，文章都沒有提到；C 說不能幫助減少二氧化碳排放，與文章主旨相反。所以答 B。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`Which is NOT a reason why the author suggests going on a safari vacation?`, opts:[`To achieve a serene vacation.`, `To discover the diversity of the natural world.`, `To see animals in their natural environment.`, `To observe some endangered creatures.`], ans:0, passage:`請閱讀下文，回答第 76 題至第 80 題：
+
+I was filled with excitement and awe as our vehicle jolted down the muddy paths of the wildlife reserve. Incredible creatures roamed the savannah, and the sceneries itself were some of the most stunning I’ve ever seen.
+
+Safari traveling is a thrilling and one-of-a-kind opportunity to take in the splendor and variety of the natural world. In order to see and photograph wild creatures in their natural environment, safari vacationers often visit an African wildlife reserve or national park.
+
+In my experience, seeing iconic and endangered animals like lions, elephants, and gorillas in their natural habitats is expected to be a staple of a safari vacation. My favorite part of the trip was getting to see a group of wild canine animals in their natural habitat. I’d never had such a good look at these endangered creatures before.
+
+Aside from getting an up-close glimpse at the animals, tourists can receive insight into their habits and routines from knowledgeable guides on several safari programs that include guided drives within the park. Safaris sometimes involve more than just visits to zoos and sanctuaries to see animals; they often provide opportunities for hiking, birdwatching, and cultural immersion.
+
+Memories created on the safari journey will last a lifetime since it was truly once in a lifetime opportunity. I think a trip to Africa for a safari would be amazing if you have the chance to go. You won’t soon forget this incredible journey.`, exp:`【資料依據】112 年試題第 76 題至第 80 題閱讀文章（考選部公布試題）
+【說明】文章說「Safari traveling is a thrilling and one-of-a-kind opportunity to take in the splendor and variety of the natural world.」，又說遊客是為了「see and photograph wild creatures in their natural environment」，還提到可以看到「iconic and endangered animals」，分別對應 B、C、D。作者形容這趟旅程是「filled with excitement and awe」、「thrilling」，是刺激興奮的體驗，沒有說要追求寧靜（serene）的假期。所以答 A。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`What does the word “jolted” mean?`, opts:[`Shattered.`, `Shot.`, `Shook.`, `Shrank.`], ans:2, exp:`【資料依據】112 年試題第 76 題至第 80 題閱讀文章；Merriam-Webster 英英字典 jolt 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/jolt
+【說明】原句是「I was filled with excitement and awe as our vehicle jolted down the muddy paths of the wildlife reserve.」。字典 jolt 不及物動詞的定義是「to move with a sudden jerky motion」，及物用法例句有「passengers being jolted along a bumpy road」，指車子在泥濘路上顛簸搖晃地前進，最接近 Shook（搖晃）。Shattered（粉碎）、Shot（射擊）、Shrank（縮小）都不合句意。所以答 C。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`What was the highlight of the author’s safari’s trip?`, opts:[`He was surrounded by the most breathtaking landscapes he had ever seen.`, `He had the chance to see a pack of wild dogs up close.`, `He could experience the beauty and diversity of the natural world.`, `He could get close to some of the most famous and endangered animals in the world, like lions and gorillas.`], ans:1, exp:`【資料依據】112 年試題第 76 題至第 80 題閱讀文章（考選部公布試題）
+【說明】作者說「My favorite part of the trip was getting to see a group of wild canine animals in their natural habitat.」，又說「I’d never had such a good look at these endangered creatures before.」。旅程最精彩的部分是近距離看到一群野生犬科動物，也就是 B 的一群野狗。A、C、D 雖然也是文章提到的內容，但不是作者說的最喜歡的部分；D 的獅子、大象、大猩猩只是一般 safari 預期會看到的動物。所以答 B。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`According to this passage, what can tourists learn from these knowledgeable safari guides?`, opts:[`They can learn about the animals’ behavior and habits.`, `They can learn about endangered animal species.`, `They can learn about several African wildlife sanctuaries.`, `They can get knowledge about the splendor of nature.`], ans:0, exp:`【資料依據】112 年試題第 76 題至第 80 題閱讀文章（考選部公布試題）
+【說明】文章說遊客「can receive insight into their habits and routines from knowledgeable guides on several safari programs that include guided drives within the park」，從知識豐富的導遊那裡可以了解動物的習性和日常行為，與 A 相符。B、C、D 都不是文章說導遊會提供的內容。所以答 A。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
+  {q:`According to this passage, which of the following is NOT included in safari vacations besides animal sightings?`, opts:[`Hiking.`, `Observing birds.`, `Animal breeding.`, `Cultural encounters.`], ans:2, exp:`【資料依據】112 年試題第 76 題至第 80 題閱讀文章（考選部公布試題）
+【說明】文章說「Safaris sometimes involve more than just visits to zoos and sanctuaries to see animals; they often provide opportunities for hiking, birdwatching, and cultural immersion.」，除了看動物，還有健行、賞鳥和文化體驗，分別對應 A、B、D。動物繁殖（Animal breeding）文章沒有提到。所以答 C。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`}
 ];
 const KEYS=['A','B','C','D'];
 // ans：數字＝單一答案；陣列＝考選部更正後列出的選項皆給分；-1＝考選部更正一律給分
@@ -243,6 +477,7 @@ function buildQuiz(){
     const card=document.createElement('div');
     card.className='q-card';card.id=`q${i}`;
     card.innerHTML=`<div class="q-num">第 ${i+1} 題</div><div class="q-text">${q.q}</div><div class="options" id="opts${i}">${q.opts.map((opt,j)=>`<label class="option-label" id="lbl${i}_${j}" onclick="selectOption(${i},${j})"><input type="radio" name="q${i}" value="${j}"><span class="option-key">${KEYS[j]}</span><span>${opt}</span></label>`).join('')}</div>`;
+    if(q.passage){const pd=document.createElement('div');pd.className='q-passage';pd.textContent=q.passage;card.insertBefore(pd,card.querySelector('.q-text'));}
     form.appendChild(card);
   });
 }

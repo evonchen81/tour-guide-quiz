@@ -32,6 +32,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
 .q-card.result-wrong{border-color:#fc8181;background:#fff5f5}
 .q-num{font-size:.8rem;color:#718096;margin-bottom:6px;font-weight:600}
 .q-text{font-size:1rem;color:#2d3748;margin-bottom:14px;line-height:1.6}
+.q-passage{white-space:pre-wrap;font-size:.95rem;color:#2d3748;line-height:1.7;background:#f7fafc;border-left:3px solid #cbd5e0;border-radius:6px;padding:12px 14px;margin-bottom:14px}
 .options{display:flex;flex-direction:column;gap:8px}
 .option-label{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:8px;border:1.5px solid #e2e8f0;cursor:pointer;transition:all .2s;line-height:1.5}
 .option-label:hover{background:#ebf8ff;border-color:#90cdf4}
@@ -141,86 +142,340 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
 </div>
 <script>
 const QUESTIONS = [
-  {q:`When you are in public places, be sure not to leave your personal ______ unattended.`, opts:[`boarding`, `amusement`, `themes`, `belongings`], ans:3},
-  {q:`Thousands of people ______ to the Keelung River area to try their luck at gold panning.`, opts:[`drained`, `flocked`, `erected`, `adopted`], ans:1},
-  {q:`Top accommodations can be ______ weeks or even months in advance, so it’s best to plan ahead before travelling abroad.`, opts:[`filled out`, `held back`, `booked up`, `set aside`], ans:2},
-  {q:`In Kaohsiung City, which embraces the largest ______ in Taiwan, the streets are broad and the weather is sunny most of the time.`, opts:[`doorstep`, `wildlife`, `seaport`, `musician`], ans:2},
-  {q:`Takingabus to gettoYangmingshanis abettermeans oftransportationduringtheperiodof ______ control for the Flower Festival.`, opts:[`technical`, `terrific`, `traffic`, `thought`], ans:2},
-  {q:`The area above 2000 meters in Taiwan is home to the Formosan black bear, the largest land mammal on the island, and distinguished by a white V-shaped ______ on the chest.`, opts:[`dimension`, `imprint`, `crescent`, `taboo`], ans:2},
-  {q:`A night market specialty of Tainan Anping Old Street, the coffin bread consists of a thick hunk of fried bread ______ and filled with a creamy chicken, seafood, or vegetable chowder.`, opts:[`cast away`, `hollowed out`, `stirred up`, `pierced through`], ans:1},
-  {q:`Right on Taipei’s doorstep, the easy-to-reach national park of Yangmingshan is a geological ______ home to hiking trails, bubbling hot springs, some challenging cycling routes and several dormant volcanoes.`, opts:[`basement`, `haven`, `mirage`, `nebula`], ans:1},
-  {q:`Tatajia is the jumping-off point for a variety of forested day hikes, as well as the non-technical, two- day ascent of Jade Peak, with an overnight stay at Paiyun Lodge en route to the ______ .`, opts:[`summit`, `seclusion`, `designation`, `shrine`], ans:0},
-  {q:`Recent news about a fire onboard an airliner has ______ renewed concerns over the safety of power banks during air travel.`, opts:[`sparked`, `tendered`, `paralleled`, `transcribed`], ans:0},
-  {q:`Avoid going to unmanaged or ______ areas, such as rivers or beaches without lifeguard supervision.`, opts:[`employed`, `safe`, `sinical`, `hazardous`], ans:3},
-  {q:`If you are bringing animals, plants, or their products into the country, to avoid penalties, apply for ______ at customs or the Animal and Plant Health Inspection Agency upon entry.`, opts:[`emergency`, `medication`, `intrusion`, `quarantine`], ans:3},
-  {q:`Love River is a symbol of Kaohsiung City in southern Taiwan, with riverside ______ creating a twinkling night-time atmosphere, offering a romantic experience for visitors.`, opts:[`gloominess`, `lackluster`, `illuminations`, `proclamations`], ans:2},
-  {q:`The Mazu ______ is one of the most noted folk religious festivals in Taiwan. People go on a journey to honor the goddess Mazu.`, opts:[`immobility`, `temple`, `pilgrimage`, `introduction`], ans:2},
-  {q:`In Taiwan, in addition to old-fashioned shopping streets, there are also lavish department stores with designer ______ .`, opts:[`boutiques`, `bargains`, `festivals`, `tawdry`], ans:0},
-  {q:`Rice is a ______ that appears on most Taiwanese tables.`, opts:[`flavor`, `texture`, `popular`, `staple`], ans:3},
-  {q:`Some hotels in Taiwan offer nice ______ breakfast. You could try asking the front desk if your stay at the hotel includes a free breakfast.`, opts:[`complimentary`, `commentary`, `compulsory`, `derogatory`], ans:0},
-  {q:`Taiwanese ______ people often use natural materials in their everyday items, such as clothes, accessories, and tools. For example, the Atayal often make clothing from ramie.`, opts:[`introduced`, `introverted`, `superficial`, `indigenous`], ans:3},
-  {q:`If your goal is to catch an early High-Speed Rail (HSR) train to Taichung, the 6:00 A.M. MRT is the earliest ______ option from the airport.`, opts:[`viable`, `valuable`, `variable`, `vacant`], ans:0},
-  {q:`Make sure to include Chiayi in your trip to southern Taiwan if you are interested in traditional Taiwanese ______ such as embroidery and carpentry.`, opts:[`publicity`, `culture`, `exposure`, `manners`], ans:1},
-  {q:`Many people in Taiwan like drinking Pearl Milk Tea which usually consists of sweetened tea with milk and ______ tapioca balls.`, opts:[`crunching`, `screaming`, `chewy`, `stale`], ans:2},
-  {q:`The trail around Sun Moon Lake in Nantou is listed as one of the 10 best ______ routes in the world by CNN.`, opts:[`trade`, `sailing`, `truck`, `cycling`], ans:3},
-  {q:`A: I did not see you at the party yesterday. What happened? B: I was feeling a bit ______ , so I stayed home to get some rest.`, opts:[`busy with other plans`, `worried about the forecast`, `afraid of crowded places`, `under the weather`], ans:3},
-  {q:`Are you still waiting to ______ your travel agent? Why don’t you call him?`, opts:[`give up`, `hear from`, `call up`, `put up with`], ans:1},
-  {q:`Travelers can exchange currency upon arrival in Taiwan, ______ even before departing for their trip, to avoid ATM service fees and higher exchange rate conversion costs.`, opts:[`or`, `but`, `thus`, `therefore`], ans:0},
-  {q:`Taking up the entire southern tip of Taiwan, Kenting is a ______ playground that lends itself to everything from diving and windsurfing to a growing surfing scene.`, opts:[`stellar`, `coastal`, `airborne`, `subterranean`], ans:1},
-  {q:`Renting a 1,500c.c. five-seater car allows for 48 hours of use. Before picking up the ______ , please call the rental company to assist you in arranging the pickup.`, opts:[`vessel`, `vase`, `venue`, `vehicle`], ans:3},
-  {q:`With a growing focus on ______ and ethical tourism, sustainable tourism is becoming an increasingly important industry worldwide.`, opts:[`representative`, `responsible`, `regretful`, `resonating`], ans:1},
-  {q:`The commercial district in the city is now a trendy neighborhood with the perfect ______ of past and present.`, opts:[`grant`, `stake`, `clerk`, `blend`], ans:3},
-  {q:`A: Excuse me. I seem to have lost my way. B: ______`, opts:[`Do you remember where you last saw it?`, `Let me help you. Where are you trying to go?`, `You’ll receive a confirmation email once your application is complete.`, `You may try your luck at the Lost and Found.`], ans:1},
-  {q:`Longshan Temple, located in Wanhua, is one of Taipei’s finest examples of Taiwan’s architectural and historical ______ .`, opts:[`original`, `ancestry`, `reasonable`, `heritage`], ans:3},
-  {q:`Elevations above 700 meters may trigger ______ of altitude sickness in some individuals, including rapid breathing, increased heart rate, fatigue, asthma, nausea, and vomiting.`, opts:[`implosions`, `symptoms`, `expressions`, `reflexes`], ans:1},
-  {q:`The Alishan Forest Railway is a ______ of Taiwan. Every day, the train takes passengers on wonderful rides forward through different forest types.`, opts:[`reassure`, `closure`, `pressure`, `treasure`], ans:3},
-  {q:`In the past, a patriarchal ______ family including grandparents, uncles, aunts, parents and children was the traditional pattern for people.`, opts:[`extended`, `obtained`, `accessed`, `imposed`], ans:0},
-  {q:`The buildings are built very close to each other to provide shade for ______ walking in the city.`, opts:[`vegetarians`, `pedestrians`, `impressions`, `conventions`], ans:1},
-  {q:`Personal ______ for specific purposes, including sunscreen, hair dye (perm), antiperspirant and odor control, and teeth whitening, are allowed.`, opts:[`medication`, `property`, `appliances`, `cosmetics`], ans:3},
-  {q:`These connected walkways act like funnels that ______ breezes in summer.`, opts:[`blow up`, `call off`, `draw in`, `hang out`], ans:2},
-  {q:`The buildings were designed to mitigate heat and ______ air-conditioning use.`, opts:[`leap`, `curb`, `gaze`, `spin`], ans:1},
-  {q:`In Taiwan, special rental places such as “whole-house lodging” can be found. You can rent a whole house just for your party and have ______ to your own private facilities.`, opts:[`access`, `hotel`, `snacks`, `ocean`], ans:0},
-  {q:`The volcano on the island has been unusually active over the past few days; many residents are afraid that it is going to ______ in no time.`, opts:[`freeze`, `erupt`, `creep`, `perish`], ans:1},
-  {q:`At the summit of Bagua Mountain sits the Eight Trigram Mountains Buddha Landscape, a sight that can be seen from almost anywhere in Changhua City. It is a perfect place to go for a light ______ .`, opts:[`hike`, `weight`, `stunt`, `jump`], ans:0},
-  {q:`The rich topographic features and ______ vegetation of Taroko National Park bring about a variety of habitats in which many life forms thrive.`, opts:[`complicated`, `diverse`, `epic`, `roaring`], ans:1},
-  {q:`By using a variety of cost-cutting strategies, from charging for extras like checked baggage and meals to operating more efficient aircraft, ______ airlines have revolutionized air travel, making it accessible to millions.`, opts:[`union`, `ecology`, `effect`, `budget`], ans:3},
-  {q:`A: Can I bring my pet along on the trip? B: No, to protect the rights and comfort of all passengers, pets are ______ on board.`, opts:[`permitted`, `forbidden`, `allowed`, `disposable`], ans:1},
-  {q:`Ask for ______ before you take close-up photographs of people, and if payment is requested, either pay up or put the camera away.`, opts:[`capital`, `justice`, `permission`, `substance`], ans:2},
-  {q:`The indigenous people of Alishan, the Tsou people, are ______ of nine major tribes, each holding their own celebrations every year from September to December jointly referred to as the famous “Tsou Annual Festival” of Alishan.`, opts:[`deprived`, `held`, `comprised`, `assured`], ans:2},
-  {q:`It takes approximatelyfive working days (excluding weekends and national holidays) to ______ passport applications.`, opts:[`promise`, `process`, `progress`, `prolong`], ans:1},
-  {q:`Jiufen, a mountain village in New Taipei City, is a popular destination for international travelers mainly because of its old ______ .`, opts:[`river`, `street`, `highway`, `forest`], ans:1},
-  {q:`The Yanshui Fireworks Festival involves shooting tens of thousands of bottle rockets and fireworks not into the sky, but directly into crowds of ______ participants.`, opts:[`deferring`, `receding`, `resigned`, `willing`], ans:3},
-  {q:`Because of the soil’s mineral ______ , the rocks in the waterfall have acquired a golden yellow color over time.`, opts:[`attempt`, `concept`, `auction`, `content`], ans:3},
-  {q:`This is a plain brick building with whitewashed ______ walls and timber ceilings seen in traditional houses.`, opts:[`interior`, `incident`, `province`, `pamphlet`], ans:0},
-  {q:`Changhua is noted for its many temples as well as its unique local ______ , such as ba-wan, mao-shu noodle, and braised pork with rice.`, opts:[`bookstore`, `delicacies`, `publications`, `inedible`], ans:1},
-  {q:`Yushan National Park is the biggest park in Taiwan and was ______ in 1985.`, opts:[`demolished`, `disbanded`, `disproved`, `established`], ans:3},
-  {q:`Along Taiwan’s ______ coast, the wonders made by nature can be seen at Yehliu Geopark. Wind and waves have transformed rocks into various shapes, including a queen with a beautiful, thin neck.`, opts:[`northern`, `southern`, `eastern`, `western`], ans:0},
-  {q:`Kenting National Park is in the southernmost area of the Taiwan island along Bashi ______ , which attracts tourists who wish to experience beautiful sunshine, ocean and nature.`, opts:[`Tunnel`, `Channel`, `Colone`, `Flannel`], ans:1},
-  {q:`Normally, the earliest Airport MRT from Taoyuan International Airport to the Taoyuan HSR Station ______ at 6:02 A.M.`, opts:[`delays`, `launches`, `departs`, `dismisses`], ans:2},
-  {q:`Taiwan uses electric current of 110 volts at 60 cycles; appliances from Europe, Australia, or South- East Asia will need a(n) ______ or transformer.`, opts:[`inspector`, `converter`, `amplifier`, `compressor`], ans:1},
-  {q:`You need a passport to ______ an international flight and to enter a country.`, opts:[`broad`, `bound`, `board`, `abroad`], ans:2},
-  {q:`A hot pot meal includes a table-side pan of boiling soup where you can ______ meat and vegetables in to cook before you eat.`, opts:[`dip`, `mop`, `pry`, `vow`], ans:0},
-  {q:`Before departure, please check the airline’s official website to ______ that your flight is operating normally.`, opts:[`conform`, `confirm`, `confine`, `confess`], ans:1},
-  {q:`The “Yehliu Geopark” is one of the most famous ______ of Taiwan.`, opts:[`feline parks`, `festivals`, `landmarks`, `parking lots`], ans:2},
-  {q:`The National Palace Museum houses the world’s largest ______ of priceless Chinese art treasures.`, opts:[`collection`, `crowd`, `flock`, `herd`], ans:0},
-  {q:`The team is committed to implementing strategies to eliminate fatal and serious traffic ______ in the city.`, opts:[`crashes`, `groans`, `statues`, `yields`], ans:0},
-  {q:`People come to Taroko National Park for its natural wonders. It features majestic ______ , waterfalls, and blue streams.`, opts:[`operas`, `sports`, `cliffs`, `snacks`], ans:2},
-  {q:`Designed to look like a pole of bamboo, this ______ is the tallest and most iconic landmark of the city.`, opts:[`skyscraper`, `generation`, `resistance`, `atmosphere`], ans:0},
-  {q:`Qixingtan Beach in Hualien is many people’s favorite place to visit. It is noted for its unique ______ beach and stunning stars at night.`, opts:[`jumble`, `pebble`, `humble`, `gamble`], ans:1},
-  {q:`After you have visited Hawaii, you’ll discover there are great differences between reading about and experiencing Hawaii ______ .`, opts:[`firsthand`, `beforehand`, `offhand`, `forehand`], ans:0},
-  {q:`The Taiwan International Hot-Air Balloon Festival in Taitung is one of the most ______ summer events, attracting countless visitors who come to witness and experience the spectacle.`, opts:[`animated`, `anticipated`, `ambivalent`, `ambiguous`], ans:1},
-  {q:`The island boasts towering mountains ______ with gorges and valleys carved out by countless rivers and streams.`, opts:[`interwoven`, `extinguished`, `outperformed`, `underwritten`], ans:0},
-  {q:`The riverside bikeways are beautifully scenic, and on holidays they ______ with cyclists of all ages. 請依下文回答第71 題至第75 題： To mark the beginning of a new chapter for the Alishan Forest Railway, modern designers teamed up with train manufacturers to refurbish its aging carriages. After two years and two months of work, the “Vivid Express” finally made its debut. In Chinese, its name conveys the sense of a cheerful and energetic train filled with joy. The renovation also symbolized the fusion of tradition and technology—old timber craftsmanship meeting digital design modeling—to ensure the forest railway continues to attract younger travelers while preserving its nostalgic charm. The inspiration for the Vivid Express came from the collared bush robin. The male bird, with its deep blue feathers and scarf-like orange markings, inspired the exterior design, bringing vitality to the otherwise subdued color palette. Meanwhile, the female bird’s soft yellow plumage was adopted for the interior, brightening the overall look and moving away from the old red-and-yellow scheme. Drawing on Alishan’s ecological treasures, the train blends striking design with the experience of exploring Alishan’s rich biodiversity, making the Vivid Express a truly unique journey. Rooted in Alishan’s ecological richness, the concept also nods to the line’s heritage as a historic narrow-gauge mountain railway dating back to the early 20th century. Designers even consulted local birdwatchers to capture the robin’s authentic color balance, ensuring the tones felt organic under mountain sunlight. The choice of colors also represents ecological harmony, reminding visitors of Alishan’s diverse wildlife and its protected habitats. The Vivid Express has the following features. First, seating is arranged into compartments and observation areas. Compartments offer families or groups a cozy, semi-private space, while the observation section features rotatable seats that passengers can turn for the best view outside. Second, unlike traditional trains with closed cabs, the Vivid Express uses a wide glass partition at the front, which allows riders to take in the scenery ahead. Third, an eight-channel surround-sound system immerses travelers in the natural sounds of Alishan, enhancing the visual experience with an audio dimension. Additionally, the carriages are equipped with a wireless emergency call system that includes both voice and video, enabling the driver and train staff to respond quickly during unexpected events and ensure passenger safety. This transparent driver’s-eye perspective is rare among mountain trains, giving tourists the sense of participating in the journey rather than just observing it. It also reflects the railway’s philosophy of openness and connection between passengers and nature. The entire journey has thus become both a moving observatory and a cultural showcase, bridging the century-old heritage of the Alishan line with the aesthetic sensibilities of contemporary Taiwan.`, opts:[`assume`, `bustle`, `ignore`, `tackle`], ans:1},
-  {q:`According to the passage, which of the following statements is TRUE?`, opts:[`After five years of work, the Vivid Express was finally completed.`, `The female bird’s dark blue plumage and scarf-like orange markings on the neck were incorporated into the exterior of the carriage.`, `The Alishan Forest Railway ride takes visitors on a train journey to explore the rich biodiversity of Alishan.`, `The Vivid Express uses a large piece of metal as a partition so that passengers can imagine what it is like to drive a train.`], ans:2},
-  {q:`Which of the following is closest in meaning to the word “subdued” (in the second paragraph)?`, opts:[`understated`, `bright`, `bold`, `colorful`], ans:0},
-  {q:`What does the word “plumage” (in the second paragraph) mean?`, opts:[`color`, `feather`, `wings`, `claw`], ans:1},
-  {q:`Which of the following is the topic of the passage?`, opts:[`Handling the situation in case of a train emergency.`, `Exploration of the rich biodiversity of Alishan.`, `Integrating the bird’s colors into the interior of the railway carriage.`, `The launch of a one-of-a-kind modified Alishan forest railway train.`], ans:3},
-  {q:`Which of the following statements about “the Vivid Express” is FALSE? Recently, in New York, medallions have sold for about $80,000. In 2014, the price for a medallion surpassed $1 million, but crashed as ride hailing permeated the marketplace. “With operating costs between $0.46 per mile and $0.29 per mile, robotaxi operators will likely be able to offer cheaper rides than incumbent ride-hailing services,” the report says. But that isn’t enough to make a dent in car ownership, where Lux estimates the ownership of an electric car to be 10 cents per mile. The report also argues that while car ownership won’t be displaced by the developments in autonomous driving, automakers should not ignore the opportunity to jump in. No major operator working on autonomous cars is designing and building their own vehicles. In a previous forecast, Lux projected that autonomous vehicle sales will be higher than robotaxi sales,`, opts:[`A traditional closed cab was used for passengers to enjoy the natural scenery in front of them. reason for OEMs to get into autonomous car development. The end goal is a better understanding`, `The name of the train in Chinese means “a vibrant train full of joy.” consumers interact with this technology.`, `The designers of the “Vivid Express” consulted local birdwatchers to capture the robin’s authentic color balance. Ultimately, Lux says that how cities regulate autonomous vehicles, and possibly incorporate them transit solutions, will dictate how robotaxis are used.`, `The vibrant railway design was based on the ecological resources of Alishan. 題至第80 題：`], ans:0},
-  {q:`Which of the following is closest in meaning to the word “undercut” in the second paragraph?`, opts:[`Sell at a lower price`, `Weaken materially`, `Reduce in esteem or rank`, `Criticize aimlessly`], ans:0},
-  {q:`Which companies are specifically mentioned as working on autonomous ride-hailing?`, opts:[`Cruise, Argo, Toyota, Uber`, `Waymo, Tesla, Uber, Zoox`, `Waymo, Cruise, Argo, Zoox`, `Tesla, Lyft, Cruise, Argo`], ans:2},
-  {q:`Why did the price of taxi medallions in New York fall dramatically after 2014?`, opts:[`Robotaxis replaced most taxis.`, `Ride-hailing services altered the market drastically.`, `Public transportation improved significantly.`, `Electric vehicles became too expensive.`], ans:1},
-  {q:`Which of the following best explains why robotaxis are unlikely to reduce private car ownership?`, opts:[`Robotaxis are more expensive than conventional taxis.`, `Operating costs are too high for robotaxi companies.`, `Car ownership costs per mile are significantly lower.`, `Automakers refuse to support autonomous vehicle development.`], ans:2},
-  {q:`Why does Lux argue that robotaxis will still be disruptive even if they don’t displace car ownership?`, opts:[`Because they are more environmentally friendly.`, `Because they are cheaper to insure than private cars.`, `Because they will make medallions more expensive again.`, `Because they will affect the conventional taxi and ride-hailing markets.`], ans:3}
+  {q:`When you are in public places, be sure not to leave your personal ______ unattended.`, opts:[`boarding`, `amusement`, `themes`, `belongings`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 belongings 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/belongings
+【說明】字典把 belongings 解釋為「possession」（通常用複數），例句是「packed up all their belongings and moved across the country」，指個人的隨身物品、財物。題目說在公共場所不要讓個人的 ______ 無人看管，填 personal belongings（個人物品）最合理，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Thousands of people ______ to the Keelung River area to try their luck at gold panning.`, opts:[`drained`, `flocked`, `erected`, `adopted`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 flock 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/flock
+【說明】字典把動詞 flock 解釋為「to gather or move in a flock」，也就是成群結隊地聚集或湧向某處，例句有「Tourists flocked to the beach.」。題目說數千人湧到基隆河一帶淘金碰運氣，用 flocked to 正好表示「成群湧向」，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Top accommodations can be ______ weeks or even months in advance, so it’s best to plan ahead before travelling abroad.`, opts:[`filled out`, `held back`, `booked up`, `set aside`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 book 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/book
+【說明】字典把動詞 book 解釋為「to reserve in advance」（事先預訂），並有例句「tried to make reservations, but they were all booked up」，表示被訂滿了。題目說頂級住宿可能在幾週甚至幾個月前就被訂滿，所以要提早規劃，填 booked up，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`In Kaohsiung City, which embraces the largest ______ in Taiwan, the streets are broad and the weather is sunny most of the time.`, opts:[`doorstep`, `wildlife`, `seaport`, `musician`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 seaport 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/seaport
+【說明】字典把 seaport 解釋為「a port, harbor, or town accessible to seagoing ships」，例句是「Boston is a major seaport in the northeastern U.S.」。高雄擁有臺灣最大的港口，填 seaport（海港）最合理，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Taking a bus to get to Yangmingshan is a better means of transportation during the period of ______ control for the Flower Festival.`, opts:[`technical`, `terrific`, `traffic`, `thought`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 traffic 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/traffic
+【說明】字典把 traffic 解釋為沿路移動的車輛、行人等，也指車輛壅塞，例句有「Let's leave early to avoid rush hour traffic.」和「stuck in traffic」。題目說花季期間實施 ______ 管制，搭公車上陽明山比較方便，traffic control 就是「交通管制」，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`The area above 2000 meters in Taiwan is home to the Formosan black bear, the largest land mammal on the island, and distinguished by a white V-shaped ______ on the chest.`, opts:[`dimension`, `imprint`, `crescent`, `taboo`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 crescent 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/crescent
+【說明】字典把 crescent 解釋為新月，也指「something shaped like a crescent」（形狀像新月的東西）。臺灣黑熊胸前有白色 V 字形的月牙狀斑紋，用 crescent 描述這個新月形斑紋最合理，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`A night market specialty of Tainan Anping Old Street, the coffin bread consists of a thick hunk of fried bread ______ and filled with a creamy chicken, seafood, or vegetable chowder.`, opts:[`cast away`, `hollowed out`, `stirred up`, `pierced through`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 hollow out 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/hollow%20out
+【說明】字典把 hollow out 解釋為「to remove the inside of (something) : to make an empty space in (something)」，例句是「The kids were hollowing out pumpkins.」。棺材板是把厚片炸麵包挖空，再填入奶油濃湯餡料，所以填 hollowed out（挖空），答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Right on Taipei’s doorstep, the easy-to-reach national park of Yangmingshan is a geological ______ home to hiking trails, bubbling hot springs, some challenging cycling routes and several dormant volcanoes.`, opts:[`basement`, `haven`, `mirage`, `nebula`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 haven 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/haven
+【說明】字典把 haven 解釋為「a place of safety : refuge」以及「a place offering favorable opportunities or conditions」，例句有「This national park provides a safe haven for wildlife.」。題目說陽明山國家公園是一處地質的 ______，有步道、溫泉、自行車路線和休火山，用 haven 表示「得天獨厚的好地方、天堂」最合適，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Tatajia is the jumping-off point for a variety of forested day hikes, as well as the non-technical, two-day ascent of Jade Peak, with an overnight stay at Paiyun Lodge en route to the ______ .`, opts:[`summit`, `seclusion`, `designation`, `shrine`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 summit 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/summit
+【說明】字典把 summit 解釋為「top, apex; especially : the highest point : peak」，例句有「The climbers failed to reach the summit.」。題目說登玉山兩天行程中途在排雲山莊過夜、再前往 ______，指的就是山頂，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Recent news about a fire onboard an airliner has ______ renewed concerns over the safety of power banks during air travel.`, opts:[`sparked`, `tendered`, `paralleled`, `transcribed`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 spark 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/spark
+【說明】字典把及物動詞 spark 解釋為「to set off in a burst of activity」，例句是「the question sparked a lively discussion」，也就是引發、激起。題目說客機上發生火災的新聞再度引發大家對行動電源安全的擔憂，填 sparked，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Avoid going to unmanaged or ______ areas, such as rivers or beaches without lifeguard supervision.`, opts:[`employed`, `safe`, `sinical`, `hazardous`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 hazardous 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/hazardous
+【說明】字典把 hazardous 解釋為「involving or exposing one to risk (as of loss or harm)」，例句有「It was a hazardous voyage.」。題目說避免去無人管理或 ______ 的區域，例如沒有救生員看守的河川或海灘，填 hazardous（危險的）最合理，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`If you are bringing animals, plants, or their products into the country, to avoid penalties, apply for ______ at customs or the Animal and Plant Health Inspection Agency upon entry.`, opts:[`emergency`, `medication`, `intrusion`, `quarantine`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 quarantine 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/quarantine
+【說明】字典把 quarantine 解釋為「a restraint upon the activities or communication of persons or the transport of goods designed to prevent the spread of disease or pests」，也就是為防止疾病或病蟲害擴散而實施的限制，即「檢疫」，例句有「The cows will be kept in quarantine for another week.」。題目說攜帶動植物或其產品入境時，要向海關或動植物防疫檢疫單位申請 ______ 以免受罰，填 quarantine，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Love River is a symbol of Kaohsiung City in southern Taiwan, with riverside ______ creating a twinkling night-time atmosphere, offering a romantic experience for visitors.`, opts:[`gloominess`, `lackluster`, `illuminations`, `proclamations`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 illumination 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/illumination
+【說明】字典把 illumination 的一個義項解釋為「decorative lighting or lighting effects」，也就是裝飾燈光、燈飾。題目說愛河沿岸的 ______ 營造出閃爍的夜間氛圍，填 illuminations（燈飾）最合理，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`The Mazu ______ is one of the most noted folk religious festivals in Taiwan. People go on a journey to honor the goddess Mazu.`, opts:[`immobility`, `temple`, `pilgrimage`, `introduction`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 pilgrimage 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/pilgrimage
+【說明】字典把 pilgrimage 解釋為「a journey of a pilgrim」，尤其是「one to a shrine or a sacred place」，例句有「He made a pilgrimage to Mecca.」。媽祖遶境進香是信眾為了敬奉媽祖而踏上的宗教旅程，所以填 pilgrimage（朝聖、進香），答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`In Taiwan, in addition to old-fashioned shopping streets, there are also lavish department stores with designer ______ .`, opts:[`boutiques`, `bargains`, `festivals`, `tawdry`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 boutique 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/boutique
+【說明】字典把 boutique 解釋為「a small shop dealing in fashionable clothing or accessories」，例句有「a hotbed of trendy bars, coffee shops, matcha cafes and pricey boutiques.」。題目說除了傳統商店街，臺灣也有豪華百貨公司裡的名牌 ______，designer boutiques 就是名牌精品店，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Rice is a ______ that appears on most Taiwanese tables.`, opts:[`flavor`, `texture`, `popular`, `staple`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 staple 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/staple
+【說明】字典把 staple 解釋為「a commodity for which the demand is constant」，例句正好是「Rice is a staple of their diet.」。題目說米飯是大多數臺灣人餐桌上都會出現的 ______，填 staple（主食），答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Some hotels in Taiwan offer nice ______ breakfast. You could try asking the front desk if your stay at the hotel includes a free breakfast.`, opts:[`complimentary`, `commentary`, `compulsory`, `derogatory`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 complimentary 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/complimentary
+【說明】字典把 complimentary 解釋為「given free as a courtesy or favor」，例句有「The restaurant offers valet parking as a complimentary service.」。題目下一句提到可以問櫃檯住宿是否含免費早餐，可見空格是「免費贈送的」，complimentary breakfast 就是免費早餐，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Taiwanese ______ people often use natural materials in their everyday items, such as clothes, accessories, and tools. For example, the Atayal often make clothing from ramie.`, opts:[`introduced`, `introverted`, `superficial`, `indigenous`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 indigenous 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/indigenous
+【說明】字典把 indigenous 解釋為「of, relating to, or descended from the earliest known inhabitants of a place and especially of a place that was colonized」，例句有「The Day of the Dead has roots in Indigenous Aztec culture.」。題目舉泰雅族用苧麻做衣服為例，說的是臺灣原住民，所以填 indigenous，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`If your goal is to catch an early High-Speed Rail (HSR) train to Taichung, the 6:00 A.M. MRT is the earliest ______ option from the airport.`, opts:[`viable`, `valuable`, `variable`, `vacant`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 viable 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/viable
+【說明】字典把 viable 解釋為「capable of working, functioning, or developing adequately」，例句有「He could not suggest a viable alternative.」和「a viable solution to the problem」。題目說若要趕上往臺中的早班高鐵，早上六點的捷運是從機場出發最早的可行選擇，填 viable（可行的），答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Make sure to include Chiayi in your trip to southern Taiwan if you are interested in traditional Taiwanese ______ such as embroidery and carpentry.`, opts:[`publicity`, `culture`, `exposure`, `manners`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 culture 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/culture
+【說明】字典把 culture 解釋為「the beliefs, customs, arts, etc. of a particular social group, place, or time」，例句有「a study of Greek language and culture」。刺繡和木工屬於傳統工藝，是臺灣傳統文化的一部分，所以填 culture，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Many people in Taiwan like drinking Pearl Milk Tea which usually consists of sweetened tea with milk and ______ tapioca balls.`, opts:[`crunching`, `screaming`, `chewy`, `stale`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 chewy 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/chewy
+【說明】字典把 chewy 解釋為「requiring chewing—used especially of candy」，也就是需要咀嚼、有嚼勁的。珍珠奶茶裡的粉圓口感Q彈有嚼勁，所以填 chewy tapioca balls，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`The trail around Sun Moon Lake in Nantou is listed as one of the 10 best ______ routes in the world by CNN.`, opts:[`trade`, `sailing`, `truck`, `cycling`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 cycling 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/cycling
+【說明】打開 cycling 網址後，頁面列出 cycle 的動詞義項「to ride a cycle」，例句是「She cycles to work.」，cycling 就是騎自行車。日月潭環湖步道被 CNN 評為全球十大最美的 ______ 路線，指的是自行車道，cycling routes 最合理，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`A: I did not see you at the party yesterday. What happened? B: I was feeling a bit ______ , so I stayed home to get some rest.`, opts:[`busy with other plans`, `worried about the forecast`, `afraid of crowded places`, `under the weather`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 under the weather 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/under%20the%20weather
+【說明】字典把 under the weather 解釋為「ill」，例句有「a particularly hectic week that had left me feeling a little under the weather」。B 說因為覺得有點 ______ 所以待在家休息，feeling a bit under the weather 就是「身體有點不舒服」，與後面待在家休息最相符，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Are you still waiting to ______ your travel agent? Why don’t you call him?`, opts:[`give up`, `hear from`, `call up`, `put up with`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 hear from 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/hear%20from
+【說明】字典把 hear from 解釋為「to receive a letter, a telephone call, etc., from (someone)」，例句有「I haven't heard from her lately.」。題目問你還在等旅行社業務員的消息嗎？為什麼不打給他？填 hear from（收到某人的聯絡），答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Travelers can exchange currency upon arrival in Taiwan, ______ even before departing for their trip, to avoid ATM service fees and higher exchange rate conversion costs.`, opts:[`or`, `but`, `thus`, `therefore`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 or 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/or
+【說明】字典說連接詞 or 是「used as a function word to indicate an alternative」，例句是「coffee or tea」。題目說旅客可以抵達臺灣後換匯，「或」甚至在出發前就先換，兩者是二選一的做法，所以填 or，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Taking up the entire southern tip of Taiwan, Kenting is a ______ playground that lends itself to everything from diving and windsurfing to a growing surfing scene.`, opts:[`stellar`, `coastal`, `airborne`, `subterranean`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 coastal 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/coastal
+【說明】字典把 coastal 解釋為「of or relating to a coast」，也就是「located on or near a coast」，例句有「coastal waters」。墾丁位在臺灣最南端，適合潛水、風帆和衝浪，是一處海岸遊樂場，所以填 coastal，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Renting a 1,500c.c. five-seater car allows for 48 hours of use. Before picking up the ______ , please call the rental company to assist you in arranging the pickup.`, opts:[`vessel`, `vase`, `venue`, `vehicle`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 vehicle 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/vehicle
+【說明】字典把 vehicle 解釋為「a means of carrying or transporting something」，例句有「cars, trucks, and other vehicles」和「Have you seen his new car? It's a fine-looking vehicle.」。前一句說租一台五人座汽車，取 ______ 前先打電話給租車公司，指的就是那台車，填 vehicle，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`With a growing focus on ______ and ethical tourism, sustainable tourism is becoming an increasingly important industry worldwide.`, opts:[`representative`, `responsible`, `regretful`, `resonating`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 responsible 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/responsible
+【說明】字典把 responsible 的一個義項解釋為「marked by or involving responsibility or accountability」，例句有「environmentally responsible legislation」和「Consumers are often asked to make more responsible choices.」。題目說隨著大家越來越重視 ______ 和合乎倫理的旅遊，永續旅遊日益重要，responsible tourism 就是「負責任的旅遊」，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`The commercial district in the city is now a trendy neighborhood with the perfect ______ of past and present.`, opts:[`grant`, `stake`, `clerk`, `blend`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 blend 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/blend
+【說明】字典把名詞 blend 解釋為「something produced by blending」，例句有「a blend of traditional and modern melodies」。題目說這個商業區如今是時髦街區，完美融合過去與現在，the perfect blend of past and present 用法和字典例句一致，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`A: Excuse me. I seem to have lost my way. B: ______`, opts:[`Do you remember where you last saw it?`, `Let me help you. Where are you trying to go?`, `You’ll receive a confirmation email once your application is complete.`, `You may try your luck at the Lost and Found.`], ans:1, exp:`【資料依據】依交通部觀光署公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Longshan Temple, located in Wanhua, is one of Taipei’s finest examples of Taiwan’s architectural and historical ______ .`, opts:[`original`, `ancestry`, `reasonable`, `heritage`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 heritage 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/heritage
+【說明】字典把 heritage 解釋為「something transmitted by or acquired from a predecessor」，也就是從前人傳承下來的事物，例句有「The battlefields are part of our heritage and should be preserved.」。萬華龍山寺是臺北展現臺灣建築與歷史遺產的最佳例子之一，填 heritage（遺產、文化資產），答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Elevations above 700 meters may trigger ______ of altitude sickness in some individuals, including rapid breathing, increased heart rate, fatigue, asthma, nausea, and vomiting.`, opts:[`implosions`, `symptoms`, `expressions`, `reflexes`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 symptom 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/symptom
+【說明】字典把 symptom 解釋為「something that indicates the presence of bodily disorder」和「subjective evidence of disease or physical disturbance」。題目列出呼吸急促、心跳加快、疲倦、噁心、嘔吐等，都是高山症的身體徵兆，所以填 symptoms（症狀），答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`The Alishan Forest Railway is a ______ of Taiwan. Every day, the train takes passengers on wonderful rides forward through different forest types.`, opts:[`reassure`, `closure`, `pressure`, `treasure`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 treasure 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/treasure
+【說明】字典把 treasure 解釋為「something of great worth or value」，例句有「Central Park is one of New York City's many treasures.」。題目說阿里山森林鐵路是臺灣的 ______，每天載著旅客穿越不同林相，用 treasure（珍寶、寶藏）最合理，用法和字典例句一致，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`In the past, a patriarchal ______ family including grandparents, uncles, aunts, parents and children was the traditional pattern for people.`, opts:[`extended`, `obtained`, `accessed`, `imposed`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 extended family 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/extended%20family
+【說明】字典把 extended family 解釋為「a family that includes in one household near relatives (such as grandparents, aunts, or uncles)」「in addition to a nuclear family」，例句有「their extended family includes a grandmother and widowed aunt」。題目說包含祖父母、叔伯、姑姨、父母和子女的父系 ______ 家庭，正是大家庭（擴展家庭），填 extended，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`The buildings are built very close to each other to provide shade for ______ walking in the city.`, opts:[`vegetarians`, `pedestrians`, `impressions`, `conventions`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 pedestrian 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/pedestrian
+【說明】字典把 pedestrian 解釋為「going or performed on foot」，也有「of, relating to, or designed for walking」，例句有「pedestrian traffic」。題目說建築物彼此靠得很近，替在城市裡步行的 ______ 提供遮蔭，指的是行人，填 pedestrians，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Personal ______ for specific purposes, including sunscreen, hair dye (perm), antiperspirant and odor control, and teeth whitening, are allowed.`, opts:[`medication`, `property`, `appliances`, `cosmetics`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 cosmetic 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/cosmetic
+【說明】字典把名詞 cosmetic 解釋為「a cosmetic preparation for external use」，也就是外用的化妝、保養用品，例句有「Use a cosmetic to hide the scar.」。題目列出的防曬乳、染髮劑、止汗除臭、牙齒美白等都屬於外用的美容用品，所以填 cosmetics，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`These connected walkways act like funnels that ______ breezes in summer.`, opts:[`blow up`, `call off`, `draw in`, `hang out`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 draw in 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/draw%20in
+【說明】字典把及物動詞 draw in 解釋為「to cause or entice to enter or participate」，網路例句也有「nano-hyaluronic acid and hydrolyzed hyaluronic acid draw in and hold onto moisture」，表示把東西吸進來。題目說這些相連的走道像漏斗一樣，在夏天把微風引進來，填 draw in，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`The buildings were designed to mitigate heat and ______ air-conditioning use.`, opts:[`leap`, `curb`, `gaze`, `spin`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 curb 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/curb
+【說明】字典把動詞 curb 解釋為「to check or control with or as if with a curb」，例句有「The legislation is intended to curb price and wage increases.」。題目說這些建築的設計是為了減輕炎熱並 ______ 冷氣使用量，curb 就是「抑制、減少」，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`In Taiwan, special rental places such as “whole-house lodging” can be found. You can rent a whole house just for your party and have ______ to your own private facilities.`, opts:[`access`, `hotel`, `snacks`, `ocean`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 access 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/access
+【說明】字典把 access 解釋為「a way or means of entering or approaching」，例句有「A canal provides access to the river.」。題目說租下整棟房子，可以使用專屬的私人設施，have access to 表示「可以進入、使用」，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`The volcano on the island has been unusually active over the past few days; many residents are afraid that it is going to ______ in no time.`, opts:[`freeze`, `erupt`, `creep`, `perish`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 erupt 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/erupt
+【說明】字典把 erupt 解釋為「to force out or release suddenly and often violently something (such as lava or steam) that is pent up」，例句是「The volcano erupted with tremendous force.」。題目說島上火山這幾天異常活躍，居民擔心它很快就會 ______，填 erupt（噴發），答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`At the summit of Bagua Mountain sits the Eight Trigram Mountains Buddha Landscape, a sight that can be seen from almost anywhere in Changhua City. It is a perfect place to go for a light ______ .`, opts:[`hike`, `weight`, `stunt`, `jump`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 hike 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/hike
+【說明】字典把名詞 hike 解釋為「a long walk especially for pleasure or exercise」，例句是「We went for a hike around the lake.」。題目說八卦山頂的大佛風景區是個適合去輕鬆 ______ 的地方，go for a light hike 就是「去走走、輕鬆健行」，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`The rich topographic features and ______ vegetation of Taroko National Park bring about a variety of habitats in which many life forms thrive.`, opts:[`complicated`, `diverse`, `epic`, `roaring`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 diverse 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/diverse
+【說明】字典把 diverse 解釋為「differing from one another : unlike」和「composed of distinct or unlike elements or qualities」，例句有「a diverse population」。題目說太魯閣國家公園豐富的地形和 ______ 的植被造就了多樣的棲地，填 diverse（多樣的），與後面 a variety of habitats 呼應，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`By using a variety of cost-cutting strategies, from charging for extras like checked baggage and meals to operating more efficient aircraft, ______ airlines have revolutionized air travel, making it accessible to millions.`, opts:[`union`, `ecology`, `effect`, `budget`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 budget 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/budget
+【說明】字典把形容詞 budget 解釋為「inexpensive」和「suitable for one on a budget」，例句有「a budget phone plan for people on fixed incomes」。題目說這類航空公司用各種降低成本的策略（託運行李和餐點另外收費等），讓數百萬人都搭得起飛機，指的是廉價航空，budget airlines，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`A: Can I bring my pet along on the trip? B: No, to protect the rights and comfort of all passengers, pets are ______ on board.`, opts:[`permitted`, `forbidden`, `allowed`, `disposable`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 forbid 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/forbid
+【說明】字典把 forbid 解釋為「to proscribe from or as if from the position of one in authority : command against」，例句有「The law forbids stores to sell liquor to minors.」。A 問能不能帶寵物同行，B 先回答 No，再說為了保障所有乘客的權益與舒適，寵物是 ______ 上車的，所以要填 forbidden（禁止），答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Ask for ______ before you take close-up photographs of people, and if payment is requested, either pay up or put the camera away.`, opts:[`capital`, `justice`, `permission`, `substance`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 permission 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/permission
+【說明】字典把 permission 解釋為「the act of permitting」和「formal consent : authorization」，例句有「The teacher gave me her permission to go home early.」。題目說幫人拍特寫照片前要先徵求 ______，ask for permission 就是「徵求同意」，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`The indigenous people of Alishan, the Tsou people, are ______ of nine major tribes, each holding their own celebrations every year from September to December jointly referred to as the famous “Tsou Annual Festival” of Alishan.`, opts:[`deprived`, `held`, `comprised`, `assured`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 comprise 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/comprise
+【說明】字典把 comprise 解釋為「to be made up of」以及「to make up or form」，並說明後一種用法在「to be comprised of」結構中尤其常見，例句有「The Board is comprised of teachers, parents, community members, and representatives from local businesses.」。題目說阿里山鄒族由九個主要部落組成，are comprised of nine major tribes，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`It takes approximately five working days (excluding weekends and national holidays) to ______ passport applications.`, opts:[`promise`, `process`, `progress`, `prolong`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 process 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/process
+【說明】字典把動詞 process 解釋為「to subject to or handle through an established usually routine set of procedures」，例句有「Your application will be processed in 5 to 10 business days.」。題目說護照申請大約需要五個工作天來 ______，就是「辦理、處理」申請案，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Jiufen, a mountain village in New Taipei City, is a popular destination for international travelers mainly because of its old ______ .`, opts:[`river`, `street`, `highway`, `forest`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 street 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/street
+【說明】字典把 street 解釋為「a thoroughfare especially in a city, town, or village that is wider than an alley or lane」「that usually includes sidewalks and has buildings on one or both sides」，也就是兩旁有建築的街道。九份最吸引國際旅客的是兩旁店家林立的九份老街，old street 就是「老街」，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`The Yanshui Fireworks Festival involves shooting tens of thousands of bottle rockets and fireworks not into the sky, but directly into crowds of ______ participants.`, opts:[`deferring`, `receding`, `resigned`, `willing`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 willing 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/willing
+【說明】字典把 willing 解釋為「inclined or favorably disposed in mind : ready」以及「done, borne, or accepted by choice or without reluctance」，例句有「He was a willing participant in the crime.」。鹽水蜂炮是把沖天炮直接射向人群，參加者都是自願的，willing participants 就是「心甘情願的參與者」，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Because of the soil’s mineral ______ , the rocks in the waterfall have acquired a golden yellow color over time.`, opts:[`attempt`, `concept`, `auction`, `content`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 content 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/content
+【說明】字典把名詞 content 的一個義項解釋為「the amount of specified material contained」「proportion」，例句有「the sulfur content in coal」。題目說因為土壤的礦物質 ______，瀑布的岩石長年下來變成金黃色，mineral content 就是「礦物質含量」，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`This is a plain brick building with whitewashed ______ walls and timber ceilings seen in traditional houses.`, opts:[`interior`, `incident`, `province`, `pamphlet`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 interior 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/interior
+【說明】字典把形容詞 interior 解釋為「lying, occurring, or functioning within the limiting boundaries: inner」，名詞也有「the internal or inner part of a thing: inside」，例句是「the interior of the house」。題目說這棟樸素的磚造建築有刷白的 ______ 牆面和木造天花板，interior walls 就是「內牆」，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Changhua is noted for its many temples as well as its unique local ______ , such as ba-wan, mao-shu noodle, and braised pork with rice.`, opts:[`bookstore`, `delicacies`, `publications`, `inedible`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 delicacy 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/simple/delicacy
+【說明】字典把 delicacy 解釋為「something pleasing to eat that is considered rare or luxurious」，例句有「The restaurant serves delicious sausages and other regional delicacies.」。題目舉肉圓、貓鼠麵、滷肉飯為例，說的是彰化在地美食，local delicacies 用法和字典例句的 regional delicacies 一致，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Yushan National Park is the biggest park in Taiwan and was ______ in 1985.`, opts:[`demolished`, `disbanded`, `disproved`, `established`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 establish 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/establish
+【說明】字典把 establish 解釋為「to bring into existence」「found」，例句有「established a republic」。題目說玉山國家公園是臺灣最大的國家公園，於 1985 年 ______，填 established（成立），答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Along Taiwan’s ______ coast, the wonders made by nature can be seen at Yehliu Geopark. Wind and waves have transformed rocks into various shapes, including a queen with a beautiful, thin neck.`, opts:[`northern`, `southern`, `eastern`, `western`], ans:0, exp:`【資料依據】依交通部觀光署公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Kenting National Park is in the southernmost area of the Taiwan island along Bashi ______ , which attracts tourists who wish to experience beautiful sunshine, ocean and nature.`, opts:[`Tunnel`, `Channel`, `Colone`, `Flannel`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 channel 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/channel
+【說明】字典把 channel 解釋為「a strait or narrow sea between two close landmasses」，例句是「crossed the English Channel」。墾丁位於臺灣島最南端，沿著臺灣與菲律賓之間的巴士海峽，Bashi Channel 就是「巴士海峽」，用法和 English Channel 相同，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Normally, the earliest Airport MRT from Taoyuan International Airport to the Taoyuan HSR Station ______ at 6:02 A.M.`, opts:[`delays`, `launches`, `departs`, `dismisses`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 depart 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/depart
+【說明】字典把 depart 解釋為「to go away」「leave」，例句是「The flight departed on time.」和「The train is about to depart the station.」。題目說平常從桃園機場開往高鐵桃園站的第一班機場捷運早上 6:02 ______，指的是發車，填 departs，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Taiwan uses electric current of 110 volts at 60 cycles; appliances from Europe, Australia, or South-East Asia will need a(n) ______ or transformer.`, opts:[`inspector`, `converter`, `amplifier`, `compressor`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 converter 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/converter
+【說明】字典把 converter 解釋為「one that converts」，其中一個義項是「a device employing mechanical rotation for changing electrical energy from one form to another」，網路例句也有「critical equipment for electrical grids, like transformers and converters」。臺灣電壓是 110 伏特、60 赫茲，歐洲、澳洲或東南亞的電器需要變壓或轉換電流的裝置，填 converter，與後面的 transformer 並列，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`You need a passport to ______ an international flight and to enter a country.`, opts:[`broad`, `bound`, `board`, `abroad`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 board 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/board
+【說明】字典把動詞 board 解釋為「to get into or onto a means of transportation」，例句是「A bit late, we hurried to the gate just in time to board.」。題目說搭國際航班和入境他國都需要護照，board an international flight 就是「登機」，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`A hot pot meal includes a table-side pan of boiling soup where you can ______ meat and vegetables in to cook before you eat.`, opts:[`dip`, `mop`, `pry`, `vow`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 dip 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/dip
+【說明】字典把動詞 dip 解釋為「to plunge or immerse momentarily or partially under the surface (as of a liquid) so as to moisten, cool, or coat」，也就是把東西短暫浸入液體中。吃火鍋時要把肉和蔬菜放進滾燙的湯裡涮熟再吃，填 dip，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Before departure, please check the airline’s official website to ______ that your flight is operating normally.`, opts:[`conform`, `confirm`, `confine`, `confess`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 confirm 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/confirm
+【說明】字典把 confirm 解釋為「to give new assurance of the validity of : remove doubt about by authoritative act or indisputable fact」，例句有「We have a reservation for you for tomorrow night. Please call to confirm.」。題目說出發前請上航空公司官網 ______ 班機是否正常起飛，填 confirm（確認），答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`The “Yehliu Geopark” is one of the most famous ______ of Taiwan.`, opts:[`feline parks`, `festivals`, `landmarks`, `parking lots`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 landmark 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/landmark
+【說明】字典把 landmark 解釋為「a conspicuous object on land that marks a locality」，例句是「The Golden Gate Bridge is a famous landmark in San Francisco.」。題目說野柳地質公園是臺灣最著名的 ______ 之一，用 landmarks（地標）最合理，句型和字典例句一致，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`The National Palace Museum houses the world’s largest ______ of priceless Chinese art treasures.`, opts:[`collection`, `crowd`, `flock`, `herd`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 collection 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/collection
+【說明】字典把 collection 解釋為「something collected」，尤其是「an accumulation of objects gathered for study, comparison, or exhibition or as a hobby」，例句有「a collection of photographs」。故宮博物院收藏世界上數量最多的無價中華藝術珍品，the world's largest collection of… 就是「最大宗的收藏」，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`The team is committed to implementing strategies to eliminate fatal and serious traffic ______ in the city.`, opts:[`crashes`, `groans`, `statues`, `yields`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 crash 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/crash
+【說明】字典名詞 crash 有指碰撞事故的義項，例句有「a plane crash」，網路例句也有「Two cars catch fire after crash on I-25 near Colorado-Wyoming border.」，指車輛相撞的交通事故。題目說團隊致力於消除市區致命及重大的交通 ______，traffic crashes 就是「交通事故」，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`People come to Taroko National Park for its natural wonders. It features majestic ______ , waterfalls, and blue streams.`, opts:[`operas`, `sports`, `cliffs`, `snacks`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 cliff 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/cliff
+【說明】字典把 cliff 解釋為「a very steep, vertical, or overhanging face of rock, earth, or ice : precipice」，例句有「rock climbers scaling steep cliffs」。太魯閣國家公園以壯麗的峽谷峭壁、瀑布和溪流著稱，majestic cliffs 就是「雄偉的懸崖峭壁」，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Designed to look like a pole of bamboo, this ______ is the tallest and most iconic landmark of the city.`, opts:[`skyscraper`, `generation`, `resistance`, `atmosphere`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 skyscraper 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/skyscraper
+【說明】字典把 skyscraper 解釋為「a very tall building」。題目說這棟建築外型設計成一節節竹子，是這座城市最高、最具代表性的地標，指的是摩天大樓（台北 101），填 skyscraper，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Qixingtan Beach in Hualien is many people’s favorite place to visit. It is noted for its unique ______ beach and stunning stars at night.`, opts:[`jumble`, `pebble`, `humble`, `gamble`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 pebble 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/pebble
+【說明】字典把 pebble 解釋為「a small usually rounded stone especially when worn by the action of water」，也就是被水沖刷得圓滑的小石頭。花蓮七星潭海灘不是沙灘，而是以鵝卵石灘聞名，pebble beach 就是「礫石灘」，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`After you have visited Hawaii, you’ll discover there are great differences between reading about and experiencing Hawaii ______ .`, opts:[`firsthand`, `beforehand`, `offhand`, `forehand`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 firsthand 詞條、beforehand 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/firsthand https://www.merriam-webster.com/dictionary/beforehand
+【說明】字典把 firsthand 解釋為「obtained by, coming from, or being direct personal observation or experience」，例句有「She draws on firsthand experiences for her novel.」，也就是親身經歷的。題目說去過夏威夷之後，你會發現讀到夏威夷和親身體驗夏威夷大不相同，experiencing Hawaii firsthand 就是「親身體驗」，答 A。字典把 beforehand 解釋為「in advance」「ahead of time」，是「事先」的意思，放在去過之後的親身體驗裡並不合適。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`The Taiwan International Hot-Air Balloon Festival in Taitung is one of the most ______ summer events, attracting countless visitors who come to witness and experience the spectacle.`, opts:[`animated`, `anticipated`, `ambivalent`, `ambiguous`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 anticipate 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/anticipate
+【說明】字典把 anticipate 解釋為「to look forward to as certain」，也就是期待、預期。題目說臺東臺灣國際熱氣球嘉年華是最受 ______ 的夏季活動之一，吸引無數遊客前往，one of the most anticipated events 就是「最令人期待的活動之一」，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`The island boasts towering mountains ______ with gorges and valleys carved out by countless rivers and streams.`, opts:[`interwoven`, `extinguished`, `outperformed`, `underwritten`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 interweave 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/interweave
+【說明】字典把 interweave 解釋為「to weave together」和「to mix or blend together」，例句有「a house built from poles interwoven with vines」。題目說這座島擁有高聳的山脈，與無數河流溪水切割出的峽谷和山谷交錯在一起，mountains interwoven with gorges and valleys 句型和字典例句一致，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`The riverside bikeways are beautifully scenic, and on holidays they ______ with cyclists of all ages.`, opts:[`assume`, `bustle`, `ignore`, `tackle`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 bustle 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/bustle
+【說明】字典把動詞 bustle 解釋為「to be busily astir : teem」，例句有「The house was bustling with activity.」和「on Saturdays the city's downtown bustles with activity as a farmers' market sets up shop」。題目說河濱自行車道風景優美，假日時擠滿各年齡層的騎士，they bustle with cyclists 就是「熙熙攘攘、擠滿了騎士」，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`According to the passage, which of the following statements is TRUE?`, opts:[`After five years of work, the Vivid Express was finally completed.`, `The female bird’s dark blue plumage and scarf-like orange markings on the neck were incorporated into the exterior of the carriage.`, `The Alishan Forest Railway ride takes visitors on a train journey to explore the rich biodiversity of Alishan.`, `The Vivid Express uses a large piece of metal as a partition so that passengers can imagine what it is like to drive a train.`], ans:2, passage:`請閱讀下文，回答第 71 題至第 75 題：
+
+To mark the beginning of a new chapter for the Alishan Forest Railway, modern designers teamed up with train manufacturers to refurbish its aging carriages. After two years and two months of work, the “Vivid Express” finally made its debut. In Chinese, its name conveys the sense of a cheerful and energetic train filled with joy. The renovation also symbolized the fusion of tradition and technology—old timber craftsmanship meeting digital design modeling—to ensure the forest railway continues to attract younger travelers while preserving its nostalgic charm.
+
+The inspiration for the Vivid Express came from the collared bush robin. The male bird, with its deep blue feathers and scarf-like orange markings, inspired the exterior design, bringing vitality to the otherwise subdued color palette. Meanwhile, the female bird’s soft yellow plumage was adopted for the interior, brightening the overall look and moving away from the old red-and-yellow scheme. Drawing on Alishan’s ecological treasures, the train blends striking design with the experience of exploring Alishan’s rich biodiversity, making the Vivid Express a truly unique journey. Rooted in Alishan’s ecological richness, the concept also nods to the line’s heritage as a historic narrow-gauge mountain railway dating back to the early 20th century. Designers even consulted local birdwatchers to capture the robin’s authentic color balance, ensuring the tones felt organic under mountain sunlight. The choice of colors also represents ecological harmony, reminding visitors of Alishan’s diverse wildlife and its protected habitats.
+
+The Vivid Express has the following features. First, seating is arranged into compartments and observation areas. Compartments offer families or groups a cozy, semi-private space, while the observation section features rotatable seats that passengers can turn for the best view outside. Second, unlike traditional trains with closed cabs, the Vivid Express uses a wide glass partition at the front, which allows riders to take in the scenery ahead. Third, an eight-channel surround-sound system immerses travelers in the natural sounds of Alishan, enhancing the visual experience with an audio dimension. Additionally, the carriages are equipped with a wireless emergency call system that includes both voice and video, enabling the driver and train staff to respond quickly during unexpected events and ensure passenger safety. This transparent driver’s-eye perspective is rare among mountain trains, giving tourists the sense of participating in the journey rather than just observing it. It also reflects the railway’s philosophy of openness and connection between passengers and nature. The entire journey has thus become both a moving observatory and a cultural showcase, bridging the century-old heritage of the Alishan line with the aesthetic sensibilities of contemporary Taiwan.`, exp:`【資料依據】115 年試題第 71 題至第 75 題閱讀文章（交通部觀光署公布試題）
+【說明】文章說「the train blends striking design with the experience of exploring Alishan’s rich biodiversity」，也就是搭乘這列阿里山林鐵列車可以體驗探索阿里山豐富的生物多樣性，與 C 相符。A 錯在工期，文章說「After two years and two months of work」，不是五年；B 錯在把公鳥和母鳥弄反，深藍羽毛和橘色斑紋是公鳥，用在車廂外觀，母鳥的「soft yellow plumage was adopted for the interior」；D 錯在材質，文章說的是「a wide glass partition at the front」，是玻璃不是金屬。所以答 C。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Which of the following is closest in meaning to the word “subdued” (in the second paragraph)?`, opts:[`understated`, `bright`, `bold`, `colorful`], ans:0, exp:`【資料依據】115 年試題第 71 題至第 75 題閱讀文章；Merriam-Webster 英英字典 subdued 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/subdued
+【說明】原句是「bringing vitality to the otherwise subdued color palette」，意思是公鳥的配色為原本低調的色調帶來活力。Merriam-Webster 把 subdued 解釋為「lacking in vitality, intensity, or strength」，例句有「subdued colors」，也就是不鮮豔、低調，和 understated（低調、不張揚）最接近。bright、bold、colorful 都是鮮明亮眼的意思，正好相反。所以答 A。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`What does the word “plumage” (in the second paragraph) mean?`, opts:[`color`, `feather`, `wings`, `claw`], ans:1, exp:`【資料依據】115 年試題第 71 題至第 75 題閱讀文章；Merriam-Webster 英英字典 plumage 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/plumage
+【說明】原句是「the female bird’s soft yellow plumage was adopted for the interior」，前一句描述公鳥時也用了「deep blue feathers」。Merriam-Webster 把 plumage 解釋為「the feathers of a bird」，例句是「The peacock has colorful plumage.」，所以 plumage 是鳥的羽毛，對應 feather。color（顏色）、wings（翅膀）、claw（爪子）都不對。所以答 B。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Which of the following is the topic of the passage?`, opts:[`Handling the situation in case of a train emergency.`, `Exploration of the rich biodiversity of Alishan.`, `Integrating the bird’s colors into the interior of the railway carriage.`, `The launch of a one-of-a-kind modified Alishan forest railway train.`], ans:3, exp:`【資料依據】115 年試題第 71 題至第 75 題閱讀文章（交通部觀光署公布試題）
+【說明】文章一開始說設計師與車廠合作「to refurbish its aging carriages」，接著說「the “Vivid Express” finally made its debut」，後面介紹設計靈感與各項特色，最後稱它是「a truly unique journey」，整篇主題是這列獨一無二的改裝阿里山林鐵列車問世，與 D 相符。A 的緊急狀況處理、B 的生物多樣性、C 的車廂內裝配色，都只是文中的部分細節。所以答 D。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Which of the following statements about “the Vivid Express” is FALSE?`, opts:[`A traditional closed cab was used for passengers to enjoy the natural scenery in front of them.`, `The name of the train in Chinese means “a vibrant train full of joy.”`, `The designers of the “Vivid Express” consulted local birdwatchers to capture the robin’s authentic color balance.`, `The vibrant railway design was based on the ecological resources of Alishan.`], ans:0, exp:`【資料依據】115 年試題第 71 題至第 75 題閱讀文章（交通部觀光署公布試題）
+【說明】文章說「unlike traditional trains with closed cabs, the Vivid Express uses a wide glass partition at the front, which allows riders to take in the scenery ahead」，也就是它不用傳統封閉式駕駛室，而是改用大片玻璃隔間讓乘客看前方風景，所以 A 錯誤。B 對應「In Chinese, its name conveys the sense of a cheerful and energetic train filled with joy.」，C 對應「Designers even consulted local birdwatchers to capture the robin’s authentic color balance」，D 對應「Drawing on Alishan’s ecological treasures」，都正確。題目問哪一項錯誤，所以答 A。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Which of the following is closest in meaning to the word “undercut” in the second paragraph?`, opts:[`Sell at a lower price`, `Weaken materially`, `Reduce in esteem or rank`, `Criticize aimlessly`], ans:0, passage:`請閱讀下文，回答第 76 題至第 80 題：
+
+New findings from Lux Research suggest that while autonomous robotaxis will further disrupt the conventional taxi and ride sharing spaces, car ownership will not be affected. Autonomous ride hailing is a major goal for many companies working in the field, including Waymo, Cruise, Argo and Zoox.
+
+In their new report called “The Economics of Robotaxis,” Lux found that the average cost of operating a robotaxi could be enough to undercut human-driven taxis. But those costs aren’t low enough, nor is the culture surrounding car ownership weak enough, to displace private cars.
+
+While robotaxis are still limited by the scope of available technology, Lux research director and lead report author Christopher Robinson said that they took a huge leap last year.
+
+“Robotaxi operations require SAE Level 4 autonomous vehicles capable of operating without a backup driver but constrained to specific operating conditions, such as geography or weather conditions,” Robinson said in a press release. “While many early operations feature safety drivers ready to take control of the vehicle at any time, 2020 saw the advent of the first truly driverless robotaxi operations, with reliance on a combination of teleoperators and trailing safety drivers in other vehicles.”
+
+Lux argues that the elements required to implement geofenced SAE Level 4 autonomous robotaxis are within reach in the next decade. The firm looked at what it costs to operate a robotaxi in China, the United Kingdom and the United States, finding that it costs 28 cents per mile, 38 cents per mile and 42 cents per mile, respectively. That analysis factors in the cost of purchasing an electric car and outfitting it with autonomous technology, installing and using electric vehicle charging infrastructure, fleet maintenance, insurance, vehicle teleoperation and other costs.
+
+In conventional taxis and ride hailing, one of the largest costs is the human driver. On average, today’s ride hailing services charge $2 per mile in North America and $1 in China. Additionally, the cost of operating a conventional taxi includes having the license to do so. In major U.S. cities like New York City, Chicago and Boston, operators are required to purchase a “medallion,” a transferable permit that is often in limited supply.
+
+Recently, in New York, medallions have sold for about $80,000. In 2014, the price for a medallion surpassed $1 million, but crashed as ride hailing permeated the marketplace. “With operating costs between $0.46 per mile and $0.29 per mile, robotaxi operators will likely be able to offer cheaper rides than incumbent ride-hailing services,” the report says. But that isn’t enough to make a dent in car ownership, where Lux estimates the ownership of an electric car to be 10 cents per mile.
+
+The report also argues that while car ownership won’t be displaced by the developments in autonomous driving, automakers should not ignore the opportunity to jump in. No major operator working on autonomous cars is designing and building their own vehicles.
+
+In a previous forecast, Lux projected that autonomous vehicle sales will be higher than robotaxi sales, another reason for OEMs to get into autonomous car development. The end goal is a better understanding of how consumers interact with this technology.
+
+Ultimately, Lux says that how cities regulate autonomous vehicles, and possibly incorporate them into public transit solutions, will dictate how robotaxis are used.`, exp:`【資料依據】115 年試題第 76 題至第 80 題閱讀文章；Merriam-Webster 英英字典 undercut 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/undercut
+【說明】原句是「Lux found that the average cost of operating a robotaxi could be enough to undercut human-driven taxis」，後文也說「robotaxi operators will likely be able to offer cheaper rides than incumbent ride-hailing services」，談的是價格競爭。Merriam-Webster 對 undercut 的解釋之一是「to offer to sell at lower prices than or to work for lower wages than (a competitor)」，例句是「They undercut the competing store by 10 percent.」，就是以更低價格搶生意，對應 A。字典另有「to undermine or destroy the force, value, or effectiveness of」的意思，但本文講的是營運成本與車資，所以不是 B；C、D 也不合文意。所以答 A。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Which companies are specifically mentioned as working on autonomous ride-hailing?`, opts:[`Cruise, Argo, Toyota, Uber`, `Waymo, Tesla, Uber, Zoox`, `Waymo, Cruise, Argo, Zoox`, `Tesla, Lyft, Cruise, Argo`], ans:2, exp:`【資料依據】115 年試題第 76 題至第 80 題閱讀文章（交通部觀光署公布試題）
+【說明】文章說「Autonomous ride hailing is a major goal for many companies working in the field, including Waymo, Cruise, Argo and Zoox.」，列出的四家公司正好是 C。Toyota、Uber、Tesla、Lyft 都沒有出現在這份名單裡。所以答 C。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Why did the price of taxi medallions in New York fall dramatically after 2014?`, opts:[`Robotaxis replaced most taxis.`, `Ride-hailing services altered the market drastically.`, `Public transportation improved significantly.`, `Electric vehicles became too expensive.`], ans:1, exp:`【資料依據】115 年試題第 76 題至第 80 題閱讀文章（交通部觀光署公布試題）
+【說明】文章說「In 2014, the price for a medallion surpassed $1 million, but crashed as ride hailing permeated the marketplace.」，計程車牌照價格暴跌是因為叫車服務大舉進入市場，與 B 相符。A 錯在文章說無人計程車還在發展中，並沒有取代大部分計程車；C 的大眾運輸改善、D 的電動車太貴，文章都沒有提到。所以答 B。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Which of the following best explains why robotaxis are unlikely to reduce private car ownership?`, opts:[`Robotaxis are more expensive than conventional taxis.`, `Operating costs are too high for robotaxi companies.`, `Car ownership costs per mile are significantly lower.`, `Automakers refuse to support autonomous vehicle development.`], ans:2, exp:`【資料依據】115 年試題第 76 題至第 80 題閱讀文章（交通部觀光署公布試題）
+【說明】文章說無人計程車每英里營運成本在 0.29 到 0.46 美元之間，「But that isn’t enough to make a dent in car ownership, where Lux estimates the ownership of an electric car to be 10 cents per mile.」，自己擁有電動車每英里只要 10 美分，明顯更便宜，所以無人計程車不太會減少私家車，與 C 相符。A 與文章說無人計程車「could be enough to undercut human-driven taxis」相反；B 文章沒有說營運成本高到業者撐不下去；D 文章反而建議車廠「should not ignore the opportunity to jump in」。所以答 C。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Why does Lux argue that robotaxis will still be disruptive even if they don’t displace car ownership?`, opts:[`Because they are more environmentally friendly.`, `Because they are cheaper to insure than private cars.`, `Because they will make medallions more expensive again.`, `Because they will affect the conventional taxi and ride-hailing markets.`], ans:3, exp:`【資料依據】115 年試題第 76 題至第 80 題閱讀文章（交通部觀光署公布試題）
+【說明】文章開頭說「while autonomous robotaxis will further disrupt the conventional taxi and ride sharing spaces, car ownership will not be affected」，也就是即使不會取代私家車，無人計程車仍會衝擊傳統計程車和叫車市場，與 D 相符。A 的較環保、B 的保險較便宜，文章都沒有這樣論證；C 文章也沒說會讓牌照再度變貴。所以答 D。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`}
 ];
 const KEYS=['A','B','C','D'];
 // ans：數字＝單一答案；陣列＝考選部更正後列出的選項皆給分；-1＝考選部更正一律給分
@@ -243,6 +498,7 @@ function buildQuiz(){
     const card=document.createElement('div');
     card.className='q-card';card.id=`q${i}`;
     card.innerHTML=`<div class="q-num">第 ${i+1} 題</div><div class="q-text">${q.q}</div><div class="options" id="opts${i}">${q.opts.map((opt,j)=>`<label class="option-label" id="lbl${i}_${j}" onclick="selectOption(${i},${j})"><input type="radio" name="q${i}" value="${j}"><span class="option-key">${KEYS[j]}</span><span>${opt}</span></label>`).join('')}</div>`;
+    if(q.passage){const pd=document.createElement('div');pd.className='q-passage';pd.textContent=q.passage;card.insertBefore(pd,card.querySelector('.q-text'));}
     form.appendChild(card);
   });
 }

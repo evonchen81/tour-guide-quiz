@@ -32,6 +32,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
 .q-card.result-wrong{border-color:#fc8181;background:#fff5f5}
 .q-num{font-size:.8rem;color:#718096;margin-bottom:6px;font-weight:600}
 .q-text{font-size:1rem;color:#2d3748;margin-bottom:14px;line-height:1.6}
+.q-passage{white-space:pre-wrap;font-size:.95rem;color:#2d3748;line-height:1.7;background:#f7fafc;border-left:3px solid #cbd5e0;border-radius:6px;padding:12px 14px;margin-bottom:14px}
 .options{display:flex;flex-direction:column;gap:8px}
 .option-label{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:8px;border:1.5px solid #e2e8f0;cursor:pointer;transition:all .2s;line-height:1.5}
 .option-label:hover{background:#ebf8ff;border-color:#90cdf4}
@@ -141,86 +142,326 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
 </div>
 <script>
 const QUESTIONS = [
-  {q:`The greatest tour guides are ______ and organized, helping their guests get to where they need to be on time.`, opts:[`tardy`, `punctual`, `arrogant`, `deceptive`], ans:1},
-  {q:`Many countries closed their ______ to flights from the UK due to a new variant of the disease COVID-19 that had been spreading in London and the southeast of England.`, opts:[`booths`, `bombs`, `borders`, `bonds`], ans:2},
-  {q:`Telluride, a Victorian-era mining town in Colorado, is a winter ______ offering plenty to do and isn’t as crowded as some of Colorado’s other destinations.`, opts:[`promise`, `phase`, `pointer`, `paradise`], ans:3},
-  {q:`Taiwan has become the first country in Asia to totally ______ the eating of dog and cat meat, and violating the rule is punishable by up to $8,000 in fines.`, opts:[`permit`, `prove`, `ban`, `inspire`], ans:2},
-  {q:`During the COVID-19 pandemic, travelers should remember to share their previous travel history with their health care providers and make every effort to ______ them by phone before visiting a medical facility.`, opts:[`refer`, `inform`, `avert`, `pose`], ans:1},
-  {q:`Despite global ______ on travel due to the coronavirus pandemic, travel between the United States and Mexico has continued relatively unchecked through 2020.`, opts:[`supports`, `permission`, `fashion`, `restrictions`], ans:3},
-  {q:`Air travel in the US took its biggest ______ since World War Ⅱ at the beginning of the pandemic in 2020. The number of passengers dropped from 2.3 million on Mar. 1 to a low of 87,500 on Apr. 14.`, opts:[`increase`, `dive`, `slope`, `shape`], ans:1},
-  {q:`A report indicates that Taiwanese people ______ almost 7.9 kilograms of apples per person every year, comparable to the quantity of bananas a Taiwanese has a year.`, opts:[`cost`, `compromise`, `confuse`, `consume`], ans:3},
-  {q:`Summer time is ______ the best time to visit Penghu Islands. There are eateries open the whole day, and mini cruise ships would take you to fascinating places.`, opts:[`doubtfully`, `definitely`, `suspiciously`, `slightly`], ans:1},
-  {q:`Before the pandemic, micro trips were becoming ______ common because fares were cheap and the sharing economy, like Airbnb, was booming.`, opts:[`dully`, `eternally`, `increasingly`, `unfortunately`], ans:2},
-  {q:`Coronavirus has been described as an ______ bullet, silently piercing human’s vital organs.`, opts:[`insensible`, `intricate`, `invisible`, `invaluable`], ans:2},
-  {q:`We don’t really know what’s going to happen, but we need to plan for the worst-case ______ .`, opts:[`savor`, `saint`, `scenario`, `slang`], ans:2},
-  {q:`Unexpectedly, a ______ number of people turned out at the debut of the movie and made the director laugh with tears.`, opts:[`miserable`, `surprising`, `decimal`, `minimal`], ans:1},
-  {q:`It is hard to predict the success of space travel since it is an ______ territory.`, opts:[`unexplored`, `unlucky`, `unsuitable`, `unaffordable`], ans:0},
-  {q:`The temperature has ______ so low that the mountain is blanketed with snow.`, opts:[`dipped`, `hiked`, `slipped`, `increased`], ans:0},
-  {q:`It takes the joint efforts of both the government and the general public to ______ the spread of the virus.`, opts:[`drop`, `push`, `spark`, `halt`], ans:3},
-  {q:`The yoga instructor believes that yoga should be ______ to all people regardless of body-type, level of athleticism, and age.`, opts:[`accessible`, `excusable`, `inconsiderable`, `incontrollable`], ans:0},
-  {q:`The Atacama Desert in Peru and Chile ______ Mars in many ways. Soil samples taken from Mars have been found to be surprisingly similar to those taken from this desert.`, opts:[`resigns`, `resents`, `resembles`, `rescues`], ans:2},
-  {q:`Although there is an intentional absence of maintenance, the garden remains a pleasing sight to ______ .`, opts:[`besiege`, `behave`, `benefit`, `behold`], ans:3},
-  {q:`The winner of five Olympic medals participating in the vicious riot was a ______ to his sport and his country.`, opts:[`disgrace`, `glory`, `raise`, `abyss`], ans:0},
-  {q:`In Taiwan, you don’t have to worry about traveling far to find beautiful places that ______ perfect for a winter vacation.`, opts:[`are`, `is`, `was`, `had been`], ans:0},
-  {q:`Vacations are a much-needed break from life at work and home, but they can cause ______ because many vacation packages include all-you-can-eat and all-you-can-drink options.`, opts:[`weight gain`, `hunger awareness`, `back pain`, `test anxiety`], ans:0},
-  {q:`Do we want to become a country where the top tier remains wealthy ______ , and the rest are working in jobs that help make the lives of the rich more comfortable?`, opts:[`beyond imagination`, `under construction`, `under consideration`, `beyond the call of duty`], ans:0},
-  {q:`A beautiful wild hot spring in Taiwan’s east, Lisong is ______ away in Taitung’s mountains.`, opts:[`hid`, `hide`, `hiding`, `hidden`], ans:3},
-  {q:`______ the pandemic situation, getting out of the city and social distancing up in the hills has never been a better idea in Taiwan.`, opts:[`Giving`, `Given`, `To give`, `Give`], ans:1},
-  {q:`Maokong in Taipei produces more than 60 tons of tea per year, most of ______ is used up in the tea houses spread across Maokong’s hillsides.`, opts:[`that`, `this`, `which`, `where`], ans:2},
-  {q:`The ______ chocolate is a must-buy souvenir for tourists.`, opts:[`humble`, `undistinguished`, `premium`, `unsavory`], ans:2},
-  {q:`Tour guides’ ______ responsibility is to make sure the tour is safe for the group of tourists.`, opts:[`elusive`, `minor`, `negligible`, `primary`], ans:3},
-  {q:`In recent years, food tourism has been ______ by a single phrase: “Eat like a local.”`, opts:[`deterred`, `defined`, `declined`, `decayed`], ans:1},
-  {q:`Flight attendant: Do you want a can, Sir? Passenger: ______`, opts:[`Where is seat 30E?`, `One extra blanket, please.`, `A diet coke, please.`, `I need a Customs Declaration Form.`], ans:2},
-  {q:`Where do we store carry-on baggage ______ the plane?`, opts:[`at`, `on`, `in`, `above`], ans:1},
-  {q:`As a rule of thumb, you need to be at the airport at least 3 hours before ______ when flying international.`, opts:[`Gate 20`, `Terminal A`, `the official time of departure`, `boarding pass`], ans:2},
-  {q:`Would you like something to drink? We have ______ drinks and alcoholic drinks.`, opts:[`firm`, `medium`, `soft`, `mixed`], ans:2},
-  {q:`______ can his car accelerate?`, opts:[`How far`, `How long`, `How tall`, `How fast`], ans:3},
-  {q:`I will fly to Rome from London on ______ .`, opts:[`2 weeks`, `the 24th of January`, `12:35 a.m.`, `July`], ans:1},
-  {q:`Could you tell me where ______ ?`, opts:[`is the check-in counter for Lufthansa`, `the check-in counter for Lufthansa is`, `has the check-in counter for Lufthansa`, `the check-in counter for Lufthansa has`], ans:1},
-  {q:`Can I ______ to business class?`, opts:[`upstream`, `uprising`, `upload`, `upgrade`], ans:3},
-  {q:`Passenger: What is the baggage allowance? Officer: ______`, opts:[`It is 20 kg for the economy class.`, `It is NTD 1,000.`, `Prices may vary on routes.`, `You can pay with credit card.`], ans:0},
-  {q:`When I was in London, I ______ usually walk along the Piccadilly Circus after dinner.`, opts:[`has`, `have`, `will`, `would`], ans:3},
-  {q:`I am allergic to pork. Is there ______ in this Pepper Bun?`, opts:[`any`, `each`, `every`, `some`], ans:0},
-  {q:`While many people are ______ by the smell of stinky tofu, those who take the plunge are usually won over by its unique taste.`, opts:[`pull on`, `put on`, `put off`, `suit up`], ans:2},
-  {q:`Planning how to spend next month's income will help you to save money and avoid the temptation to make an ______ purchase.`, opts:[`impulse`, `impact`, `impression`, `immune`], ans:0},
-  {q:`In response to the current virus pandemic, the Tourism Bureau is providing financial aid to city and county governments to encourage hotels to participate in the “Epidemic Prevention ______ Hotels” program.`, opts:[`Customs`, `Emigration`, `Kosher`, `Quarantine`], ans:3},
-  {q:`The “Yehliu Geopark” is one of the most famous ______ of Taiwan.`, opts:[`feline parks`, `festivals`, `landmarks`, `parking lots`], ans:2},
-  {q:`These Herbal Mineral Springs provide herbal ______ springs and beautifying mineral baths.`, opts:[`corporeal`, `spiritual`, `surgical`, `therapeutic`], ans:3},
-  {q:`The restaurant is well known for its ______ Taiwanese cuisines to receive three Michelin stars for two consecutive years.`, opts:[`authentic`, `copy`, `hoax`, `spurious`], ans:0},
-  {q:`Rain ______ are known for producing rain-like sprays.`, opts:[`bathtubs`, `bidets`, `dryers`, `shower heads`], ans:3},
-  {q:`In case of ______ , open the transparent plastic cover and press the red button to stop the escalator.`, opts:[`calmness`, `closure`, `emergency`, `tranquility`], ans:2},
-  {q:`Every station has a ticket gate for the ______ , wheelchair users, or passengers with strollers or bulky packages.`, opts:[`able-bodied`, `disabled`, `robust`, `sturdy`], ans:1},
-  {q:`According to a newspaper report, blood ______ are running low across Taiwan, with blood banks reporting an average of less than five days of stock.`, opts:[`needs`, `supplies`, `shortages`, `debts`], ans:1},
-  {q:`Guide signs are ______ to direct disabled passengers to the trains.`, opts:[`removed`, `separated`, `installed`, `taken off`], ans:2},
-  {q:`The temple is unique in that the burning of ______ is banned in the interest of the environment.`, opts:[`diesel oil`, `essential oil`, `incense`, `polymers`], ans:2},
-  {q:`One of the most popular pieces of jade ______ in the museum is the Jadeite Cabbage.`, opts:[`calligraphy`, `carvings`, `etchings`, `paintings`], ans:1},
-  {q:`The interior surface of the Mao Gong Ding is covered in a/an ______ of 500 characters.`, opts:[`inscription`, `lyric`, `melody`, `subtitle`], ans:0},
-  {q:`Use of the fitness center is restricted to ______ guests and members only.`, opts:[`in-situ`, `in-vitro`, `in-vivo`, `in-house`], ans:3},
-  {q:`A ______ room is a guest room for which no charge is made.`, opts:[`complimentary`, `laundry`, `maid`, `meeting`], ans:0},
-  {q:`By combining traditional culture with ______ technology, Taiwan Lantern Festival presents itself as a shining fest compatible with its international counterparts.`, opts:[`atrocious`, `substandard`, `top-notch`, `unsatisfactory`], ans:2},
-  {q:`The National Palace Museum houses the world’s largest ______ of priceless Chinese art treasures.`, opts:[`collection`, `crowd`, `flock`, `herd`], ans:0},
-  {q:`The Visitor Visa Application Form can be ______ from the website of the Bureau of Consular Affairs, Ministry of Foreign Affairs.`, opts:[`back loaded`, `downloaded`, `overloaded`, `reloaded`], ans:1},
-  {q:`The cultures of Taiwan are a ______ of various sources.`, opts:[`flock`, `hybrid`, `pocket`, `board`], ans:1},
-  {q:`To ______ the tax refund, foreign travelers can apply at the port of their departure from Taiwan.`, opts:[`annul`, `claim`, `negate`, `nullify`], ans:1},
-  {q:`Pineapple cakes have become one of the top-selling ______ in Taiwan.`, opts:[`cargos`, `facilities`, `fruits`, `souvenirs`], ans:3},
-  {q:`Taiwanese peanut ______ are traditional Taiwanese candy with peanuts.`, opts:[`breads`, `cakes`, `pies`, `nougats`], ans:3},
-  {q:`Mochi or muah chee is a sweet and chewy dessert made of ______ rice.`, opts:[`black`, `brown`, `glutinous`, `wild`], ans:2},
-  {q:`Taiwanese Pork ______ are made of pork mixed with almond in the form of a crisp as thin as a piece of paper.`, opts:[`Chops`, `Knuckles`, `Nougats`, `Sheets`], ans:3},
-  {q:`______ is a tea-based drink with chewy tapioca balls.`, opts:[`Bubble tea`, `Herbal tea`, `Oolong tea`, `Pu-erh tea`], ans:0},
-  {q:`Taiwan’s ______ tribes produce a wide variety of products in their local villages and sell as souvenirs.`, opts:[`alien`, `expatriate`, `outer`, `indigenous`], ans:3},
-  {q:`Organized crime has ______ rampant due to the inaction of the government.`, opts:[`fallen`, `driven`, `raised`, `run`], ans:3},
-  {q:`The Mazu ______ from Dajia’s Zhenlan Temple takes place during the third month of the Chinese lunar calendar.`, opts:[`collection`, `fraternization`, `paradigm`, `pilgrimage`], ans:3},
-  {q:`The ______ of the Plague God Boat is a folk ritual practiced by fishermen in southwestern Taiwan.`, opts:[`burning`, `construction`, `soaking`, `sinking`], ans:0},
-  {q:`According to the passage, what can be the key that makes Taiwan a favorable tourist attraction?`, opts:[`diversity`, `hospitality`, `generosity`, `universality`], ans:0},
-  {q:`Which of the following explains “Taiwan is home to many breathtaking mountains, hills, and valleys”?`, opts:[`Many people in Taiwan build homes in the breathtaking mountains, hills, and valleys.`, `Taiwan calls breathtaking mountains, hills, and valleys home.`, `Taiwan has many breathtaking mountains, hills, and valleys.`, `Taiwanese see breathtaking mountains, hills, and valleys as homes.`], ans:2},
-  {q:`Which of the following may replace “you are bound to” in the second paragraph of the above passage?`, opts:[`you are headed to`, `you are certain to`, `you are oriented to`, `you are wounded up to`], ans:1},
-  {q:`Which of the following is NOT related to “cultural mosaic” or “cultural appreciation”?`, opts:[`Cultures made up of people of the same kind.`, `Eagerness to explore diverse cultural elements.`, `Inclusion of culturally diverse groups.`, `Coexistence of contrasting cultures.`], ans:0},
-  {q:`Which of the following does NOT support or imply the idea of “multicultural characteristics” of Taiwan?`, opts:[`Kaleidoscopic cuisines.`, `From local delicacies to exotic culinary delights.`, `A whole array of food choices.`, `A world in miniature with special terrain.`], ans:3},
-  {q:`According to the passage, what makes it hard for people to stay mentally sound?`, opts:[`Difficulty in managing time with online learning.`, `The requirement to participate in meetings via online platforms.`, `Reduced opportunities for normal socialization.`, `Constant fear of being uncreative.`], ans:2},
-  {q:`What does the word “impede” mean?`, opts:[`Prevent.`, `Encourage.`, `Trigger.`, `Initiate.`], ans:0},
-  {q:`What message does the author intend to convey in the last paragraph?`, opts:[`Domestic sightseeing is better than traveling overseas.`, `There is a silver lining to the devastating corona pandemic.`, `Meeting in person is a waste of time.`, `The pandemic has seriously compromised the power of humans.`], ans:1},
-  {q:`What may not be the reason of seated dining a normal practice in some cities?`, opts:[`Social distancing.`, `Curfews.`, `Domestic outings.`, `Lockdowns.`], ans:2},
-  {q:`Which of the following explains why “trying times” is used to describe the fight against coronavirus?`, opts:[`It is a time that stifles human ingenuity.`, `It is a time that people are advised to maintain an active social life.`, `It is a time to experiment online learning at school settings.`, `It is a time of struggle, hardship, and challenge.`], ans:3}
+  {q:`The greatest tour guides are ______ and organized, helping their guests get to where they need to be on time.`, opts:[`tardy`, `punctual`, `arrogant`, `deceptive`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 punctual 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/punctual
+【說明】字典把 punctual 解釋為「being on time : prompt」，也就是準時、守時，例句有「the punctual delivery of the daily mail」。題目說最棒的導遊會讓旅客準時（on time）抵達該去的地方，正好對應「準時」的意思，所以答 B punctual。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Many countries closed their ______ to flights from the UK due to a new variant of the disease COVID-19 that had been spreading in London and the southeast of England.`, opts:[`booths`, `bombs`, `borders`, `bonds`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 border 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/border
+【說明】字典 border 名詞有一個義項解釋為「boundary」，指國與國之間的邊界，例句如「crossed the border into Italy」、「He grew up in Malaysia, near the Indonesian border.」。題目說許多國家因為英國出現新變種病毒而對來自英國的航班關閉「邊境」，所以答 C borders。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Telluride, a Victorian-era mining town in Colorado, is a winter ______ offering plenty to do and isn’t as crowded as some of Colorado’s other destinations.`, opts:[`promise`, `phase`, `pointer`, `paradise`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 paradise 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/paradise
+【說明】字典把 paradise 解釋為「a place or state of bliss, felicity, or delight」，例句「a marsh that is a birdwatcher's paradise」，也就是「某種人的天堂、樂園」。題目說這座科羅拉多小鎮有很多事可做、又不擁擠，是冬季的好去處，winter paradise 就是「冬季天堂」，所以答 D paradise。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Taiwan has become the first country in Asia to totally ______ the eating of dog and cat meat, and violating the rule is punishable by up to $8,000 in fines.`, opts:[`permit`, `prove`, `ban`, `inspire`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 ban 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/ban
+【說明】字典把 ban 解釋為「to prohibit especially by legal means」，也就是用法律禁止，例句是「The use of cell phones is banned in the restaurant.」。題目說台灣全面禁止吃狗肉、貓肉，違者可罰款，是以法律禁止的意思，所以答 C ban。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`During the COVID-19 pandemic, travelers should remember to share their previous travel history with their health care providers and make every effort to ______ them by phone before visiting a medical facility.`, opts:[`refer`, `inform`, `avert`, `pose`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 inform 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/inform
+【說明】字典把 inform 解釋為「to communicate knowledge to」，例句有「The prisoner was informed of his rights.」；兒童版解釋為「to let a person know something; tell」。題目說旅客去醫療院所之前應該先打電話「告知」醫療人員（them），所以答 B inform。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Despite global ______ on travel due to the coronavirus pandemic, travel between the United States and Mexico has continued relatively unchecked through 2020.`, opts:[`supports`, `permission`, `fashion`, `restrictions`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 restriction 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/restriction
+【說明】字典把 restriction 解釋為「a regulation that restricts or restrains」，也就是限制性的規定，例句「Building in that area came with some restrictions.」。題目說「儘管疫情使全球對旅行有種種限制」，美墨之間的往來仍大致沒有受阻，Despite 後面接的是與「旅行照常進行」相反的情況，所以答 D restrictions。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Air travel in the US took its biggest ______ since World War Ⅱ at the beginning of the pandemic in 2020. The number of passengers dropped from 2.3 million on Mar. 1 to a low of 87,500 on Apr. 14.`, opts:[`increase`, `dive`, `slope`, `shape`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 dive 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/dive
+【說明】字典 dive 名詞有一個義項是「a sharp decline」，例句是「Stocks took a dive.」，也就是「大幅下滑」。題目後一句說旅客人數從 3 月 1 日的 230 萬人降到 4 月 14 日的 8 萬 7500 人，正是急遽下滑，took its biggest dive 就是「出現最大跌幅」，所以答 B dive。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`A report indicates that Taiwanese people ______ almost 7.9 kilograms of apples per person every year, comparable to the quantity of bananas a Taiwanese has a year.`, opts:[`cost`, `compromise`, `confuse`, `consume`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 consume 詞條、cost 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/consume https://www.merriam-webster.com/dictionary/cost
+【說明】字典把 consume 解釋為「to eat or drink especially in great quantity」，例句「consumed several bags of pretzels」。題目說台灣人每人每年「吃掉」將近 7.9 公斤蘋果，所以答 D consume。至於 cost，字典解釋為「to have a price of」，例句「Each ticket costs 25 dollars.」，是「價格為多少」，不是吃掉的意思，放進句子不通。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Summer time is ______ the best time to visit Penghu Islands. There are eateries open the whole day, and mini cruise ships would take you to fascinating places.`, opts:[`doubtfully`, `definitely`, `suspiciously`, `slightly`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 definitely 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/definitely
+【說明】字典把 definitely 解釋為「in a definite way : in a way free of all ambiguity, uncertainty, or obscurity」，例句「I will definitely be there.」，也就是「肯定、無疑地」。題目接著列出澎湖夏天全天營業的餐廳和遊船等優點，表示夏天「絕對是」造訪澎湖的最佳時機，所以答 B definitely。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Before the pandemic, micro trips were becoming ______ common because fares were cheap and the sharing economy, like Airbnb, was booming.`, opts:[`dully`, `eternally`, `increasingly`, `unfortunately`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 increasingly 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/increasingly
+【說明】字典把 increasingly 解釋為「to an increasing degree」，例句「People are becoming increasingly aware of this problem.」。題目說疫情前因為票價便宜、共享經濟興盛，短程旅行「變得越來越」普遍，becoming increasingly common 和字典例句的句型相同，所以答 C increasingly。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Coronavirus has been described as an ______ bullet, silently piercing human’s vital organs.`, opts:[`insensible`, `intricate`, `invisible`, `invaluable`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 invisible 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/invisible
+【說明】字典把 invisible 解釋為「incapable by nature of being seen : not perceptible by vision」，也有「not able to be recognized or identified」的義項，例句「an invisible enemy/threat」。題目說新冠病毒像一顆「看不見的」子彈，悄悄（silently）穿透人體器官，所以答 C invisible。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`We don’t really know what’s going to happen, but we need to plan for the worst-case ______ .`, opts:[`savor`, `saint`, `scenario`, `slang`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 scenario 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/scenario
+【說明】字典把 scenario 解釋為「an account or synopsis of a possible course of action or events」，例句有「In the worst-case scenario, we would have to start the project all over again.」。題目說不知道會發生什麼，所以要為「最壞的情況」做準備，worst-case scenario 是固定說法，所以答 C scenario。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Unexpectedly, a ______ number of people turned out at the debut of the movie and made the director laugh with tears.`, opts:[`miserable`, `surprising`, `decimal`, `minimal`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 surprising 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/surprising
+【說明】字典把 surprising 解釋為「of a nature that excites surprise」，例句有「A surprising number of people were laid off at the factory.」。題目說出乎意料地，有「多得驚人的」人來參加電影首映，讓導演喜極而泣，a surprising number of people 和字典例句的用法一樣，所以答 B surprising。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`It is hard to predict the success of space travel since it is an ______ territory.`, opts:[`unexplored`, `unlucky`, `unsuitable`, `unaffordable`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 unexplored 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/unexplored
+【說明】字典把 unexplored 解釋為「not explored」，其中一義是「not penetrated or ranged over for purposes of geographical discovery」，例句「an area of unexplored wilderness」。題目說太空旅行是「未經探索的」領域，所以很難預測能否成功，所以答 A unexplored。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`The temperature has ______ so low that the mountain is blanketed with snow.`, opts:[`dipped`, `hiked`, `slipped`, `increased`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 dip 詞條、hike 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/dip https://www.merriam-webster.com/dictionary/hike
+【說明】字典 dip 不及物動詞有一義是「to decline or decrease moderately and usually temporarily」，例句「prices dipped」。題目說氣溫「降」得很低，所以山上覆蓋白雪，所以答 A dipped。hike 在字典的例句是「The state keeps hiking the tax on cigarettes.」、「a price hike」，是調高的意思，和下雪的結果相反。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`It takes the joint efforts of both the government and the general public to ______ the spread of the virus.`, opts:[`drop`, `push`, `spark`, `halt`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 halt 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/halt
+【說明】字典 halt 及物動詞解釋為「to bring to a stop」，例句「the strike halted subways and buses」，另一義為「to cause the discontinuance of」，例句「halt hostilities」。題目說要靠政府和民眾共同努力來「遏止」病毒擴散，halt the spread 就是讓擴散停下來，所以答 D halt。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`The yoga instructor believes that yoga should be ______ to all people regardless of body-type, level of athleticism, and age.`, opts:[`accessible`, `excusable`, `inconsiderable`, `incontrollable`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 accessible 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/accessible
+【說明】字典 accessible 有一義為「capable of being used or seen」，例句「information that should be accessible to everyone」。題目說瑜伽老師認為不論體型、運動能力和年齡，瑜伽都應該是所有人都「能接觸、能參與的」，be accessible to all people 和字典例句的用法相同，所以答 A accessible。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`The Atacama Desert in Peru and Chile ______ Mars in many ways. Soil samples taken from Mars have been found to be surprisingly similar to those taken from this desert.`, opts:[`resigns`, `resents`, `resembles`, `rescues`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 resemble 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/resemble
+【說明】字典把 resemble 解釋為「to be like or similar to」，例句「He strongly resembles his father in appearance and in temperament.」。題目後一句說火星土壤樣本和這片沙漠的土壤驚人地相似（similar），所以 Atacama 沙漠在很多方面「很像」火星，答 C resembles。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Although there is an intentional absence of maintenance, the garden remains a pleasing sight to ______ .`, opts:[`besiege`, `behave`, `benefit`, `behold`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 behold 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/behold
+【說明】字典把 behold 解釋為「to gaze upon : observe」，例句有「The enormous crowd was a sight to behold.」，並列出片語「a sight to see/behold」。題目說花園雖然刻意不整理，仍是賞心悅目的景象，a pleasing sight to behold 就是「值得一看的景象」，所以答 D behold。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`The winner of five Olympic medals participating in the vicious riot was a ______ to his sport and his country.`, opts:[`disgrace`, `glory`, `raise`, `abyss`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 disgrace 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/disgrace
+【說明】字典 disgrace 名詞有一義為「a source of shame」，例句「He's a disgrace to the profession.」。題目說這位拿過五面奧運獎牌的選手參與暴動，是他所屬運動和國家的「恥辱」，a disgrace to his sport and his country 和字典例句的結構相同，所以答 A disgrace。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`In Taiwan, you don’t have to worry about traveling far to find beautiful places that ______ perfect for a winter vacation.`, opts:[`are`, `is`, `was`, `had been`], ans:0, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Vacations are a much-needed break from life at work and home, but they can cause ______ because many vacation packages include all-you-can-eat and all-you-can-drink options.`, opts:[`weight gain`, `hunger awareness`, `back pain`, `test anxiety`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 gain 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/gain
+【說明】字典 gain 詞條的例句有「The medication can cause nausea and weight gain.」，也就是「導致體重增加」，不及物動詞也有「to increase in weight」的義項。題目說許多套裝行程含吃到飽、喝到飽，所以假期反而可能造成「體重增加」，cause weight gain 和字典例句的搭配一樣，所以答 A weight gain。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Do we want to become a country where the top tier remains wealthy ______ , and the rest are working in jobs that help make the lives of the rich more comfortable?`, opts:[`beyond imagination`, `under construction`, `under consideration`, `beyond the call of duty`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 beyond 詞條、imagination 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/beyond https://www.merriam-webster.com/dictionary/imagination
+【說明】字典 beyond 介系詞有「in a degree or amount surpassing」的義項，例句「beautiful beyond measure」，兒童版例句有「beautiful beyond belief」；imagination 解釋為「the act or power of forming a mental image of something not present to the senses」。形容詞後面接 beyond 加名詞，表示「程度超過…」，wealthy beyond imagination 就是「富有得超乎想像」，對比後半句其他人只能做讓富人過得更舒服的工作，所以答 A beyond imagination。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`A beautiful wild hot spring in Taiwan’s east, Lisong is ______ away in Taitung’s mountains.`, opts:[`hid`, `hide`, `hiding`, `hidden`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 hidden 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/hidden
+【說明】字典把 hidden 解釋為「being out of sight or not readily apparent : concealed」，並註明 hidden 是 hide 的「past participle」（過去分詞）。題目的主詞是溫泉 Lisong，溫泉是「被藏」在台東山裡，be 動詞 is 後面要用過去分詞表示被動，is hidden away 就是「隱身於」，所以答 D hidden。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`______ the pandemic situation, getting out of the city and social distancing up in the hills has never been a better idea in Taiwan.`, opts:[`Giving`, `Given`, `To give`, `Give`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 given 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/given
+【說明】字典 given 當介系詞解釋為「in view of : considering」，例句「Given what she knew about others' lives, how could she complain about her own?」。題目句首 Given the pandemic situation 就是「考慮到疫情狀況」，後面接主要子句，所以答 B Given。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Maokong in Taipei produces more than 60 tons of tea per year, most of ______ is used up in the tea houses spread across Maokong’s hillsides.`, opts:[`that`, `this`, `which`, `where`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 which 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/which
+【說明】字典 which 當代名詞有「used as a function word to introduce a relative clause」的義項，用法說明提到「used especially in reference to animals, inanimate objects, groups, or ideas」，例句也有放在介系詞後面的「he resigned that post, after which he engaged in ranching」；用法指南並說「Which is used to introduce a nonrestrictive clause」。題目逗點後補充說明前面的茶葉（物），又放在介系詞 of 後面，most of which 是「其中大部分」，所以答 C which。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`The ______ chocolate is a must-buy souvenir for tourists.`, opts:[`humble`, `undistinguished`, `premium`, `unsavory`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 premium 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/premium
+【說明】字典 premium 當形容詞解釋為「of exceptional quality or amount」，例句「lavish feasts at which premium wines flowed freely」。題目說這種「頂級、高品質的」巧克力是觀光客必買的伴手禮，所以答 C premium。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Tour guides’ ______ responsibility is to make sure the tour is safe for the group of tourists.`, opts:[`elusive`, `minor`, `negligible`, `primary`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 primary 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/primary
+【說明】字典 primary 有一義為「of first rank, importance, or value : principal」，例句「The economy was the primary focus of the debate.」。題目說導遊「首要的」責任是確保行程對團員是安全的，所以答 D primary。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`In recent years, food tourism has been ______ by a single phrase: “Eat like a local.”`, opts:[`deterred`, `defined`, `declined`, `decayed`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 define 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/define https://www.merriam-webster.com/dictionary/decline
+【說明】字典 define 有一義為「characterize, distinguish」，例句「the moment that defined the campaign」、「You define yourself by the choices you make.」，也就是「成為…的特徵、界定」。題目說近年美食旅遊被一句話「定義」了，就是「像在地人一樣吃」，所以答 B defined；decline 在字典的意思是「to refuse especially courteously」，例句「We invited them but they declined.」，放進句子不通。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Flight attendant: Do you want a can, Sir? Passenger: ______`, opts:[`Where is seat 30E?`, `One extra blanket, please.`, `A diet coke, please.`, `I need a Customs Declaration Form.`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 diet 詞條、soft drink 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/diet https://www.merriam-webster.com/dictionary/soft%20drink
+【說明】字典 diet 當形容詞解釋為「reduced in or free from calories」，例句是「a diet soft drink」；soft drink 解釋為「a usually carbonated nonalcoholic beverage」。空服員問「要不要來一罐（飲料）」，乘客回答「請給我一罐健怡可樂（低熱量汽水）」最合理，所以答 C。其他選項（問座位、要毯子、要海關申報單）都沒有回應要不要一罐飲料。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Where do we store carry-on baggage ______ the plane?`, opts:[`at`, `on`, `in`, `above`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 on 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/on
+【說明】字典 on 介系詞有一義是「used as a function word to indicate means of conveyance」，也就是用在交通工具前面，例句「on the bus」。搭飛機和搭公車一樣用 on，on the plane 是「在飛機上」，題目問在飛機上隨身行李放哪裡，所以答 B on。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`As a rule of thumb, you need to be at the airport at least 3 hours before ______ when flying international.`, opts:[`Gate 20`, `Terminal A`, `the official time of departure`, `boarding pass`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 departure 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/departure
+【說明】字典把 departure 解釋為「the act or an instance of departing」，例句「What is your time of departure?」、「You should plan to arrive at the airport an hour before departure.」，正是「出發（起飛）前幾小時到機場」的說法。題目說搭國際線至少要在「正式起飛時間」前 3 小時到機場，所以答 C the official time of departure。其他選項（登機門、航廈、登機證）都不是時間，不能接在 3 hours before 後面。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Would you like something to drink? We have ______ drinks and alcoholic drinks.`, opts:[`firm`, `medium`, `soft`, `mixed`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 soft drink 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/soft%20drink
+【說明】字典把 soft drink 解釋為「a usually carbonated nonalcoholic beverage」，也就是不含酒精的飲料，網路例句也有「Customers can currently purchase coffee, soft drinks and energy drinks, but not alcoholic beverages.」。題目把兩類飲料並列：無酒精飲料和含酒精飲料（alcoholic drinks），所以答 C soft。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`______ can his car accelerate?`, opts:[`How far`, `How long`, `How tall`, `How fast`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 fast 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/fast
+【說明】字典 fast 當副詞有「in a rapid manner : quickly」的義項，例句「He ran as fast as he could.」；兒童版解釋為「with great speed」。accelerate（加速）問的是速度快慢，所以用 How fast 問「車子能加速多快」，答 D How fast。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`I will fly to Rome from London on ______ .`, opts:[`2 weeks`, `the 24th of January`, `12:35 a.m.`, `July`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 on 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/on
+【說明】字典 on 介系詞有一義是用來表示「a time frame during which something takes place」，也就是某事發生的時間，例句「a parade on Sunday」，也就是 on 接某一天。題目空格前是 on，後面應接某一天，the 24th of January（1 月 24 日）是特定日期，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Could you tell me where ______ ?`, opts:[`is the check-in counter for Lufthansa`, `the check-in counter for Lufthansa is`, `has the check-in counter for Lufthansa`, `the check-in counter for Lufthansa has`], ans:1, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Can I ______ to business class?`, opts:[`upstream`, `uprising`, `upload`, `upgrade`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 upgrade 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/upgrade
+【說明】字典 upgrade 有「to get something of better quality than the original」的意思，例句「We were able to upgrade to first class seats.」。題目問「我可以升等到商務艙嗎」，upgrade to business class 和字典例句的用法相同，所以答 D upgrade。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Passenger: What is the baggage allowance? Officer: ______`, opts:[`It is 20 kg for the economy class.`, `It is NTD 1,000.`, `Prices may vary on routes.`, `You can pay with credit card.`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 allowance 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/allowance
+【說明】字典把 allowance 解釋為「a fixed or available amount」、「a share or portion allotted or granted」，也就是規定可以有的額度。乘客問行李額度是多少，回答「經濟艙是 20 公斤」是在說額度，所以答 A。其他選項都在講價格或付款方式，沒有回答額度。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`When I was in London, I ______ usually walk along the Piccadilly Circus after dinner.`, opts:[`has`, `have`, `will`, `would`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 would 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/would
+【說明】字典 would 有一個義項是「used in auxiliary function to express custom or habitual action」，例句「we would meet often for lunch」，表示過去的習慣。題目說我在倫敦時（過去），晚餐後通常會沿著皮卡迪利圓環散步，是過去的習慣動作，所以答 D would。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`I am allergic to pork. Is there ______ in this Pepper Bun?`, opts:[`any`, `each`, `every`, `some`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 any 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/any
+【說明】字典 any 當形容詞有「one or more」的義項，用來表示不確定的數量，例句是問句「Do you have any money?」。題目說我對豬肉過敏，問胡椒餅裡「有沒有任何」豬肉，疑問句中用 any，所以答 A any。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`While many people are ______ by the smell of stinky tofu, those who take the plunge are usually won over by its unique taste.`, opts:[`pull on`, `put on`, `put off`, `suit up`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 put off 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/put%20off
+【說明】字典 put off 有一義為「repel」，兒童版解釋為「to cause negative feelings in」，例句「your sloppy appearance put them off」。題目說很多人被臭豆腐的味道「嚇退、倒胃口」，但敢嘗試的人通常會被它獨特的味道征服，be put off by the smell 是被氣味勸退，所以答 C put off。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Planning how to spend next month's income will help you to save money and avoid the temptation to make an ______ purchase.`, opts:[`impulse`, `impact`, `impression`, `immune`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 impulse 詞條、impact 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/impulse https://www.merriam-webster.com/dictionary/impact
+【說明】字典 impulse 解釋為「a sudden spontaneous inclination or incitement to some usually unpremeditated action」，例句「The car was an impulse buy/purchase.」，並說明是「something bought on an impulse and usually not really needed」。題目說事先規劃下個月的收入能幫助存錢，避免「衝動購物」的誘惑，所以答 A impulse。impact 在字典的意思是「a significant or major effect」，放進句子不通。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`In response to the current virus pandemic, the Tourism Bureau is providing financial aid to city and county governments to encourage hotels to participate in the “Epidemic Prevention ______ Hotels” program.`, opts:[`Customs`, `Emigration`, `Kosher`, `Quarantine`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 quarantine 詞條、customs 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/quarantine https://www.merriam-webster.com/dictionary/customs
+【說明】字典 quarantine 有「a restraint upon the activities or communication of persons」和「a place in which those under quarantine are kept」等義項，例句「The infected people were put into quarantine.」，也就是隔離、隔離場所。題目說為了因應疫情，觀光局補助縣市政府鼓勵旅館參加「防疫檢疫旅館」計畫，所以答 D Quarantine。customs 在字典是指「the agency, establishment, or procedure for collecting such customs」，即海關，與防疫旅館無關。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`The “Yehliu Geopark” is one of the most famous ______ of Taiwan.`, opts:[`feline parks`, `festivals`, `landmarks`, `parking lots`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 landmark 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/landmark
+【說明】字典把 landmark 解釋為「a conspicuous object on land that marks a locality」，例句「The Golden Gate Bridge is a famous landmark in San Francisco.」，也就是代表某地的顯眼「地標」。題目說野柳地質公園是台灣最有名的地標之一，one of the most famous landmarks of Taiwan 和字典例句的說法一樣，所以答 C landmarks。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`These Herbal Mineral Springs provide herbal ______ springs and beautifying mineral baths.`, opts:[`corporeal`, `spiritual`, `surgical`, `therapeutic`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 therapeutic 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/therapeutic
+【說明】字典 therapeutic 有一義為「having a beneficial effect on the body or mind」，另一義為「of or relating to the treatment of disease or disorders by remedial agents or methods : curative, medicinal」。題目說這處藥草礦物溫泉提供「有療效、對身心有益的」藥草溫泉和美容礦物浴，所以答 D therapeutic。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`The restaurant is well known for its ______ Taiwanese cuisines to receive three Michelin stars for two consecutive years.`, opts:[`authentic`, `copy`, `hoax`, `spurious`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 authentic 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/authentic
+【說明】字典把 authentic 解釋為「not false or imitation : real, actual」、「made or done the same way as an original」，例句「She prepared a very authentic Mexican meal.」、「authentic Mexican fare」。題目說這家餐廳以「道地的」台灣菜聞名，連續兩年獲米其林三星，authentic Taiwanese cuisines 和字典例句的搭配一樣，所以答 A authentic。字典說 authentic 是「not false or imitation」，和 copy、hoax、spurious 這些表示仿冒或虛假的選項意思相反。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Rain ______ are known for producing rain-like sprays.`, opts:[`bathtubs`, `bidets`, `dryers`, `shower heads`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 showerhead 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/showerhead
+【說明】字典把 showerhead 解釋為「a fixture for directing the spray of water in a bathroom shower」，也就是浴室裡噴水的蓮蓬頭。題目說 rain 類型的這種東西以噴出像雨一樣的水（rain-like sprays）著稱，指的就是「雨淋式蓮蓬頭」，所以答 D shower heads。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`In case of ______ , open the transparent plastic cover and press the red button to stop the escalator.`, opts:[`calmness`, `closure`, `emergency`, `tranquility`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 emergency 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/emergency
+【說明】字典把 emergency 解釋為「an unforeseen combination of circumstances or the resulting state that calls for immediate action」，例句「Her quick thinking in an emergency saved the baby's life.」。題目說「遇緊急狀況時」打開透明塑膠蓋、按紅色按鈕讓手扶梯停下，是需要立即處理的情況，所以答 C emergency。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Every station has a ticket gate for the ______ , wheelchair users, or passengers with strollers or bulky packages.`, opts:[`able-bodied`, `disabled`, `robust`, `sturdy`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 disabled 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/disabled
+【說明】字典把 disabled 解釋為「impaired or limited by a physical, mental, cognitive, or developmental condition : affected by disability」，例句有「For disabled travelers—or anyone nursing an injury—successful trips require planning.」。題目說每個車站都有一道閘門供「身障者」、輪椅使用者或推嬰兒車、帶大件行李的旅客使用，這些都是需要較寬通道的人，the disabled 指身心障礙者，所以答 B disabled。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`According to a newspaper report, blood ______ are running low across Taiwan, with blood banks reporting an average of less than five days of stock.`, opts:[`needs`, `supplies`, `shortages`, `debts`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 supply 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/supply
+【說明】字典 supply 名詞有一義為「the quantity or amount (as of a commodity) needed or available」，例句「adequate supplies of fresh water」、「The town is in need of basic medical supplies.」。題目說全台血液「庫存」吃緊，血庫平均庫存不到五天，blood supplies are running low 是可用的血量越來越少，所以答 B supplies。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Guide signs are ______ to direct disabled passengers to the trains.`, opts:[`removed`, `separated`, `installed`, `taken off`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 install 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/install
+【說明】字典把 install 解釋為「to set up for use or service」，例句「New locks were installed on all the doors.」。題目說「設置」了導引標誌來引導身障旅客到月台搭車，所以答 C installed；removed、taken off 都是拿掉，和引導的目的相反。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`The temple is unique in that the burning of ______ is banned in the interest of the environment.`, opts:[`diesel oil`, `essential oil`, `incense`, `polymers`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 incense 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/incense
+【說明】字典把 incense 解釋為「material used to produce a fragrant odor when burned」，也就是點燃後會發出香氣的香。題目說這間廟很特別，為了環保禁止燒「香」，所以答 C incense。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`One of the most popular pieces of jade ______ in the museum is the Jadeite Cabbage.`, opts:[`calligraphy`, `carvings`, `etchings`, `paintings`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 carving 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/carving
+【說明】字典 carving 有一義為「a carved object, design, or figure」，例句「She bought a small wooden carving of a Buddha.」，也就是雕刻品。翠玉白菜是用玉雕成的作品，jade carvings 就是「玉雕」，所以答 B carvings。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`The interior surface of the Mao Gong Ding is covered in a/an ______ of 500 characters.`, opts:[`inscription`, `lyric`, `melody`, `subtitle`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 inscription 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/inscription
+【說明】字典把 inscription 解釋為「something that is inscribed」，例句「the inscription on a stone monument」，也就是刻在器物上的「銘文」。毛公鼎內壁刻有約 500 字的銘文，所以答 A inscription。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Use of the fitness center is restricted to ______ guests and members only.`, opts:[`in-situ`, `in-vitro`, `in-vivo`, `in-house`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 in-house 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/in-house
+【說明】字典把 in-house 解釋為「existing, originating, or carried on within a group or organization or its facilities : not outside」，例句「a company's in-house staff」。題目說健身中心只限「住在本飯店的」房客和會員使用，in-house guests 就是飯店內部的住客，所以答 D in-house。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`A ______ room is a guest room for which no charge is made.`, opts:[`complimentary`, `laundry`, `maid`, `meeting`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 complimentary 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/complimentary
+【說明】字典 complimentary 有一義為「given free as a courtesy or favor」，例句「The restaurant offers valet parking as a complimentary service.」。題目本身就給了定義：不收費的客房，complimentary room 就是「招待（免費）房」，所以答 A complimentary。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`By combining traditional culture with ______ technology, Taiwan Lantern Festival presents itself as a shining fest compatible with its international counterparts.`, opts:[`atrocious`, `substandard`, `top-notch`, `unsatisfactory`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 top-notch 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/top-notch
+【說明】字典把 top-notch 解釋為「of the highest quality : first-rate」，例句「a top-notch violinist who had no trouble getting a position with the symphony」。題目說台灣燈會結合傳統文化與「頂尖」科技，足以和國際同類活動媲美，所以答 C top-notch；其他三個選項 atrocious、substandard、unsatisfactory 都是負面的品質形容詞，與「媲美國際」的語意相反。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`The National Palace Museum houses the world’s largest ______ of priceless Chinese art treasures.`, opts:[`collection`, `crowd`, `flock`, `herd`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 house 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/house
+【說明】字典 house 當動詞解釋為「to serve as a shelter or container for: contain」，例句正是「The museum houses an impressive collection of jewels.」，博物館收藏的是一批 collection（收藏品）。題目說故宮收藏全世界最多的珍貴中華文物，houses the world's largest collection 和字典例句的搭配相同，所以答 A collection。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`The Visitor Visa Application Form can be ______ from the website of the Bureau of Consular Affairs, Ministry of Foreign Affairs.`, opts:[`back loaded`, `downloaded`, `overloaded`, `reloaded`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 download 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/download
+【說明】字典 download 動詞解釋為「to transfer (data, files, etc.) from one location (such as a large computer or the cloud) to another」，名詞例句有「The program is available for download at the company's website.」。題目說簽證申請表可以從外交部領事事務局網站「下載」，所以答 B downloaded。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`The cultures of Taiwan are a ______ of various sources.`, opts:[`flock`, `hybrid`, `pocket`, `board`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 hybrid 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/hybrid
+【說明】字典 hybrid 名詞有一義為「something heterogeneous in origin or composition : composite」，例句「a hybrid of medieval and Renaissance styles」。題目說台灣文化是多種來源的「混合體」，a hybrid of various sources 和字典例句 a hybrid of 的結構相同，所以答 B hybrid。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`To ______ the tax refund, foreign travelers can apply at the port of their departure from Taiwan.`, opts:[`annul`, `claim`, `negate`, `nullify`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 claim 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/claim
+【說明】字典 claim 動詞解釋為「to ask for especially as a right」，例句「You should claim compensation for the hours you worked.」。題目說外國旅客可以在離境港口申請「領取」退稅，claim the tax refund 就是要求拿回應得的退稅，所以答 B claim。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Pineapple cakes have become one of the top-selling ______ in Taiwan.`, opts:[`cargos`, `facilities`, `fruits`, `souvenirs`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 souvenir 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/souvenir
+【說明】字典把 souvenir 解釋為「something kept as a reminder (as of a place one has visited)」，例句「a souvenir of her travels」、「a souvenir shop」，也就是旅遊時買來留念的紀念品、伴手禮。題目說鳳梨酥已成為台灣最暢銷的伴手禮之一，所以答 D souvenirs。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Taiwanese peanut ______ are traditional Taiwanese candy with peanuts.`, opts:[`breads`, `cakes`, `pies`, `nougats`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 nougat 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/nougat
+【說明】字典把 nougat 解釋為「a confection of nuts or fruit pieces in a sugar paste」，兒童版解釋為「a candy of nuts or fruit pieces in a sugar paste」，也就是加了堅果的牛軋糖。題目說這是含花生的台灣傳統糖果，peanut nougats 就是花生牛軋糖，所以答 D nougats。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Mochi or muah chee is a sweet and chewy dessert made of ______ rice.`, opts:[`black`, `brown`, `glutinous`, `wild`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 glutinous 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/glutinous
+【說明】字典把 glutinous 解釋為「having the quality of glue : gummy」，兒童版解釋為「resembling glue : sticky」，並以「glutinous rice」作為例示片語。麻糬又甜又有嚼勁（sweet and chewy），是用黏性強的糯米做的，glutinous rice 就是糯米，所以答 C glutinous。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Taiwanese Pork ______ are made of pork mixed with almond in the form of a crisp as thin as a piece of paper.`, opts:[`Chops`, `Knuckles`, `Nougats`, `Sheets`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 sheet 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/sheet
+【說明】字典 sheet 名詞有一義為「a portion of something that is thin in comparison to its length and breadth」，也就是相對於長寬來說很薄的一片東西，另有「a usually rectangular piece of paper」的義項。題目說這種台灣豬肉零食做成像紙一樣薄的脆片，所以用 sheets 形容其薄片外型，即「豬肉紙」，答 D Sheets。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`______ is a tea-based drink with chewy tapioca balls.`, opts:[`Bubble tea`, `Herbal tea`, `Oolong tea`, `Pu-erh tea`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 bubble tea 詞條、tapioca 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/bubble%20tea https://www.merriam-webster.com/dictionary/tapioca
+【說明】字典把 bubble tea 解釋為「a sweet drink of tea mixed typically with milk, tapioca balls, and additional ingredients」，也稱為「boba」；tapioca 解釋為「a usually granular preparation of cassava starch used especially in puddings and as a thickening in liquid food」。題目說這是一種加了有嚼勁的粉圓（tapioca balls）的茶飲，就是珍珠奶茶，所以答 A Bubble tea。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Taiwan’s ______ tribes produce a wide variety of products in their local villages and sell as souvenirs.`, opts:[`alien`, `expatriate`, `outer`, `indigenous`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 indigenous 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/indigenous
+【說明】字典 indigenous 有一義為「of, relating to, or descended from the earliest known inhabitants of a place and especially of a place that was colonized」，例句「In pockets all over the world, Indigenous communities are teaching scientists to care for the ocean …」。題目說台灣的「原住民」族群在部落裡製作各種產品當紀念品販售，indigenous tribes 就是原住民族，所以答 D indigenous。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Organized crime has ______ rampant due to the inaction of the government.`, opts:[`fallen`, `driven`, `raised`, `run`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 rampant 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/rampant
+【說明】字典 rampant 有一義為「marked by a menacing wildness, extravagance, or absence of restraint」，例句「the mayor promised to put a stop to the rampant crime that plagued the city」，頁面並列出片語「run rampant」，兒童版例句為「rumor ran rampant」。run rampant 就是「猖獗、橫行」，題目用現在完成式 has run rampant（run 的過去分詞仍是 run），說組織犯罪因政府不作為而猖獗，所以答 D run。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`The Mazu ______ from Dajia’s Zhenlan Temple takes place during the third month of the Chinese lunar calendar.`, opts:[`collection`, `fraternization`, `paradigm`, `pilgrimage`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 pilgrimage 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/pilgrimage
+【說明】字典把 pilgrimage 解釋為「a journey of a pilgrim」，尤其是「one to a shrine or a sacred place」，例句「He made a pilgrimage to Mecca.」。大甲鎮瀾宮媽祖遶境進香是信眾前往廟宇聖地的宗教行程，所以用 pilgrimage，答 D pilgrimage。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`The ______ of the Plague God Boat is a folk ritual practiced by fishermen in southwestern Taiwan.`, opts:[`burning`, `construction`, `soaking`, `sinking`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 burning 詞條、burn 詞條、ritual 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/burning https://www.merriam-webster.com/dictionary/burn https://www.merriam-webster.com/dictionary/ritual
+【說明】字典註明 burning 是 burn 的「present participle」，burn 及物動詞的意思是「to cause (something) to undergo combustion」，特別是「to destroy (something) by fire」，例句「They burned all his letters.」。ritual 解釋為「a ceremonial act or action」。題目說「燒」王船是台灣西南部漁民的民俗儀式，The burning of the Plague God Boat 就是燒王船，所以答 A burning。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`According to the passage, what can be the key that makes Taiwan a favorable tourist attraction?`, opts:[`diversity`, `hospitality`, `generosity`, `universality`], ans:0, passage:`請閱讀下文，回答第 71 題至第 75 題：
+
+Traveling in Taiwan is a luxury that anyone can enjoy without spending a fortune. A small country, Taiwan is like a world in miniature that has much to offer. In fact, it is possible to find something that suits your liking the whole year round. Being an island, Taiwan has a wealth of seaside possibilities for both beachgoers and sea lovers. With its special terrain, Taiwan is home to many breathtaking mountains, hills, and valleys. In addition, the unique Taiwanese culture is a magnet that attracts new and repeated tourists to the beautiful island.
+
+Taiwan has several metropolises where people of different ethnicities have formed the foundation of the rich Taiwanese culture. As you make your way through different destinations, you are bound to encounter a cultural mosaic of diverse highlights, traditions, and events. As the social landscape of Taiwan grows increasingly heterogeneous, Taiwan will open up more opportunities for visitors with different cultural appreciation.
+
+One best way to appreciate a culture is through food. With its multicultural characteristics and abundant food sources, Taiwan boasts kaleidoscopic cuisines to live up to its name of a food paradise. From local delicacies to exotic culinary delights, Taiwan offers a whole array of food choices that cater to all tastes. As a dream destination, Taiwan is capable of appealing to sight, taste, and other senses of its visitors. Welcome to Taiwan to discover the gem of your own!`, exp:`【資料依據】110 年試題第 71 題至第 75 題閱讀文章（考選部公布試題）
+【說明】文章說「A small country, Taiwan is like a world in miniature that has much to offer.」，又說遊客會遇到「a cultural mosaic of diverse highlights, traditions, and events」，第三段也提到「Taiwan boasts kaleidoscopic cuisines」。地形、文化、美食都強調「多樣」，所以台灣吸引人的關鍵是 diversity（多樣性）。hospitality（好客）、generosity（慷慨）、universality（普遍性）文章都沒有提到。所以答 A。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Which of the following explains “Taiwan is home to many breathtaking mountains, hills, and valleys”?`, opts:[`Many people in Taiwan build homes in the breathtaking mountains, hills, and valleys.`, `Taiwan calls breathtaking mountains, hills, and valleys home.`, `Taiwan has many breathtaking mountains, hills, and valleys.`, `Taiwanese see breathtaking mountains, hills, and valleys as homes.`], ans:2, exp:`【資料依據】110 年試題第 71 題至第 75 題閱讀文章；Merriam-Webster 英英字典 home 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/home
+【說明】文章原句是「With its special terrain, Taiwan is home to many breathtaking mountains, hills, and valleys.」。字典 home 有「habitat」的意思，例句「The island is home to many species of birds.」，be home to 就是「某地有、某地是……所在之處」。所以這句話的意思是台灣有許多壯麗的山、丘陵和山谷，和 C 相同；A、B、D 都把 home 誤解成「住家」。所以答 C。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Which of the following may replace “you are bound to” in the second paragraph of the above passage?`, opts:[`you are headed to`, `you are certain to`, `you are oriented to`, `you are wounded up to`], ans:1, exp:`【資料依據】110 年試題第 71 題至第 75 題閱讀文章；Merriam-Webster 英英字典 bound 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/bound
+【說明】原句是「As you make your way through different destinations, you are bound to encounter a cultural mosaic of diverse highlights, traditions, and events.」。字典 bound 形容詞的一個義項是「very likely : sure」，例句「bound to rain soon」，be bound to 就是「一定會、必然會」。所以可以換成 you are certain to。A headed to 是「前往」，C oriented to 是「以……為導向」，D「wounded up to」（試卷原文如此）意思不通。所以答 B。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Which of the following is NOT related to “cultural mosaic” or “cultural appreciation”?`, opts:[`Cultures made up of people of the same kind.`, `Eagerness to explore diverse cultural elements.`, `Inclusion of culturally diverse groups.`, `Coexistence of contrasting cultures.`], ans:0, exp:`【資料依據】110 年試題第 71 題至第 75 題閱讀文章（考選部公布試題）
+【說明】文章用「a cultural mosaic of diverse highlights, traditions, and events」形容台灣，並說「As the social landscape of Taiwan grows increasingly heterogeneous, Taiwan will open up more opportunities for visitors with different cultural appreciation.」。cultural mosaic 是多元文化並存拼成的整體，強調不同族群、不同文化共存與欣賞。B 想探索多元文化、C 包容不同族群、D 對比文化並存都和它有關；A「由同一類人組成的文化」正好相反。所以答 A。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Which of the following does NOT support or imply the idea of “multicultural characteristics” of Taiwan?`, opts:[`Kaleidoscopic cuisines.`, `From local delicacies to exotic culinary delights.`, `A whole array of food choices.`, `A world in miniature with special terrain.`], ans:3, exp:`【資料依據】110 年試題第 71 題至第 75 題閱讀文章（考選部公布試題）
+【說明】第三段說「With its multicultural characteristics and abundant food sources, Taiwan boasts kaleidoscopic cuisines to live up to its name of a food paradise.」，接著說「From local delicacies to exotic culinary delights, Taiwan offers a whole array of food choices that cater to all tastes.」，A、B、C 都出自這段，用來說明多元文化帶來的多樣美食。D（A world in miniature with special terrain）是第一段講台灣地小、地形特別，和多元文化無關。所以答 D。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`According to the passage, what makes it hard for people to stay mentally sound?`, opts:[`Difficulty in managing time with online learning.`, `The requirement to participate in meetings via online platforms.`, `Reduced opportunities for normal socialization.`, `Constant fear of being uncreative.`], ans:2, passage:`請閱讀下文，回答第 76 題至第 80 題：
+
+At a personal level, the COVID-19 pandemic has influenced individuals of all ages. The first and foremost is change in social life. Social life of youngsters and youths has been greatly compromised when school learning moved online. Rather than meeting up with others in class and studying jointly as a cohort, most students have been taking classes remotely in a home environment. It is quite concerning to think about how virtual learning might impact students’ socialization and development.
+
+Amid the practice of social distancing, curfews, and lockdowns, it is very difficult for ordinary people to stay mentally sane and physically fit. In some cities, seated dining is an exception rather than the norm, home parties are discouraged or banned altogether, and group gatherings are prohibited. Mandatory mask-wearing may impede the drive to communicate, and the constant fear of contagion may lead to social isolation. Nonetheless, most people have tapped into their ingenuity and creativity to maintain a decent social life during the trying times.
+
+In fact, new understanding has been reached as a result of the impact of the pandemic. While there has been a huge drop in work and household travel overseas, people have come to realize the fun and beauty of domestic outings. While people have shuttled back and forth attending meetings, they are now participating in numerous meetings via online platforms with more efficiency and effectiveness. Indeed, in this ongoing war against the pandemic, we have seen the resilience and power of mankind.`, exp:`【資料依據】110 年試題第 76 題至第 80 題閱讀文章（考選部公布試題）
+【說明】文章說「Amid the practice of social distancing, curfews, and lockdowns, it is very difficult for ordinary people to stay mentally sane and physically fit.」，後面又說「the constant fear of contagion may lead to social isolation」。讓人難以保持心理健康的是社交距離、宵禁、封城造成正常社交減少，也就是 C。A 文章沒提時間管理；B 線上開會在文章中是正面的新發現；D 文章說的是怕被傳染，不是怕沒有創意。所以答 C。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`What does the word “impede” mean?`, opts:[`Prevent.`, `Encourage.`, `Trigger.`, `Initiate.`], ans:0, exp:`【資料依據】110 年試題第 76 題至第 80 題閱讀文章；Merriam-Webster 英英字典 impede 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/impede
+【說明】原句是「Mandatory mask-wearing may impede the drive to communicate, and the constant fear of contagion may lead to social isolation.」。字典 impede 的定義是「to interfere with or slow the progress of」，同義詞列有 hinder、hamper、obstruct，意思是妨礙、阻止。戴口罩會妨礙人想溝通的動力，和 Prevent 最接近；Encourage（鼓勵）、Trigger（引發）、Initiate（開始）意思相反或不相干。所以答 A。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`What message does the author intend to convey in the last paragraph?`, opts:[`Domestic sightseeing is better than traveling overseas.`, `There is a silver lining to the devastating corona pandemic.`, `Meeting in person is a waste of time.`, `The pandemic has seriously compromised the power of humans.`], ans:1, exp:`【資料依據】110 年試題第 76 題至第 80 題閱讀文章（考選部公布試題）
+【說明】最後一段開頭說「In fact, new understanding has been reached as a result of the impact of the pandemic.」，接著舉出人們發現國內旅遊的樂趣、線上開會更有效率，最後說「we have seen the resilience and power of mankind」。作者要表達的是疫情雖然嚴重，但也帶來好的一面，也就是 silver lining（不幸中的一線希望）。A、C 說得太絕對，文章沒有比較優劣；D 和文末說人類展現韌性與力量相反。所以答 B。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`What may not be the reason of seated dining a normal practice in some cities?`, opts:[`Social distancing.`, `Curfews.`, `Domestic outings.`, `Lockdowns.`], ans:2, exp:`【資料依據】110 年試題第 76 題至第 80 題閱讀文章（考選部公布試題）
+【說明】文章說「Amid the practice of social distancing, curfews, and lockdowns」，接著說「In some cities, seated dining is an exception rather than the norm」，可見內用不再是常態的原因是社交距離、宵禁和封城，也就是 A、B、D。C 國內出遊（domestic outings）出現在最後一段，是疫情帶來的新發現，不是內用受限的原因。所以答 C。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Which of the following explains why “trying times” is used to describe the fight against coronavirus?`, opts:[`It is a time that stifles human ingenuity.`, `It is a time that people are advised to maintain an active social life.`, `It is a time to experiment online learning at school settings.`, `It is a time of struggle, hardship, and challenge.`], ans:3, exp:`【資料依據】110 年試題第 76 題至第 80 題閱讀文章；Merriam-Webster 英英字典 trying 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/trying
+【說明】原句是「Nonetheless, most people have tapped into their ingenuity and creativity to maintain a decent social life during the trying times.」。字典 trying 的定義是「severely straining the powers of endurance」，例句「They have been through some trying times together.」，trying times 指艱難、考驗耐力的時期，也就是充滿掙扎、困苦和挑戰的時期。A 和文章說人們發揮創意相反；B 文章說的是要保持社交距離；C 文章沒有說是實驗線上學習的時期。所以答 D。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`}
 ];
 const KEYS=['A','B','C','D'];
 // ans：數字＝單一答案；陣列＝考選部更正後列出的選項皆給分；-1＝考選部更正一律給分
@@ -243,6 +484,7 @@ function buildQuiz(){
     const card=document.createElement('div');
     card.className='q-card';card.id=`q${i}`;
     card.innerHTML=`<div class="q-num">第 ${i+1} 題</div><div class="q-text">${q.q}</div><div class="options" id="opts${i}">${q.opts.map((opt,j)=>`<label class="option-label" id="lbl${i}_${j}" onclick="selectOption(${i},${j})"><input type="radio" name="q${i}" value="${j}"><span class="option-key">${KEYS[j]}</span><span>${opt}</span></label>`).join('')}</div>`;
+    if(q.passage){const pd=document.createElement('div');pd.className='q-passage';pd.textContent=q.passage;card.insertBefore(pd,card.querySelector('.q-text'));}
     form.appendChild(card);
   });
 }
