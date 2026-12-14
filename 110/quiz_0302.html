@@ -93,6 +93,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
   transition: background 0.2s;
 }
 .btn-explain:hover { background: #2b6cb0; }
+.q-text img{display:block;max-width:100%;height:auto;margin:10px 0 4px;border:1px solid #e2e8f0;border-radius:6px}.option-label img{display:block;max-width:min(100%,240px);max-height:200px;height:auto}.correct-note img{max-height:70px;vertical-align:middle;display:inline-block}
 </style>
 </head>
 <body>
@@ -141,7 +142,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
 </div>
 <script>
 const QUESTIONS = [
-  {q:`西方文獻曾以 Koxinga 稱呼一位活躍於 17 世紀東亞海域的歷史人物，在臺灣一度被官方受封為「民族英 雄」，日本亦有以他為主角而創作的戲劇，該位歷史人物為下列何人？`, opts:[`鄭經`, `鄭彩`, `鄭芝龍`, `鄭成功`], ans:3, exp:`【資料依據】Britannica:Zheng Chenggong(Koxinga,1661年荷蘭投降、民族英雄)；臺南市政府:鄭成功為民族英雄
+  {q:`西方文獻曾以 Koxinga 稱呼一位活躍於 17 世紀東亞海域的歷史人物，在臺灣一度被官方受封為「民族英雄」，日本亦有以他為主角而創作的戲劇，該位歷史人物為下列何人？`, opts:[`鄭經`, `鄭彩`, `鄭芝龍`, `鄭成功`], ans:3, exp:`【資料依據】Britannica:Zheng Chenggong(Koxinga,1661年荷蘭投降、民族英雄)；臺南市政府:鄭成功為民族英雄
 【說明】鄭成功(Koxinga,國姓爺)1661年登臺、迫使荷蘭投降,在臺灣被尊為民族英雄,日本有以其為主角的戲劇(《國姓爺合戰》)。鄭經、鄭彩、鄭芝龍並非西方文獻稱Koxinga者。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/biography/Zheng-Chenggong
@@ -161,23 +162,23 @@ https://britannica.com/biography/Francis-II-Holy-Roman-emperor`},
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/topic/Puritan-Revolution
 https://www.parliament.uk/about/living-heritage/evolutionofparliament/parliamentaryauthority/civilwar/overview/`},
-  {q:`隨著諾曼人入侵與羅馬帝國覆滅，歐洲西半部的貿易與商業活動陷入停滯，但在義大利北部和「法蘭德 斯」（ Flanders ）地區仍保有一定程度的商貿活動。此處所謂「法蘭德斯」，大約是現今那個地方？`, opts:[`德國北部呂貝克、漢諾威等地區`, `德國南部慕尼黑、法蘭克福一帶`, `法國北部與比利時一帶`, `法國南部普羅旺斯、馬賽等地`], ans:2, exp:`【資料依據】Britannica:Flanders(medieval principality and historical region)；Britannica:Flanders(Belgium region)
+  {q:`隨著諾曼人入侵與羅馬帝國覆滅，歐洲西半部的貿易與商業活動陷入停滯，但在義大利北部和「法蘭德斯」（ Flanders ）地區仍保有一定程度的商貿活動。此處所謂「法蘭德斯」，大約是現今那個地方？`, opts:[`德國北部呂貝克、漢諾威等地區`, `德國南部慕尼黑、法蘭克福一帶`, `法國北部與比利時一帶`, `法國南部普羅旺斯、馬賽等地`], ans:2, exp:`【資料依據】Britannica:Flanders(medieval principality and historical region)；Britannica:Flanders(Belgium region)
 【說明】中世紀法蘭德斯公國及歷史地區涵蓋今法國北部(Nord省)、比利時東西法蘭德斯與荷蘭澤蘭一部,以毛織業與商貿著稱,故為法國北部與比利時一帶。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/place/Flanders-medieval-principality-and-historical-region-Europe
 https://britannica.com/place/Flanders-region-Belgium`},
-  {q:`十字軍的目的，原在於協助拜占庭帝國抵禦伊斯蘭勢力的入侵，並收復聖地耶路撒冷，但在此期間十字軍 卻曾轉而去攻打拜占庭帝國的首都君士坦丁堡，這可能與下列那一項原因有關？`, opts:[`十字軍與伊斯蘭勢力私下議和，共同對付拜占庭帝國`, `羅馬教皇改變態度，轉而授意十字軍攻擊拜占庭帝國`, `威尼斯商人趁機擴大商業利益，慫恿攻打拜占庭帝國`, `君士坦丁堡已為伊斯蘭軍隊攻陷，十字軍乃嘗試收復`], ans:2, exp:`【資料依據】Britannica:Fourth Crusade；Britannica:Enrico Dandolo；Britannica:Treaty of Venice
+  {q:`十字軍的目的，原在於協助拜占庭帝國抵禦伊斯蘭勢力的入侵，並收復聖地耶路撒冷，但在此期間十字軍卻曾轉而去攻打拜占庭帝國的首都君士坦丁堡，這可能與下列那一項原因有關？`, opts:[`十字軍與伊斯蘭勢力私下議和，共同對付拜占庭帝國`, `羅馬教皇改變態度，轉而授意十字軍攻擊拜占庭帝國`, `威尼斯商人趁機擴大商業利益，慫恿攻打拜占庭帝國`, `君士坦丁堡已為伊斯蘭軍隊攻陷，十字軍乃嘗試收復`], ans:2, exp:`【資料依據】Britannica:Fourth Crusade；Britannica:Enrico Dandolo；Britannica:Treaty of Venice
 【說明】第四次十字軍(1202–04)由威尼斯總督丹多洛主導,說服十字軍先攻札拉、再攻君士坦丁堡(1204),以償還運輸債務並擴大威尼斯商業利益,故選C。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/event/Fourth-Crusade
 https://britannica.com/biography/Enrico-Dandolo
 https://britannica.com/event/Treaty-of-Venice`},
-  {q:`美國獨立宣言中提到：「當今大不列顛國王的統治，是接連不斷的傷天害理和強取豪奪的歷史，這些暴行 的唯一目標，就是想在這些州建立專制的暴政。」其中提到「當今大不列顛國王」是指何人？`, opts:[`喬治三世`, `喬治二世`, `亨利八世`, `伊麗莎白一世`], ans:0, exp:`【資料依據】美國國家檔案館:獨立宣言歷史；美國國家檔案館:獨立宣言的修辭藝術(列舉喬治三世罪狀)
+  {q:`美國獨立宣言中提到：「當今大不列顛國王的統治，是接連不斷的傷天害理和強取豪奪的歷史，這些暴行的唯一目標，就是想在這些州建立專制的暴政。」其中提到「當今大不列顛國王」是指何人？`, opts:[`喬治三世`, `喬治二世`, `亨利八世`, `伊麗莎白一世`], ans:0, exp:`【資料依據】美國國家檔案館:獨立宣言歷史；美國國家檔案館:獨立宣言的修辭藝術(列舉喬治三世罪狀)
 【說明】美國獨立宣言列舉「當今大不列顛國王」的暴行,當時在位者為喬治三世;亨利八世、伊麗莎白一世為更早君主。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.archives.gov/founding-docs/declaration-history
 https://www.archives.gov/founding-docs/stylistic-artistry-of-the-declaration`},
-  {q:`貴族私戰是中古歐洲社會最大的亂源之一，十世紀末教廷曾嘗試推動「天主的和平」（ PeaceofGod ）運 動，來制止貴族私戰。所謂「天主的和平」運動是指：`, opts:[`每週特定日子為和平日，禁止私戰`, `每年宗教假日為和平日，禁止私戰`, `貴族私戰不得侵犯非戰鬥人員的生命`, `貴族爭鬥應以談判、非武裝方式解決`], ans:2, exp:`【資料依據】Britannica:Peace of God；Britannica Summary:Peace of God
+  {q:`貴族私戰是中古歐洲社會最大的亂源之一，十世紀末教廷曾嘗試推動「天主的和平」（Peace of God）運動，來制止貴族私戰。所謂「天主的和平」運動是指：`, opts:[`每週特定日子為和平日，禁止私戰`, `每年宗教假日為和平日，禁止私戰`, `貴族私戰不得侵犯非戰鬥人員的生命`, `貴族爭鬥應以談判、非武裝方式解決`], ans:2, exp:`【資料依據】Britannica:Peace of God；Britannica Summary:Peace of God
 【說明】「天主的和平」(10–12世紀)由教會推動,保護教會財產、婦女、教士、朝聖者、商人等非戰鬥人員免受私戰傷害;「天主的休戰」才是指特定日子停戰(A、B近似後者)。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/event/Peace-of-God
@@ -188,7 +189,7 @@ https://britannica.com/summary/Peace-of-God`},
 【官方連結】https://britannica.com/place/Roman-Republic
 https://britannica.com/topic/Roman-dictator
 https://kids.britannica.com/scholars/article/ancient-Rome/106272`},
-  {q:`在歐洲人殖民美洲時期，統治者用膚色與種族來區分社會群體，下列名稱何者被用來稱呼白人與印第安人 的混血後裔？`, opts:[`克里奧爾人（ Creoles ）`, `桑博人（ Zambos ）`, `半島人（ Peninsulars ）`, `麥士蒂索人（ Mestizos ）`], ans:3, exp:`【資料依據】Britannica:sociedad de castas(種姓制度)；美國國會圖書館:拉丁美洲的種族與族群
+  {q:`在歐洲人殖民美洲時期，統治者用膚色與種族來區分社會群體，下列名稱何者被用來稱呼白人與印第安人的混血後裔？`, opts:[`克里奧爾人（ Creoles ）`, `桑博人（ Zambos ）`, `半島人（ Peninsulars ）`, `麥士蒂索人（ Mestizos ）`], ans:3, exp:`【資料依據】Britannica:sociedad de castas(種姓制度)；美國國會圖書館:拉丁美洲的種族與族群
 【說明】麥士蒂索(mestizo)指歐洲人(白人)與美洲原住民的混血;桑博指黑人與原住民混血,克里奧爾人為殖民地出生的歐洲後裔,半島人為出生於西班牙者。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/topic/sociedad-de-castas
@@ -208,17 +209,17 @@ https://britannica.com/topic/university/First-universities-in-the-Western-Hemisp
 部分敘述本解析未逐一取得來源。
 【官方連結】https://history.state.gov/milestones/1776-1783/continental-congress
 https://www.archives.gov/`},
-  {q:`將美國領土拓展到關島與菲律賓的是那一場重要戰役？ 3501 4 － 2`, opts:[`南北戰爭`, `美墨戰爭`, `美西戰爭`, `美英戰爭`], ans:2, exp:`【資料依據】美國國務院史料辦公室:美西戰爭；Britannica:Treaty of Paris(1898)
+  {q:`將美國領土拓展到關島與菲律賓的是那一場重要戰役？`, opts:[`南北戰爭`, `美墨戰爭`, `美西戰爭`, `美英戰爭`], ans:2, exp:`【資料依據】美國國務院史料辦公室:美西戰爭；Britannica:Treaty of Paris(1898)
 【說明】美西戰爭(1898)後簽《巴黎條約》,西班牙割讓關島、波多黎各,並以2千萬美元讓與菲律賓,使美國領土擴及關島與菲律賓。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://history.state.gov/milestones/1866-1898/spanish-american-war
 https://britannica.com/event/Treaty-of-Paris-1898`},
-  {q:`位於今日秘魯馬丘比丘（ MachuPicchu ）的古代印第安人遺跡，屬於下列何一文明？`, opts:[`印加文明`, `馬雅文明`, `阿茲提克文明`, `奧爾梅克文明`], ans:0, exp:`【資料依據】Britannica:Cuzco；Britannica:Peru—History
+  {q:`位於今日秘魯馬丘比丘（Machu Picchu）的古代印第安人遺跡，屬於下列何一文明？`, opts:[`印加文明`, `馬雅文明`, `阿茲提克文明`, `奧爾梅克文明`], ans:0, exp:`【資料依據】Britannica:Cuzco；Britannica:Peru—History
 【說明】馬丘比丘為15世紀印加帝國遺址,位於秘魯庫斯科附近;印加首都為庫斯科,1533年被皮薩羅占領。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/place/Cuzco
 https://britannica.com/place/Peru/History`},
-  {q:`西元 1963 年馬來西亞成立時，下列那一位東南亞國家的領導人以粉碎馬來西亞為口號，發動對抗政策， 反對馬來西亞成立？`, opts:[`蘇加諾（ Sukarno ）`, `胡志明（ Hồ Chí Minh ）`, `鑾披汶（ PhibulSongkhram,PibulSonggram ）`, `吳廷琰（ Ngô Đ ì nh Diệm ）`], ans:0, exp:`【資料依據】美國國務院:FRUS 1964–68第26卷(蘇加諾「對抗」政策意在粉碎馬來西亞)；Britannica:印尼史—獨立至1965年
+  {q:`西元 1963 年馬來西亞成立時，下列那一位東南亞國家的領導人以粉碎馬來西亞為口號，發動對抗政策，反對馬來西亞成立？`, opts:[`蘇加諾（ Sukarno ）`, `胡志明（ Hồ Chí Minh ）`, `鑾披汶（Phibul Songkhram, Pibul Songgram）`, `吳廷琰（Ngô Đình Diệm）`], ans:0, exp:`【資料依據】美國國務院:FRUS 1964–68第26卷(蘇加諾「對抗」政策意在粉碎馬來西亞)；Britannica:印尼史—獨立至1965年
 【說明】1963年馬來西亞成立時,印尼總統蘇加諾發動「對抗」(Konfrontasi)政策,以粉碎馬來西亞為目標;胡志明、鑾披汶、吳廷琰與此無關。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://history.state.gov/historicaldocuments/frus1964-68v26/d4
@@ -228,16 +229,16 @@ https://britannica.com/topic/history-of-Indonesia/Independent-Indonesia-to-1965`
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/summary/Ho-Chi-Minh
 https://kids.britannica.com/`},
-  {q:`西元 1967 年，印尼、馬來西亞、菲律賓、新加坡和泰國共同成立對東南亞影響深遠的區域組織為：`, opts:[`中立國聯盟（ NeutralsUnion ）`, `馬來群島聯盟（ MalayArchipelagoNations ）`, `中南半島聯盟（ MainlandsoutheastAsiaNations ）`, `東南亞國家聯盟（ AssociationofSoutheastAsianNations ）`], ans:3, exp:`【資料依據】東協官方:ASEAN的創立
+  {q:`西元 1967 年，印尼、馬來西亞、菲律賓、新加坡和泰國共同成立對東南亞影響深遠的區域組織為：`, opts:[`中立國聯盟（Neutrals Union）`, `馬來群島聯盟（Malay Archipelago Nations）`, `中南半島聯盟（Mainland southeast Asia Nations）`, `東南亞國家聯盟（Association of Southeast Asian Nations）`], ans:3, exp:`【資料依據】東協官方:ASEAN的創立
 【說明】1967年8月8日在曼谷簽署《曼谷宣言》,由印尼、馬來西亞、菲律賓、新加坡、泰國成立東南亞國家協會(ASEAN)。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://asean.org/the-founding-of-asean/`},
-  {q:`西元前 4 世紀亞歷山大大帝率領軍隊擴張，建立了一個龐大的帝國。請問以今日的地理空間名稱，以下何 處屬於當時亞歷山大的帝國版圖：`, opts:[`卡達與葉門`, `伊朗與伊拉克`, `迦納與幾內亞`, `波蘭與匈牙利`], ans:1, exp:`【資料依據】Britannica:Alexander the Great；Britannica:Seleucid Empire
+  {q:`西元前 4 世紀亞歷山大大帝率領軍隊擴張，建立了一個龐大的帝國。請問以今日的地理空間名稱，以下何處屬於當時亞歷山大的帝國版圖：`, opts:[`卡達與葉門`, `伊朗與伊拉克`, `迦納與幾內亞`, `波蘭與匈牙利`], ans:1, exp:`【資料依據】Britannica:Alexander the Great；Britannica:Seleucid Empire
 【說明】亞歷山大大帝滅阿契美尼德波斯帝國,控制美索不達米亞(今伊拉克),東至印度河;卡達、葉門、迦納、幾內亞、波蘭、匈牙利均不在版圖內。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/biography/Alexander-the-Great
 https://britannica.com/place/Seleucid-Empire`},
-  {q:`有關伊斯蘭世界的敘述，下列何者錯誤？`, opts:[`阿拉伯人在莎珊（ Sassanid ）波斯帝國與拜占庭帝國於七世紀相互纏鬥多年、兩敗俱傷之下迅速崛起`, `埃及奴隸士兵馬木路克（ Mamluk ）於西元 1260 年在今日以色列境內阿音札魯特（ AinJalut ）擊退西征 的蒙古人`, `拜占庭首都君士坦丁堡（ Constantinople ）在西元 1453 年被鄂圖曼（ Ottoman ）蘇丹蘇里曼（ Suleimanthe Magnificent ）攻下`, `伊斯蘭的「火砲帝國」是指鄂圖曼、薩發維（ Safavid ）以及蒙兀兒（ Mughal ）三個帝國`], ans:2, exp:`【資料依據】Britannica:Fall of Constantinople(1453,穆罕默德二世)；Britannica:Mehmed II；Britannica:鄂圖曼帝國年表(蘇萊曼1520–66)；Britannica:Battle of Ayn Jalut(1260)
+  {q:`有關伊斯蘭世界的敘述，下列何者錯誤？`, opts:[`阿拉伯人在莎珊（ Sassanid ）波斯帝國與拜占庭帝國於七世紀相互纏鬥多年、兩敗俱傷之下迅速崛起`, `埃及奴隸士兵馬木路克（Mamluk）於西元 1260 年在今日以色列境內阿音札魯特（Ain Jalut）擊退西征的蒙古人`, `拜占庭首都君士坦丁堡（Constantinople）在西元 1453 年被鄂圖曼（Ottoman）蘇丹蘇里曼（Suleiman the Magnificent）攻下`, `伊斯蘭的「火砲帝國」是指鄂圖曼、薩發維（ Safavid ）以及蒙兀兒（ Mughal ）三個帝國`], ans:2, exp:`【資料依據】Britannica:Fall of Constantinople(1453,穆罕默德二世)；Britannica:Mehmed II；Britannica:鄂圖曼帝國年表(蘇萊曼1520–66)；Britannica:Battle of Ayn Jalut(1260)
 【說明】1453年攻陷君士坦丁堡者為蘇丹穆罕默德二世,蘇萊曼大帝在位於1520–66年,故C錯誤。B敘述阿音札魯特戰役(1260,位於今以色列北部)屬實。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/event/Fall-of-Constantinople-1453
@@ -254,23 +255,23 @@ https://www.npm.gov.tw/en/Article.aspx?sNo=04007005`},
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.metmuseum.org/essays/the-manila-galleon-trade-1565-1815
 https://www.metmuseum.org/`},
-  {q:`每年九月底舉辦的馬拉威「星之湖」音樂慶典，是東非著名的藝術盛會。馬拉威湖的形成，與下列那種營 力作用的關係最密切？`, opts:[`曲流截斷`, `冰河侵蝕`, `斷層陷落`, `風蝕窪地`], ans:2, exp:`【資料依據】Britannica:Africa—Land(馬拉威湖區地塊沿斷層塌陷)；Britannica:Tectonic basin；Britannica:Lake Nyasa
+  {q:`每年九月底舉辦的馬拉威「星之湖」音樂慶典，是東非著名的藝術盛會。馬拉威湖的形成，與下列那種營力作用的關係最密切？`, opts:[`曲流截斷`, `冰河侵蝕`, `斷層陷落`, `風蝕窪地`], ans:2, exp:`【資料依據】Britannica:Africa—Land(馬拉威湖區地塊沿斷層塌陷)；Britannica:Tectonic basin；Britannica:Lake Nyasa
 【說明】馬拉威湖位於東非大裂谷,由巨大地塊沿平行斷層下陷形成地塹(斷層陷落湖)。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/place/Africa/Land
 https://britannica.com/science/tectonic-basin
 https://britannica.com/place/Lake-Nyasa`},
-  {q:`由拜占庭皇帝查士丁尼一世於西元 562 年下令建造的聖索菲亞大教堂，在十五世紀以前一直是全世界最 大的教堂。西元 1453 年鄂圖曼土耳其征服君士坦丁堡，蘇丹下令將教堂改為清真寺。下列那一部分最可 能是做為清真寺之後改建或增建的？`, opts:[`一樓中央的祭壇`, `二樓迴廊與皇后包廂`, `西院的十二羔羊像`, `四個角落的叫拜塔`], ans:3, exp:`【資料依據】Britannica:How was the Hagia Sophia altered during the Ottoman period?；Britannica Kids:Hagia Sophia
+  {q:`由拜占庭皇帝查士丁尼一世於西元 562 年下令建造的聖索菲亞大教堂，在十五世紀以前一直是全世界最大的教堂。西元 1453 年鄂圖曼土耳其征服君士坦丁堡，蘇丹下令將教堂改為清真寺。下列那一部分最可能是做為清真寺之後改建或增建的？`, opts:[`一樓中央的祭壇`, `二樓迴廊與皇后包廂`, `西院的十二羔羊像`, `四個角落的叫拜塔`], ans:3, exp:`【資料依據】Britannica:How was the Hagia Sophia altered during the Ottoman period?；Britannica Kids:Hagia Sophia
 【說明】1453年穆罕默德二世將聖索菲亞改為清真寺後,增建宣禮塔(叫拜塔)、米哈拉布與敏巴爾;祭壇、二樓迴廊、羔羊像屬基督教時期結構。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/question/How-was-the-Hagia-Sophia-altered-during-the-Ottoman-Period
 https://kids.britannica.com/kids/article/Hagia-Sophia/335603`},
-  {q:`某都市的觀光旅遊導覽行程介紹如下：「位於孟買的達拉維是世界最大的貧民窟之一，一百多萬人棲身在 兩平方公里左右的土地上，簡易的住宅僅能勉強抵擋夏季季風帶來的降雨。」該貧民窟所在國家的居民， 以信奉那兩種宗教的人數最多？`, opts:[`印度教與佛教`, `佛教與錫克教`, `錫克教與伊斯蘭教`, `伊斯蘭教與印度教`], ans:3, exp:`【資料依據】Britannica Kids:Mumbai；印度人口普查:孟買郊區縣2011
+  {q:`某都市的觀光旅遊導覽行程介紹如下：「位於孟買的達拉維是世界最大的貧民窟之一，一百多萬人棲身在兩平方公里左右的土地上，簡易的住宅僅能勉強抵擋夏季季風帶來的降雨。」該貧民窟所在國家的居民，以信奉那兩種宗教的人數最多？`, opts:[`印度教與佛教`, `佛教與錫克教`, `錫克教與伊斯蘭教`, `伊斯蘭教與印度教`], ans:3, exp:`【資料依據】Britannica Kids:Mumbai；印度人口普查:孟買郊區縣2011
 【說明】孟買人口約三分之二信印度教、約五分之一信伊斯蘭教;孟買郊區縣2011年印度教67.7%、穆斯林19.2%。印度全國亦以此二教人數最多。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://kids.britannica.com/students/article/Mumbai/273280
 https://censusindia.gov.in/nada/index.php/catalog/806`},
-  {q:`圖為東南亞某國國旗，旗面中的建築為該國最具代表性的文化古蹟，亦為重要世界文化遺產，該古蹟建築 風格主要受到下列那些宗教影響？①佛教 ②基督教 ③印度教 ④伊斯蘭教 3501 4 － 3`, opts:[`①②`, `①③`, `②④`, `③④`], ans:1, exp:`【資料依據】Britannica:Angkor；Britannica:Flag of Cambodia
+  {q:`圖為東南亞某國國旗，旗面中的建築為該國最具代表性的文化古蹟，亦為重要世界文化遺產，該古蹟建築風格主要受到下列那些宗教影響？①佛教 ②基督教 ③印度教 ④伊斯蘭教<br><img src="img/0302_26.jpg" alt="第26題附圖" loading="lazy">`, opts:[`①②`, `①③`, `②④`, `③④`], ans:1, exp:`【資料依據】Britannica:Angkor；Britannica:Flag of Cambodia
 【說明】吳哥窟(柬埔寨國旗圖案)原為印度教毗濕奴神廟,後轉為佛教寺院,建築風格受印度教與佛教影響。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/place/Angkor
@@ -280,16 +281,16 @@ https://britannica.com/topic/flag-of-Cambodia`},
 部分敘述本解析未逐一取得來源。
 【官方連結】https://asean.org/about-asean/
 https://asean.org/the-founding-of-asean/the-founding-of-asean-part-2/`},
-  {q:`在印尼雅加達的飯店房間內，看到天花板有個如圖的指標。該指標所指的方向最可能朝向下列那個都市？`, opts:[`泰國的清邁`, `印度的瓦拉納西`, `以色列的耶路撒冷`, `沙烏地阿拉伯的麥加`], ans:3, exp:`【資料依據】Britannica:Qiblah
+  {q:`在印尼雅加達的飯店房間內，看到天花板有個如圖的指標。該指標所指的方向最可能朝向下列那個都市？<br><img src="img/0302_28.jpg" alt="第28題附圖" loading="lazy">`, opts:[`泰國的清邁`, `印度的瓦拉納西`, `以色列的耶路撒冷`, `沙烏地阿拉伯的麥加`], ans:3, exp:`【資料依據】Britannica:Qiblah
 【說明】穆斯林禮拜朝向麥加克爾白(qibla);雅加達旅館天花板的指標即為此用,朝向麥加。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/topic/qiblah`},
-  {q:`在墨爾本市郊的希斯維爾野生動物園，可以看到許多澳洲特有種生物，如國徽上的鴯鶓、卵生的哺乳動物 針鼬、以及眾所周知的袋鼠、無尾熊和眾多鳥類。澳洲之所以有這麼多的特有種生物，與下列那項地理特 徵關係最密切？`, opts:[`擁有廣大沙漠，氣候乾燥`, `尊重原住民傳統，注重保育`, `遠離其他大陸，獨立演化`, `國土面積廣大，環境複雜`], ans:2, exp:`【資料依據】澳洲環境部:澳洲化石哺乳動物遺址(世界最孤立大陸)；Britannica:Why are kangaroos only found in Australia?
+  {q:`在墨爾本市郊的希斯維爾野生動物園，可以看到許多澳洲特有種生物，如國徽上的鴯鶓、卵生的哺乳動物針鼬、以及眾所周知的袋鼠、無尾熊和眾多鳥類。澳洲之所以有這麼多的特有種生物，與下列那項地理特徵關係最密切？`, opts:[`擁有廣大沙漠，氣候乾燥`, `尊重原住民傳統，注重保育`, `遠離其他大陸，獨立演化`, `國土面積廣大，環境複雜`], ans:2, exp:`【資料依據】澳洲環境部:澳洲化石哺乳動物遺址(世界最孤立大陸)；Britannica:Why are kangaroos only found in Australia?
 【說明】澳洲為世界上最孤立的大陸,長期與他大陸隔離,生物獨立演化出袋鼠、針鼴等特有種。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.environment.gov.au/heritage/places/world/australian-fossil-mammal-sites
 https://britannica.com/science/Why-Are-Kangaroos-Only-Found-in-Australia`},
-  {q:`某國原住民族與臺灣原住民族同為南島語族，語言及文化上存在高度的相似性，西元 2019 年曾來臺與花 蓮縣玉里鎮部落族人進行文化交流。見面時雙方鼻子對鼻子互碰兩次，該國原住民並表演傳統的戰舞 （ KapaHaka ），展現其戰士精神。該國最可能為下列何國？`, opts:[`澳洲`, `日本`, `紐西蘭`, `斯里蘭卡`], ans:2, exp:`【資料依據】Britannica:Maori；紐西蘭Te Ara:詞彙表(hongi)；外交部英文版:玉里部落交流
+  {q:`某國原住民族與臺灣原住民族同為南島語族，語言及文化上存在高度的相似性，西元 2019 年曾來臺與花蓮縣玉里鎮部落族人進行文化交流。見面時雙方鼻子對鼻子互碰兩次，該國原住民並表演傳統的戰舞（Kapa Haka），展現其戰士精神。該國最可能為下列何國？`, opts:[`澳洲`, `日本`, `紐西蘭`, `斯里蘭卡`], ans:2, exp:`【資料依據】Britannica:Maori；紐西蘭Te Ara:詞彙表(hongi)；外交部英文版:玉里部落交流
 【說明】毛利人是南島語族,見面時行「鼻碰鼻」問候禮(hongi),並有傳統戰舞(Kapa Haka),故為紐西蘭。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/topic/Maori
@@ -300,72 +301,72 @@ https://english.ey.gov.tw/`},
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.fao.org/4/x6906e/x6906e07.htm
 https://kids.britannica.com/students/article/Asia/272975`},
-  {q:`春天是最多海外旅客走訪日本的季節，每年 3 至 5 月櫻花季，吸引不少遊客前往一睹漫天櫻雪的美景。 日本某處的櫻花開花季節早於各地，一月份下旬即展開八重岳櫻花祭，該地最可能位於下列何處？`, opts:[`京都府`, `沖繩縣`, `東京都`, `北海道`], ans:1, exp:`【資料依據】沖繩觀光官網:櫻花；沖繩觀光官網:本部八重岳櫻花祭
+  {q:`春天是最多海外旅客走訪日本的季節，每年 3 至 5 月櫻花季，吸引不少遊客前往一睹漫天櫻雪的美景。日本某處的櫻花開花季節早於各地，一月份下旬即展開八重岳櫻花祭，該地最可能位於下列何處？`, opts:[`京都府`, `沖繩縣`, `東京都`, `北海道`], ans:1, exp:`【資料依據】沖繩觀光官網:櫻花；沖繩觀光官網:本部八重岳櫻花祭
 【說明】沖繩本島本部八重岳的寒緋櫻於1月中旬至2月開花,為日本最早,故一月下旬舉辦八重岳櫻花祭。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://visitokinawa.jp/information/cherry-blossoms
 https://visitokinawa.jp/events/motobu-yaedake-cherry-blossom-festival`},
-  {q:`下圖為日本北海道支笏洞爺國立公園的湖泊景點，該湖泊的成因最可能與下列那一種作用有關？`, opts:[`冰河作用`, `火山作用`, `岩溶作用`, `構造作用`], ans:1, exp:`【資料依據】日本旅遊局:支笏洞爺國立公園；UNESCO:洞爺湖有珠山世界地質公園
+  {q:`下圖為日本北海道支笏洞爺國立公園的湖泊景點，該湖泊的成因最可能與下列那一種作用有關？<br><img src="img/0302_33.jpg" alt="第33題附圖" loading="lazy">`, opts:[`冰河作用`, `火山作用`, `岩溶作用`, `構造作用`], ans:1, exp:`【資料依據】日本旅遊局:支笏洞爺國立公園；UNESCO:洞爺湖有珠山世界地質公園
 【說明】支笏湖與洞爺湖皆為火山口(破火山口)湖,洞爺湖屬洞爺—有珠火山地質公園,成因與火山作用有關。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.japan.travel/national-parks/parks/shikotsu-toya/explore/
 https://www.unesco.org/en/iggp/toya-usu-unesco-global-geopark`},
-  {q:`位於韓國中部忠清南道論山市的江景地區，生產韓國半數以上的發酵醃漬魚醬。每年十月中，在此舉辦的 江景發酵魚醬節，吸引許多前來品嘗與採購各種發酵醃漬食品的民眾。韓國飲食文化中相當重視發酵食品 的醃漬，與下列何者關係最密切？`, opts:[`南北韓分裂的戰爭背景`, `山多田少糧食生產不足`, `冬季低溫使作物生長季受限`, `受到中國影響偏好辛辣口味`], ans:2, exp:`【資料依據】UNESCO無形文化遺產:Kimjang(泡菜製作與分享)
+  {q:`位於韓國中部忠清南道論山市的江景地區，生產韓國半數以上的發酵醃漬魚醬。每年十月中，在此舉辦的江景發酵魚醬節，吸引許多前來品嘗與採購各種發酵醃漬食品的民眾。韓國飲食文化中相當重視發酵食品的醃漬，與下列何者關係最密切？`, opts:[`南北韓分裂的戰爭背景`, `山多田少糧食生產不足`, `冬季低溫使作物生長季受限`, `受到中國影響偏好辛辣口味`], ans:2, exp:`【資料依據】UNESCO無形文化遺產:Kimjang(泡菜製作與分享)
 【說明】聯合國教科文組織指出,泡菜(kimjang)傳統是為了度過漫長嚴冬;冬季低溫使作物生長期短,發酵保存食物與此關係最密切。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://ich.unesco.org/en/RL/kimjang-making-and-sharing-kimchi-in-the-republic-of-korea-00881`},
-  {q:`切格瓦拉在秘魯的旅行日記中有如下的記載：「從庫斯科開出的火車，破舊不堪，平均時速只有十公里， 為了開出庫斯科，鐵軌必須修成讓火車先往前開一段路之後，再倒退到另一條方向完全不同的鐵軌，如此 反覆幾次，才能往另一個地方。」上文中的鐵路最可能位於下列那座山區？`, opts:[`洛磯山脈`, `內華達山脈`, `安地斯山脈`, `阿帕拉契山脈`], ans:2, exp:`【資料依據】Britannica:Cuzco；UNESCO:文件(庫斯科-馬丘比丘鐵路)
+  {q:`切格瓦拉在秘魯的旅行日記中有如下的記載：「從庫斯科開出的火車，破舊不堪，平均時速只有十公里，為了開出庫斯科，鐵軌必須修成讓火車先往前開一段路之後，再倒退到另一條方向完全不同的鐵軌，如此反覆幾次，才能往另一個地方。」上文中的鐵路最可能位於下列那座山區？`, opts:[`洛磯山脈`, `內華達山脈`, `安地斯山脈`, `阿帕拉契山脈`], ans:2, exp:`【資料依據】Britannica:Cuzco；UNESCO:文件(庫斯科-馬丘比丘鐵路)
 【說明】庫斯科位於秘魯安地斯山區,庫斯科至馬丘比丘鐵路在山區以折返式(Z字形)爬升;題幹為切.格瓦拉在秘魯旅行日記所述。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/place/Cuzco
 https://whc.unesco.org/document/289`},
-  {q:`下列四座美國的國家公園中，那座國家公園是位於溫帶海洋性氣候區，故公園內可見茂密的溫帶雨林景觀？ 3501 4 － 4`, opts:[`加州優勝美地國家公園`, `肯塔基州猛馬洞窟國家公園`, `弗羅里達州沼澤地國家公園`, `華盛頓州奧林匹克國家公園`], ans:3, exp:`【資料依據】美國國家公園署:奧林匹克溫帶雨林；UNESCO:Olympic National Park(No.151)
+  {q:`下列四座美國的國家公園中，那座國家公園是位於溫帶海洋性氣候區，故公園內可見茂密的溫帶雨林景觀？`, opts:[`加州優勝美地國家公園`, `肯塔基州猛馬洞窟國家公園`, `弗羅里達州沼澤地國家公園`, `華盛頓州奧林匹克國家公園`], ans:3, exp:`【資料依據】美國國家公園署:奧林匹克溫帶雨林；UNESCO:Olympic National Park(No.151)
 【說明】奧林匹克國家公園位於華盛頓州,屬溫帶海洋性氣候,擁有荷河雨林等溫帶雨林,並列世界遺產;優勝美地、猛瑪洞、沼澤地氣候與景觀不同。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.nps.gov/olym/learn/nature/temperate-rain-forests.htm
 https://whc.unesco.org/en/list/151`},
-  {q:`某作物曾是古巴重要的經濟來源，栽種該作物及加工製成產品時皆需大量勞力，且須在高溫下進行，工作 環境惡劣，但也意外釀出蘭姆酒。爾後，古巴人稱蘭姆酒是該作物的歡樂之子。該作物最可能是下列何者？`, opts:[`玉米`, `可可`, `甘蔗`, `龍舌蘭`], ans:2, exp:`【資料依據】Britannica:Sugarcane
+  {q:`某作物曾是古巴重要的經濟來源，栽種該作物及加工製成產品時皆需大量勞力，且須在高溫下進行，工作環境惡劣，但也意外釀出蘭姆酒。爾後，古巴人稱蘭姆酒是該作物的歡樂之子。該作物最可能是下列何者？`, opts:[`玉米`, `可可`, `甘蔗`, `龍舌蘭`], ans:2, exp:`【資料依據】Britannica:Sugarcane
 【說明】甘蔗為熱帶/亞熱帶作物,需高溫與大量水分,收割與榨糖需大量勞力,並可釀製蘭姆酒;古巴曾為世界蔗糖重要產地。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/plant/sugarcane`},
-  {q:`西班牙南部的安達魯西亞有許多山間小鎮，這些小鎮的共同特色是，房舍外牆皆塗上就地取材的白色石 灰，形成了白色山城景觀。塗上石灰除了有杜絕寄生蟲和細菌外，尚有下列那一項重要的功能？`, opts:[`利於日照反射`, `減少冬季積雪`, `提高建築強度`, `防止風沙堆積`], ans:0, exp:`【資料依據】NASA Earthdata:反照率；NASA:量測地球反照率
+  {q:`西班牙南部的安達魯西亞有許多山間小鎮，這些小鎮的共同特色是，房舍外牆皆塗上就地取材的白色石灰，形成了白色山城景觀。塗上石灰除了有杜絕寄生蟲和細菌外，尚有下列那一項重要的功能？`, opts:[`利於日照反射`, `減少冬季積雪`, `提高建築強度`, `防止風沙堆積`], ans:0, exp:`【資料依據】NASA Earthdata:反照率；NASA:量測地球反照率
 【說明】白色表面反照率高,雪的反射率可達約90%;白牆可反射陽光、降低室內溫度,為石灰牆除殺菌外的重要功能。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.earthdata.nasa.gov/topics/cryosphere/albedo
 https://science.nasa.gov/earth/earth-observatory/measuring-earths-albedo-84499/`},
-  {q:`克羅埃西亞的普利特維采湖群國家公園受地質的影響，有許多高低落差不同的湖泊、洞穴、瀑布、伏流等 地形，於西元 1979 年列入聯合國教科文組織的世界自然遺產。該國家公園特殊的地形景觀與該地那種岩 石分布最普遍有關？`, opts:[`砂岩`, `頁岩`, `花崗岩`, `石灰岩`], ans:3, exp:`【資料依據】Britannica:Karst；美國國家公園署:喀斯特地形模型
+  {q:`克羅埃西亞的普利特維采湖群國家公園受地質的影響，有許多高低落差不同的湖泊、洞穴、瀑布、伏流等地形，於西元 1979 年列入聯合國教科文組織的世界自然遺產。該國家公園特殊的地形景觀與該地那種岩石分布最普遍有關？`, opts:[`砂岩`, `頁岩`, `花崗岩`, `石灰岩`], ans:3, exp:`【資料依據】Britannica:Karst；美國國家公園署:喀斯特地形模型
 【說明】普利特維采湖群位於喀斯特地形,石灰岩被弱酸性水溶蝕形成洞穴、落水洞與伏流,湖泊與瀑布因鈣華堰塞而成,故與石灰岩分布最相關。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/science/karst-geology
 https://www.nps.gov/subjects/caves/upload/Karst-Topography-Model-_Written-Section_508c.pdf`},
-  {q:`歐洲鹿特丹港因腹地範圍廣大，又接近世界航線，長期以來即為世界最繁忙的港口之一。該港口的腹地以 下列那一條河川的流域為主？`, opts:[`頓河`, `多瑙河`, `萊茵河`, `泰晤士河`], ans:2, exp:`【資料依據】Britannica:Rhine River；UNESCO:上中萊茵河谷
+  {q:`歐洲鹿特丹港因腹地範圍廣大，又接近世界航線，長期以來即為世界最繁忙的港口之一。該港口的腹地以下列那一條河川的流域為主？`, opts:[`頓河`, `多瑙河`, `萊茵河`, `泰晤士河`], ans:2, exp:`【資料依據】Britannica:Rhine River；UNESCO:上中萊茵河谷
 【說明】鹿特丹位於萊茵河與馬斯河出海口,腹地以萊茵河流域(德國魯爾工業區等)為主;頓河、多瑙河、泰晤士河流域與其無關。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/place/Rhine-River
 https://whc.unesco.org/en/list/1066/`},
-  {q:`某人到一處世界遺產旅行時，在社群網站打卡，其標示的經緯度位置為「 51 2852.2 N    ， 0 013.6 W    」。 這個世界遺產最可能是下列何者？`, opts:[`巴黎塞納河沿岸`, `格林威治天文臺`, `弗羅倫斯歷史中心`, `埃森的礦業同盟工業區景觀`], ans:1, exp:`【資料依據】皇家格林威治博物館:海事格林威治世界遺產導覽；Britannica:Royal Greenwich Observatory
+  {q:`某人到一處世界遺產旅行時，在社群網站打卡，其標示的經緯度位置為「51°28′52.2″N，0°0′13.6″W」。這個世界遺產最可能是下列何者？`, opts:[`巴黎塞納河沿岸`, `格林威治天文臺`, `弗羅倫斯歷史中心`, `埃森的礦業同盟工業區景觀`], ans:1, exp:`【資料依據】皇家格林威治博物館:海事格林威治世界遺產導覽；Britannica:Royal Greenwich Observatory
 【說明】座標51°28′52′′N、0°0′14′′W對應格林威治皇家天文臺,本初子午線所在,1884年採為世界本初子午線。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.rmg.co.uk/plan-your-visit/visit-greenwich/guide-maritime-greenwich-london-unesco-world-heritage-site
 https://britannica.com/topic/Royal-Greenwich-Observatory`},
-  {q:`據報載「該省有著名的風景名勝區，如黃河壺口瀑布、五台山、雁門關、恆山、北武當山、王莽嶺、析城 山、五老峰等地。西元 2019 年國務院公布第八批全國重點文物中，該省入選的古建築計有 54 處，國家保 護古建築已達 421 處，另外還有古遺址 46 處、古墓葬 20 處、石窟寺及石刻造像 15 處，近現代及紀念性 建築 28 處，及 1 處其他類別，國家保護古建築數目占中國總數近五分之一。」該省最可能為下列何者？`, opts:[`陝西`, `河北`, `山西`, `甘肅`], ans:2, exp:`【資料依據】Britannica:Shanxi；UNESCO:平遙古城；UNESCO:雲岡石窟
+  {q:`據報載「該省有著名的風景名勝區，如黃河壺口瀑布、五台山、雁門關、恆山、北武當山、王莽嶺、析城山、五老峰等地。西元 2019 年國務院公布第八批全國重點文物中，該省入選的古建築計有 54 處，國家保護古建築已達 421 處，另外還有古遺址 46 處、古墓葬 20 處、石窟寺及石刻造像 15 處，近現代及紀念性建築 28 處，及 1 處其他類別，國家保護古建築數目占中國總數近五分之一。」該省最可能為下列何者？`, opts:[`陝西`, `河北`, `山西`, `甘肅`], ans:2, exp:`【資料依據】Britannica:Shanxi；UNESCO:平遙古城；UNESCO:雲岡石窟
 【說明】山西有黃河壺口瀑布、五台山、雁門關、恆山;並有平遙古城(1997)與雲岡石窟(2001)世界遺產,位於黃土高原,古建築數量居全國首位。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/place/Shanxi
 https://whc.unesco.org/en/list/812/
 https://whc.unesco.org/en/list/1039/`},
-  {q:`西元 2019 年 11 月報載「從新疆庫爾勒市發出的列車，載有 1680 名農工返鄉，這些農工主要是從安徽合 肥到新疆採收作物的季節勞工。近年來，由於該作物的收成逐漸機械化，外地前往新疆的季節性農工有減 少的趨勢。」報載中之農工到新疆採收的作物，最可能為下列何者？`, opts:[`鳳梨`, `棉花`, `甘蔗`, `柑橘`], ans:1, exp:`【資料依據】Britannica:Cotton；Britannica Kids:Cotton
+  {q:`西元 2019 年 11 月報載「從新疆庫爾勒市發出的列車，載有 1680 名農工返鄉，這些農工主要是從安徽合肥到新疆採收作物的季節勞工。近年來，由於該作物的收成逐漸機械化，外地前往新疆的季節性農工有減少的趨勢。」報載中之農工到新疆採收的作物，最可能為下列何者？`, opts:[`鳳梨`, `棉花`, `甘蔗`, `柑橘`], ans:1, exp:`【資料依據】Britannica:Cotton；Britannica Kids:Cotton
 【說明】新疆庫爾勒為南疆棉花主產區,棉花喜乾暖、採收季需少雨;題幹採收逐漸機械化的作物為棉花,鳳梨、甘蔗、柑橘不適新疆氣候。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/topic/cotton-fibre-and-plant
 https://kids.britannica.com/students/article/cotton/273829`},
-  {q:`一地地名反映了人地互動的痕跡，也述說著不同族群來到這塊土地的故事，下列那組地名最可以反映日本 在花東縱谷的殖民痕跡？`, opts:[`月眉、萬榮`, `豐田、鹿野`, `洄瀾、璞石閣`, `雷公火、馬太鞍`], ans:1, exp:`【資料依據】東部海岸國家風景區:鹿野觀光茶園；東部海岸風景區:豐田移民村、鹿野高台；東部海岸風景區:日本移民村
+  {q:`一地地名反映了人地互動的痕跡，也述說著不同族群來到這塊土地的故事，下列那組地名最可以反映日本在花東縱谷的殖民痕跡？`, opts:[`月眉、萬榮`, `豐田、鹿野`, `洄瀾、璞石閣`, `雷公火、馬太鞍`], ans:1, exp:`【資料依據】東部海岸國家風景區:鹿野觀光茶園；東部海岸風景區:豐田移民村、鹿野高台；東部海岸風景區:日本移民村
 【說明】花東縱谷之豐田為日治時期日本移民村,鹿野(鹿野村)亦為日本人移民村與茶業發展地;其餘地名來自原住民語或清代傳統地名。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.erv-nsa.gov.tw/zh-tw/attractions/detail/13
 https://www.erv-nsa.gov.tw/file/52/
 https://www.erv-nsa.gov.tw/file/30/`},
-  {q:`臺灣某文化園區的地標，是由結合客家紙傘與斗笠意象的建築組成，每座建物都設有太陽能光電系統，利 用南臺灣豐富的陽光，提供園區環保的綠色能源。下列何者最可能是該園區展館重點的常設展主題？`, opts:[`靚靚六堆`, `泥火山驚奇`, `發現十三行`, `卑南文化人`], ans:0, exp:`【資料依據】客家委員會:六堆定義；屏東縣政府:六堆各堆對應鄉鎮
+  {q:`臺灣某文化園區的地標，是由結合客家紙傘與斗笠意象的建築組成，每座建物都設有太陽能光電系統，利用南臺灣豐富的陽光，提供園區環保的綠色能源。下列何者最可能是該園區展館重點的常設展主題？`, opts:[`靚靚六堆`, `泥火山驚奇`, `發現十三行`, `卑南文化人`], ans:0, exp:`【資料依據】客家委員會:六堆定義；屏東縣政府:六堆各堆對應鄉鎮
 【說明】客家紙傘與斗笠意象的地標為屏東六堆客家文化園區(客家委員會南部園區),常設展以「六堆」為主題。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://thcdc.hakka.gov.tw/8268/8269/8289/92676/92681/post
@@ -381,12 +382,12 @@ https://www.nps.gov/yose/blogs/an-uninspiring-night-near-inspiration-point-a-rac
   {q:`生態系平衡源自內部的主要影響是下列那一因素？`, opts:[`引進外來種`, `棲地改變`, `自然災害`, `人類活動`], ans:1, exp:`【資料依據】依考選部公布答案
 【說明】本題暫無可引用的公開來源
 【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
-  {q:`「一個遊憩地區能容納的最大遊客數量，而不至於對社會或生態環境造成破壞。」以上敘述最適合於下列 何者之概念？`, opts:[`承載量`, `永續發展`, `遊客量`, `入園管制量`], ans:0, exp:`【資料依據】聯合國環境署:觀光承載量定義；美國國家公園署:永續生態旅遊與使用者容量
+  {q:`「一個遊憩地區能容納的最大遊客數量，而不至於對社會或生態環境造成破壞。」以上敘述最適合於下列何者之概念？`, opts:[`承載量`, `永續發展`, `遊客量`, `入園管制量`], ans:0, exp:`【資料依據】聯合國環境署:觀光承載量定義；美國國家公園署:永續生態旅遊與使用者容量
 【說明】承載量(carrying capacity)指遊憩地區在不造成環境、經濟、社會文化損害下所能容納的最大造訪量,與題幹敘述一致;永續發展為概念、遊客量為實際數字、入園管制量為管理工具。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://wedocs.unep.org/items/d188f30a-11c7-4180-8297-ed65583801de
 https://www.nps.gov/bicy/learn/management/sustainable-ecotourism-and-user-capacity-2.htm`},
-  {q:`在可接受改變限度（ LimitsofAcceptableChange ）的原則下，下列何者是其最主要的概念？`, opts:[`了解什麼程度的改變會是過多的`, `了解什麼程度的改變會是被允許的`, `了解承載量的程度`, `了解改變的程度`], ans:1, exp:`【資料依據】IUCN:保護區規劃指引(LAC標準=最低可接受條件)；美國林務署:LAC規劃系統(INT-GTR-371)；美國林務署研究:LAC
+  {q:`在可接受改變限度（Limits of Acceptable Change）的原則下，下列何者是其最主要的概念？`, opts:[`了解什麼程度的改變會是過多的`, `了解什麼程度的改變會是被允許的`, `了解承載量的程度`, `了解改變的程度`], ans:1, exp:`【資料依據】IUCN:保護區規劃指引(LAC標準=最低可接受條件)；美國林務署:LAC規劃系統(INT-GTR-371)；美國林務署研究:LAC
 【說明】可接受改變限度(LAC)以指標與標準界定資源與社會條件的「最低可接受條件」,核心在於決定多大程度的改變是可被接受(被允許)的,而非單純計算承載量。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://portals.iucn.org/library/efiles/documents/pag-010.pdf

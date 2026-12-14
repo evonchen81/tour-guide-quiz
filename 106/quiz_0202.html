@@ -93,6 +93,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
   transition: background 0.2s;
 }
 .btn-explain:hover { background: #2b6cb0; }
+.q-text img{display:block;max-width:100%;height:auto;margin:10px 0 4px;border:1px solid #e2e8f0;border-radius:6px}.option-label img{display:block;max-width:min(100%,240px);max-height:200px;height:auto}.correct-note img{max-height:70px;vertical-align:middle;display:inline-block}
 </style>
 </head>
 <body>
@@ -177,7 +178,7 @@ const QUESTIONS = [
   {q:`依星級旅館評鑑作業要點規定，受評業者向交通部觀光局申請參加第一階段「建築設備」評鑑，經核給幾星級以上者始得參加第二階段「服務品質」評鑑，並以最終核定之星級，核發星級旅館評鑑標識？`, opts:[`一星級`, `二星級`, `三星級`, `四星級`], ans:2, exp:`【資料依據】交通部觀光局，星級旅館評鑑作業要點（98年2月16日訂定版本，新北市政府觀光旅遊局網站刊載）
 【說明】星級旅館評鑑作業要點第四點規定評鑑分為「建築設備」及「服務品質」二階段辦理；第八點規定評鑑委員先就旅館之建築設備逐項評核，「經評定為三星級者，依其申請再辦理『服務品質評鑑』」；第十一點規定參加服務品質評鑑之旅館以最終核定之星級起算，並由主管機關核發星級旅館評鑑標識。故第一階段須核給三星級，始得參加第二階段評鑑，答案為C。考試當時主管機關為交通部觀光局，現為交通部觀光署。
 【官方連結】https://newtaipei.travel/administration/file/952`},
-  {q:`交通部觀光局建置之旅遊服務中心識別系統（ CIS ）之 logo 為何者？`, opts:[``, ``, ``, ``], ans:3, exp:`【資料依據】依考選部公布答案
+  {q:`交通部觀光局建置之旅遊服務中心識別系統（ CIS ）之 logo 為何者？`, opts:[`<img src="img/0202_13a.jpg" alt="選項A" loading="lazy">`, `<img src="img/0202_13b.jpg" alt="選項B" loading="lazy">`, `<img src="img/0202_13c.jpg" alt="選項C" loading="lazy">`, `<img src="img/0202_13d.jpg" alt="選項D" loading="lazy">`], ans:3, exp:`【資料依據】依考選部公布答案
 【說明】本題暫無可引用的公開來源
 【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
   {q:`「 2017 臺灣燈會」於下列何處舉行？`, opts:[`嘉義縣`, `臺南市`, `雲林縣`, `桃園市`], ans:2, exp:`【資料依據】交通部，璀璨28年，台灣燈會的轉型升級（行政院全球資訊網，106年3月7日）
@@ -292,7 +293,7 @@ https://ws.mac.gov.tw/001/Upload/OldFile/public/data/72711123771.pdf`},
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.mac.gov.tw/cp.aspx?n=0984A85A3A9A6677
 https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=Q0010001`},
-  {q:`大陸地區人民來臺從事觀光活動許可辦法的主管機關是？`, opts:[`國家安全局`, `交通部觀光局`, `行政院大陸委員會`, `內政部`], ans:3, exp:`【法條依據】大陸地區人民來臺從事觀光活動許可辦法第2條
+  {q:`大陸地區人民來臺從事觀光活動許可辦法的主管機關是？`, opts:[`國家安全局`, `交通部觀光局`, `行政院大陸委員會`, `內政部`], ans:3, exp:`【法條依據】大陸地區人民來臺從事觀光活動許可辦法第2條
 【說明】大陸地區人民來臺從事觀光活動許可辦法第2條規定：「本辦法之主管機關為內政部，其業務分別由各該目的事業主管機關執行之。」故主管機關為內政部，答案為D。
 【官方連結】https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0080141`},
   {q:`根據臺灣地區與大陸地區人民關係條例規定，大陸船舶未經許可進入臺灣地區限制或禁止水域，經扣留者，得處該船舶所有人、營運人或船長、駕駛人之罰鍰為新臺幣若干？`, opts:[`50 萬元以上， 1,500 萬元以下`, `20 萬元以上， 2,000 萬元以下`, `30 萬元以上， 1,000 萬元以下`, `20 萬元以上， 500 萬元以下`], ans:2, exp:`【法條依據】臺灣地區與大陸地區人民關係條例第80條之1第1項

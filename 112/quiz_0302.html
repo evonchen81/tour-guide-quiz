@@ -93,6 +93,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
   transition: background 0.2s;
 }
 .btn-explain:hover { background: #2b6cb0; }
+.q-text img{display:block;max-width:100%;height:auto;margin:10px 0 4px;border:1px solid #e2e8f0;border-radius:6px}.option-label img{display:block;max-width:min(100%,240px);max-height:200px;height:auto}.correct-note img{max-height:70px;vertical-align:middle;display:inline-block}
 </style>
 </head>
 <body>
@@ -141,12 +142,12 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
 </div>
 <script>
 const QUESTIONS = [
-  {q:`主張廢除鎖國，推動朝鮮改革開化，試圖恢復與日本的友好關係。但在洞悉日本野心後，多次引進外國勢 力對抗日本，1895年遭日本派人暗殺，被追謚為「明成太皇后」的是那位？`, opts:[`李熙`, `閔妃`, `尚宮李氏`, `貴人張氏`], ans:1, exp:`【資料依據】Britannica:日本統治下的朝鮮(乙未事變1895)；Britannica:高宗(Gojong)傳記
+  {q:`主張廢除鎖國，推動朝鮮改革開化，試圖恢復與日本的友好關係。但在洞悉日本野心後，多次引進外國勢力對抗日本，1895年遭日本派人暗殺，被追謚為「明成太皇后」的是那位？`, opts:[`李熙`, `閔妃`, `尚宮李氏`, `貴人張氏`], ans:1, exp:`【資料依據】Britannica:日本統治下的朝鮮(乙未事變1895)；Britannica:高宗(Gojong)傳記
 【說明】主張廢除鎖國、推動開化,1895年被日本人殺害(乙未事變),後被追謚為「明成太皇后」者為高宗王妃閔妃。李熙為高宗本人,其餘兩人為後宮嬪妃,不符。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.britannica.com/topic/Korea-Under-Japanese-Rule
 https://www.britannica.com/biography/Gojong`},
-  {q:`邵族祖靈祭（Lus’an）在2015 年 9 月獲文化部指定為國家重要民俗。邵族曾活躍於水沙連地區，自清代 以來常以什麼聞名？`, opts:[`小米料理`, `杵音`, `拼板舟`, `戰祭`], ans:1, exp:`【資料依據】原民會邵族介紹:杵音源自舂穀；國立海洋科技博物館:拼板船屬達悟族
+  {q:`邵族祖靈祭（Lus’an）在2015 年 9 月獲文化部指定為國家重要民俗。邵族曾活躍於水沙連地區，自清代以來常以什麼聞名？`, opts:[`小米料理`, `杵音`, `拼板舟`, `戰祭`], ans:1, exp:`【資料依據】原民會邵族介紹:杵音源自舂穀；國立海洋科技博物館:拼板船屬達悟族
 【說明】邵族分布日月潭,傳統由舂米發展出的杵音(杵歌)是其代表性文化,故以杵音聞名。小米料理、戰祭非特色;拼板舟為蘭嶼達悟族,邵族為獨木舟。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.cip.gov.tw/zh-tw/tribe/grid-list/3343FD21497CA007D0636733C6861689/info.html?cumid=8F19BF08AE220D65
@@ -156,7 +157,7 @@ https://ship.nmmst.gov.tw/ship/detailprint/155/658`},
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.britannica.com/event/Hundred-Years-War
 https://www.britannica.com/topic/history-of-Europe/Nation-states-and-dynastic-rivalries`},
-  {q:`加拿大於1931年至1982年間，逐漸從英國獨立出來；但如魁北克、蒙特婁等加國大城市，卻屬法語區， 見證加拿大曾為法國殖民地的歷史。請問英國是在那一場對法國的戰爭當中，獲得加拿大的統治權？`, opts:[`1749-1763年的法國與印地安人之戰（FrenchandIndianWar）`, `1702-1713年的安女王之戰（QueenAnn’sWar）`, `1744-1748年的喬治王之戰（KingGeorge’sWar）`, `1803-1815年的拿破崙戰爭（NapoleonicWars）`], ans:0, exp:`【資料依據】美國國務院史料辦公室:1763巴黎條約；Britannica:French and Indian War(法國割讓加拿大)
+  {q:`加拿大於1931年至1982年間，逐漸從英國獨立出來；但如魁北克、蒙特婁等加國大城市，卻屬法語區，見證加拿大曾為法國殖民地的歷史。請問英國是在那一場對法國的戰爭當中，獲得加拿大的統治權？`, opts:[`1749-1763 年的法國與印地安人之戰（French and Indian War）`, `1702-1713 年的安女王之戰（Queen Ann’s War）`, `1744-1748 年的喬治王之戰（King George’s War）`, `1803-1815 年的拿破崙戰爭（Napoleonic Wars）`], ans:0, exp:`【資料依據】美國國務院史料辦公室:1763巴黎條約；Britannica:French and Indian War(法國割讓加拿大)
 【說明】英國於七年戰爭(北美稱法印戰爭)後,依1763年巴黎條約取得法屬加拿大。答案選項A為法印戰爭,是四項中唯一正確者;其餘三者為更早或更晚的戰爭,並未讓英國獲得加拿大。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://history.state.gov/milestones/1750-1775/treaty-of-paris
@@ -166,7 +167,7 @@ https://www.britannica.com/event/French-and-Indian-War`},
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.britannica.com/topic/Mona-Lisa-painting/The-Mona-Lisa-and-its-influence
 https://www.britannica.com/summary/Leonardo-da-Vinci`},
-  {q:`電影「三百壯士：斯巴達的逆襲」描述希臘城邦與波斯之間溫泉關戰役的場景，此一場景最可能出現在下 列那位史家的著作？`, opts:[`希羅多德（Herodotus,484-425BCE）`, `修昔底的斯（Thucydides,460-400BCE）`, `波里比烏斯（Polybius,201-120BCE）`, `李維（Livy,59BCE-17CE）`], ans:0, exp:`【資料依據】Britannica:Herodotus
+  {q:`電影「三百壯士：斯巴達的逆襲」描述希臘城邦與波斯之間溫泉關戰役的場景，此一場景最可能出現在下列那位史家的著作？`, opts:[`希羅多德（Herodotus, 484-425 BCE）`, `修昔底的斯（Thucydides, 460-400 BCE）`, `波里比烏斯（Polybius, 201-120 BCE）`, `李維（Livy, 59 BCE-17 CE）`], ans:0, exp:`【資料依據】Britannica:Herodotus
 【說明】希羅多德所著《歷史》記述希波戰爭(含溫泉關),故電影場景最可能見於其著作。修昔底德寫伯羅奔尼撒戰爭,波利比烏斯、李維寫羅馬史。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.britannica.com/biography/Herodotus-Greek-historian`},
@@ -183,13 +184,13 @@ https://www.britannica.com/place/France/Cultural-transformation`},
 【說明】荷蘭學者格勞秀斯(Hugo Grotius)於1625年出版《戰爭與和平法》,被視為國際法奠基者之一。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.britannica.com/biography/Hugo-Grotius`},
-  {q:`神聖羅馬帝國、羅馬帝國、東羅馬帝國、羅馬共和，這四個帶有羅馬之名的政治實體或體制，如以其結束 的時間點先後排序，依次應為：`, opts:[`羅馬共和、羅馬帝國、東羅馬帝國、神聖羅馬帝國`, `羅馬共和、羅馬帝國、神聖羅馬帝國、東羅馬帝國`, `羅馬共和、神聖羅馬帝國、羅馬帝國、東羅馬帝國`, `羅馬帝國、羅馬共和、東羅馬帝國、神聖羅馬帝國`], ans:0, exp:`【資料依據】Britannica:Roman Republic；Britannica:Roman Empire—帝國衰亡；Britannica:Holy Roman Empire
+  {q:`神聖羅馬帝國、羅馬帝國、東羅馬帝國、羅馬共和，這四個帶有羅馬之名的政治實體或體制，如以其結束的時間點先後排序，依次應為：`, opts:[`羅馬共和、羅馬帝國、東羅馬帝國、神聖羅馬帝國`, `羅馬共和、羅馬帝國、神聖羅馬帝國、東羅馬帝國`, `羅馬共和、神聖羅馬帝國、羅馬帝國、東羅馬帝國`, `羅馬帝國、羅馬共和、東羅馬帝國、神聖羅馬帝國`], ans:0, exp:`【資料依據】Britannica:Roman Republic；Britannica:Roman Empire—帝國衰亡；Britannica:Holy Roman Empire
 【說明】羅馬共和於西元前27年轉為帝制;西羅馬帝國476年滅亡;東羅馬(拜占庭)1453年亡於鄂圖曼;神聖羅馬帝國1806年解體。故順序為A。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.britannica.com/place/Roman-Republic
 https://www.britannica.com/place/Roman-Empire/Height-and-decline-of-imperial-Rome
 https://www.britannica.com/place/Holy-Roman-Empire`},
-  {q:`由智利、阿根廷、玻利維亞、哥倫比亞、厄瓜多、秘魯等國家共有的印加古道，在2014年列入聯合國教 科文組織世界文化遺產。請問在與西班牙殖民者接觸前，印加古道上可以用來運輸的主要動物為何？`, opts:[`駱馬`, `馬`, `牛`, `驢`], ans:0, exp:`【資料依據】Britannica Kids:llama；Britannica:安地斯山脈—居民；Britannica Kids:Peru；UNESCO:Qhapaq Ñan(1459)
+  {q:`由智利、阿根廷、玻利維亞、哥倫比亞、厄瓜多、秘魯等國家共有的印加古道，在2014年列入聯合國教科文組織世界文化遺產。請問在與西班牙殖民者接觸前，印加古道上可以用來運輸的主要動物為何？`, opts:[`駱馬`, `馬`, `牛`, `驢`], ans:0, exp:`【資料依據】Britannica Kids:llama；Britannica:安地斯山脈—居民；Britannica Kids:Peru；UNESCO:Qhapaq Ñan(1459)
 【說明】印加時期安地斯山區以駱馬(美洲駝)馱運貨物;印加人沒有馬、牛、驢,歐洲人帶來後才有。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://kids.britannica.com/students/article/llama/315314
@@ -200,11 +201,11 @@ https://whc.unesco.org/en/list/1459/`},
 【說明】蘭姆酒以甘蔗汁或糖蜜(甘蔗製糖副產品)發酵蒸餾而成,加勒比海甘蔗種植園是三角貿易的核心。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.britannica.com/topic/rum-liquor`},
-  {q:`玻利維亞的古城—波多西（Potosí），名列聯合國教科文組織世界文化遺產，因何種礦產，該地成為西班 牙殖民時期的大城市？`, opts:[`黃金`, `銅礦`, `白銀`, `鑽石`], ans:2, exp:`【資料依據】UNESCO:Potosí(420)
+  {q:`玻利維亞的古城—波多西（Potosí），名列聯合國教科文組織世界文化遺產，因何種礦產，該地成為西班牙殖民時期的大城市？`, opts:[`黃金`, `銅礦`, `白銀`, `鑽石`], ans:2, exp:`【資料依據】UNESCO:Potosí(420)
 【說明】玻利維亞波托西(富饒山)為西班牙殖民時期最大銀礦,1987年列世界遺產。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://whc.unesco.org/en/list/420/`},
-  {q:`18世紀下半葉英國政府與北美十三殖民地因財政稅收而起爭執，導致1776年殖民地代表集會宣布獨立， 並發表〈獨立宣言〉〈DeclarationofIndependence〉。這個歷史事件發生在那一個城市？`, opts:[`費城`, `紐約`, `波士頓`, `舊金山`], ans:0, exp:`【資料依據】美國國家檔案館:Declaration；Britannica:殖民地何時宣布獨立；美國國務院史料辦公室:Declaration
+  {q:`18 世紀下半葉英國政府與北美十三殖民地因財政稅收而起爭執，導致 1776 年殖民地代表集會宣布獨立，並發表〈獨立宣言〉〈Declaration of Independence〉。這個歷史事件發生在那一個城市？`, opts:[`費城`, `紐約`, `波士頓`, `舊金山`], ans:0, exp:`【資料依據】美國國家檔案館:Declaration；Britannica:殖民地何時宣布獨立；美國國務院史料辦公室:Declaration
 【說明】大陸會議在費城召開,1776年7月4日通過獨立宣言。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.archives.gov/historical-docs/declaration
@@ -233,7 +234,7 @@ https://history.state.gov/historicaldocuments/frus1898/d712a`},
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.britannica.com/place/Malaysia/The-impact-of-British-rule
 https://www.britannica.com/place/Malaysia/Malaya-and-northern-Borneo-under-British-control`},
-  {q:`那一位文學家以「伊凡‧丹尼爾索維奇的一天（OnedayinthelifeofIvanDenisovich）」獲得諾貝爾獎， 並因為撰寫「古拉格群島（TheGulagArchipelago：1918-1956）」，而被蘇聯以叛國罪逮捕？`, opts:[`涅克拉索夫（V.Nekrasov）`, `潘諾娃（O.Mostepanova）`, `巴斯特那克（BorisL.Pasternak）`, `索忍尼辛（A.Solzhenitsyn）`], ans:3, exp:`【資料依據】Britannica:Aleksandr Solzhenitsyn
+  {q:`那一位文學家以「伊凡‧丹尼爾索維奇的一天（One day in the life of Ivan Denisovich）」獲得諾貝爾獎，並因為撰寫「古拉格群島（The Gulag Archipelago：1918-1956）」，而被蘇聯以叛國罪逮捕？`, opts:[`涅克拉索夫（V. Nekrasov）`, `潘諾娃（O. Mostepanova）`, `巴斯特那克（Boris L. Pasternak）`, `索忍尼辛（A. Solzhenitsyn）`], ans:3, exp:`【資料依據】Britannica:Aleksandr Solzhenitsyn
 【說明】索忍尼辛以《伊凡·傑尼索維奇的一天》成名,1970年獲諾貝爾文學獎,1974年因《古拉格群島》被以叛國罪逮捕並驅逐出境。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.britannica.com/biography/Aleksandr-Solzhenitsyn`},
@@ -247,47 +248,47 @@ https://www.britannica.com/place/China/The-Hundred-Days-Reform-of-1898`},
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.britannica.com/topic/Jin-dynasty-China-AD-265-316-317-317-420
 https://www.britannica.com/place/Nanjing-China/History`},
-  {q:`1709年施世榜興築八堡圳至今，發展已超過三百年，從農業到工業，一直是哺餵臺灣土地和農業的要角。 八堡圳的修築主要是引用下列那一條河流的水源？`, opts:[`大甲溪`, `大安溪`, `曾文溪`, `濁水溪`], ans:3, exp:`【資料依據】農業部農田水利署:八堡圳故事；水利署電子報
+  {q:`1709年施世榜興築八堡圳至今，發展已超過三百年，從農業到工業，一直是哺餵臺灣土地和農業的要角。八堡圳的修築主要是引用下列那一條河流的水源？`, opts:[`大甲溪`, `大安溪`, `曾文溪`, `濁水溪`], ans:3, exp:`【資料依據】農業部農田水利署:八堡圳故事；水利署電子報
 【說明】施世榜1709年興築八堡圳(施厝圳),引濁水溪水灌溉彰化平原。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.ia.gov.tw/zh-TW/media/StoryContent?a=109&id=449&p=1&listid=109
 https://www.wra.gov.tw/epaper/Article_Detail.aspx?s=4574&n=30177&sms=9942`},
-  {q:`某一翻譯的史料指出：「荷蘭與國姓爺對戰時，荷蘭已無力保住臺灣這塊殖民地，除了主要軍隊已回巴達 維亞（今雅加達）外，救援艦隊又被派往不同地方，加上季風快要停歇，臺灣若遭攻擊，幾乎沒有船隻能 開往巴達維亞求援。」文中快要停歇的季風，最可能是指何種方向的盛行風？`, opts:[`東風`, `西風`, `東北風`, `西南風`], ans:2, exp:`【資料依據】圖書簡介:《被遺誤的臺灣》(媒體轉述)；農業部:烏魚(冬季東北季風)
+  {q:`某一翻譯的史料指出：「荷蘭與國姓爺對戰時，荷蘭已無力保住臺灣這塊殖民地，除了主要軍隊已回巴達維亞（今雅加達）外，救援艦隊又被派往不同地方，加上季風快要停歇，臺灣若遭攻擊，幾乎沒有船隻能開往巴達維亞求援。」文中快要停歇的季風，最可能是指何種方向的盛行風？`, opts:[`東風`, `西風`, `東北風`, `西南風`], ans:2, exp:`【資料依據】圖書簡介:《被遺誤的臺灣》(媒體轉述)；農業部:烏魚(冬季東北季風)
 【說明】臺灣冬半年盛行東北季風,荷蘭人認為東北季風即將停歇、航向巴達維亞的風向將轉變,故文中快停歇者為東北季風。
 部分敘述本解析未逐一取得來源。
 【官方連結】http://library.kcislk.ntpc.edu.tw/webpac//bookDetail.do?id=77699
 https://www.moa.gov.tw/ws.php?id=2502215`},
-  {q:`早期雲林四湖箔子寮漁民會在冬至前後群聚於沿海沙洲，以捕撈南下過冬的高經濟魚種，但因漁場與村莊 距離約1-2公里，漁民為了把握最佳捕撈時機，便在沙洲搭建「草寮」，搭配「海上竹筏」，以便隨時可 以出海捕魚。箔子寮的草寮和竹筏是因捕撈何種高經濟魚種才出現的景觀？`, opts:[`鮪魚`, `旗魚`, `烏魚`, `黃魚`], ans:2, exp:`【資料依據】農業部:烏魚；農業部金門:烏魚專題
+  {q:`早期雲林四湖箔子寮漁民會在冬至前後群聚於沿海沙洲，以捕撈南下過冬的高經濟魚種，但因漁場與村莊距離約1-2公里，漁民為了把握最佳捕撈時機，便在沙洲搭建「草寮」，搭配「海上竹筏」，以便隨時可以出海捕魚。箔子寮的草寮和竹筏是因捕撈何種高經濟魚種才出現的景觀？`, opts:[`鮪魚`, `旗魚`, `烏魚`, `黃魚`], ans:2, exp:`【資料依據】農業部:烏魚；農業部金門:烏魚專題
 【說明】冬至前後烏魚隨沿岸水南下洄游至臺灣西南海域,為雲林沿海漁民的盛漁期,草寮、竹筏景觀因此而來。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.moa.gov.tw/ws.php?id=2502215
 https://kmweb.moa.gov.tw/subject/subject.php?id=26481`},
-  {q:`臺灣乾濕季節相當明顯，若將全年分為豐水期與枯水期兩季，豐水期與枯水期的降水比約為7:3。臺灣豐 水期的雨源最主要為下列那兩者？①春雨 ②梅雨 ③颱風雨 ④對流雨`, opts:[`①②`, `①④`, `②③`, `③④`], ans:2, exp:`【資料依據】中央氣象署:臺灣的梅雨與颱風熱門專題
+  {q:`臺灣乾濕季節相當明顯，若將全年分為豐水期與枯水期兩季，豐水期與枯水期的降水比約為7:3。臺灣豐水期的雨源最主要為下列那兩者？①春雨 ②梅雨 ③颱風雨 ④對流雨`, opts:[`①②`, `①④`, `②③`, `③④`], ans:2, exp:`【資料依據】中央氣象署:臺灣的梅雨與颱風熱門專題
 【說明】臺灣豐水期(5–10月)雨源以梅雨(5–6月)與颱風雨(夏季)為主,故選23。春雨屬冬末春初,對流雨為局部午後雷陣雨。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.cwa.gov.tw/Data/service/hottopic/14277057430.pdf`},
-  {q:`下圖是中國某觀光地點旅遊手冊所附之常年平均的氣溫雨量圖。該觀光地點最可能在下列何地？`, opts:[`北京`, `拉薩`, `武漢`, `烏魯木齊`], ans:0, exp:`【資料依據】依考選部公布答案
+  {q:`下圖是中國某觀光地點旅遊手冊所附之常年平均的氣溫雨量圖。該觀光地點最可能在下列何地？<br><img src="img/0302_27.jpg" alt="第27題附圖" loading="lazy">`, opts:[`北京`, `拉薩`, `武漢`, `烏魯木齊`], ans:0, exp:`【資料依據】依考選部公布答案
 【說明】本題暫無可引用的公開來源
 【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
-  {q:`臺北市中山堂典藏的一件浮雕作品，其內容以芭蕉園、水牛、裸身的牧童、戴斗笠的農人等建構出當時特 有的農村風情。該作品創作的取材場域最可能出現於下列何處？`, opts:[`臺灣嘉南平原`, `中國華北平原`, `韓國漢江平原`, `日本石狩川平原`], ans:0, exp:`【資料依據】中華郵政:黃土水《水牛群像》郵票說明；國立臺灣美術館典藏
+  {q:`臺北市中山堂典藏的一件浮雕作品，其內容以芭蕉園、水牛、裸身的牧童、戴斗笠的農人等建構出當時特有的農村風情。該作品創作的取材場域最可能出現於下列何處？`, opts:[`臺灣嘉南平原`, `中國華北平原`, `韓國漢江平原`, `日本石狩川平原`], ans:0, exp:`【資料依據】中華郵政:黃土水《水牛群像》郵票說明；國立臺灣美術館典藏
 【說明】浮雕為黃土水《水牛群像》,描繪臺灣農村風情,典藏於臺北市中山堂光復廳;水牛、芭蕉園為臺灣南部平原農村意象,四選項中僅A為臺灣。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.post.gov.tw/post/internet/W_stamphouse/index.jsp?ID=2803&file_name=D545
 https://ntmofa-collections.ntmofa.gov.tw/GalData.aspx?RNO=M8MYMSMLMAMAMHMY`},
-  {q:`臺灣某地方志書中，記載了當地著名的八景，包括：沙墩觀漁、高寮望海、虎嶼聽濤、蓬溪晚渡、苑港停 舟、火燄夕照、滴水流甘、田寮早獲。根據上述八景判斷，此八景最可能位在下列臺灣那個地區？`, opts:[`林口台地`, `苗栗沿海`, `澎湖群島`, `海岸山脈`], ans:1, exp:`【資料依據】國家臺灣文學館:愛詩網(苑裡八景)；苑裡鎮公所:蓬山八景
+  {q:`臺灣某地方志書中，記載了當地著名的八景，包括：沙墩觀漁、高寮望海、虎嶼聽濤、蓬溪晚渡、苑港停舟、火燄夕照、滴水流甘、田寮早獲。根據上述八景判斷，此八景最可能位在下列臺灣那個地區？`, opts:[`林口台地`, `苗栗沿海`, `澎湖群島`, `海岸山脈`], ans:1, exp:`【資料依據】國家臺灣文學館:愛詩網(苑裡八景)；苑裡鎮公所:蓬山八景
 【說明】八景詩所稱沙墩、高寮、虎嶼、蓬溪、苑港等為苗栗苑裡沿海地名(蓬山八景),故位於苗栗沿海。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://ipoem.nmtl.gov.tw/nmtlpoem?pid=1064&uid=69
 https://www.yuanli.gov.tw/News_Content.aspx?n=7509&s=366553`},
-  {q:`下圖為日治時期臺灣東部兩個火車站的紀念戳章，兩個印章中的主要建物其功能最可能為何？`, opts:[`碾米廠`, `製糖廠`, `打石廠`, `紡織廠`], ans:1, exp:`【資料依據】依考選部公布答案
+  {q:`下圖為日治時期臺灣東部兩個火車站的紀念戳章，兩個印章中的主要建物其功能最可能為何？<br><img src="img/0302_30.jpg" alt="第30題附圖" loading="lazy">`, opts:[`碾米廠`, `製糖廠`, `打石廠`, `紡織廠`], ans:1, exp:`【資料依據】依考選部公布答案
 【說明】本題暫無可引用的公開來源
 【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
-  {q:`「近年中國各地方政府開始要求排放廢水廢氣超標的企業停產或限產，被點名的產業包括電力、鋼鐵、有色 金屬、建築材料、石油加工和化工等六大行業。某臺商會長表示，臺資企業如果不趕快轉型適應，只能退出 中國。新進中國設廠的臺商，也得做好準備。」上文顯示臺資企業欲在中國設廠，將面臨下列那項挑戰？`, opts:[`勞工工資提高`, `環保意識抬頭`, `動力供應不足`, `原料逐漸枯竭`], ans:1, exp:`【資料依據】雲林科大:中國大陸綠色環保政策對臺商影響之因應對策(2017十九大環保零容忍)；中國政府網:落實污染者付費(各地高污染企業停產)
+  {q:`「近年中國各地方政府開始要求排放廢水廢氣超標的企業停產或限產，被點名的產業包括電力、鋼鐵、有色金屬、建築材料、石油加工和化工等六大行業。某臺商會長表示，臺資企業如果不趕快轉型適應，只能退出中國。新進中國設廠的臺商，也得做好準備。」上文顯示臺資企業欲在中國設廠，將面臨下列那項挑戰？`, opts:[`勞工工資提高`, `環保意識抬頭`, `動力供應不足`, `原料逐漸枯竭`], ans:1, exp:`【資料依據】雲林科大:中國大陸綠色環保政策對臺商影響之因應對策(2017十九大環保零容忍)；中國政府網:落實污染者付費(各地高污染企業停產)
 【說明】題幹指出中國地方政府要求排放超標企業停產、限產,點名電力、鋼鐵、化工等六大行業,顯示環保管制趨嚴、環保意識抬頭,為臺商設廠的挑戰。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://uma.yuntech.edu.tw/userfiles/2018073014111820.pdf
 https://www.gov.cn/xinwen/2016-12/02/content_5141696.htm`},
-  {q:`2019年第二屆「中國黑龍江國際大米節」10月10日至14日在某都市舉行，共收到來自日本、泰國、越 南、南韓、俄羅斯、巴基斯坦、柬埔寨、寮國的45份稻米樣品，及中國各省的206份稻米樣品參賽。品 鑑結果，由日本魚沼市的越光米和中國五常市安家鄉的「五優稻4號」獲得金獎。該大米節最可能在下列 那個都市舉辦？`, opts:[`瀋陽`, `大連`, `長春`, `哈爾濱`], ans:3, exp:`【資料依據】人民網(媒體轉述)2019；人民網黑龍江頻道(媒體轉述)2020
+  {q:`2019年第二屆「中國黑龍江國際大米節」10月10日至14日在某都市舉行，共收到來自日本、泰國、越南、南韓、俄羅斯、巴基斯坦、柬埔寨、寮國的45份稻米樣品，及中國各省的206份稻米樣品參賽。品鑑結果，由日本魚沼市的越光米和中國五常市安家鄉的「五優稻4號」獲得金獎。該大米節最可能在下列那個都市舉辦？`, opts:[`瀋陽`, `大連`, `長春`, `哈爾濱`], ans:3, exp:`【資料依據】人民網(媒體轉述)2019；人民網黑龍江頻道(媒體轉述)2020
 【說明】第二屆中國黑龍江國際大米節2019年10月在哈爾濱舉行。
 部分敘述本解析未逐一取得來源。
 【官方連結】http://politics.people.com.cn/BIG5/n1/2019/1015/c1001-31401150.html
@@ -297,7 +298,7 @@ http://hlj.people.com.cn/BIG5/n2/2020/1019/c220024-34359762.html`},
 部分敘述本解析未逐一取得來源。
 【官方連結】https://enlargement.ec.europa.eu/enlargement-policy/history-enlargement-6-27-members_en
 https://oceans-and-fisheries.ec.europa.eu/coastal-communities/sea-basins/black-sea_en`},
-  {q:`阿爾卑斯山是歐洲最高、最長的山脈。該山脈挺拔高峻，但卻可利用該地的那項地形特色，而不會對南北 交通造成嚴重阻礙？`, opts:[`峽灣眾多`, `槽湖遍布`, `冰斗羅列`, `U型谷寬闊`], ans:3, exp:`【資料依據】Britannica:glaciation(U形谷)；Britannica:Brenner Pass
+  {q:`阿爾卑斯山是歐洲最高、最長的山脈。該山脈挺拔高峻，但卻可利用該地的那項地形特色，而不會對南北交通造成嚴重阻礙？`, opts:[`峽灣眾多`, `槽湖遍布`, `冰斗羅列`, `U型谷寬闊`], ans:3, exp:`【資料依據】Britannica:glaciation(U形谷)；Britannica:Brenner Pass
 【說明】阿爾卑斯山受冰川刻蝕形成寬闊的U型谷,成為南北交通孔道(如布倫納山口一帶);峽灣為海岸地形,冰斗、槽湖不利通行。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.britannica.com/science/glaciation
@@ -306,7 +307,7 @@ https://www.britannica.com/place/Brenner-Pass`},
 【說明】高第作品(桂爾公園等)屬19世紀末至20世紀初,為四選項中最晚。羅馬城牆約3世紀、岩畫史前、阿爾罕布拉宮13–14世紀。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://whc.unesco.org/en/list/320/`},
-  {q:`某國之名稱源起和土耳其語有關，過去視俄羅斯為盟友。2007 年該國加入歐盟，開始與美國發展較密切 的政、經、文化關係，也重視巴爾幹鄰國的友善關係。該國居民主要的宗教信仰為何？`, opts:[`猶太教`, `天主教`, `東正教`, `伊斯蘭教`], ans:2, exp:`【資料依據】Britannica:Bulgaria—People；Britannica:Bulgarian Orthodox Church
+  {q:`某國之名稱源起和土耳其語有關，過去視俄羅斯為盟友。2007 年該國加入歐盟，開始與美國發展較密切的政、經、文化關係，也重視巴爾幹鄰國的友善關係。該國居民主要的宗教信仰為何？`, opts:[`猶太教`, `天主教`, `東正教`, `伊斯蘭教`], ans:2, exp:`【資料依據】Britannica:Bulgaria—People；Britannica:Bulgarian Orthodox Church
 【說明】題幹描述的是保加利亞(國名與突厥語系保加爾人有關,2007入歐盟);居民主要信東正教。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.britannica.com/place/Bulgaria/People
@@ -316,17 +317,17 @@ https://www.britannica.com/topic/Bulgarian-Orthodox-Church`},
 部分敘述本解析未逐一取得來源。
 【官方連結】https://whc.unesco.org/en/list/273/
 https://www.britannica.com/place/Cuzco`},
-  {q:`拉丁美洲某國的首都每週會有女巫市集（Mercado de Hechiceria）。來自深山的女巫醫，身穿傳統襯裙、 頭戴圓頂小帽，聚集在帳棚中，治療等待醫治的民眾。帳棚上方的告示看板展示各種治療專長的照片，名 片則列出詳細的藥材，包括雞蛋、古柯葉、乾燥的羊駝胎兒或是活的天竺鼠，她們宣稱這些藥材可以治百 病。該國最可能是下列何者？`, opts:[`巴西`, `阿根廷`, `烏拉圭`, `玻利維亞`], ans:3, exp:`【資料依據】Britannica:La Paz；Lonely Planet:Mercado de las Brujas(媒體轉述)
+  {q:`拉丁美洲某國的首都每週會有女巫市集（Mercado de Hechiceria）。來自深山的女巫醫，身穿傳統襯裙、頭戴圓頂小帽，聚集在帳棚中，治療等待醫治的民眾。帳棚上方的告示看板展示各種治療專長的照片，名片則列出詳細的藥材，包括雞蛋、古柯葉、乾燥的羊駝胎兒或是活的天竺鼠，她們宣稱這些藥材可以治百病。該國最可能是下列何者？`, opts:[`巴西`, `阿根廷`, `烏拉圭`, `玻利維亞`], ans:3, exp:`【資料依據】Britannica:La Paz；Lonely Planet:Mercado de las Brujas(媒體轉述)
 【說明】拉巴斯(玻國行政首都)的女巫市集販售乾燥駱馬胎等藥材;巴西、阿根廷、烏拉圭無此市集。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.britannica.com/place/La-Paz-Bolivia
 https://www.lonelyplanet.com/bolivia/la-paz/attractions/mercado-de-las-brujas/a/poi-sig/435612/1316002`},
-  {q:`「這個節日對這個國家來說，幾乎與國慶日一樣重要。在這一天是與家人朋友團聚的日子，大家以歌舞歡 笑為去世的親友祈福，骷髏的物件和造型則是慶祝中最常見的形象。」上文是在敘述那一國家的節慶活動？`, opts:[`智利聖燭節`, `巴西嘉年華`, `秘魯天竺鼠節`, `墨西哥亡靈節`], ans:3, exp:`【資料依據】UNESCO:亡靈節；Britannica:Day of the Dead
+  {q:`「這個節日對這個國家來說，幾乎與國慶日一樣重要。在這一天是與家人朋友團聚的日子，大家以歌舞歡笑為去世的親友祈福，骷髏的物件和造型則是慶祝中最常見的形象。」上文是在敘述那一國家的節慶活動？`, opts:[`智利聖燭節`, `巴西嘉年華`, `秘魯天竺鼠節`, `墨西哥亡靈節`], ans:3, exp:`【資料依據】UNESCO:亡靈節；Britannica:Day of the Dead
 【說明】墨西哥亡靈節(11月初)以骷髏造型紀念亡者,聯合國教科文組織列入人類非物質文化遺產。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://ich.unesco.org/en/RL/indigenous-festivity-dedicated-to-the-dead-00054
 https://www.britannica.com/topic/Day-of-the-Dead`},
-  {q:`韓國那一個都市全區以「歷史遺址區」之名，列入UNESCO世界文化遺產名單中，因此也被稱為「沒有 屋頂的博物館」？`, opts:[`水原`, `春川`, `光州`, `慶州`], ans:3, exp:`【資料依據】Britannica:Kyongju；韓國觀光公社；UNESCO:Gyeongju(976)
+  {q:`韓國那一個都市全區以「歷史遺址區」之名，列入UNESCO世界文化遺產名單中，因此也被稱為「沒有屋頂的博物館」？`, opts:[`水原`, `春川`, `光州`, `慶州`], ans:3, exp:`【資料依據】Britannica:Kyongju；韓國觀光公社；UNESCO:Gyeongju(976)
 【說明】慶州歷史遺址區2000年列世界遺產,有「沒有屋頂的博物館」之稱。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.britannica.com/place/Kyongju
@@ -337,23 +338,23 @@ https://whc.unesco.org/en/list/976`},
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.japan.travel/national-parks/plan-your-visit/seasons-and-climate/
 https://www.jma.go.jp/jma/en/News/sakura3.html`},
-  {q:`2017年緬甸西北部信仰伊斯蘭教的羅興亞人，受政府壓迫而大量逃亡國外。考量地點鄰近性與宗教信仰， 下列那個國家最可能會是羅興亞人主要的避難地點？`, opts:[`泰國`, `寮國`, `孟加拉`, `馬來西亞`], ans:2, exp:`【資料依據】UNHCR:羅興亞緊急情勢
+  {q:`2017年緬甸西北部信仰伊斯蘭教的羅興亞人，受政府壓迫而大量逃亡國外。考量地點鄰近性與宗教信仰，下列那個國家最可能會是羅興亞人主要的避難地點？`, opts:[`泰國`, `寮國`, `孟加拉`, `馬來西亞`], ans:2, exp:`【資料依據】UNHCR:羅興亞緊急情勢
 【說明】2017年8月起逾75萬羅興亞人逃往孟加拉考克斯巴扎爾。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.unhcr.org/emergencies/rohingya-emergency`},
-  {q:`下圖為某項商品認證，具有該認證商品，代表原物料開始到產品處理，包括工廠設施、製造機械、包裝、 保管儲藏、物流，甚至最終端零售賣場，都符合規範。在東南亞那個宗教盛行區最常見到該認證？`, opts:[`佛教`, `印度教`, `天主教`, `伊斯蘭教`], ans:3, exp:`【資料依據】依考選部公布答案
+  {q:`下圖為某項商品認證，具有該認證商品，代表原物料開始到產品處理，包括工廠設施、製造機械、包裝、保管儲藏、物流，甚至最終端零售賣場，都符合規範。在東南亞那個宗教盛行區最常見到該認證？<br><img src="img/0302_43.jpg" alt="第43題附圖" loading="lazy">`, opts:[`佛教`, `印度教`, `天主教`, `伊斯蘭教`], ans:3, exp:`【資料依據】依考選部公布答案
 【說明】本題暫無可引用的公開來源
 【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
-  {q:`某作家曾對某世界遺產描述如下：「該地曾是一座輝煌繁榮的王城，卻飽受戰爭屠戮病疫的無情吞噬，在 熱帶叢林裡湮沒成一片廢墟，而今，文明重現；該地是印度教與佛教信仰的藝術極致；是在方正與有無中 體現最深的東方哲學；是身體向上攀爬時的心靈朝聖；是在山與水之間尋找人的定位。」該世界遺產位於 下圖中何處？`, opts:[`甲`, `乙`, `丙`, `丁`], ans:1, exp:`【資料依據】依考選部公布答案
+  {q:`某作家曾對某世界遺產描述如下：「該地曾是一座輝煌繁榮的王城，卻飽受戰爭屠戮病疫的無情吞噬，在熱帶叢林裡湮沒成一片廢墟，而今，文明重現；該地是印度教與佛教信仰的藝術極致；是在方正與有無中體現最深的東方哲學；是身體向上攀爬時的心靈朝聖；是在山與水之間尋找人的定位。」該世界遺產位於下圖中何處？<br><img src="img/0302_44.jpg" alt="第44題附圖" loading="lazy">`, opts:[`甲`, `乙`, `丙`, `丁`], ans:1, exp:`【資料依據】依考選部公布答案
 【說明】本題暫無可引用的公開來源
 【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2023&e=112040`},
-  {q:`全球年雨量最多的紀錄，目前仍為印度的乞拉朋吉所保持。造成該地降雨量豐沛的主要降雨類型，最可能 為下列何者？`, opts:[`地形雨`, `氣旋雨`, `鋒面雨`, `對流雨`], ans:0, exp:`【資料依據】Britannica:Indian monsoon；Britannica:climate of India；印度氣象局Mausam論文:地形強迫降雨
+  {q:`全球年雨量最多的紀錄，目前仍為印度的乞拉朋吉所保持。造成該地降雨量豐沛的主要降雨類型，最可能為下列何者？`, opts:[`地形雨`, `氣旋雨`, `鋒面雨`, `對流雨`], ans:0, exp:`【資料依據】Britannica:Indian monsoon；Britannica:climate of India；印度氣象局Mausam論文:地形強迫降雨
 【說明】乞拉朋吉位於喀西丘陵南坡,孟加拉灣濕潤西南季風氣流被山地抬升形成地形雨,年雨量極大。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.britannica.com/science/Indian-monsoon
 https://www.britannica.com/science/climate-of-India
 https://mausamjournal.imd.gov.in/index.php/MAUSAM/article/download/1120/955`},
-  {q:`為了將戶外休閒活動對自然生態的衝擊降至最低可容許限度，下列那一項管理措施違反無痕山林（LNT） 準則？`, opts:[`以小團體活動為主，儘量分散遊客人數`, `執行入園管制，以控制遊客量`, `在高度使用區域，集中使用同一塊營地和同一條步道`, `為降低燈光照明對生物干擾，應儘量採取野地用火`], ans:3, exp:`【資料依據】美國國家公園署:Leave No Trace七大原則
+  {q:`為了將戶外休閒活動對自然生態的衝擊降至最低可容許限度，下列那一項管理措施違反無痕山林（LNT）準則？`, opts:[`以小團體活動為主，儘量分散遊客人數`, `執行入園管制，以控制遊客量`, `在高度使用區域，集中使用同一塊營地和同一條步道`, `為降低燈光照明對生物干擾，應儘量採取野地用火`], ans:3, exp:`【資料依據】美國國家公園署:Leave No Trace七大原則
 【說明】無痕山林原則「減少用火衝擊」,建議使用爐具、燭燈,不宜在野地生營火;其餘三項(分散團體、管制人數、集中使用既有營地步道)屬無痕山林或遊憩管理常見措施。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.nps.gov/articles/leave-no-trace-seven-principles.htm`},
@@ -367,11 +368,11 @@ https://www.fs.usda.gov/pnw/pubs/pnw_gtr098.pdf`},
 部分敘述本解析未逐一取得來源。
 【官方連結】https://ecotourism.org/what-is-ecotourism/
 http://sdt.unwto.org/content/ecotourism-and-protected-areas`},
-  {q:`管理單位對風景區環境進行危險評估時，常以危險發生的頻率及對遊客造成影響的嚴重程度來評估危險 的性質，並據以擬訂管理對策。當管理單位面對發生頻率低但發生時具嚴重後果的事件時，應採取的主要 管理策略為：`, opts:[`接受危險並任其存在`, `處理危險環境並警示民眾`, `禁止民眾參與`, `購買保險`], ans:3, exp:`【資料依據】國立臺灣師範大學體育運動大辭典:風險管理
+  {q:`管理單位對風景區環境進行危險評估時，常以危險發生的頻率及對遊客造成影響的嚴重程度來評估危險的性質，並據以擬訂管理對策。當管理單位面對發生頻率低但發生時具嚴重後果的事件時，應採取的主要管理策略為：`, opts:[`接受危險並任其存在`, `處理危險環境並警示民眾`, `禁止民眾參與`, `購買保險`], ans:3, exp:`【資料依據】國立臺灣師範大學體育運動大辭典:風險管理
 【說明】高嚴重性、低發生率的風險,常採「風險轉移」(如購買保險)。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://sportspedia.perdc.ntnu.edu.tw/content.php?wid=488`},
-  {q:`下列有關日本著名溫泉的介紹，何者正確？①有馬溫泉中有含海水 2 倍鹽分的鹽泉和可作蘇打水的碳酸 泉，此外還有鐳泉等，種類非常豐富，是京阪神地區最受歡迎的溫泉 ②越後湯澤因獲得諾貝爾獎小說家 川端康成所寫的《雪國》而廣爲人知 ③下呂溫泉對風濕性疾病和運動功能障礙有療效，和草津、有馬並 列為日本三大著名溫泉之一 ④箱根溫泉是日本出水量第一的溫泉區`, opts:[`僅①②③`, `僅①②④`, `僅②③④`, `①②③④`], ans:0, exp:`【資料依據】日本政府觀光局:有馬溫泉；日本政府觀光局:越後湯澤；諾貝爾獎官網:川端康成1968；草津溫泉官網:三名泉；臺中市政府觀旅局:下呂三名湯(媒體轉述)
+  {q:`下列有關日本著名溫泉的介紹，何者正確？①有馬溫泉中有含海水 2 倍鹽分的鹽泉和可作蘇打水的碳酸泉，此外還有鐳泉等，種類非常豐富，是京阪神地區最受歡迎的溫泉 ②越後湯澤因獲得諾貝爾獎小說家川端康成所寫的《雪國》而廣爲人知 ③下呂溫泉對風濕性疾病和運動功能障礙有療效，和草津、有馬並列為日本三大著名溫泉之一 ④箱根溫泉是日本出水量第一的溫泉區`, opts:[`僅①②③`, `僅①②④`, `僅②③④`, `①②③④`], ans:0, exp:`【資料依據】日本政府觀光局:有馬溫泉；日本政府觀光局:越後湯澤；諾貝爾獎官網:川端康成1968；草津溫泉官網:三名泉；臺中市政府觀旅局:下呂三名湯(媒體轉述)
 【說明】1有馬溫泉有金泉(含鐵)、銀泉(含鐳、碳酸);2越後湯澤為川端康成《雪國》背景;3下呂、草津、有馬為日本三名泉。故123正確。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.japan.travel/en/destinations/kansai/hyogo/arima-onsen-and-mount-rokko-area/

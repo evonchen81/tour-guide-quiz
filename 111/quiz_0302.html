@@ -93,6 +93,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
   transition: background 0.2s;
 }
 .btn-explain:hover { background: #2b6cb0; }
+.q-text img{display:block;max-width:100%;height:auto;margin:10px 0 4px;border:1px solid #e2e8f0;border-radius:6px}.option-label img{display:block;max-width:min(100%,240px);max-height:200px;height:auto}.correct-note img{max-height:70px;vertical-align:middle;display:inline-block}
 </style>
 </head>
 <body>
@@ -141,33 +142,33 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
 </div>
 <script>
 const QUESTIONS = [
-  {q:`日治時期那一位醫師作家被稱為「臺灣新文學之父」、「臺灣的魯迅」，且留下「世間未許權存在，勇士 當為義鬥爭」、「滿腔碧血吾無吝，付與人間換自由」等慷愾悲歌的漢詩句？`, opts:[`王詩琅`, `吳濁流`, `賴和`, `呂赫若`], ans:2, exp:`【資料依據】國立臺灣文學館辭典(賴和:台灣新文學之父)；教育百科(楊守愚稱臺灣魯迅、醫生)；臺灣文學虛擬博物館(「勇士當為義鬥爭」出自〈吾人〉)
+  {q:`日治時期那一位醫師作家被稱為「臺灣新文學之父」、「臺灣的魯迅」，且留下「世間未許權存在，勇士當為義鬥爭」、「滿腔碧血吾無吝，付與人間換自由」等慷愾悲歌的漢詩句？`, opts:[`王詩琅`, `吳濁流`, `賴和`, `呂赫若`], ans:2, exp:`【資料依據】國立臺灣文學館辭典(賴和:台灣新文學之父)；教育百科(楊守愚稱臺灣魯迅、醫生)；臺灣文學虛擬博物館(「勇士當為義鬥爭」出自〈吾人〉)
 【說明】賴和為日治時期醫師作家,被尊為「臺灣新文學之父」,楊守愚稱其為「臺灣的魯迅」;「勇士當為義鬥爭」見其1924年作品〈吾人〉。王詩琅、吳濁流、呂赫若並非醫師作家兼獲此二稱號。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://pedia.cloud.edu.tw/Entry/WikiContent?title=%E8%B3%B4%E5%92%8C&search=%E8%B3%B4%E5%92%8C
 https://tlvm.nmtl.gov.tw/zh/Travel/TravelRouteCont?Routeid=50`},
-  {q:`戰後臺灣經濟發展曾一度有「香蕉王國」、「拆船王國」之稱，但今日已盛況不再，下列那個港口可以見 證這兩個產業的歷史？`, opts:[`基隆港`, `臺北港`, `臺中港`, `高雄港`], ans:3, exp:`【資料依據】檔案管理局(拆船王國,1968年居世界第一)；高雄畫刊(3號碼頭香蕉棚見證香蕉王國)
+  {q:`戰後臺灣經濟發展曾一度有「香蕉王國」、「拆船王國」之稱，但今日已盛況不再，下列那個港口可以見證這兩個產業的歷史？`, opts:[`基隆港`, `臺北港`, `臺中港`, `高雄港`], ans:3, exp:`【資料依據】檔案管理局(拆船王國,1968年居世界第一)；高雄畫刊(3號碼頭香蕉棚見證香蕉王國)
 【說明】1960年代高雄為世界拆船第一,3號碼頭香蕉棚見證50–60年代香蕉王國(旗山香蕉在此出口),故兩產業歷史可由高雄港見證。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.archives.gov.tw/tw/arctw/69-1913.html
 https://takao.kcg.gov.tw/article/1664`},
-  {q:`一位遊客來到法國蘭斯的聖勒彌修院（AbbeyofSaint-Remi），發現一座國王受洗雕像，碑文說明此一國 王為鞏固統治而改宗基督教，與基督教會合作，並成為法蘭克王朝的基本國策。此國王是指：`, opts:[`丕平（Pippin）`, `克洛維（Clovis）`, `查理曼（Charlemagne）`, `鐵鎚查理（CharlesMartel）`], ans:1, exp:`【資料依據】Britannica:Clovis I(於蘭斯受洗,496或508年)；UNESCO:Saint-Remi修道院(克洛維受洗)
+  {q:`一位遊客來到法國蘭斯的聖勒彌修院（Abbey of Saint-Remi），發現一座國王受洗雕像，碑文說明此一國王為鞏固統治而改宗基督教，與基督教會合作，並成為法蘭克王朝的基本國策。此國王是指：`, opts:[`丕平（Pippin）`, `克洛維（Clovis）`, `查理曼（Charlemagne）`, `鐵鎚查理（Charles Martel）`], ans:1, exp:`【資料依據】Britannica:Clovis I(於蘭斯受洗,496或508年)；UNESCO:Saint-Remi修道院(克洛維受洗)
 【說明】克洛維一世受洗於蘭斯,由聖雷米(Remigius)施洗,聖雷米修道院即為其受洗相關遺址,他改宗天主教與教會合作,奠定法蘭克王國發展。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.britannica.com/biography/Clovis-I
 https://whc.unesco.org/en/list/601/`},
-  {q:`文藝復興建築反對哥德式建築風格，主張恢復古典希臘與羅馬風格，強調圓形穹頂、半圓形圓拱、水平橫 樑，結構上講求對稱。下列那一建築最具體表現出這種特色？`, opts:[`聖母百花大教堂（FlorenceCathedral）`, `聖母院（Notre-Dame）`, `科隆大教堂（CologneCathedral）`, `米蘭教堂（MilanCathedral）`], ans:0, exp:`【資料依據】Britannica:The Duomo(穹頂1420–36)；Britannica:文藝復興早期義大利建築
+  {q:`文藝復興建築反對哥德式建築風格，主張恢復古典希臘與羅馬風格，強調圓形穹頂、半圓形圓拱、水平橫樑，結構上講求對稱。下列那一建築最具體表現出這種特色？`, opts:[`聖母百花大教堂（Florence Cathedral）`, `聖母院（Notre-Dame）`, `科隆大教堂（Cologne Cathedral）`, `米蘭教堂（Milan Cathedral）`], ans:0, exp:`【資料依據】Britannica:The Duomo(穹頂1420–36)；Britannica:文藝復興早期義大利建築
 【說明】佛羅倫斯大教堂穹頂由布魯內列斯基1420–36年建造,為文藝復興早期建築代表;聖母院、科隆、米蘭大教堂皆屬哥德式,與題幹反對哥德式不符。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.britannica.com/topic/the-Duomo
 https://www.britannica.com/art/Western-architecture/Early-Renaissance-in-Italy-1401-95`},
-  {q:`西元 1884～1885 年召開的柏林會議，歐洲各國達成瓜分與殖民非洲的協議，承認甲國將多哥蘭 （Togoland）、喀麥隆（Cameron）與西南非納入保護國；乙國占領突尼西亞和今剛果共和國的領土；丙 國占領名義上屬於鄂圖曼土耳其帝國的埃及，並得以控制蘇伊士運河（SuezCanal）。甲、乙、丙三國分 別是：`, opts:[`德國、法國、英國`, `法國、英國、德國`, `英國、德國、法國`, `法國、德國、英國`], ans:0, exp:`【資料依據】Britannica:非洲殖民年表(1881法國突尼西亞、1882英國埃及、1884德國多哥喀麥隆)；Britannica:柏林西非會議；Britannica:西方殖民主義—瓜分非洲
+  {q:`西元 1884～1885 年召開的柏林會議，歐洲各國達成瓜分與殖民非洲的協議，承認甲國將多哥蘭（Togoland）、喀麥隆（Cameron）與西南非納入保護國；乙國占領突尼西亞和今剛果共和國的領土；丙國占領名義上屬於鄂圖曼土耳其帝國的埃及，並得以控制蘇伊士運河（Suez Canal）。甲、乙、丙三國分別是：`, opts:[`德國、法國、英國`, `法國、英國、德國`, `英國、德國、法國`, `法國、德國、英國`], ans:0, exp:`【資料依據】Britannica:非洲殖民年表(1881法國突尼西亞、1882英國埃及、1884德國多哥喀麥隆)；Britannica:柏林西非會議；Britannica:西方殖民主義—瓜分非洲
 【說明】德國取得多哥、喀麥隆、西南非;法國1881年取得突尼西亞(保護國)並據有今剛果共和國地區;英國1882年占領埃及控制蘇伊士運河,故為德、法、英。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.britannica.com/topic/Timeline-of-the-European-Colonization-of-Africa
 https://www.britannica.com/event/Berlin-West-Africa-Conference
 https://www.britannica.com/topic/Western-colonialism/Partition-of-Africa`},
-  {q:`有一個國家，其所在地區曾經是古代腓尼基人的商業殖民據點，後來先後被羅馬帝國與伊斯蘭帝國統治， 十九世紀帝國主義興起之後又成為法國的殖民地，最後終於在二十世紀中期以後又取得獨立的地位。此一 國家在何處？`, opts:[`非洲西部`, `非洲東部`, `非洲北部`, `非洲南部`], ans:2, exp:`【資料依據】Britannica:Tunisia；Britannica:Tunisia摘要
+  {q:`有一個國家，其所在地區曾經是古代腓尼基人的商業殖民據點，後來先後被羅馬帝國與伊斯蘭帝國統治，十九世紀帝國主義興起之後又成為法國的殖民地，最後終於在二十世紀中期以後又取得獨立的地位。此一國家在何處？`, opts:[`非洲西部`, `非洲東部`, `非洲北部`, `非洲南部`], ans:2, exp:`【資料依據】Britannica:Tunisia；Britannica:Tunisia摘要
 【說明】突尼西亞曾為腓尼基人據點,後由羅馬(前146年)、阿拉伯、鄂圖曼統治,1881年成為法國保護國,1956年獨立,位於北非。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.britannica.com/place/Tunisia
@@ -186,7 +187,7 @@ https://www.britannica.com/event/Napoleonic-Wars/The-Congress-of-Vienna-and-the-
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.britannica.com/biography/Simone-de-Beauvoir
 https://www.britannica.com/topic/The-Second-Sex`},
-  {q:`閱讀下列這份 1620 年的文件：「奉上帝之名，阿門。我們這些簽名的人……為了榮耀上帝，宣揚基督 教的信仰和向我們的國王和國家致敬，已啟航去維吉尼亞北方開創第一個殖民地。根據此文件，為了我們 更好的整頓與保全，以及推進前述目的，我們結盟，將自己團結為一個公民的政治團體」。其指涉的歷史 事件為何？`, opts:[`美國西部拓荒`, `哥倫布發現新大陸`, `耶穌會士在南美建立傳教村`, `清教徒移民美洲`], ans:3, exp:`【資料依據】Britannica:Mayflower Compact(引文與題幹相符)；Britannica Students:Pilgrims(分離派清教徒)
+  {q:`閱讀下列這份 1620 年的文件：「奉上帝之名，阿門。我們這些簽名的人……為了榮耀上帝，宣揚基督教的信仰和向我們的國王和國家致敬，已啟航去維吉尼亞北方開創第一個殖民地。根據此文件，為了我們更好的整頓與保全，以及推進前述目的，我們結盟，將自己團結為一個公民的政治團體」。其指涉的歷史事件為何？`, opts:[`美國西部拓荒`, `哥倫布發現新大陸`, `耶穌會士在南美建立傳教村`, `清教徒移民美洲`], ans:3, exp:`【資料依據】Britannica:Mayflower Compact(引文與題幹相符)；Britannica Students:Pilgrims(分離派清教徒)
 【說明】文件為1620年《五月花公約》,由乘五月花號赴北美的清教徒(分離派)簽署,組成公民政治團體。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.britannica.com/topic/Mayflower-Compact
@@ -217,18 +218,18 @@ https://www.britannica.com/summary/New-Deal-Timeline`},
 部分敘述本解析未逐一取得來源。
 【官方連結】https://kids.britannica.com/kids/article/Inca/353286
 https://www.britannica.com/topic/Inca/History`},
-  {q:`十九世紀中、南美洲的歐洲殖民地紛紛進行獨立運動，就下列各選項中，找出促進這股潮流的原因有那 些？①美國獨立 ②法國大革命 ③拿破崙稱霸歐洲 ④維也納會議`, opts:[`①②③`, `②③④`, `①③④`, `①②④`], ans:0, exp:`【資料依據】Britannica:拉丁美洲獨立(拿破崙拘禁西班牙國王)；Britannica Students:美洲殖民(美國、法國革命的啟發)
+  {q:`十九世紀中、南美洲的歐洲殖民地紛紛進行獨立運動，就下列各選項中，找出促進這股潮流的原因有那些？①美國獨立 ②法國大革命 ③拿破崙稱霸歐洲 ④維也納會議`, opts:[`①②③`, `②③④`, `①③④`, `①②④`], ans:0, exp:`【資料依據】Britannica:拉丁美洲獨立(拿破崙拘禁西班牙國王)；Britannica Students:美洲殖民(美國、法國革命的啟發)
 【說明】拿破崙入侵伊比利半島、囚禁西班牙國王,使殖民地失去母國權威;美國獨立與法國大革命提供思想與示範,故123促成拉美獨立;維也納會議(1815)為戰後秩序安排,非促成因素。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.britannica.com/place/Latin-America/The-independence-of-Latin-America
 https://kids.britannica.com/students/article/colonization-of-the-Americas/272832/print`},
-  {q:`1965 年 9 月 30 日印尼發生軍事政變，而在政變過程中崛起，取代蘇卡諾（Sukarno）成為印尼第 2 任總 統的是：`, opts:[`蘇哈托（SuhartoorSoeharto）`, `瓦希德（AbdurrahmanWahid）`, `蘇西洛（SusiloBambangYudhoyono）`, `哈比比（BacharuddinJusufHabibe）`], ans:0, exp:`【資料依據】Britannica:Sukarno；Britannica:Suharto摘要；美國國務院史料辦公室:FRUS 1964–68 第26卷
+  {q:`1965 年 9 月 30 日印尼發生軍事政變，而在政變過程中崛起，取代蘇卡諾（Sukarno）成為印尼第 2 任總統的是：`, opts:[`蘇哈托（Suharto or Soeharto）`, `瓦希德（Abdurrahman Wahid）`, `蘇西洛（Susilo Bambang Yudhoyono）`, `哈比比（Bacharuddin Jusuf Habibe）`], ans:0, exp:`【資料依據】Britannica:Sukarno；Britannica:Suharto摘要；美國國務院史料辦公室:FRUS 1964–68 第26卷
 【說明】1965年「九三〇事件」後蘇哈托崛起,1967年取代蘇卡諾,成為印尼第二任總統(至1998)。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.britannica.com/biography/Sukarno
 https://www.britannica.com/summary/Suharto
 https://history.state.gov/historicaldocuments/frus1964-68v26/pressrelease`},
-  {q:`西元1840年2月6日，英國與紐西蘭（NewZealand）原住民毛利人簽訂什麼條約，使英國獲得紐西蘭的 統治權？`, opts:[`瓦湯頤條約（WaitangiTreaty）`, `紐西蘭獨立宣言（ADeclarationofIndependenceofNewZealand）`, `聯防條約（ANZUSDefencePact）`, `德飛法案（Duff’sAct）`], ans:0, exp:`【資料依據】Britannica:Te Tiriti o Waitangi(1840年2月6日)；NZHistory:條約概要
+  {q:`西元 1840 年 2 月 6 日，英國與紐西蘭（New Zealand）原住民毛利人簽訂什麼條約，使英國獲得紐西蘭的統治權？`, opts:[`瓦湯頤條約（Waitangi Treaty）`, `紐西蘭獨立宣言（A Declaration of Independence of New Zealand）`, `聯防條約（ANZUS Defence Pact）`, `德飛法案（Duff’s Act）`], ans:0, exp:`【資料依據】Britannica:Te Tiriti o Waitangi(1840年2月6日)；NZHistory:條約概要
 【說明】1840年2月6日英國與毛利酋長簽訂《瓦湯基條約》(Treaty of Waitangi),為英國統治紐西蘭之基礎。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.britannica.com/event/Te-Tiriti-o-Waitangi
@@ -238,12 +239,12 @@ https://nzhistory.govt.nz/politics/treaty/the-treaty-in-brief`},
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.britannica.com/event/Crusades
 https://www.britannica.com/biography/Urban-II`},
-  {q:`西元前5世紀希臘半島發生多次戰爭，歷史學者認為係不同文明的戰爭，也是希臘城邦的生存戰爭。當時 攻擊希臘城邦的大國是：`, opts:[`非洲北部的文明古國埃及`, `橫跨廣大西亞的波斯帝國`, `日耳曼部族的法蘭克王國`, `信仰伊斯蘭的鄂圖曼帝國`], ans:1, exp:`【資料依據】Britannica:希波戰爭摘要；Britannica Kids:Persian Wars
+  {q:`西元前5世紀希臘半島發生多次戰爭，歷史學者認為係不同文明的戰爭，也是希臘城邦的生存戰爭。當時攻擊希臘城邦的大國是：`, opts:[`非洲北部的文明古國埃及`, `橫跨廣大西亞的波斯帝國`, `日耳曼部族的法蘭克王國`, `信仰伊斯蘭的鄂圖曼帝國`], ans:1, exp:`【資料依據】Britannica:希波戰爭摘要；Britannica Kids:Persian Wars
 【說明】前5世紀希波戰爭中進攻希臘城邦的是橫跨西亞的波斯帝國。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.britannica.com/summary/Greco-Persian-Wars
 https://kids.britannica.com/kids/article/Persian-Wars/276373`},
-  {q:`他原來出身於十七世紀末義大利的米蘭，因為自幼嶄露繪畫天份，父母送他習畫；後來，他參與了耶穌 會，並開始為教堂繪製壁畫。十八世紀初，他熱衷於傳教，來到了東方的大清帝國。因為藝術上的才能受 到皇帝的賞識，他不僅避開了禁教的驅逐，也因為皇帝的要求和支持，留下了不少精美的寫實畫作。這位 義大利人是何人？`, opts:[`羅明堅`, `利瑪竇`, `郎世寧`, `潘廷章`], ans:2, exp:`【資料依據】國立故宮博物院:郎世寧展覽內容；中華郵政:郎世寧郵票
+  {q:`他原來出身於十七世紀末義大利的米蘭，因為自幼嶄露繪畫天份，父母送他習畫；後來，他參與了耶穌會，並開始為教堂繪製壁畫。十八世紀初，他熱衷於傳教，來到了東方的大清帝國。因為藝術上的才能受到皇帝的賞識，他不僅避開了禁教的驅逐，也因為皇帝的要求和支持，留下了不少精美的寫實畫作。這位義大利人是何人？`, opts:[`羅明堅`, `利瑪竇`, `郎世寧`, `潘廷章`], ans:2, exp:`【資料依據】國立故宮博物院:郎世寧展覽內容；中華郵政:郎世寧郵票
 【說明】郎世寧(Giuseppe Castiglione)出身米蘭、為耶穌會士,1715年抵北京,歷任康熙、雍正、乾隆三朝宮廷畫家約51年。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.npm.gov.tw/Exhibition-Content.aspx?sno=04006547&l=2
@@ -254,7 +255,7 @@ https://www.post.gov.tw/`},
 【官方連結】https://math.sinica.edu.tw/mathmedia/journals/4364
 https://mingqing.sinica.edu.tw/Academic_Detail/256
 https://pedia.cloud.edu.tw/`},
-  {q:`每年東非動物大遷徙都是由斑馬打頭陣，緊接著是牛羚，最後是瞪羚。牠們逐水草而居，由坦尚尼亞的賽 倫蓋堤國家公園出發，遷移到肯亞的馬賽拉保留區；停留一、兩個月後，陸續返回坦尚尼亞。影響這些動 物每年遷徙的主要原因為何？`, opts:[`間熱帶輻合區季移`, `中緯度西風帶移入`, `冬夏季節季風交替`, `海洋氣團南北移動`], ans:0, exp:`【資料依據】UNESCO:塞倫蓋蒂國家公園；Britannica:Serengeti National Park(雨季與遷徙時程)；National Geographic:牛羚遷徙(追隨雨水)
+  {q:`每年東非動物大遷徙都是由斑馬打頭陣，緊接著是牛羚，最後是瞪羚。牠們逐水草而居，由坦尚尼亞的賽倫蓋堤國家公園出發，遷移到肯亞的馬賽拉保留區；停留一、兩個月後，陸續返回坦尚尼亞。影響這些動物每年遷徙的主要原因為何？`, opts:[`間熱帶輻合區季移`, `中緯度西風帶移入`, `冬夏季節季風交替`, `海洋氣團南北移動`], ans:0, exp:`【資料依據】UNESCO:塞倫蓋蒂國家公園；Britannica:Serengeti National Park(雨季與遷徙時程)；National Geographic:牛羚遷徙(追隨雨水)
 【說明】東非動物大遷徙隨雨季與水草遷移:雨季11–5月於塞倫蓋蒂東南平原,5–6月北移至馬賽馬拉,約11月返回。雨帶隨間熱帶輻合帶(ITCZ)南北移動,故A最合。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://whc.unesco.org/en/list/156
@@ -265,55 +266,55 @@ https://www.nationalgeographic.com/animals/mammals/facts/wildebeest`},
 部分敘述本解析未逐一取得來源。
 【官方連結】https://whc.unesco.org/en/list/357
 https://www.britannica.com/place/Cappadocia`},
-  {q:`印度貧富差距大，但長期以來少有貧富階層對立的大型社會衝突。造成印度社會長期維持穩定狀態的原 因，和下列何者關係最密切？`, opts:[`社會主義`, `佛教信仰`, `多元族群`, `種姓制度`], ans:3, exp:`【資料依據】Britannica:India—Caste；Britannica:caste
+  {q:`印度貧富差距大，但長期以來少有貧富階層對立的大型社會衝突。造成印度社會長期維持穩定狀態的原因，和下列何者關係最密切？`, opts:[`社會主義`, `佛教信仰`, `多元族群`, `種姓制度`], ans:3, exp:`【資料依據】Britannica:India—Caste；Britannica:caste
 【說明】種姓(jati)賦予各群體明確而穩定的社會與經濟角色,在階序中固定職業與地位,使貧富差距不易轉為大型階級衝突。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.britannica.com/place/India/Caste
 https://www.britannica.com/topic/caste-social-differentiation`},
-  {q:`某國家的簡介如下：「位於亞洲，天主教為主要宗教，是世界上第三大講英文的國家，文化景觀多元，同 時受到西班牙、美國等文化影響。目前的產業結構以農業及工業為主，日、韓、中紛紛前往設廠，發展食 品加工、紡織成衣以及電子、汽車零組件等輕工業。」該國的自然環境還具有下列那項特色？`, opts:[`地震颱風侵襲頻繁`, `熱帶雨林氣候廣布`, `灰化土壤分布普遍`, `稀土礦物資源豐富`], ans:0, exp:`【資料依據】Britannica:Philippines；菲律賓政府研究(環太平洋火環、颱風)；菲律賓旅遊部:天主教83%、第三大英語國家
+  {q:`某國家的簡介如下：「位於亞洲，天主教為主要宗教，是世界上第三大講英文的國家，文化景觀多元，同時受到西班牙、美國等文化影響。目前的產業結構以農業及工業為主，日、韓、中紛紛前往設廠，發展食品加工、紡織成衣以及電子、汽車零組件等輕工業。」該國的自然環境還具有下列那項特色？`, opts:[`地震颱風侵襲頻繁`, `熱帶雨林氣候廣布`, `灰化土壤分布普遍`, `稀土礦物資源豐富`], ans:0, exp:`【資料依據】Britannica:Philippines；菲律賓政府研究(環太平洋火環、颱風)；菲律賓旅遊部:天主教83%、第三大英語國家
 【說明】菲律賓位於環太平洋火山地震帶,地震頻繁,6–12月有颱風;天主教為主,為世界第三大英語國家。熱帶雨林氣候在菲律賓亦有但非題目所求。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.britannica.com/place/Philippines
 https://serp-p.pids.gov.ph/
 https://beta.tourism.gov.ph/about-the-philippines`},
-  {q:`「馬來西亞雪邦賽道是東南亞舉辦世界一級方程式賽車（F1）的場地之一。對車手來說，在雪邦出賽，勝 負關鍵是如何因應比賽進行時賽道的高溫和突如其來的傾盆大雨。」上文中的傾盆大雨最可能是下列那一 種降水型態？`, opts:[`對流雨`, `地形雨`, `鋒面雨`, `颱風雨`], ans:0, exp:`【資料依據】馬來西亞氣象局:氣象現象(季風轉換期午後雷雨)；馬來西亞氣象局2024研究報告(午後對流降雨)
+  {q:`「馬來西亞雪邦賽道是東南亞舉辦世界一級方程式賽車（F1）的場地之一。對車手來說，在雪邦出賽，勝負關鍵是如何因應比賽進行時賽道的高溫和突如其來的傾盆大雨。」上文中的傾盆大雨最可能是下列那一種降水型態？`, opts:[`對流雨`, `地形雨`, `鋒面雨`, `颱風雨`], ans:0, exp:`【資料依據】馬來西亞氣象局:氣象現象(季風轉換期午後雷雨)；馬來西亞氣象局2024研究報告(午後對流降雨)
 【說明】馬來西亞馬來半島處赤道附近,午後局部加熱形成雷雨,降水短而密集,為對流雨。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.met.gov.my/en/pendidikan/fenomena-cuaca/
 https://www.met.gov.my/data/research/researchpapers/2024/RP03_2024.pdf`},
-  {q:`印尼蘇門答臘和加里曼丹的農民，每年均會以火焚的方式清理農地，煙霧隨風飄散至新加坡、馬來西亞、 汶萊等國，導致嚴重的空氣污染。根據風向及影響地區推測，以火焚的方式清理農地的時間最可能發生在 下列那個月份？`, opts:[`1月`, `4月`, `8月`, `12月`], ans:2, exp:`【資料依據】新加坡國家環境局(NEA):煙霾多發於6月至10月初乾季；新加坡氣象署:天氣現象；NEA氣候指南(5–9月乾季、東南風)；新加坡國家圖書館:煙霾(西南季風6–9月)
+  {q:`印尼蘇門答臘和加里曼丹的農民，每年均會以火焚的方式清理農地，煙霧隨風飄散至新加坡、馬來西亞、汶萊等國，導致嚴重的空氣污染。根據風向及影響地區推測，以火焚的方式清理農地的時間最可能發生在下列那個月份？`, opts:[`1月`, `4月`, `8月`, `12月`], ans:2, exp:`【資料依據】新加坡國家環境局(NEA):煙霾多發於6月至10月初乾季；新加坡氣象署:天氣現象；NEA氣候指南(5–9月乾季、東南風)；新加坡國家圖書館:煙霾(西南季風6–9月)
 【說明】蘇門答臘與加里曼丹焚田引起的煙霾以6–10月乾季最嚴重,東南風使煙霧吹向新加坡、馬來西亞,8月在此期間。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.nea.gov.sg/media/news/
 https://www.weather.gov.sg/learn_phenomena/
 https://www.nea.gov.sg/
 https://www.nlb.gov.sg/`},
-  {q:`日本首里城融合中國及日本築城文化的獨特建築樣式及石砌技巧，具有高度的文化與歷史價值。但於1945 年時遭受美軍的攻擊以致全數燒毀，其後展開修復工作。2000 年首里城作為「琉球王國城跡與相關遺產 群」，被列入日本第11個世界文化遺產。2019年又慘遭祝融，建築全毀，文物也都付之一炬。上述地點 位於日本何處？`, opts:[`長崎`, `沖繩`, `奈良`, `札幌`], ans:1, exp:`【資料依據】UNESCO:琉球王國的城堡及相關遺跡(No.972)；UNESCO:38 COM 8E 文件；UNESCO新聞:2019年首里城火災
+  {q:`日本首里城融合中國及日本築城文化的獨特建築樣式及石砌技巧，具有高度的文化與歷史價值。但於1945 年時遭受美軍的攻擊以致全數燒毀，其後展開修復工作。2000 年首里城作為「琉球王國城跡與相關遺產群」，被列入日本第11個世界文化遺產。2019年又慘遭祝融，建築全毀，文物也都付之一炬。上述地點位於日本何處？`, opts:[`長崎`, `沖繩`, `奈良`, `札幌`], ans:1, exp:`【資料依據】UNESCO:琉球王國的城堡及相關遺跡(No.972)；UNESCO:38 COM 8E 文件；UNESCO新聞:2019年首里城火災
 【說明】首里城位於沖繩那霸,為琉球王國王城;「琉球王國的グスク及關連遺產群」2000年列入世界遺產,2019年10月31日大火燒毀。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://whc.unesco.org/en/list/972
 https://whc.unesco.org/archive/2014/whc14-38com-8E-en.pdf
 https://whc.unesco.org/en/news/2053`},
-  {q:`蒂瓦希普納穆公園位於紐西蘭南島西南部，為聯合國教科文組織世界遺產之一。從其位置判斷，蒂瓦希普 納穆公園最可能以何種地形景觀聞名？`, opts:[`峽灣`, `岩漠`, `新月丘`, `石灰岩洞`], ans:0, exp:`【資料依據】UNESCO:Te Wahipounamu(No.551)；紐西蘭保育部:Te Wāhipounamu
+  {q:`蒂瓦希普納穆公園位於紐西蘭南島西南部，為聯合國教科文組織世界遺產之一。從其位置判斷，蒂瓦希普納穆公園最可能以何種地形景觀聞名？`, opts:[`峽灣`, `岩漠`, `新月丘`, `石灰岩洞`], ans:0, exp:`【資料依據】UNESCO:Te Wahipounamu(No.551)；紐西蘭保育部:Te Wāhipounamu
 【說明】蒂瓦希普納穆(Te Wāhipounamu)位於紐西蘭南島西南,歷經多次冰河作用形成峽灣(Fiordland),以峽灣景觀聞名。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://whc.unesco.org/en/list/551
 https://www.doc.govt.nz/te-wahipounamu`},
-  {q:`旅客在冬天從東京搭新幹線到北陸的金澤，下車後感受到天氣比東京還濕冷。造成此一現象的原因，主要 是因為金澤位於下列那一個季風的迎風面？`, opts:[`東北季風`, `東南季風`, `西北季風`, `西南季風`], ans:2, exp:`【資料依據】Britannica:Japan—Soils/氣候(冬季季風於日本海側降雪)；日本氣象廳:旅遊天氣(西北風帶來日本海側大雪)；日本旅遊局:兼六園(金澤降雪)
+  {q:`旅客在冬天從東京搭新幹線到北陸的金澤，下車後感受到天氣比東京還濕冷。造成此一現象的原因，主要是因為金澤位於下列那一個季風的迎風面？`, opts:[`東北季風`, `東南季風`, `西北季風`, `西南季風`], ans:2, exp:`【資料依據】Britannica:Japan—Soils/氣候(冬季季風於日本海側降雪)；日本氣象廳:旅遊天氣(西北風帶來日本海側大雪)；日本旅遊局:兼六園(金澤降雪)
 【說明】冬季西北季風越過日本海吸收水氣,在日本海側(如金澤)帶來大雪,金澤位於西北季風迎風面,故較東京濕冷。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.britannica.com/place/Japan/Soils
 https://data.jma.go.jp/cpd/longfcst/en/tourist_japan.html
 https://www.japan.travel/`},
-  {q:`臺灣有許多遠洋漁船在阿根廷東南部海域捕撈魷魚。該海域漁業資源豐富的原因，和那兩個洋流在此交會 有關？`, opts:[`福克蘭洋流、巴西洋流`, `本吉拉洋流、加那利洋流`, `秘魯洋流、阿拉斯加洋流`, `阿古拉斯洋流、幾內亞灣流`], ans:0, exp:`【資料依據】FAO漁業報告(魷魚與巴西–福克蘭洋流匯流)；Britannica:Falkland Current
+  {q:`臺灣有許多遠洋漁船在阿根廷東南部海域捕撈魷魚。該海域漁業資源豐富的原因，和那兩個洋流在此交會有關？`, opts:[`福克蘭洋流、巴西洋流`, `本吉拉洋流、加那利洋流`, `秘魯洋流、阿拉斯加洋流`, `阿古拉斯洋流、幾內亞灣流`], ans:0, exp:`【資料依據】FAO漁業報告(魷魚與巴西–福克蘭洋流匯流)；Britannica:Falkland Current
 【說明】阿根廷東南海域為寒流福克蘭洋流與暖流巴西洋流交會處,生產力高,為Illex阿根廷魷魚漁場。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.fao.org/4/w9000e/w9000e03.pdf
 https://www.britannica.com/place/Falkland-Current`},
-  {q:`下圖為某人去某都市旅遊時拍攝的照片，當時他以電話聯絡外地友人，兩地之間零時差。該友人最可能位 於下列何處？`, opts:[`首爾`, `臺北`, `曼谷`, `吉隆坡`], ans:0, exp:`【資料依據】依考選部公布答案
+  {q:`下圖為某人去某都市旅遊時拍攝的照片，當時他以電話聯絡外地友人，兩地之間零時差。該友人最可能位於下列何處？<br><img src="img/0302_33.jpg" alt="第33題附圖" loading="lazy">`, opts:[`首爾`, `臺北`, `曼谷`, `吉隆坡`], ans:0, exp:`【資料依據】依考選部公布答案
 【說明】本題暫無可引用的公開來源
 【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
-  {q:`韓國的濟州島被聯合國列入世界自然遺產，其最具特色的地景包括城山日出峰、玄武岩組成的漢拏山 （Hallasan）、大浦海岸的柱狀節理等。根據這些地形特色判斷，濟州島的形成和下列那一作用有關？`, opts:[`堆積作用`, `火山作用`, `板塊碰撞作用`, `生物造礁作用`], ans:1, exp:`【資料依據】UNESCO:濟州火山島與熔岩洞(No.1264)；UNESCO 31 COM 8B.12 文件
+  {q:`韓國的濟州島被聯合國列入世界自然遺產，其最具特色的地景包括城山日出峰、玄武岩組成的漢拏山（Hallasan）、大浦海岸的柱狀節理等。根據這些地形特色判斷，濟州島的形成和下列那一作用有關？`, opts:[`堆積作用`, `火山作用`, `板塊碰撞作用`, `生物造礁作用`], ans:1, exp:`【資料依據】UNESCO:濟州火山島與熔岩洞(No.1264)；UNESCO 31 COM 8B.12 文件
 【說明】濟州島為火山島,由玄武岩熔岩流形成漢拏山、柱狀節理與城山凝灰岩錐,與火山作用有關。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://whc.unesco.org/en/list/1264
@@ -323,29 +324,29 @@ https://whc.unesco.org/document/152211`},
 部分敘述本解析未逐一取得來源。
 【官方連結】https://whc.unesco.org/en/list/28
 https://www.nps.gov/yell/learn/nature/hydrothermal-systems.htm`},
-  {q:`香蕉黃葉病是出現在香蕉根部的傳染病，目前黃葉病病原菌在世界各重要香蕉產地傳播。黃葉病的蔓延， 最可能造成下列那個國家的農業經濟陷入危機？`, opts:[`亞洲的伊朗`, `歐洲的西班牙`, `非洲的烏干達`, `美洲的宏都拉斯`], ans:3, exp:`【資料依據】FAO:香蕉TR4手冊(宏都拉斯1940–60年損失3萬公頃)；Britannica:Panama disease
+  {q:`香蕉黃葉病是出現在香蕉根部的傳染病，目前黃葉病病原菌在世界各重要香蕉產地傳播。黃葉病的蔓延，最可能造成下列那個國家的農業經濟陷入危機？`, opts:[`亞洲的伊朗`, `歐洲的西班牙`, `非洲的烏干達`, `美洲的宏都拉斯`], ans:3, exp:`【資料依據】FAO:香蕉TR4手冊(宏都拉斯1940–60年損失3萬公頃)；Britannica:Panama disease
 【說明】宏都拉斯為中美洲香蕉出口重要產地,1940–60年巴拿馬病已使該國約3萬公頃蕉園損失;以香蕉為農業經濟重心者,受黃葉病衝擊最大。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://openknowledge.fao.org/handle/20.500.14283/br126e
 https://www.britannica.com/science/Panama-disease`},
-  {q:`位於秘魯北部沿海的昌昌城（ChanChan），是15世紀奇穆（Chimu）王國的政治和行政首都。這座城市 面積逾20平方公里，完全是以泥土為材料所建立。1986年起迄今，該座城市被聯合國教科文組織列為瀕 危的世界遺產，主要原因是土造建築與當地週期出現的特殊氣候現象，使該古城遺址易於腐爛與惡化。上 文中的特殊氣候現象最可能是指下列何者？`, opts:[`寒潮侵襲`, `異常酷暑`, `聖嬰現象`, `超級颶風`], ans:2, exp:`【資料依據】UNESCO:Chan Chan(No.366,聖嬰極端氣候)；UNESCO Canopy:Chan Chan；UNESCO保存狀況:Chan Chan(2025年仍在瀕危名單)
+  {q:`位於秘魯北部沿海的昌昌城（Chan Chan），是 15 世紀奇穆（Chimu）王國的政治和行政首都。這座城市面積逾 20 平方公里，完全是以泥土為材料所建立。1986 年起迄今，該座城市被聯合國教科文組織列為瀕危的世界遺產，主要原因是土造建築與當地週期出現的特殊氣候現象，使該古城遺址易於腐爛與惡化。上文中的特殊氣候現象最可能是指下列何者？`, opts:[`寒潮侵襲`, `異常酷暑`, `聖嬰現象`, `超級颶風`], ans:2, exp:`【資料依據】UNESCO:Chan Chan(No.366,聖嬰極端氣候)；UNESCO Canopy:Chan Chan；UNESCO保存狀況:Chan Chan(2025年仍在瀕危名單)
 【說明】昌昌城為土造建築,受聖嬰(El Niño)帶來的極端降雨影響腐蝕惡化,1986年起列入瀕危名單。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://whc.unesco.org/en/list/366
 https://whc.unesco.org/en/canopy/chanchan/
 https://whc.unesco.org/en/soc/4720`},
-  {q:`世界最大的島嶼格陵蘭島，人口約只有六萬人，是內政獨立的自治區，但外交、國防和財政則由下列那個 國家代理？`, opts:[`丹麥`, `冰島`, `加拿大`, `俄羅斯`], ans:0, exp:`【資料依據】Britannica:Greenland；丹麥國務部:格陵蘭(外交、國防、安全政策不可移轉)；美國國務院2026投資環境報告:丹麥保留外交與國防
+  {q:`世界最大的島嶼格陵蘭島，人口約只有六萬人，是內政獨立的自治區，但外交、國防和財政則由下列那個國家代理？`, opts:[`丹麥`, `冰島`, `加拿大`, `俄羅斯`], ans:0, exp:`【資料依據】Britannica:Greenland；丹麥國務部:格陵蘭(外交、國防、安全政策不可移轉)；美國國務院2026投資環境報告:丹麥保留外交與國防
 【說明】格陵蘭為丹麥王國內自治領,外交與國防由丹麥負責。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.britannica.com/place/Greenland
 https://english.stm.dk/
 https://www.state.gov/`},
-  {q:`大西洋的中洋脊是一條巨大的海底山脈，全長約 8,000 公里，其頂部的海深約為 2,000~2,700 公尺左右， 個別較高的地段則可露出水面。下列那一個島嶼或島群位於中洋脊上？`, opts:[`冰島`, `愛爾蘭島`, `加那利群島`, `巴哈馬群島`], ans:0, exp:`【資料依據】Britannica:Atlantic Ocean—Islands；Britannica:Europe—Geologic history
+  {q:`大西洋的中洋脊是一條巨大的海底山脈，全長約 8,000 公里，其頂部的海深約為 2,000~2,700 公尺左右，個別較高的地段則可露出水面。下列那一個島嶼或島群位於中洋脊上？`, opts:[`冰島`, `愛爾蘭島`, `加那利群島`, `巴哈馬群島`], ans:0, exp:`【資料依據】Britannica:Atlantic Ocean—Islands；Britannica:Europe—Geologic history
 【說明】冰島位於大西洋中洋脊上,為中洋脊露出海面的火山島;愛爾蘭島、加那利群島、巴哈馬群島不在中洋脊上。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.britannica.com/place/Atlantic-Ocean/Islands
 https://www.britannica.com/place/Europe/Geologic-history`},
-  {q:`某地過去利用終年盛行的西風轉動風車群，以用來碾磨穀物、鋸木、排除沼澤積水、控制海埔新生地的水 流。該地最可能位於下列何處？`, opts:[`捷克`, `荷蘭`, `摩洛哥`, `奈及利亞`], ans:1, exp:`【資料依據】UNESCO:Kinderdijk風車網絡(No.818)；Britannica:風車(磨穀、抽水、鋸木)；Britannica:Netherlands(風車排水、polder)；UNESCO:Beemster圍墾區(風車抽乾湖水)
+  {q:`某地過去利用終年盛行的西風轉動風車群，以用來碾磨穀物、鋸木、排除沼澤積水、控制海埔新生地的水流。該地最可能位於下列何處？`, opts:[`捷克`, `荷蘭`, `摩洛哥`, `奈及利亞`], ans:1, exp:`【資料依據】UNESCO:Kinderdijk風車網絡(No.818)；Britannica:風車(磨穀、抽水、鋸木)；Britannica:Netherlands(風車排水、polder)；UNESCO:Beemster圍墾區(風車抽乾湖水)
 【說明】荷蘭低地缺乏水力,風車用於磨穀、抽水排水及鋸木(1592年首座風力鋸木廠),並用於圍墾區(polder)排水與控制水位;盛行西風帶來穩定風力。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://whc.unesco.org/en/list/818/
@@ -358,19 +359,19 @@ https://whc.unesco.org/en/list/899/`},
 【官方連結】https://www.britannica.com/science/horn-glacial-landform
 https://www.britannica.com/science/glacial-landform/Glacial-deposition
 https://kids.britannica.com/kids/article/Torres-del-Paine/624082`},
-  {q:`2019 年第六屆「世界互聯網大會」在烏鎮落下帷幕。烏鎮以河成街，橋街相連，各式民居、店鋪依河築 屋，有深宅大院，也有河埠廊坊，過街騎樓，是典型的「小橋、流水、人家」聚落。來自全球各地約1,500 名企業領導者齊聚於此，展示資訊技術創新成果。烏鎮最可能位於下列那個地區？`, opts:[`東北平原`, `華北平原`, `黃河三角洲`, `長江三角洲`], ans:3, exp:`【資料依據】中國政府網:烏鎮(浙江桐鄉、1300年建鎮、江南六大古鎮)；浙江省委黨校:烏鎮為典型江南水鄉古鎮、大會永久會址；中國政府網:烏鎮為京杭大運河流經節點
+  {q:`2019 年第六屆「世界互聯網大會」在烏鎮落下帷幕。烏鎮以河成街，橋街相連，各式民居、店鋪依河築屋，有深宅大院，也有河埠廊坊，過街騎樓，是典型的「小橋、流水、人家」聚落。來自全球各地約1,500 名企業領導者齊聚於此，展示資訊技術創新成果。烏鎮最可能位於下列那個地區？`, opts:[`東北平原`, `華北平原`, `黃河三角洲`, `長江三角洲`], ans:3, exp:`【資料依據】中國政府網:烏鎮(浙江桐鄉、1300年建鎮、江南六大古鎮)；浙江省委黨校:烏鎮為典型江南水鄉古鎮、大會永久會址；中國政府網:烏鎮為京杭大運河流經節點
 【說明】烏鎮位於浙江桐鄉,為典型江南水鄉古鎮(京杭大運河流經),世界互聯網大會永久會址;江南水鄉位於長江三角洲地區。
 部分敘述本解析未逐一取得來源。
 【官方連結】http://big5.www.gov.cn/gate/big5/www.gov.cn/xinwen/2015-12/09/content_5021798.htm
 http://www.zjdx.gov.cn/art/2022/7/18/art_1229663282_287.html
 http://big5.www.gov.cn/gate/big5/www.gov.cn/xinwen/2020-11/25/content_5564612.htm`},
-  {q:`中國四川省北部的九寨溝風景區，以雪山、翠海、疊瀑、彩林組合成奇幻的自然風光而聞名，被譽為「童 話世界」與「人間仙境」。該地最可能是下列那個族群的聚集之處？`, opts:[`藏族`, `壯族`, `苗族`, `回族`], ans:0, exp:`【資料依據】UNESCO:九寨溝(No.637)；UNESCO提名文件(藏族居民增添文化面向)；UNESCO保存狀況1998(藏族村民家庭旅宿)
+  {q:`中國四川省北部的九寨溝風景區，以雪山、翠海、疊瀑、彩林組合成奇幻的自然風光而聞名，被譽為「童話世界」與「人間仙境」。該地最可能是下列那個族群的聚集之處？`, opts:[`藏族`, `壯族`, `苗族`, `回族`], ans:0, exp:`【資料依據】UNESCO:九寨溝(No.637)；UNESCO提名文件(藏族居民增添文化面向)；UNESCO保存狀況1998(藏族村民家庭旅宿)
 【說明】九寨溝位於四川北部、阿壩藏族羌族自治州,景區內六村居民為藏族,傳統藏族村落與寺廟是其人文景觀。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://whc.unesco.org/en/list/637/
 https://whc.unesco.org/document/153932
 https://whc.unesco.org/en/soc/2203/`},
-  {q:`圖為 1920 到 1930 年所建立的中西合璧式的古厝群。目前在下列那個島嶼中，留存此類的古厝多達百餘 棟，成為該地的重要觀光資源？`, opts:[`金門`, `馬祖`, `蘭嶼`, `小琉球`], ans:0, exp:`【資料依據】金門日報:后宅洋樓(洋樓一百六十餘棟,南洋風格結合閩南民居)；國家圖書館:金門洋樓(1949年前161棟)；金門縣文化局:何氏洋樓調查報告
+  {q:`圖為 1920 到 1930 年所建立的中西合璧式的古厝群。目前在下列那個島嶼中，留存此類的古厝多達百餘棟，成為該地的重要觀光資源？<br><img src="img/0302_44.jpg" alt="第44題附圖" loading="lazy">`, opts:[`金門`, `馬祖`, `蘭嶼`, `小琉球`], ans:0, exp:`【資料依據】金門日報:后宅洋樓(洋樓一百六十餘棟,南洋風格結合閩南民居)；國家圖書館:金門洋樓(1949年前161棟)；金門縣文化局:何氏洋樓調查報告
 【說明】金門在1920–30年代僑匯興建洋樓高峰期,1949年前有161棟中西合璧洋樓,至今仍保存百餘棟,成為觀光資源;馬祖、蘭嶼、小琉球無此規模。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.kmdn.gov.tw/1117/1271/1274/253521?cprint=pt
@@ -393,20 +394,20 @@ https://www.mohw.gov.tw/cp-3547-37131-1.html`},
 部分敘述本解析未逐一取得來源。
 【官方連結】https://sportspedia.perdc.ntnu.edu.tw/content.php?wid=1067
 https://kmweb.moa.gov.tw/files/document/2056/ce10cd679dad088d55807e24b431b89f_v1.pdf`},
-  {q:`2015年9月聯合國成立70週年，各國領袖齊聚聯合國紐約總部發布了以宏觀的視野來解決世界上經濟成 長、社會進步與環境保護的相關課題，是下列那個目標？`, opts:[`開發中國家發展計畫（DevelopmentforGlobalSouth,DGS）`, `千禧年發展目標（TheMillenniumDevelopmentGoals,MDGs）`, `全球發展目標（GlobalDevelopmentGoals,GDGs）`, `永續發展目標（SustainableDevelopmentGoals,SDGs）`], ans:3, exp:`【資料依據】聯合國永續發展:2030議程(2015/9/25通過,聯合國70週年)；聯合國經社部:UN adopts new Global Goals(17目標169項)；聯合國:2015永續發展高峰會
+  {q:`2015年9月聯合國成立70週年，各國領袖齊聚聯合國紐約總部發布了以宏觀的視野來解決世界上經濟成長、社會進步與環境保護的相關課題，是下列那個目標？`, opts:[`開發中國家發展計畫（Development for Global South, DGS）`, `千禧年發展目標（The Millennium Development Goals, MDGs）`, `全球發展目標（Global Development Goals, GDGs）`, `永續發展目標（Sustainable Development Goals, SDGs）`], ans:3, exp:`【資料依據】聯合國永續發展:2030議程(2015/9/25通過,聯合國70週年)；聯合國經社部:UN adopts new Global Goals(17目標169項)；聯合國:2015永續發展高峰會
 【說明】2015年9月25日聯合國成立70週年之永續發展高峰會通過《2030年永續發展議程》,含17項永續發展目標(SDGs)與169項細項目標,涵蓋經濟、社會、環境;MDGs為2000年千禧年目標。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://sdgs.un.org/2030agenda
 https://www.un.org/development/desa/en/news/sustainable/un-adopts-new-global-goals.html
 https://www.un.org/en/conferences/environment/newyork2015`},
-  {q:`聯合國環境規劃署（UNEP）2011年曾指出，全球暖化將在未來數十年改變人類的旅遊行為，有關下列觀 光遊憩衝擊的敘述何者錯誤？`, opts:[`溫室氣體減排政策將影響遊輪與航空業之需求`, `海平面上升促使海灘休閒業熱絡化`, `非洲半沙漠地帶，沙漠化程度正逐漸爬升，導致觀光旅館用水出現危機`, `北美的鳥類往北方與內陸遷徙的情況促使賞鳥活動受影響`], ans:1, exp:`【資料依據】UNEP:一億旅客的永續未來(2011綠色經濟報告)；UNESCO:World Heritage and Tourism in a Changing Climate(海平面上升、海岸侵蝕)；UNWTO:氣候變遷與觀光FAQ(海平面上升威脅觀光地區)；IPCC SR1.5第3章(海灘流失增加沿海觀光風險)
+  {q:`聯合國環境規劃署（UNEP）2011年曾指出，全球暖化將在未來數十年改變人類的旅遊行為，有關下列觀光遊憩衝擊的敘述何者錯誤？`, opts:[`溫室氣體減排政策將影響遊輪與航空業之需求`, `海平面上升促使海灘休閒業熱絡化`, `非洲半沙漠地帶，沙漠化程度正逐漸爬升，導致觀光旅館用水出現危機`, `北美的鳥類往北方與內陸遷徙的情況促使賞鳥活動受影響`], ans:1, exp:`【資料依據】UNEP:一億旅客的永續未來(2011綠色經濟報告)；UNESCO:World Heritage and Tourism in a Changing Climate(海平面上升、海岸侵蝕)；UNWTO:氣候變遷與觀光FAQ(海平面上升威脅觀光地區)；IPCC SR1.5第3章(海灘流失增加沿海觀光風險)
 【說明】海平面上升會造成海岸侵蝕、海灘流失,對沿海觀光為風險而非助益;減排政策衝擊航空與郵輪、沙漠化加劇缺水、鳥類遷徙改變影響賞鳥,皆為氣候變遷對觀光的影響,故B錯誤。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.unep.org/news-and-stories/press-release/harnessing-power-one-billion-tourists-sustainable-future
 https://whc.unesco.org/document/139944
 http://sdt.unwto.org/en/content/faq-climate-change-and-tourism
 https://www.ipcc.ch/sr15/chapter/chapter-3/`},
-  {q:`峇里島向來有度假天堂之稱，其觀光收入已經成為當地重要的經濟來源。下列何者反映出面對觀光發展上 的機會成本？`, opts:[`為了發展度假村，使得具象徵性的水梯田逐漸消失`, `居民需至村莊外取水或是購買瓶裝水的方式來取得所需的水資源，而且瓶裝水的價格在3年內上漲了 25％`, `當地供水成本增加，導致農業收成減少`, `施行「支付額外的稅金」以及進行「額外捐款」來協助改善峇里島水資源工程`], ans:0, exp:`【資料依據】UNESCO:巴里島文化景觀(No.1194)；UNESCO文件:每年約1,000公頃梯田轉為旅遊設施與住宅；UNESCO 47 COM 7B.75:梯田流失與旅遊壓力
+  {q:`峇里島向來有度假天堂之稱，其觀光收入已經成為當地重要的經濟來源。下列何者反映出面對觀光發展上的機會成本？`, opts:[`為了發展度假村，使得具象徵性的水梯田逐漸消失`, `居民需至村莊外取水或是購買瓶裝水的方式來取得所需的水資源，而且瓶裝水的價格在3年內上漲了 25％`, `當地供水成本增加，導致農業收成減少`, `施行「支付額外的稅金」以及進行「額外捐款」來協助改善峇里島水資源工程`], ans:0, exp:`【資料依據】UNESCO:巴里島文化景觀(No.1194)；UNESCO文件:每年約1,000公頃梯田轉為旅遊設施與住宅；UNESCO 47 COM 7B.75:梯田流失與旅遊壓力
 【說明】機會成本指為取得某項利益而放棄的最佳替代利益。為發展度假村使水梯田消失,是以放棄農業景觀與文化資產換取觀光收益,最符合;B、C、D為缺水成本、供水成本與因應措施。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://whc.unesco.org/en/list/1194/

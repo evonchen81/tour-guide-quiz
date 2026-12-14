@@ -93,6 +93,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
   transition: background 0.2s;
 }
 .btn-explain:hover { background: #2b6cb0; }
+.q-text img{display:block;max-width:100%;height:auto;margin:10px 0 4px;border:1px solid #e2e8f0;border-radius:6px}.option-label img{display:block;max-width:min(100%,240px);max-height:200px;height:auto}.correct-note img{max-height:70px;vertical-align:middle;display:inline-block}
 </style>
 </head>
 <body>
@@ -146,7 +147,7 @@ const QUESTIONS = [
 部分敘述本解析未逐一取得來源。
 【官方連結】https://ntl.edu.tw/public/Attachment/7111714182111.pdf
 https://db.nmtl.gov.tw/site6/download?atype=1&id=14139&type=F`},
-  {q:`西元 1990 年代以前，臺灣海峽兩岸關係的演變包括①民間交流、②軍事衝突、③政治對峙等三個階段。 這三個階段依時序排列應為：`, opts:[`①②③`, `②③①`, `③①②`, `③②①`], ans:1, exp:`【資料依據】陸委會:1987年7月15日解嚴、11月2日開放探親；國防部:1949年起軍事衝突、1979年起三不政策、1987年開放探親；黃昭能論文:第一期1949–1978軍事對峙、第二期1979–1993；高素蘭:軍事對峙1949–78、和平對峙1979–86、1987起民間交流
+  {q:`西元 1990 年代以前，臺灣海峽兩岸關係的演變包括①民間交流、②軍事衝突、③政治對峙等三個階段。這三個階段依時序排列應為：`, opts:[`①②③`, `②③①`, `③①②`, `③②①`], ans:1, exp:`【資料依據】陸委會:1987年7月15日解嚴、11月2日開放探親；國防部:1949年起軍事衝突、1979年起三不政策、1987年開放探親；黃昭能論文:第一期1949–1978軍事對峙、第二期1979–1993；高素蘭:軍事對峙1949–78、和平對峙1979–86、1987起民間交流
 【說明】1949年起兩岸軍事衝突/對峙(2),1979年起轉為政治(和平)對峙(3),1987年解嚴並開放探親後進入民間交流(1),故順序為231。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://mnd.gov.tw/File/11555`},
@@ -171,24 +172,24 @@ https://roots.gov.sg/places/places-landing/trails/world-war-2-heritage-trail`},
 【官方連結】https://britannica.com/place/Third-Reich/The-totalitarian-police-state
 https://encyclopedia.ushmm.org/content/en/article/hermann-goering
 https://encyclopedia.ushmm.org/content/en/article/nazi-rule`},
-  {q:`古埃及早期統治範圍可以區分為「上埃及」與「下埃及」兩個不同的政權。「下埃及」的範圍大約應在 現今那個區域？`, opts:[`西奈半島一帶`, `尼羅河三角洲一帶`, `埃及南邊一帶`, `蘇丹一帶`], ans:1, exp:`【資料依據】Britannica:ancient Egypt；Britannica Kids:ancient Egypt
+  {q:`古埃及早期統治範圍可以區分為「上埃及」與「下埃及」兩個不同的政權。「下埃及」的範圍大約應在現今那個區域？`, opts:[`西奈半島一帶`, `尼羅河三角洲一帶`, `埃及南邊一帶`, `蘇丹一帶`], ans:1, exp:`【資料依據】Britannica:ancient Egypt；Britannica Kids:ancient Egypt
 【說明】下埃及指尼羅河三角洲(北),上埃及指其南的河谷地帶。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/place/ancient-Egypt
 https://kids.britannica.com/students/article/ancient-Egypt/274132`},
-  {q:`19 世紀有學者以「絲路」稱呼歷史上歐、亞之間長期存在的陸路貿易路線，這條貿易路線從中國西安一 直到東地中海。下列何處是「絲路」必經之地：`, opts:[`突尼西亞`, `中亞草原`, `白令海峽`, `千島群島`], ans:1, exp:`【資料依據】Britannica:Silk Road；聯合國教科文組織:About the Silk Roads；Britannica Kids:Silk Road
+  {q:`19 世紀有學者以「絲路」稱呼歷史上歐、亞之間長期存在的陸路貿易路線，這條貿易路線從中國西安一直到東地中海。下列何處是「絲路」必經之地：`, opts:[`突尼西亞`, `中亞草原`, `白令海峽`, `千島群島`], ans:1, exp:`【資料依據】Britannica:Silk Road；聯合國教科文組織:About the Silk Roads；Britannica Kids:Silk Road
 【說明】絲路由長安出發,越帕米爾高原經中亞,往西達地中海;李希霍芬於19世紀命名。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/topic/Silk-Road-trade-route
 https://unesco.org/en/silk-roads/about-silk-roads
 https://kids.britannica.com/kids/article/Silk-Road/599029`},
-  {q:`羅馬教廷受到宗教改革的衝擊，開始革新教會，以對抗新教。下列何人自組傳教團體，對外宣教？`, opts:[`奧古斯丁（ AugustineofHippo ）`, `方濟（ FrancisofAssisi ）`, `羅耀拉（ IgnatiusofLoyola ）`, `本篤（ BenedictofNursia ）`], ans:2, exp:`【資料依據】Britannica:St. Ignatius of Loyola；Britannica:Jesuits；Britannica:Counter-Reformation
+  {q:`羅馬教廷受到宗教改革的衝擊，開始革新教會，以對抗新教。下列何人自組傳教團體，對外宣教？`, opts:[`奧古斯丁（Augustine of Hippo）`, `方濟（Francis of Assisi）`, `羅耀拉（Ignatius of Loyola）`, `本篤（Benedict of Nursia）`], ans:2, exp:`【資料依據】Britannica:St. Ignatius of Loyola；Britannica:Jesuits；Britannica:Counter-Reformation
 【說明】羅耀拉1534年創立耶穌會,1540年獲教皇批准,是天主教對抗宗教改革的主力並向外傳教。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/biography/St-Ignatius-of-Loyola
 https://britannica.com/topic/Jesuits
 https://britannica.com/event/Counter-Reformation/Inquisition`},
-  {q:`某位史家曾指出：「羅馬帝國的衰亡，乃是過度的擴張帶來的自然、不可避免的結果。」這位十八世紀 啟蒙時代的英國史家指的是：`, opts:[`伯克（ EdmundBurke ）`, `羅伯森（ WilliamRobertson ）`, `休莫（ DavidHume ）`, `吉朋（ EdwardGibbon ）`], ans:3, exp:`【資料依據】Britannica:The Decline and Fall of the Roman Empire；Britannica:Edward Gibbon
+  {q:`某位史家曾指出：「羅馬帝國的衰亡，乃是過度的擴張帶來的自然、不可避免的結果。」這位十八世紀啟蒙時代的英國史家指的是：`, opts:[`伯克（Edmund Burke）`, `羅伯森（William Robertson）`, `休莫（David Hume）`, `吉朋（Edward Gibbon）`], ans:3, exp:`【資料依據】Britannica:The Decline and Fall of the Roman Empire；Britannica:Edward Gibbon
 【說明】吉朋《羅馬帝國衰亡史》(1776–88)為18世紀啟蒙時代名著。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/topic/The-Decline-and-Fall-of-the-Roman-Empire
@@ -198,18 +199,18 @@ https://britannica.com/biography/Edward-Gibbon/The-Decline-and-Fall`},
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/place/Latin-America/The-independence-of-Latin-America
 https://britannica.com/place/Latin-America/The-north-and-the-culmination-of-independence`},
-  {q:`下列那一位政治人物曾參與美國開國初期憲法的制定，並發表一系列有關聯邦憲法理念的文章？`, opts:[`洛克（ JohnLocke ）`, `林肯（ AbrahamLincoln ）`, `潘恩（ ThomasPaine ）`, `漢彌爾頓（ AlexanderHamilton ）`], ans:3, exp:`【資料依據】Britannica:Federalist papers；美國國會圖書館:Federalist Papers；美國國家檔案:Federalist No.1
+  {q:`下列那一位政治人物曾參與美國開國初期憲法的制定，並發表一系列有關聯邦憲法理念的文章？`, opts:[`洛克（John Locke）`, `林肯（Abraham Lincoln）`, `潘恩（Thomas Paine）`, `漢彌爾頓（Alexander Hamilton）`], ans:3, exp:`【資料依據】Britannica:Federalist papers；美國國會圖書館:Federalist Papers；美國國家檔案:Federalist No.1
 【說明】《聯邦論》共85篇(1787–88),作者為漢彌爾頓、麥迪遜與傑伊,漢彌爾頓為主要詮釋憲法者。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/topic/Federalist-papers
 https://guides.loc.gov/federalist-papers/
 https://founders.archives.gov/documents/Hamilton/01-04-02-0152`},
-  {q:`1963 年美國的民權運動領袖馬丁．路德．金恩（ Martin Luther King ）發起華府大遊行，為黑人爭取權利。 金恩在數十萬人前發表著名的演講，演講標題是：`, opts:[`〈我們絕不投降〉`, `〈我們這個時代的和平〉`, `〈不自由，毋寧死〉`, `〈我有一個夢〉`], ans:3, exp:`【資料依據】Britannica:I Have a Dream；美國國家檔案館:MLK exhibit；美國國家公園署:林肯紀念堂標記
+  {q:`1963 年美國的民權運動領袖馬丁．路德．金恩（ Martin Luther King ）發起華府大遊行，為黑人爭取權利。金恩在數十萬人前發表著名的演講，演講標題是：`, opts:[`〈我們絕不投降〉`, `〈我們這個時代的和平〉`, `〈不自由，毋寧死〉`, `〈我有一個夢〉`], ans:3, exp:`【資料依據】Britannica:I Have a Dream；美國國家檔案館:MLK exhibit；美國國家公園署:林肯紀念堂標記
 【說明】1963年8月28日華盛頓大遊行,金恩在林肯紀念堂前發表〈我有一個夢〉。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/topic/I-Have-A-Dream
 https://archives.gov/press/exhibits/mlk.html`},
-  {q:`1967 年，美國青年為表達反戰思想，成立「抵抗」（ The Resistance ）組織。他們鼓勵青年將徵兵卡交還 兵役機關，寧願被法律制裁，也拒絕被徵召服役。他們反對的是那一場戰爭？`, opts:[`韓戰`, `越戰`, `波斯灣戰爭`, `巴拿馬戰爭`], ans:1, exp:`【資料依據】History.com:Vietnam War draft avoiding；Britannica:Military Selective Service Act；Britannica Kids:Vietnam War
+  {q:`1967 年，美國青年為表達反戰思想，成立「抵抗」（ The Resistance ）組織。他們鼓勵青年將徵兵卡交還兵役機關，寧願被法律制裁，也拒絕被徵召服役。他們反對的是那一場戰爭？`, opts:[`韓戰`, `越戰`, `波斯灣戰爭`, `巴拿馬戰爭`], ans:1, exp:`【資料依據】History.com:Vietnam War draft avoiding；Britannica:Military Selective Service Act；Britannica Kids:Vietnam War
 【說明】1967年徵兵法下,美國青年以交還或燒毀徵兵卡反對越戰。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://history.com/articles/vietnam-war-draft-avoiding
@@ -232,18 +233,18 @@ https://britannica.com/place/Brazil`},
 【官方連結】https://britannica.com/biography/Cambyses-II
 https://britannica.com/topic/Achaemenian-Empire
 https://britannica.com/topic/Persian-Egypt`},
-  {q:`西元 1830 年慘烈的瓜哇戰爭（ Java War ；或稱狄波‧內哥羅起義 [Dipo Negoro Revolt] ）結束後，荷蘭殖 民政府為應付戰後經濟衰蔽，在印尼推行強迫種植制度，使荷蘭經濟迅速復甦。推動此一種植制度的是：`, opts:[`赫曼‧丹德爾（ HermannDaendells ）`, `湯瑪斯‧萊佛士（ ThomasStamfordRaffles ）`, `約翰‧波須（ JohannesVandenBosch ）`, `霍維爾（ BaronHoevell ）`], ans:2, exp:`【資料依據】Britannica:Culture System；Britannica:Johannes van den Bosch；Britannica:Indonesia—Culture System
+  {q:`西元 1830 年慘烈的瓜哇戰爭（ Java War ；或稱狄波‧內哥羅起義 [Dipo Negoro Revolt] ）結束後，荷蘭殖民政府為應付戰後經濟衰蔽，在印尼推行強迫種植制度，使荷蘭經濟迅速復甦。推動此一種植制度的是：`, opts:[`赫曼‧丹德爾（Hermann Daendells）`, `湯瑪斯‧萊佛士（Thomas Stamford Raffles）`, `約翰‧波須（Johannes Van den Bosch）`, `霍維爾（Baron Hoevell）`], ans:2, exp:`【資料依據】Britannica:Culture System；Britannica:Johannes van den Bosch；Britannica:Indonesia—Culture System
 【說明】荷屬東印度1830年由范登博世引入強制種植制(Culture System)。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/event/Culture-System
 https://britannica.com/biography/Johannes-graaf-van-den-Bosch
 https://britannica.com/place/Indonesia/The-Culture-System`},
-  {q:`西元 1922 年，某人創立香港第一間電影製片公司－民新影片公司，畢生致力於以電影啟導民智，發揚文 化與藝術，被稱為「香港電影之父」，這人應是：`, opts:[`黎民偉`, `張善琨`, `邵逸夫`, `鄒文懷`], ans:0, exp:`【資料依據】香港政府新聞:黎民偉；香港記憶:黎民偉；香港電影資料館通訊
+  {q:`西元 1922 年，某人創立香港第一間電影製片公司－民新影片公司，畢生致力於以電影啟導民智，發揚文化與藝術，被稱為「香港電影之父」，這人應是：`, opts:[`黎民偉`, `張善琨`, `邵逸夫`, `鄒文懷`], ans:0, exp:`【資料依據】香港政府新聞:黎民偉；香港記憶:黎民偉；香港電影資料館通訊
 【說明】黎民偉為「香港電影之父」,創辦民新影片公司。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://info.gov.hk/gia/general/200309/08/0908201.htm
 https://hkmemory.hk/collections/ECExperience/pioneers/lai_man_wai`},
-  {q:`西元 8 世紀中期，唐朝高仙芝的軍隊在某戰爭中，被穆斯林打敗，軍中的造紙工匠被俘虜後，技術乃逐 漸西傳。這場戰爭是：`, opts:[`發生於中亞地區的怛羅斯之役`, `發生於北非地區的迦太基戰爭`, `發生於蒙古地區的準噶爾之役`, `發生於烏克蘭的克里米亞戰爭`], ans:0, exp:`【資料依據】Britannica:information processing；Britannica:Islamic world；UNESCO《中亞文明史》第4卷
+  {q:`西元 8 世紀中期，唐朝高仙芝的軍隊在某戰爭中，被穆斯林打敗，軍中的造紙工匠被俘虜後，技術乃逐漸西傳。這場戰爭是：`, opts:[`發生於中亞地區的怛羅斯之役`, `發生於北非地區的迦太基戰爭`, `發生於蒙古地區的準噶爾之役`, `發生於烏克蘭的克里米亞戰爭`], ans:0, exp:`【資料依據】Britannica:information processing；Britannica:Islamic world；UNESCO《中亞文明史》第4卷
 【說明】751年唐軍與阿拉伯(阿拔斯)軍隊於怛羅斯交戰,被俘工匠中有造紙匠,使造紙術西傳。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/technology/information-processing
@@ -257,64 +258,64 @@ https://religion.moi.gov.tw/Knowledge/Content?ci=2&cid=364`},
 【說明】府兵制始於西魏宇文泰,北周、隋唐沿用。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://market.cloud.edu.tw/resources/web/1660923`},
-  {q:`好望角（ Cape of Good Hope ）位於南非西南端，其附近海域終年狂風巨浪而航行困難，在大航海時代曾 被葡萄牙航海家迪亞士（ B. Dias ）稱為「風暴角」。由好望角的位置判斷，海相惡劣除受洋流影響外， 還與該地位居那一個行星風帶有關？`, opts:[`西風`, `極地東風`, `東南信風`, `東北信風`], ans:0, exp:`【資料依據】Britannica:Cape of Good Hope；NASA地球觀測站:149677；Britannica:westerlies
+  {q:`好望角（ Cape of Good Hope ）位於南非西南端，其附近海域終年狂風巨浪而航行困難，在大航海時代曾被葡萄牙航海家迪亞士（ B. Dias ）稱為「風暴角」。由好望角的位置判斷，海相惡劣除受洋流影響外，還與該地位居那一個行星風帶有關？`, opts:[`西風`, `極地東風`, `東南信風`, `東北信風`], ans:0, exp:`【資料依據】Britannica:Cape of Good Hope；NASA地球觀測站:149677；Britannica:westerlies
 【說明】好望角南方緯度常年盛行強西風,形成「咆哮四十度」,故海況惡劣。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/place/Cape-of-Good-Hope
 https://earthobservatory.nasa.gov/images/149677
 https://britannica.com/science/westerlies`},
-  {q:`東非肯亞的馬賽馬拉（ Masai Mara ）國家公園是著名的野生動物保護區，每年都有數以萬計的角馬、羚羊、 斑馬、水牛、牛羚與長頸鹿等動物從南方的賽倫蓋提（ Serengeti ）地區來到這裡，經過一到二個月的停留， 再循原路踏上歸程，形成世界知名的動物大遷徙景觀。動物大遷徙的景觀和下列何者關係最密切？`, opts:[`火山活動頻繁`, `地形平坦單調`, `行星風帶季移`, `草原植被單純`], ans:2, exp:`【資料依據】UNESCO世界遺產:Serengeti；NASA:遷徙與雨季；Britannica:Serengeti
+  {q:`東非肯亞的馬賽馬拉（ Masai Mara ）國家公園是著名的野生動物保護區，每年都有數以萬計的角馬、羚羊、斑馬、水牛、牛羚與長頸鹿等動物從南方的賽倫蓋提（ Serengeti ）地區來到這裡，經過一到二個月的停留，再循原路踏上歸程，形成世界知名的動物大遷徙景觀。動物大遷徙的景觀和下列何者關係最密切？`, opts:[`火山活動頻繁`, `地形平坦單調`, `行星風帶季移`, `草原植被單純`], ans:2, exp:`【資料依據】UNESCO世界遺產:Serengeti；NASA:遷徙與雨季；Britannica:Serengeti
 【說明】馬賽馬拉角馬遷徙隨雨季乾季追逐牧草與水,與降雨帶(行星風帶)季節移動有關。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://whc.unesco.org/en/list/156
 https://earthobservatory.nasa.gov/images/145568
 https://britannica.com/place/Serengeti-National-Park`},
-  {q:`《印度的微光中》一書寫道：「種姓的價值之一，正是它的抗拒改變。種姓制度的中心是具宗教性的純 潔觀念。而純潔則依賴對『業』的信念：我們要對自己的前世負責。」種姓制度受到下列那一個宗教的 影響，而在印度社會中更加根深蒂固？`, opts:[`佛教`, `印度教`, `耆那教`, `錫克教`], ans:1, exp:`【資料依據】Britannica:Hinduism—Castes；Britannica:caste；Britannica:India—Caste
+  {q:`《印度的微光中》一書寫道：「種姓的價值之一，正是它的抗拒改變。種姓制度的中心是具宗教性的純潔觀念。而純潔則依賴對『業』的信念：我們要對自己的前世負責。」種姓制度受到下列那一個宗教的影響，而在印度社會中更加根深蒂固？`, opts:[`佛教`, `印度教`, `耆那教`, `錫克教`], ans:1, exp:`【資料依據】Britannica:Hinduism—Castes；Britannica:caste；Britannica:India—Caste
 【說明】種姓制度(varna/jati)以達摩、業、輪迴與潔淨觀念為宗教基礎,婆羅門居儀式潔淨頂端,屬印度教社會制度。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/topic/Hinduism/Castes
 https://britannica.com/topic/caste-social-differentiation
 https://britannica.com/place/India/Caste`},
-  {q:`東南亞為東西往來的十字路口，也是海上絲路必經之處。在帆船貿易時代，每年五月到九月，來自印度 或阿拉伯的商旅便順風揚帆，而中國客商則飄送回航，此時吹送的風主要為下列何者？`, opts:[`東北信風`, `西北季風`, `東南信風`, `西南季風`], ans:3, exp:`【資料依據】Britannica:Southeast Asia drainage；Britannica Kids:East Indies；Britannica:Malaysia climate
+  {q:`東南亞為東西往來的十字路口，也是海上絲路必經之處。在帆船貿易時代，每年五月到九月，來自印度或阿拉伯的商旅便順風揚帆，而中國客商則飄送回航，此時吹送的風主要為下列何者？`, opts:[`東北信風`, `西北季風`, `東南信風`, `西南季風`], ans:3, exp:`【資料依據】Britannica:Southeast Asia drainage；Britannica Kids:East Indies；Britannica:Malaysia climate
 【說明】東南亞約5–9月盛行西南季風,帆船商人藉季風往返印度、阿拉伯與中國之間。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/place/Southeast-Asia/Drainage
 https://kids.britannica.com/students/article/East-Indies/274111
 https://britannica.com/place/Malaysia/Climate`},
-  {q:`曼谷市中心的四面佛是泰國居民信仰中的神祇梵天，常吸引臺灣、中國、港、澳等地旅客前往膜拜。此 一神祇顯示泰國信仰深受下列那國的影響？`, opts:[`中國`, `印度`, `越南`, `印尼`], ans:1, exp:`【資料依據】泰國觀光局:Erawan Shrine；泰國觀光局圖書館 SU0175
+  {q:`曼谷市中心的四面佛是泰國居民信仰中的神祇梵天，常吸引臺灣、中國、港、澳等地旅客前往膜拜。此一神祇顯示泰國信仰深受下列那國的影響？`, opts:[`中國`, `印度`, `越南`, `印尼`], ans:1, exp:`【資料依據】泰國觀光局:Erawan Shrine；泰國觀光局圖書館 SU0175
 【說明】曼谷四面佛(Erawan Shrine)供奉梵天(Brahma),為源自印度教的神祇。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://tourismthailand.org/Articles/spiritural-places-to-visit-for-blessing-in-2025
 https://tourismlibrary.tat.or.th/medias/SU0175`},
-  {q:`下列所述四個世界遺產位處於同一個國家 世界遺產 甲 此地發現包括遠古 巨人、猿人和直立人 描述 等化石。`, opts:[`越南`, `印尼`, ``, ``], ans:1, exp:`【資料依據】依考選部公布答案
+  {q:`下列所述四個世界遺產位處於同一個國家，請判斷其最可能為那一個國家？（表格：甲：此地發現包括遠古巨人、猿人和直立人等化石。乙：由5處水稻梯田與水神廟組成。水神廟是當地農民重要的信仰中心，其建立的時間可追溯至9世紀。丙：境內有火山以及大面積的雨林，擁有包括犀牛在內的57種稀有動植物種。丁：由30座島嶼組成，多為疏林草原景觀，主要保護科摩多巨蜥，以及多樣的海洋生物。）`, opts:[`越南`, `印尼`, `泰國`, `柬埔寨`], ans:1, exp:`【資料依據】依考選部公布答案
 【說明】本題暫無可引用的公開來源
 【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2020&e=109040`},
-  {q:`下列澳洲的野生動物中，那些是歐洲白人殖民時由外地引進的 尾熊`, opts:[`①②③`, `①③④`, ``, ``], ans:0, exp:`【資料依據】依考選部公布答案
+  {q:`下列澳洲的野生動物中，那些是歐洲白人殖民時由外地引進的？①狗 ②駱駝 ③兔子 ④袋鼠 ⑤無尾熊`, opts:[`①②③`, `①③④`, `②④⑤`, `③④⑤`], ans:0, exp:`【資料依據】依考選部公布答案
 【說明】本題暫無可引用的公開來源
 【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2020&e=109040`},
-  {q:`某段旅遊簡介寫到：「這裡被喻為 位置和嚴格的保護，讓它完整保留了原始自然環境 它有火山、峽灣、冰河、平原、 可能為下列何者？`, opts:[`冰島`, `帛琉`, ``, ``], ans:2, exp:`【資料依據】依考選部公布答案
+  {q:`某段旅遊簡介寫到：「這裡被喻為『世上最後的人間淨土』，是太平洋上純淨的島國，因其遙遠的地理位置和嚴格的保護，讓它完整保留了原始自然環境，國土有 30%列入國家保護區，地形樣貌多元豐富，它有火山、峽灣、冰河、平原、瀑布、湖泊等自然景觀，來到此處彷彿世外桃源、身處仙境。」該國最可能為下列何者？`, opts:[`冰島`, `帛琉`, `紐西蘭`, `馬爾地夫`], ans:2, exp:`【資料依據】依考選部公布答案
 【說明】本題暫無可引用的公開來源
 【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2020&e=109040`},
-  {q:`日本廣島縣向來以「雙世界遺產 神社 ③原爆紀念館 ④ 大和博物館`, opts:[`①②`, `①③`, ``, ``], ans:2, exp:`【資料依據】依考選部公布答案
+  {q:`日本廣島縣向來以「雙世界遺產」吸引觀光客。下列那二處景點為該縣的世界遺產？①廣島城 ②宮島神社 ③原爆紀念館 ④大和博物館`, opts:[`①②`, `①③`, `②③`, `③④`], ans:2, exp:`【資料依據】依考選部公布答案
 【說明】本題暫無可引用的公開來源
 【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2020&e=109040`},
-  {q:`日本國土南北狹長，許多地理現象的發生時序會隨著緯度高低而呈現南北漸次變化 那些現象開始的時間是由南向北發生`, opts:[`①②③`, `①②⑤`, ``, ``], ans:1, exp:`【資料依據】依考選部公布答案
+  {q:`日本國土南北狹長，許多地理現象的發生時序會隨著緯度高低而呈現南北漸次變化。下列五種地理現象，那些現象開始的時間是由南向北發生？①梅雨 ②櫻花開花 ③楓葉變紅 ④初雪 ⑤水稻收割`, opts:[`①②③`, `①②⑤`, `②③⑤`, `③④⑤`], ans:1, exp:`【資料依據】依考選部公布答案
 【說明】本題暫無可引用的公開來源
 【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2020&e=109040`},
-  {q:`下圖是位於日本山口縣的秋芳洞 者？`, opts:[`安山岩`, `玄武岩`, `石灰岩`, `大理岩`], ans:2, exp:`【資料依據】環境省:里山資料619；文化遺產線上:173085；美祢市；山口縣立山口博物館
+  {q:`下圖是位於日本山口縣的秋芳洞，當地稱為「百枚皿」的地形景觀。構成此地形的岩層最可能為下列何者？<br><img src="img/0302_33.jpg" alt="第33題附圖" loading="lazy">`, opts:[`安山岩`, `玄武岩`, `石灰岩`, `大理岩`], ans:2, exp:`【資料依據】環境省:里山資料619；文化遺產線上:173085；美祢市；山口縣立山口博物館
 【說明】山口縣秋吉台為日本最大石灰岩喀斯特台地,秋芳洞為其鐘乳石洞,成因為石灰岩溶蝕。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://online.bunka.go.jp/heritages/detail/173085`},
-  {q:`下文為旅行社某行程的注意事項 1. 採糧票制，每家餐廳菜色及菜量有限 2. 行程皆由政府核備，欲調整或取消 3. 禁止攜帶專業攝影機和長焦照相機 4. 攜手機及 3C 產品入境需申報， 5. 旅遊期間，要聽從導遊安排， 6. 該國國民非常敬仰領袖，民族自尊心強 該行程最可能前往何處？`, opts:[`平壤`, `哈瓦那`, ``, ``], ans:0, exp:`【資料依據】依考選部公布答案
+  {q:`下文為旅行社某行程的注意事項：1.採糧票制，每家餐廳菜色及菜量有限，當場無法變更菜色或菜量。2.行程皆由政府核備，欲調整或取消，則由當地辦理人員決定。3.禁止攜帶專業攝影機和長焦照相機、高倍望遠鏡，可攜帶常規攝影機、照相機、手提電腦。4.攜手機及 3C 產品入境需申報，但無電信及網路訊號。5.旅遊期間，要聽從導遊安排，勿擅自脫團行動，不允許拍照處，請勿拍照。6.該國國民非常敬仰領袖，民族自尊心強；勿對政府政策品頭論足。該行程最可能前往何處？`, opts:[`平壤`, `哈瓦那`, `德黑蘭`, `大馬士革`], ans:0, exp:`【資料依據】依考選部公布答案
 【說明】本題暫無可引用的公開來源
 【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2020&e=109040`},
-  {q:`達爾文在下列那一個島上，因觀察到不同小鳥的喙各有不同的長度`, opts:[`大溪地島`, `復活節島`, ``, ``], ans:3, exp:`【資料依據】依考選部公布答案
+  {q:`達爾文在下列那一個島上，因觀察到不同小鳥的喙各有不同的長度，而得到有關「生物演化」之啟示？`, opts:[`大溪地島`, `復活節島`, `帛琉群島`, `加拉巴哥群島`], ans:3, exp:`【資料依據】依考選部公布答案
 【說明】本題暫無可引用的公開來源
 【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2020&e=109040`},
-  {q:`北美洲的森林資源豐富，該洲的森林分布以下列何地最為豐富`, opts:[`東北部大西洋沿岸`, `西北部太平洋沿岸`, ``, ``], ans:2, exp:`【資料依據】依考選部公布答案
+  {q:`北美洲的森林資源豐富，該洲的森林分布以下列何地最為豐富？`, opts:[`東北部大西洋沿岸`, `東南部墨西哥灣沿岸`, `西北部太平洋沿岸`, `西南部加利福尼亞灣沿岸`], ans:2, exp:`【資料依據】依考選部公布答案
 【說明】本題暫無可引用的公開來源
 【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2020&e=109040`},
-  {q:`從自然環境與歷史背景的角度判斷`, opts:[`柑橘、菸草`, ` 下列所述四個世界遺產位處於同一個國家，請判斷其最可能為那一個國家？ 乙 丙 此地發現包括遠古 由 猿人和直立人 甜菜 5 處水稻梯田與水 神廟組成。水神廟是 當地農民重要的信 仰中心，其建立的時 間可追溯至 9 境內有火山以及大 面積的雨林，擁有包 括犀牛在內的 世紀。 57 稀有動植物種。 印尼 [C] 泰國 那些是歐洲白人殖民時由外地引進的 ？①狗 ② 駱駝 ①③④ [C] ②④⑤ 這裡被喻為『世上最後的人間淨土』，是太平洋上純淨的島國 讓它完整保留了原始自然環境，國土有 30% 列入國家保護區 、瀑布、湖泊等自然景觀，來到此處彷彿世外桃源 帛琉 [C] 紐西蘭 雙世界遺產」吸引觀光客。下列那二處景點為該縣的世界遺產 大和博物館 ①③ [C] ②③ 許多地理現象的發生時序會隨著緯度高低而呈現南北漸次變化 那些現象開始的時間是由南向北發生 ？①梅雨 ②櫻花開花 ③楓葉變紅 ④ ①②⑤ [C] ②③⑤ 下圖是位於日本山口縣的秋芳洞，當地稱為「百枚皿」的地形景觀。構成此地形的岩層最可能為下列何 下文為旅行社某行程的注意事項： 每家餐廳菜色及菜量有限，當場無法變更菜色或菜量。 調整或取消，則由當地辦理人員決定。 禁止攜帶專業攝影機和長焦照相機、高倍望遠鏡，可攜帶常規攝影機、照相機 ，但無電信及網路訊號。 ，勿擅自脫團行動，不允許拍照處，請勿拍照。 民族自尊心強；勿對政府政策品頭論足。 哈瓦那 [C] 德黑蘭 因觀察到不同小鳥的喙各有不同的長度，而得到有關 復活節島 [C] 帛琉群島 該洲的森林分布以下列何地最為豐富？`, `東南部墨西哥灣沿岸`, `西南部加利福尼亞灣沿岸 從自然環境與歷史背景的角度判斷，中美洲種植最普遍的經濟作物為何？ 甜菜、蘋果 [C] 丁 境內有火山以及大 擁有包 咖啡、香蕉 57 由 種 30 座島嶼組成， 多為疏林草原景觀， 主要保護科摩多巨 蜥，以及多樣的海洋 生物。`, `柬埔寨 駱駝 ③兔子 ④袋鼠 ⑤無`, `③④⑤ 是太平洋上純淨的島國，因其遙遠的地理 列入國家保護區，地形樣貌多元豐富， 來到此處彷彿世外桃源、身處仙境。」該國最`, `馬爾地夫 下列那二處景點為該縣的世界遺產 ？①廣島城 ②宮島`, `③④ 許多地理現象的發生時序會隨著緯度高低而呈現南北漸次變化。下列五種地理現象， ④初雪 ⑤水稻收割`, `③④⑤ 構成此地形的岩層最可能為下列何 照相機、手提電腦。 。`, `大馬士革 而得到有關「生物演化」之啟示？`, `加拉巴哥群島 西南部加利福尼亞灣沿岸`, `橄欖、葡萄`], ans:2, exp:`【資料依據】依考選部公布答案
+  {q:`從自然環境與歷史背景的角度判斷，中美洲種植最普遍的經濟作物為何？`, opts:[`柑橘、菸草`, `甜菜、蘋果`, `咖啡、香蕉`, `橄欖、葡萄`], ans:2, exp:`【資料依據】依考選部公布答案
 【說明】本題暫無可引用的公開來源
 【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2020&e=109040`},
   {q:`歐洲各地的觀光業相當發達，其中那一個地區以日照充足和文化遺產眾多為吸引遊客的主要賣點？`, opts:[`東歐`, `西歐`, `南歐`, `北歐`], ans:2, exp:`【資料依據】Britannica:Andalusia；Britannica Kids:Europe；歐盟JRC:旅遊流動研究
@@ -322,23 +323,23 @@ https://tourismlibrary.tat.or.th/medias/SU0175`},
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/place/Andalusia-region-Spain
 https://kids.britannica.com/students/article/Europe/274228`},
-  {q:`地中海因半島或島嶼分隔， 而擁有許多海域。其中那一個海域內的大小島嶼星羅棋布，因而有「多島海」 之稱？`, opts:[`愛琴海`, `亞得里亞海`, `愛奧尼亞海`, `第勒尼安海`], ans:0, exp:`【資料依據】Britannica:Aegean Sea；Britannica:Cyclades
+  {q:`地中海因半島或島嶼分隔，而擁有許多海域。其中那一個海域內的大小島嶼星羅棋布，因而有「多島海」之稱？`, opts:[`愛琴海`, `亞得里亞海`, `愛奧尼亞海`, `第勒尼安海`], ans:0, exp:`【資料依據】Britannica:Aegean Sea；Britannica:Cyclades
 【說明】愛琴海島嶼眾多,舊稱即為「Archipelago」(多島海),分基克拉澤斯、斯波拉澤斯、多德卡尼斯等群島。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/place/Aegean-Sea
 https://britannica.com/place/Cyclades`},
-  {q:`北歐斯堪地那維亞半島位於北極圈附近，緯度極高，但冬溫卻比其他地區高，沿海冬不結冰。此一事實 和下列那一因素關係最密切？`, opts:[`洋流`, `風速`, `地勢`, `距海遠近`], ans:0, exp:`【資料依據】Britannica:Norway climate；NOAA:Ocean circulations；Britannica:Norwegian Sea
+  {q:`北歐斯堪地那維亞半島位於北極圈附近，緯度極高，但冬溫卻比其他地區高，沿海冬不結冰。此一事實和下列那一因素關係最密切？`, opts:[`洋流`, `風速`, `地勢`, `距海遠近`], ans:0, exp:`【資料依據】Britannica:Norway climate；NOAA:Ocean circulations；Britannica:Norwegian Sea
 【說明】挪威洋流(北大西洋暖流延伸)使挪威沿海冬季較同緯度暖且峽灣不結冰。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/place/Norway/Climate
 https://noaa.gov/jetstream/ocean/circulations
 https://britannica.com/place/Norwegian-Sea`},
-  {q:`「末日種子庫」為現代的糧食「諾亞方舟」，保存兩百多萬種全球的農作物種子。為確保發生氣候變化、 自然災害、核子戰爭等災難時，人們還可重新播種、種植穀物，種子庫建在海拔 130 公尺高的地方，即 使冰原溶化，海平面上升 7 公尺，也不會威脅到種子的安全。種子庫位在凍岩的最深處，利用天然條件 將種子保存在低於冰點的環境，不耗電力。考慮種子的保存與運送條件，此種子庫最可能位於那一緯線 附近？`, opts:[`北極圈`, `北緯 45 度`, `南回歸線`, `南緯 60 度`], ans:0, exp:`【資料依據】Svalbard Global Seed Vault；挪威政府；全球作物多樣性信託；Britannica:Svalbard Global Seed Vault
+  {q:`「末日種子庫」為現代的糧食「諾亞方舟」，保存兩百多萬種全球的農作物種子。為確保發生氣候變化、自然災害、核子戰爭等災難時，人們還可重新播種、種植穀物，種子庫建在海拔 130 公尺高的地方，即使冰原溶化，海平面上升 7 公尺，也不會威脅到種子的安全。種子庫位在凍岩的最深處，利用天然條件將種子保存在低於冰點的環境，不耗電力。考慮種子的保存與運送條件，此種子庫最可能位於那一緯線附近？`, opts:[`北極圈`, `北緯 45 度`, `南回歸線`, `南緯 60 度`], ans:0, exp:`【資料依據】Svalbard Global Seed Vault；挪威政府；全球作物多樣性信託；Britannica:Svalbard Global Seed Vault
 【說明】末日種子庫位於挪威斯瓦巴北緯78度、海拔130公尺,位於北極圈內,高於海平面可避免暖化海平面上升。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://seedvault.no/about/the-facility
 https://britannica.com/topic/Svalbard-Global-Seed-Vault`},
-  {q:`中國常有一些順口溜，呈現了某一時期環境生態的特性，例如：「天津市有一怪，地下水可以醃鹹菜」。 此順口溜可反映當時天津的何種環境問題？`, opts:[`沙漠化`, `海河斷流`, `海水入侵`, `鹽湖乾涸`], ans:2, exp:`【資料依據】中國氣象局；生態環境部:華北超採地下水；中國氣候變化網:天津地下水超採
+  {q:`中國常有一些順口溜，呈現了某一時期環境生態的特性，例如：「天津市有一怪，地下水可以醃鹹菜」。此順口溜可反映當時天津的何種環境問題？`, opts:[`沙漠化`, `海河斷流`, `海水入侵`, `鹽湖乾涸`], ans:2, exp:`【資料依據】中國氣象局；生態環境部:華北超採地下水；中國氣候變化網:天津地下水超採
 【說明】天津因超採地下水,導致地面沉降與海水入侵/倒灌,地下水變鹹。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://hwcc.gov.cn/`},
@@ -347,19 +348,19 @@ https://britannica.com/topic/Svalbard-Global-Seed-Vault`},
 部分敘述本解析未逐一取得來源。
 【官方連結】https://religion.moi.gov.tw/Knowledge/Content?ci=2&cid=270
 https://digitalarchive.npm.gov.tw/Collection/Detail/417`},
-  {q:`圖為臺灣農產品銷售網站的內容，產品標榜來自臺灣最後淨土的好米，強調當地具有得天獨厚的環境， 符合下列五個好米生產條件，故能產出天生地養好米質。此網站販售的米最可能是下列何者？`, opts:[`蘭陽平原稻鴨米`, `花東縱谷富麗米`, `臺東平原埤南米`, `東部海岸長濱米`], ans:1, exp:`【資料依據】農業部:花東稻米產銷策略聯盟「縱谷好米」；交通部觀光署:富里鄉；農業知識入口網:藏富於米的縱谷生活；農業易遊網:富里鄉農會
+  {q:`圖為臺灣農產品銷售網站的內容，產品標榜來自臺灣最後淨土的好米，強調當地具有得天獨厚的環境，符合下列五個好米生產條件，故能產出天生地養好米質。此網站販售的米最可能是下列何者？<br><img src="img/0302_44.jpg" alt="第44題附圖" loading="lazy">`, opts:[`蘭陽平原稻鴨米`, `花東縱谷富麗米`, `臺東平原埤南米`, `東部海岸長濱米`], ans:1, exp:`【資料依據】農業部:花東稻米產銷策略聯盟「縱谷好米」；交通部觀光署:富里鄉；農業知識入口網:藏富於米的縱谷生活；農業易遊網:富里鄉農會
 【說明】花東縱谷位於中央山脈與海岸山脈間,無工業廢水與重金屬污染;富里鄉「富麗米」為縱谷好米品牌,秀姑巒溪由南而北流經富里。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://moa.gov.tw/ws.php?id=4221
 https://tad.gov.tw/m1.aspx?sno=0042291&uid=50&keystring=&page=4
 https://kmweb.moa.gov.tw/theme_data.php?theme=news&sub_theme=agri_life&id=60739
 https://ezgo.coa.gov.tw/zh-TW/Front/Agri/Detail/1241`},
-  {q:`黃牛拉著二輪牛車、載著蚵農，前往位於潮間帶蚵田工作的「耕海牛車」景象，最可能出現在下列那個 海岸聚落？`, opts:[`新北市石門區老梅`, `屏東縣枋山鄉楓港`, `臺東縣成功鎮都歷`, `彰化縣芳苑鄉王功`], ans:3, exp:`【資料依據】彰化縣政府:牛車採蚵；農業易遊網:芳苑；彰化縣觀光
+  {q:`黃牛拉著二輪牛車、載著蚵農，前往位於潮間帶蚵田工作的「耕海牛車」景象，最可能出現在下列那個海岸聚落？`, opts:[`新北市石門區老梅`, `屏東縣枋山鄉楓港`, `臺東縣成功鎮都歷`, `彰化縣芳苑鄉王功`], ans:3, exp:`【資料依據】彰化縣政府:牛車採蚵；農業易遊網:芳苑；彰化縣觀光
 【說明】彰化芳苑潮間帶以海牛(牛車)採蚵,2016年登錄無形文化資產。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://chcg.gov.tw/ch2/newsdetail.aspx?bull_id=432112
 https://ezgo.ardswc.gov.tw/zh-tw/column/3860`},
-  {q:`水域活動管理辦法規定帶客從事水域遊憩活動具營利性質者，應投保旅行責任保險及附加醫療險。下列 那個給付項目不屬於該辦法所訂傷害保險之給付項目？`, opts:[`財物損失給付`, `傷害醫療費用給付`, `死亡給付`, `失能給付`], ans:0, exp:`【法條依據】全國法規資料庫:旅行業履約保證保險 k0110024 第10條；行政院公報:105年修正版
+  {q:`水域活動管理辦法規定帶客從事水域遊憩活動具營利性質者，應投保旅行責任保險及附加醫療險。下列那個給付項目不屬於該辦法所訂傷害保險之給付項目？`, opts:[`財物損失給付`, `傷害醫療費用給付`, `死亡給付`, `失能給付`], ans:0, exp:`【法條依據】全國法規資料庫:旅行業履約保證保險 k0110024 第10條；行政院公報:105年修正版
 【說明】旅行業責任保險的傷害險給付項目為傷害醫療、失能、死亡;財物損失屬責任保險範圍,非傷害險給付項目。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=k0110024&flno=10`},
@@ -368,7 +369,7 @@ https://ezgo.ardswc.gov.tw/zh-tw/column/3860`},
 部分敘述本解析未逐一取得來源。
 【官方連結】https://recreation.forest.gov.tw/Topic/LNT
 https://np.cpami.gov.tw/知識學習/無痕運動-lnt.html`},
-  {q:`可接受改變限度（ LimitsofAcceptableChange ）的規劃架構有九個程序，請問下列那一項不是該規劃架構 程序之一？`, opts:[`找出遊憩區需重視及考慮的議題`, `界定與描述遊憩機會類別`, `選定資源及社會狀況之評估指標`, `進行 SWOT 分析`], ans:3, exp:`【資料依據】美國林務署:LAC and related planning processes (GTR-371)；IUCN:Tourism, ecotourism and protected areas
+  {q:`可接受改變限度（Limits of Acceptable Change）的規劃架構有九個程序，請問下列那一項不是該規劃架構程序之一？`, opts:[`找出遊憩區需重視及考慮的議題`, `界定與描述遊憩機會類別`, `選定資源及社會狀況之評估指標`, `進行 SWOT 分析`], ans:3, exp:`【資料依據】美國林務署:LAC and related planning processes (GTR-371)；IUCN:Tourism, ecotourism and protected areas
 【說明】LAC九步驟:釐清議題、界定機會類別、選指標、盤點現況、訂標準、替選方案、管理行動、評估選定、執行與監測,無SWOT分析。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://fs.usda.gov/rm/pubs_int/int_gtr371/int_gtr371_049_057.pdf
@@ -379,8 +380,8 @@ https://portals.iucn.org/docs/library/html/Tourism/section9.html`},
 【官方連結】https://iucn.org/sites/default/files/2025-07/issues-paper-no.-7-strengthening-sustainable-tourisms-role-in-biodiversity-conservation-and-community-resilience.pdf
 https://portals.iucn.org/library/sites/library/files/documents/pag-008.pdf
 https://portals.iucn.org/library/sites/library/files/resrecfiles/WCC_2016_RES_060_EN.pdf`},
-  {q:`許多不當之遊憩行為常造成遊憩衝突，下列那項遊憩行為可減少衝突之發生？`, opts:[`帶團時使用小蜜蜂，大聲解說以讓遊客可以完全接受到相關訊息`, `快速騎乘自行車穿梭於人行步道間`, `在山上或露營地區架設 KTV ，享受在山中高歌一曲之感覺`, ` 沒有工業區的無汙染農村 山脈擋出適時的日光浴 不長不熱時間溫度將將好 滋養好米 純淨好水 來自秀姑巒溪源頭水 中央山脈群樹 隔絕汙染 養出後山的好空氣 黑褐黏土質 好米 僅在動力船泊活動區域範圍內進行相關需要動力器具之水上活動 Q 彈營養的秘密武器`], ans:3, exp:`【資料依據】林業及自然保育署:無痕山林；臺灣國家公園:無痕運動LNT；林務局:遊憩衝突管理(拉拉山)
-【說明】另三項(小蜜蜂大聲解說、快騎自行車穿梭人行道、山中架設KTV)都會製造噪音或危險而引發衝突,與無痕山林第7準則「考量其他使用者、避免吵雜音量」相衝突;頁面D殘留「僅在動力船泊活動區域範圍內進行...水上活動」,屬以分區減少衝突。
+  {q:`許多不當之遊憩行為常造成遊憩衝突，下列那項遊憩行為可減少衝突之發生？`, opts:[`帶團時使用小蜜蜂，大聲解說以讓遊客可以完全接受到相關訊息`, `快速騎乘自行車穿梭於人行步道間`, `在山上或露營地區架設 KTV ，享受在山中高歌一曲之感覺`, `僅在動力船泊活動區域範圍內進行相關需要動力器具之水上活動`], ans:3, exp:`【資料依據】林業及自然保育署:無痕山林；臺灣國家公園:無痕運動LNT；林務局:遊憩衝突管理(拉拉山)
+【說明】另三項(小蜜蜂大聲解說、快騎自行車穿梭人行道、山中架設KTV)都會製造噪音或危險而引發衝突,與無痕山林第7準則「考量其他使用者、避免吵雜音量」相衝突;D「僅在動力船泊活動區域範圍內進行相關需要動力器具之水上活動」屬以分區減少衝突。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://recreation.forest.gov.tw/Topic/LNT
 https://forest.gov.tw/file/62680`}

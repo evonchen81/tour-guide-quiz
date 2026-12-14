@@ -93,6 +93,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
   transition: background 0.2s;
 }
 .btn-explain:hover { background: #2b6cb0; }
+.q-text img{display:block;max-width:100%;height:auto;margin:10px 0 4px;border:1px solid #e2e8f0;border-radius:6px}.option-label img{display:block;max-width:min(100%,240px);max-height:200px;height:auto}.correct-note img{max-height:70px;vertical-align:middle;display:inline-block}
 </style>
 </head>
 <body>
@@ -141,12 +142,12 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
 </div>
 <script>
 const QUESTIONS = [
-  {q:`「初，半線初闢，平原萬頃，溪流分注，而農功未啟，荒穢於鹿豕之鄉。五十八年，世榜集流民， 以開東螺之野，並引濁水歧流以溉。」後來開鑿完成的這條水圳為何？`, opts:[`大安圳`, `大甲圳`, `鳳山圳`, `八堡圳`], ans:3, exp:`【資料依據】農業部:八堡圳；師大地理課程文件(非官方)
+  {q:`「初，半線初闢，平原萬頃，溪流分注，而農功未啟，荒穢於鹿豕之鄉。五十八年，世榜集流民，以開東螺之野，並引濁水歧流以溉。」後來開鑿完成的這條水圳為何？`, opts:[`大安圳`, `大甲圳`, `鳳山圳`, `八堡圳`], ans:3, exp:`【資料依據】農業部:八堡圳；師大地理課程文件(非官方)
 【說明】八堡圳為清康熙年間施世榜興建,引濁水溪灌溉彰化平原,為彰化最古老的大型灌溉水利設施;題幹「五十八年」對應康熙58年(1719)。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://moa.gov.tw/ws.php?id=5095
 https://www1.geo.ntnu.edu.tw/liaw/Courses/Watershed%20Management/TG06.doc`},
-  {q:`一位日本自助旅行的年輕人來臺旅行，想要參訪原日治時期在臺灣就有的大專院校。拿一份學校名 單向你請教，下列名單中那一間學校應是原日治時期在臺灣即已設立的學校？`, opts:[`交通大學`, `清華大學`, `東吳大學`, `成功大學`], ans:3, exp:`【資料依據】成大校史資料；臺南導覽資料(非官方)
+  {q:`一位日本自助旅行的年輕人來臺旅行，想要參訪原日治時期在臺灣就有的大專院校。拿一份學校名單向你請教，下列名單中那一間學校應是原日治時期在臺灣即已設立的學校？`, opts:[`交通大學`, `清華大學`, `東吳大學`, `成功大學`], ans:3, exp:`【資料依據】成大校史資料；臺南導覽資料(非官方)
 【說明】成功大學前身為1931年設立的臺南高等工業學校,屬日治時期已設立的學校。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://magazine.web2.ncku.edu.tw/var/file/70/1070/img/4343/906133223.pdf
@@ -171,7 +172,7 @@ https://kids.britannica.com/students/article/Joan-of-Arc/275162`},
 【官方連結】https://au.int/sites/default/files/treaties/7759-file-oau_charter_1963.pdf
 https://oau60.au.int/en/pan-africanist-movement-and-road-liberation
 https://britannica.com/topic/African-Union`},
-  {q:`下列那項和約與 17 世紀歐洲逐漸形成以主權國家為主體、講求國家主權平等的「列國制度」密切相 關？`, opts:[`西發里亞（ Westphalia ）和約`, `巴黎（ Paris ）和約`, `倫敦（ London ）和約`, `米蘭（ Milan ）和約`], ans:0, exp:`【資料依據】Britannica:Peace of Westphalia；Britannica:nation-state
+  {q:`下列那項和約與 17 世紀歐洲逐漸形成以主權國家為主體、講求國家主權平等的「列國制度」密切相關？`, opts:[`西發里亞（ Westphalia ）和約`, `巴黎（ Paris ）和約`, `倫敦（ London ）和約`, `米蘭（ Milan ）和約`], ans:0, exp:`【資料依據】Britannica:Peace of Westphalia；Britannica:nation-state
 【說明】1648年西發里亞和約承認帝國內各邦主權,被視為現代主權國家體系的起點。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/event/Peace-of-Westphalia
@@ -185,7 +186,7 @@ https://britannica.com/topic/nation-state`},
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/event/Why-did-the-Renaissance-begin-in-Italian-city-states
 https://britannica.com/event/Risorgimento`},
-  {q:`歐洲中世紀修會的某個分會會規如此陳述：「兄弟們不能私有任何東西；無論是一所房屋、一塊地、 或其他東西，都不能擁有；但應自視是這世界上的朝聖者和外方人，以貧窮和謙讓服侍天主，富有 信心的沿路乞食。」這最可能是那一個修會的會規？`, opts:[`本篤會（ Benedictine Confederation ）`, `西多會（ Cistercians ）`, `方濟會（ Franciscans ）`, `耶穌會（ Society of Jesus ）`], ans:2, exp:`【資料依據】Britannica:Franciscans；Britannica:Franciscans summary
+  {q:`歐洲中世紀修會的某個分會會規如此陳述：「兄弟們不能私有任何東西；無論是一所房屋、一塊地、或其他東西，都不能擁有；但應自視是這世界上的朝聖者和外方人，以貧窮和謙讓服侍天主，富有信心的沿路乞食。」這最可能是那一個修會的會規？`, opts:[`本篤會（ Benedictine Confederation ）`, `西多會（ Cistercians ）`, `方濟會（ Franciscans ）`, `耶穌會（ Society of Jesus ）`], ans:2, exp:`【資料依據】Britannica:Franciscans；Britannica:Franciscans summary
 【說明】方濟會強調修士不得擁有個人或團體財產,符合題幹會規。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/topic/Franciscans
@@ -195,12 +196,12 @@ https://britannica.com/summary/Franciscans`},
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/event/East-West-Schism-1054
 https://britannica.com/topic/Eastern-Orthodoxy`},
-  {q:`第二次世界大戰後所成立的許多新興國家，大部分在經濟上都屬低度開發。在西元 1955 年的一場會 議之後，以「第三世界（ The Third World ）」指稱這類國家，以別於美國與蘇聯等資本主義國家或共 產主義工業化國家，該會議的名稱是：`, opts:[`開羅會議（ Cairo Conference ）`, `亞非會議（ Asian-African Conference ）`, `雅爾達會議（ Yalta Conference ）`, `波茨坦會議（ Potsdam Conference ）`], ans:1, exp:`【資料依據】美國國務院史料:Bandung Conference；Britannica:Non-Aligned Movement
+  {q:`第二次世界大戰後所成立的許多新興國家，大部分在經濟上都屬低度開發。在西元 1955 年的一場會議之後，以「第三世界（ The Third World ）」指稱這類國家，以別於美國與蘇聯等資本主義國家或共產主義工業化國家，該會議的名稱是：`, opts:[`開羅會議（ Cairo Conference ）`, `亞非會議（ Asian-African Conference ）`, `雅爾達會議（ Yalta Conference ）`, `波茨坦會議（ Potsdam Conference ）`], ans:1, exp:`【資料依據】美國國務院史料:Bandung Conference；Britannica:Non-Aligned Movement
 【說明】1955年萬隆(亞非)會議有29國參加,後來促成不結盟運動與第三世界的團結。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://history.state.gov/milestones/1953-1960/bandung-conf
 https://britannica.com/topic/Non-Aligned-Movement`},
-  {q:`馬克思（ Karl Marx ）曾經稱讚某一歷史文獻是「人類歷史上的第一個人權宣言」，此一文獻概念源 於歐洲啓蒙運動的「天賦人權」思想，宣示「主權在民」主張，此一文獻指的是：`, opts:[`共產宣言（ The Communist Manifesto ）`, `人權與公民權宣言（ Declaration of the Rights of Man and Citizen ）`, `獨立宣言（ Declaration of Independence ）`, `網球場宣言（ Oath of the Tennis Court ）`], ans:2, exp:`【資料依據】依考選部公布答案
+  {q:`馬克思（ Karl Marx ）曾經稱讚某一歷史文獻是「人類歷史上的第一個人權宣言」，此一文獻概念源於歐洲啓蒙運動的「天賦人權」思想，宣示「主權在民」主張，此一文獻指的是：`, opts:[`共產宣言（ The Communist Manifesto ）`, `人權與公民權宣言（ Declaration of the Rights of Man and Citizen ）`, `獨立宣言（ Declaration of Independence ）`, `網球場宣言（ Oath of the Tennis Court ）`], ans:2, exp:`【資料依據】依考選部公布答案
 【說明】本題暫無可引用的公開來源
 【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
   {q:`下列何者與拿破崙政權垮臺無關？`, opts:[`經濟封鎖英國`, `半島戰爭`, `入侵埃及`, `與俄國開戰`], ans:2, exp:`【資料依據】Britannica:Napoleonic Wars；Britannica Kids:Napoleon I
@@ -208,7 +209,7 @@ https://britannica.com/topic/Non-Aligned-Movement`},
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/summary/Napoleonic-Wars
 https://kids.britannica.com/students/article/Napoleon-I/276025`},
-  {q:`由於帝國的擴張，促成歐亞大陸長距離貿易之發展，加上軍隊與商隊之頻繁移動，將源自東方的鼠 疫傳入歐洲，於 14 世紀造成大量人口死亡，此一帝國為：`, opts:[`羅馬帝國`, `伊斯蘭帝國`, `蒙古帝國`, `鄂圖曼帝國`], ans:2, exp:`【資料依據】Britannica:Pax Mongolica；Britannica:Silk Road
+  {q:`由於帝國的擴張，促成歐亞大陸長距離貿易之發展，加上軍隊與商隊之頻繁移動，將源自東方的鼠疫傳入歐洲，於 14 世紀造成大量人口死亡，此一帝國為：`, opts:[`羅馬帝國`, `伊斯蘭帝國`, `蒙古帝國`, `鄂圖曼帝國`], ans:2, exp:`【資料依據】Britannica:Pax Mongolica；Britannica:Silk Road
 【說明】蒙古帝國擴張促成歐亞商路暢通(蒙古和平),14世紀中葉黑死病沿絲路傳入歐洲。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/event/Pax-Mongolica
@@ -218,11 +219,11 @@ https://britannica.com/topic/Silk-Road-trade-route`},
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/topic/Church-of-England
 https://britannica.com/biography/Catherine-of-Aragon`},
-  {q:`旅行團參觀一座古代建築，發現正面柱廊刻了一行文字，意為：「呂奇烏斯的兒子，三度執政官瑪 爾庫斯．阿格里巴建造此廟」。這一座古代建築是：`, opts:[`帕德嫩神廟（ Parthenon ）`, `卡納克神廟（ Karnak ）`, `萬神廟（ Pantheon ）`, `德爾菲神廟（ Delphi ）`], ans:2, exp:`【資料依據】Britannica:Pantheon
+  {q:`旅行團參觀一座古代建築，發現正面柱廊刻了一行文字，意為：「呂奇烏斯的兒子，三度執政官瑪爾庫斯．阿格里巴建造此廟」。這一座古代建築是：`, opts:[`帕德嫩神廟（ Parthenon ）`, `卡納克神廟（ Karnak ）`, `萬神廟（ Pantheon ）`, `德爾菲神廟（ Delphi ）`], ans:2, exp:`【資料依據】Britannica:Pantheon
 【說明】羅馬萬神廟最初由阿格里巴於前27年起建,門廊銘文紀念阿格里巴(哈德良時期重建)。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/topic/Pantheon-building-Rome-Italy`},
-  {q:`巴黎聖母院（ Notre-Dame ）是歐洲中世紀哥德式建築的經典，融和各種建築元素，下列何者非其特 色？`, opts:[`尖拱門`, `飛梁`, `圓頂`, `彩色玻璃`], ans:2, exp:`【資料依據】Britannica:Notre-Dame de Paris；Britannica:Gothic art
+  {q:`巴黎聖母院（ Notre-Dame ）是歐洲中世紀哥德式建築的經典，融和各種建築元素，下列何者非其特色？`, opts:[`尖拱門`, `飛梁`, `圓頂`, `彩色玻璃`], ans:2, exp:`【資料依據】Britannica:Notre-Dame de Paris；Britannica:Gothic art
 【說明】哥德式教堂特色為尖拱、肋拱、飛扶壁與彩色玻璃;圓頂為羅馬式與文藝復興建築特色,非聖母院特色。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/topic/Notre-Dame-de-Paris
@@ -244,7 +245,7 @@ https://archives.gov/milestone-documents/19th-amendment`},
 【官方連結】https://britannica.com/technology/phonograph
 https://nps.gov/edis/learn/kidsyouth/the-phonograph.htm
 https://loc.gov/item/today-in-history/august-12/`},
-  {q:`下列那一個是英國首度向北美殖民地直接徵稅的稅法，造成殖民地人民的不滿，而喊出「沒有代表， 不納稅（ No taxation without representation ）」？`, opts:[`印花稅`, `茶葉稅`, `土地稅`, `遺產稅`], ans:0, exp:`【資料依據】Britannica:Stamp Act；Britannica:taxation without representation
+  {q:`下列那一個是英國首度向北美殖民地直接徵稅的稅法，造成殖民地人民的不滿，而喊出「沒有代表，不納稅（ No taxation without representation ）」？`, opts:[`印花稅`, `茶葉稅`, `土地稅`, `遺產稅`], ans:0, exp:`【資料依據】Britannica:Stamp Act；Britannica:taxation without representation
 【說明】1765年印花稅法是英國國會首次對北美殖民地直接徵稅,引發「無代表不納稅」口號。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/event/Stamp-Act-Great-Britain-1765
@@ -259,18 +260,18 @@ https://archives.gov/milestone-documents/declaration-of-independence`},
 部分敘述本解析未逐一取得來源。
 【官方連結】https://whc.unesco.org/en/list/592/
 https://britannica.com/place/Indonesia/Cultural-life`},
-  {q:`在經濟大恐慌期間，美國總統羅斯福採行那位經濟學家的理論，用消費來刺激繁榮，推行一連串「新 政」措施？`, opts:[`恩格斯（ Friedrich Engels ）`, `凱因斯（ John Maynard Keynes ）`, `亞當斯密（ Adam Smith ）`, `李嘉圖（ David Ricardo ）`], ans:1, exp:`【資料依據】Britannica:John Maynard Keynes；Britannica:Second New Deal；Britannica:Franklin D. Roosevelt
+  {q:`在經濟大恐慌期間，美國總統羅斯福採行那位經濟學家的理論，用消費來刺激繁榮，推行一連串「新政」措施？`, opts:[`恩格斯（ Friedrich Engels ）`, `凱因斯（ John Maynard Keynes ）`, `亞當斯密（ Adam Smith ）`, `李嘉圖（ David Ricardo ）`], ans:1, exp:`【資料依據】Britannica:John Maynard Keynes；Britannica:Second New Deal；Britannica:Franklin D. Roosevelt
 【說明】凱因斯主張以政府支出與赤字財政刺激需求,其理論與美國新政相連結;其餘三人不符。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/summary/John-Maynard-Keynes
 https://britannica.com/place/United-States/The-second-New-Deal-and-the-Supreme-Court
 https://britannica.com/biography/Franklin-D-Roosevelt/The-Second-New-Deal`},
-  {q:`在拿破崙戰爭時期，領導南美各邦組織「大哥倫比亞共和國」（ Gran Colombia ），被中南美洲人民 共推為解放者的是：`, opts:[`切革瓦拉（ Che Guevara ）`, `伊達爾哥（ Miguel Hidalgo ）`, `卡斯楚（ Fidel Castro ）`, `玻利瓦（ Simón Bolívar ）`], ans:3, exp:`【資料依據】Britannica:Liberation of New Granada；Britannica:Simón Bolívar
+  {q:`在拿破崙戰爭時期，領導南美各邦組織「大哥倫比亞共和國」（ Gran Colombia ），被中南美洲人民共推為解放者的是：`, opts:[`切革瓦拉（ Che Guevara ）`, `伊達爾哥（ Miguel Hidalgo ）`, `卡斯楚（ Fidel Castro ）`, `玻利瓦（ Simón Bolívar ）`], ans:3, exp:`【資料依據】Britannica:Liberation of New Granada；Britannica:Simón Bolívar
 【說明】玻利瓦1819年建立大哥倫比亞並任總統,被稱為「解放者」。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/biography/Simon-Bolivar/Liberation-of-New-Granada
 https://britannica.com/summary/Simon-Bolivar`},
-  {q:`日本於 12 世紀末至 19 世紀中形成封建勢力割據局面，史稱「幕府時代」，其中建立「江戶幕府」 的人是誰？`, opts:[`源賴朝`, `織田信長`, `豐臣秀吉`, `德川家康`], ans:3, exp:`【資料依據】Britannica:Tokugawa Ieyasu；Britannica:shogunate
+  {q:`日本於 12 世紀末至 19 世紀中形成封建勢力割據局面，史稱「幕府時代」，其中建立「江戶幕府」的人是誰？`, opts:[`源賴朝`, `織田信長`, `豐臣秀吉`, `德川家康`], ans:3, exp:`【資料依據】Britannica:Tokugawa Ieyasu；Britannica:shogunate
 【說明】德川家康1603年建立江戶幕府;幕府時代約1192至1867年。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/biography/Tokugawa-Ieyasu
@@ -280,17 +281,17 @@ https://britannica.com/topic/shogunate`},
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/technology/Manila-galleon
 https://britannica.com/place/Philippines/The-Spanish-period`},
-  {q:`西元 1912 年至 1926 年間，日本所推行的政治體制與政策，其內容符合現代民主，實施政黨政治， 以眾議院多數黨黨魁組閣為慣例。此體制被稱為：`, opts:[`民本主義`, `護憲運動`, `藩閥政治`, `大正民主`], ans:3, exp:`【資料依據】Britannica:Taishō period；Britannica Kids:Katō Takaaki
+  {q:`西元 1912 年至 1926 年間，日本所推行的政治體制與政策，其內容符合現代民主，實施政黨政治，以眾議院多數黨黨魁組閣為慣例。此體制被稱為：`, opts:[`民本主義`, `護憲運動`, `藩閥政治`, `大正民主`], ans:3, exp:`【資料依據】Britannica:Taishō period；Britannica Kids:Katō Takaaki
 【說明】大正時期(1912至1926)政黨政治興盛,1918年首個政黨內閣,1925年實施男子普選。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/event/Taisho-period
 https://kids.britannica.com/students/article/Kato-Takaaki/328017`},
-  {q:`明治維新運動展開之後，日本政府於西元 1871 年派使節團前往歐美考察。根據此次考察經驗，日本 政府制定三大政策，其中不包含下列那一項？`, opts:[`殖產興業`, `軍國主義`, `文明開化`, `富國強兵`], ans:1, exp:`【資料依據】Britannica:Meiji Restoration；Britannica:Iwakura Tomomi
+  {q:`明治維新運動展開之後，日本政府於西元 1871 年派使節團前往歐美考察。根據此次考察經驗，日本政府制定三大政策，其中不包含下列那一項？`, opts:[`殖產興業`, `軍國主義`, `文明開化`, `富國強兵`], ans:1, exp:`【資料依據】Britannica:Meiji Restoration；Britannica:Iwakura Tomomi
 【說明】明治政府口號為富國強兵與文明開化,1871年派岩倉使節團考察;軍國主義不屬此政策。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/event/Meiji-Restoration
 https://britannica.com/biography/Iwakura-Tomomi`},
-  {q:`歷經十字軍，歐洲 12 世紀逐漸從中世紀的商業停滯中復甦，貿易轉趨活絡，並開始出現一個國際性 的市集，將原有的兩大商業區義大利北部與法蘭德斯（ Flanders ）串連起來。這個國際性市集可能位 於那一個地區？`, opts:[`西班牙賽維爾（ Seville ）`, `葡萄牙里斯本（ Lisbon ）`, `法國香檳（ Champagne ）`, `德國漢堡（ Hamburg ）`], ans:2, exp:`【資料依據】Britannica:Champagne Fair；Britannica:Champagne region
+  {q:`歷經十字軍，歐洲 12 世紀逐漸從中世紀的商業停滯中復甦，貿易轉趨活絡，並開始出現一個國際性的市集，將原有的兩大商業區義大利北部與法蘭德斯（ Flanders ）串連起來。這個國際性市集可能位於那一個地區？`, opts:[`西班牙賽維爾（ Seville ）`, `葡萄牙里斯本（ Lisbon ）`, `法國香檳（ Champagne ）`, `德國漢堡（ Hamburg ）`], ans:2, exp:`【資料依據】Britannica:Champagne Fair；Britannica:Champagne region
 【說明】12至13世紀香檳市集連結法蘭德斯、德國、義大利,為歐洲國際商業與金融中心。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/topic/Champagne-Fair
@@ -310,58 +311,58 @@ https://britannica.com/art/pottery/Song-dynasty-960-1279-ce`},
 【說明】玄奘629年赴印、645年返國,譯經約75部1335卷,Britannica稱其譯經嚴謹。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/biography/Xuanzang`},
-  {q:`臺灣第一座以史前和原住民文化為主，集合了博物館、考古遺址和自然生態公園的博物館，設於那 個史前文化遺址中？`, opts:[`八仙洞遺址`, `圓山遺址`, `十三行遺址`, `卑南遺址`], ans:3, exp:`【資料依據】文化部博物館資料；史前館:簡介；史前館:卑南遺址
+  {q:`臺灣第一座以史前和原住民文化為主，集合了博物館、考古遺址和自然生態公園的博物館，設於那個史前文化遺址中？`, opts:[`八仙洞遺址`, `圓山遺址`, `十三行遺址`, `卑南遺址`], ans:3, exp:`【資料依據】文化部博物館資料；史前館:簡介；史前館:卑南遺址
 【說明】國立臺灣史前文化博物館緣起於卑南遺址搶救,並設卑南遺址公園,集博物館、考古遺址與自然生態公園於一體。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://museums.moc.gov.tw/MusData/Detail?museumsId=a38e0c45-52e3-40a4-be7e-a4f2d9dbe6d9
 https://www.nmp.gov.tw/cp.aspx?n=2074
 https://www.nmp.gov.tw/cl.aspx?n=8830`},
-  {q:`臺灣為了開採地方資源而修築一些產業鐵道，下列那二者係為開採煤礦而修築的產業鐵道？①平溪 線 ②內灣線 ③集集線 ④阿里山線`, opts:[`①②`, `①③`, `②④`, `③④`], ans:0, exp:`【資料依據】新北市博物館:平溪線；國家檔案局:內灣線；日月潭管理處:集集線；林業署:阿里山林鐵
+  {q:`臺灣為了開採地方資源而修築一些產業鐵道，下列那二者係為開採煤礦而修築的產業鐵道？①平溪線 ②內灣線 ③集集線 ④阿里山線`, opts:[`①②`, `①③`, `②④`, `③④`], ans:0, exp:`【資料依據】新北市博物館:平溪線；國家檔案局:內灣線；日月潭管理處:集集線；林業署:阿里山林鐵
 【說明】平溪線為運煤興建,內灣線運輸山區礦產(含煤)與林產;集集線為興建日月潭水力發電運送器材,阿里山線為林業,故選12。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://museum.ntpc.gov.tw/xmdoc/cont?xsmsid=0G275735901206394658&sid=0G297833792570223136
 https://archives.gov.tw/tw/arctw/69-1898.html
 https://sunmoonlake.gov.tw/video/Publications?A=83&Id=6&P=1
 https://recreation.forest.gov.tw/Forestry/FR?typ_id=0900041`},
-  {q:`臺灣鐵路局因應旅遊風潮，配合在地休閒產業，在車站外觀添加許多在地文化元素。下列那個車站 最可能加入鳳梨與飛行傘等裝飾？`, opts:[`瑞芳站`, `民雄站`, `鹿野站`, `冬山站`], ans:2, exp:`【資料依據】臺東縣觀光:鹿野高台；東管處:鹿野
+  {q:`臺灣鐵路局因應旅遊風潮，配合在地休閒產業，在車站外觀添加許多在地文化元素。下列那個車站最可能加入鳳梨與飛行傘等裝飾？`, opts:[`瑞芳站`, `民雄站`, `鹿野站`, `冬山站`], ans:2, exp:`【資料依據】臺東縣觀光:鹿野高台；東管處:鹿野
 【說明】鹿野高台為熱氣球與飛行傘活動場地,鄰近鹿野站。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://tour.taitung.gov.tw/zh-tw/attraction/details/270
 https://www.erv-nsa.gov.tw/zh-tw/attractions/detail/3`},
-  {q:`夜市是外國遊客遊臺時必訪之地，也為臺灣創造了不容小覷的銅板經濟。夜市的經濟優勢主要來自 於攤販產生群落，可吸引大量觀光人潮，此優勢最適合以下列那一個概念來說明？`, opts:[`產業連鎖`, `垂直分工`, `水平合作`, `聚集經濟`], ans:3, exp:`【資料依據】政大地政:聚集經濟研究(學術)
+  {q:`夜市是外國遊客遊臺時必訪之地，也為臺灣創造了不容小覷的銅板經濟。夜市的經濟優勢主要來自於攤販產生群落，可吸引大量觀光人潮，此優勢最適合以下列那一個概念來說明？`, opts:[`產業連鎖`, `垂直分工`, `水平合作`, `聚集經濟`], ans:3, exp:`【資料依據】政大地政:聚集經濟研究(學術)
 【說明】聚集經濟指同類產業或店家集中在同一區位所產生的外部利益,夜市攤販群聚即為例。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://landeconomics.nccu.edu.tw/upload/29/download_file/5131/10-02-6,%E5%8F%B0%E7%81%A3%E8%A3%BD%E9%80%A0%E6%A5%AD%E9%83%BD%E5%B8%82%E8%81%9A%E9%9B%86%E7%B6%93%E2%80%A6_%E5%A7%9C%E6%A8%B9%E7%BF%B0,%E9%BB%83%E4%BB%81%E5%BE%B7.pdf`},
-  {q:`臺灣降雨時空分布不均，其中以中南部夏雨集中率較高。下列臺灣河川的那一種特色，與此現象關 係最密切？`, opts:[`河川東西分流`, `河川坡陡流急`, `河川多荒溪型`, `河川東長西短`], ans:2, exp:`【資料依據】水利署:河川特性；國家災防中心
+  {q:`臺灣降雨時空分布不均，其中以中南部夏雨集中率較高。下列臺灣河川的那一種特色，與此現象關係最密切？`, opts:[`河川東西分流`, `河川坡陡流急`, `河川多荒溪型`, `河川東長西短`], ans:2, exp:`【資料依據】水利署:河川特性；國家災防中心
 【說明】水利署指臺灣河川流短坡陡、洪枯流量懸殊,豐枯水量比中部約8比2、南部約9比1,與夏雨集中相關。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://wrap.gov.tw/pro12.aspx?type=0201000000
 https://dra.ncdr.nat.gov.tw/Frontend/Disaster/RiskDetail/BAL0000022`},
-  {q:`西元 2009 年莫拉克颱風導致南臺灣發生嚴重的水患，災後政府鼓勵屏東縣民眾「養水種電」，將受 災的魚塭空地租給業者架設太陽能面板發電以收取租金。改魚塭為「養水種電」，還可減緩下列那 項環境問題繼續惡化？`, opts:[`河水污染`, `空氣污染`, `地層下陷`, `土壤液化`], ans:2, exp:`【資料依據】科技大觀園；屏東縣政府
+  {q:`西元 2009 年莫拉克颱風導致南臺灣發生嚴重的水患，災後政府鼓勵屏東縣民眾「養水種電」，將受災的魚塭空地租給業者架設太陽能面板發電以收取租金。改魚塭為「養水種電」，還可減緩下列那項環境問題繼續惡化？`, opts:[`河水污染`, `空氣污染`, `地層下陷`, `土壤液化`], ans:2, exp:`【資料依據】科技大觀園；屏東縣政府
 【說明】屏東縣為改善長期地層下陷,並利用莫拉克受災土地,2010年起推動養水種電。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://scitechvista.nat.gov.tw/Article/C000003/detail?ID=b76d0e7c-e27e-4956-8e85-dfa4597eabf1
 https://pge.pthg.gov.tw/%E9%A4%8A%E6%B0%B4%E7%A8%AE%E9%9B%BB`},
-  {q:`下列為臺灣中部五條河川（依首字筆畫排列），由北到南排列的正確順序為何？①大甲溪 ②大 安溪 ③中港溪 ④北港溪 ⑤後龍溪`, opts:[`①③⑤②④`, `②①③⑤④`, `③⑤②①④`, `⑤②①③④`], ans:2, exp:`【資料依據】水利署:河川資料；水利署:河川分類
+  {q:`下列為臺灣中部五條河川（依首字筆畫排列），由北到南排列的正確順序為何？①大甲溪 ②大安溪 ③中港溪 ④北港溪 ⑤後龍溪`, opts:[`①③⑤②④`, `②①③⑤④`, `③⑤②①④`, `⑤②①③④`], ans:2, exp:`【資料依據】水利署:河川資料；水利署:河川分類
 【說明】臺灣中部河川由北到南為中港溪、後龍溪、大安溪、大甲溪、烏溪、濁水溪、北港溪,題目五條依序為35214。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://www.wra.gov.tw/wracb/cp.aspx?n=41540
 https://www.wra.gov.tw/cp.aspx?n=3258`},
-  {q:`近年來中國積極援助非洲某國從事交通、教育等基礎建設，以換取穩定的石油供應。非洲某國最可 能是：`, opts:[`南非`, `肯亞`, `坦尚尼亞`, `奈及利亞`], ans:3, exp:`【資料依據】中國外交部:奈及利亞投資
+  {q:`近年來中國積極援助非洲某國從事交通、教育等基礎建設，以換取穩定的石油供應。非洲某國最可能是：`, opts:[`南非`, `肯亞`, `坦尚尼亞`, `奈及利亞`], ans:3, exp:`【資料依據】中國外交部:奈及利亞投資
 【說明】奈及利亞為非洲產油大國,外交部稱中國對奈投資累計逾200億美元,含石油開採。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://fmprc.gov.cn/mfa_eng/xw/zwbd/202405/t20240530_11365387.html`},
-  {q:`上海市工商發達，與周邊的長江三角洲構成中國規模最大的經濟區。此經濟區工商發展快速和下列 那項因素關係最密切？`, opts:[`農產豐饒`, `冬暖夏涼`, `水運要津`, `土壤肥沃`], ans:2, exp:`【資料依據】Britannica:Shanghai；Britannica Kids:Shanghai
+  {q:`上海市工商發達，與周邊的長江三角洲構成中國規模最大的經濟區。此經濟區工商發展快速和下列那項因素關係最密切？`, opts:[`農產豐饒`, `冬暖夏涼`, `水運要津`, `土壤肥沃`], ans:2, exp:`【資料依據】Britannica:Shanghai；Britannica Kids:Shanghai
 【說明】上海位長江口,控制長江流域貿易與航運,長三角運河網密集。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/place/Shanghai
 https://kids.britannica.com/students/article/Shanghai/277018`},
-  {q:`近年來中國在邊界地區開闢不少通商口岸，其中「霍爾果斯」口岸處處可見金髮藍眼的白皮膚商人。 該口岸最有可能位於下列那一個省級行政區？`, opts:[`雲南`, `西藏`, `廣西`, `新疆`], ans:3, exp:`【資料依據】Britannica:Xinjiang；Britannica:China railways
+  {q:`近年來中國在邊界地區開闢不少通商口岸，其中「霍爾果斯」口岸處處可見金髮藍眼的白皮膚商人。該口岸最有可能位於下列那一個省級行政區？`, opts:[`雲南`, `西藏`, `廣西`, `新疆`], ans:3, exp:`【資料依據】Britannica:Xinjiang；Britannica:China railways
 【說明】霍爾果斯口岸位於新疆與哈薩克邊界,Britannica稱新疆西北與哈薩克接壤。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/place/Xinjiang
 https://britannica.com/place/China/Railways`},
-  {q:`「柴達木盆地南邊的察爾汗鹽湖是青海省重要的產鹽區，在湖面中有座修築在鹽蓋上的鹽橋。鋪路 者把鹽渣用壓路機壓碎，再澆上清水，等乾了之後，鹽就結晶成為結實光滑的道路；路上若出現坑 洞，只要在坑洞內灑些鹽粒，澆上鹵水，鹽粒很快融化，並凝結在路面上，坑凹處便完好如初。」 引文中鹽橋的形成與下列那一項氣候特徵的關係最密切？`, opts:[`年均溫低`, `蒸發旺盛`, `日照不足`, `日溫差大`], ans:1, exp:`【資料依據】Britannica:Qaidam Basin；Britannica:Qiangtang；Britannica:Kunlun Mountains
+  {q:`「柴達木盆地南邊的察爾汗鹽湖是青海省重要的產鹽區，在湖面中有座修築在鹽蓋上的鹽橋。鋪路者把鹽渣用壓路機壓碎，再澆上清水，等乾了之後，鹽就結晶成為結實光滑的道路；路上若出現坑洞，只要在坑洞內灑些鹽粒，澆上鹵水，鹽粒很快融化，並凝結在路面上，坑凹處便完好如初。」引文中鹽橋的形成與下列那一項氣候特徵的關係最密切？`, opts:[`年均溫低`, `蒸發旺盛`, `日照不足`, `日溫差大`], ans:1, exp:`【資料依據】Britannica:Qaidam Basin；Britannica:Qiangtang；Britannica:Kunlun Mountains
 【說明】柴達木盆地年雨量不足100毫米,察爾汗為中國最大鹽沼;乾燥與高蒸發使鹽類結晶。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/place/Qaidam-Basin
@@ -373,12 +374,12 @@ https://britannica.com/place/Kunlun-Mountains`},
 【官方連結】https://ndrc.gov.cn/xxgk/jd/jd/201510/t20151012_1183187.html
 https://gov.cn/zhengce/2015-10/13/content_2945874.htm
 https://xxgk.mot.gov.cn/jigou/zhghs/202006/t20200630_3320032.html`},
-  {q:`根據文獻記載，位於黑龍江省之五大連池的成因為：「一日地中忽出火，石塊飛騰，聲震四野，越 數日火熄，其地遂成池沼。」根據記載，五大連池的形成和下列那一作用關係最密切？`, opts:[`斷層作用`, `火山作用`, `河川襲奪`, `冰蝕作用`], ans:1, exp:`【資料依據】UNESCO預備名單:五大連池；UNESCO評估文件
+  {q:`根據文獻記載，位於黑龍江省之五大連池的成因為：「一日地中忽出火，石塊飛騰，聲震四野，越數日火熄，其地遂成池沼。」根據記載，五大連池的形成和下列那一作用關係最密切？`, opts:[`斷層作用`, `火山作用`, `河川襲奪`, `冰蝕作用`], ans:1, exp:`【資料依據】UNESCO預備名單:五大連池；UNESCO評估文件
 【說明】五大連池因1719至1721年老黑山、火燒山噴發,熔岩堵塞河道形成。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://whc.unesco.org/en/tentativelists/1632/
 https://whc.unesco.org/archive/2011/whc11-35com-inf.8B2e.pdf`},
-  {q:`香港具有山多平原少與海岸線曲折的地形特色，造就了許多獨特的觀光資源，如維多利亞港夜景、 太平山頂勝景與大嶼山頂上建大佛等。這些觀光資源的形成，與香港屬於下列那一種海岸地形有關？`, opts:[``, ``, ``, ``], ans:3, exp:`【資料依據】依考選部公布答案
+  {q:`香港具有山多平原少與海岸線曲折的地形特色，造就了許多獨特的觀光資源，如維多利亞港夜景、太平山頂勝景與大嶼山頂上建大佛等。這些觀光資源的形成，與香港屬於下列那一種海岸地形有關？`, opts:[`<img src="img/0302_49a.jpg" alt="選項A" loading="lazy">`, `<img src="img/0302_49b.jpg" alt="選項B" loading="lazy">`, `<img src="img/0302_49c.jpg" alt="選項C" loading="lazy">`, `<img src="img/0302_49d.jpg" alt="選項D" loading="lazy">`], ans:3, exp:`【資料依據】依考選部公布答案
 【說明】本題暫無可引用的公開來源
 【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
   {q:`美洲印第安人的阿茲特克文明，主要分布於下列何地？`, opts:[`墨西哥高原`, `西印度群島`, `猶加敦半島`, `安地斯山脈`], ans:0, exp:`【資料依據】Britannica:Aztec；Britannica:Valley of Mexico
@@ -396,45 +397,45 @@ https://kids.britannica.com/students/article/Great-Lakes/274640`},
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/place/European-Plain
 https://britannica.com/place/Germany/Drainage`},
-  {q:`歐盟各國合作致力生產民用飛機，其中以空中巴士公司最為有名。空中巴士公司的飛機組裝總廠位 於下列那一個國家？`, opts:[`法國`, `德國`, `比利時`, `西班牙`], ans:0, exp:`【資料依據】空中巴士:法國據點
+  {q:`歐盟各國合作致力生產民用飛機，其中以空中巴士公司最為有名。空中巴士公司的飛機組裝總廠位於下列那一個國家？`, opts:[`法國`, `德國`, `比利時`, `西班牙`], ans:0, exp:`【資料依據】空中巴士:法國據點
 【說明】空中巴士總部與A320、A330、A350最終組裝線在法國圖盧茲。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://airbus.com/en/about-us/our-worldwide-presence/airbus-in-europe/airbus-in-france`},
-  {q:`擁有「加賀百萬石」之稱的金澤市，屬於冬季降水量大的都市。造成金澤市冬季降水明顯的原因， 主要為下列何者？`, opts:[`沿岸有暖流流經`, `海洋水氣對流旺盛`, `位於西北季風迎風側`, `位於東北季風迎風側`], ans:2, exp:`【資料依據】日本氣象廳:北陸；Britannica:Sea of Japan
+  {q:`擁有「加賀百萬石」之稱的金澤市，屬於冬季降水量大的都市。造成金澤市冬季降水明顯的原因，主要為下列何者？`, opts:[`沿岸有暖流流經`, `海洋水氣對流旺盛`, `位於西北季風迎風側`, `位於東北季風迎風側`], ans:2, exp:`【資料依據】日本氣象廳:北陸；Britannica:Sea of Japan
 【說明】冬季西北季風帶西伯利亞冷空氣經日本海吸收水氣,於日本海側山地迎風面形成豪雪。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://data.jma.go.jp/cpd/longfcst/en/tourist/file/Hokuriku.html
 https://britannica.com/place/Sea-of-Japan`},
-  {q:`下表為旅行社放在行前須知供遊客參考的氣候資料。就該地的氣溫與雨量特徵判斷，其旅遊行程最 可能為下列何者？ 月份 1 月 2 月 3 月 4 月 5 月 6 月 7 月 8 月 9 月 10 月 11 月 12 月 平均氣溫（℃） 2.1 2.2 5 10.9 16.1 20.2 24.3 26.2 21.6 15.5 9.9 4.9 降雨量（毫米） 190.8 129.1 103 92.1 98.1 117.2 181.8 133.9 157.4 158.7 197 219.3`, opts:[`千年古都－釜慶古都楓紅`, `日本紅葉最前線－北海道之旅`, `月光米的故鄉－新潟滑雪之旅`, `朝鮮生活體驗營－首爾闔家 FUN 假趣`], ans:2, exp:`【資料依據】日本氣象廳:北陸
+  {q:`下表為旅行社放在行前須知供遊客參考的氣候資料。就該地的氣溫與雨量特徵判斷，其旅遊行程最可能為下列何者？（表格：1～12 月平均氣溫（℃）依序為 2.1、2.2、5、10.9、16.1、20.2、24.3、26.2、21.6、15.5、9.9、4.9；降雨量（毫米）依序為 190.8、129.1、103、92.1、98.1、117.2、181.8、133.9、157.4、158.7、197、219.3）`, opts:[`千年古都－釜慶古都楓紅`, `日本紅葉最前線－北海道之旅`, `月光米的故鄉－新潟滑雪之旅`, `朝鮮生活體驗營－首爾闔家 FUN 假趣`], ans:2, exp:`【資料依據】日本氣象廳:北陸
 【說明】北陸日本海側冬季豪雪;表格冬季氣溫低、降水多,與新潟相符。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://data.jma.go.jp/cpd/longfcst/en/tourist/file/Hokuriku.html`},
-  {q:`黑糖被視為沖繩（ Okinawa ）的健康黑金，也是當地的經濟命脈之一。沖繩得以大量種植白甘蔗用以 製糖，與當地的何種環境條件有關？`, opts:[`丘陵地形廣`, `多珊瑚礁石`, `豐沛地下水`, `副熱帶季風氣候`], ans:3, exp:`【資料依據】Britannica:Ryukyu Islands；日本農水省:地理標示
+  {q:`黑糖被視為沖繩（ Okinawa ）的健康黑金，也是當地的經濟命脈之一。沖繩得以大量種植白甘蔗用以製糖，與當地的何種環境條件有關？`, opts:[`丘陵地形廣`, `多珊瑚礁石`, `豐沛地下水`, `副熱帶季風氣候`], ans:3, exp:`【資料依據】Britannica:Ryukyu Islands；日本農水省:地理標示
 【說明】琉球群島屬副熱帶氣候、雨量多,甘蔗為主要作物,黑糖自1623年起生產。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/place/Ryukyu-Islands
 https://maff.go.jp/e/policies/intel/gi_act/register/260319_2.html`},
-  {q:`泡菜是韓國的傳統食物，但是南北大不同。在北部地區，泡菜發酵的速度慢，多以漬汁方式製作， 因此泡菜汁多、口味清淡；而在南部地區，泡菜發酵的速度快，搭配魚醬醃製，因此泡菜汁少，口 味鹹重。造成南北部地區泡菜口味差異大的主因是：`, opts:[`雨量多寡`, `地形起伏`, `氣溫高低`, `溫差大小`], ans:2, exp:`【資料依據】Korea.net:泡菜；UNESCO:Kimjang
+  {q:`泡菜是韓國的傳統食物，但是南北大不同。在北部地區，泡菜發酵的速度慢，多以漬汁方式製作，因此泡菜汁多、口味清淡；而在南部地區，泡菜發酵的速度快，搭配魚醬醃製，因此泡菜汁少，口味鹹重。造成南北部地區泡菜口味差異大的主因是：`, opts:[`雨量多寡`, `地形起伏`, `氣溫高低`, `溫差大小`], ans:2, exp:`【資料依據】Korea.net:泡菜；UNESCO:Kimjang
 【說明】Korea.net指北部冬季較冷、泡菜較淡不辣,南部濕熱、較鹹;UNESCO稱泡菜反映各地氣候。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://korea.net/NewsFocus/Culture/view?articleId=131436
 https://ich.unesco.org/en/RL/kimjang-making-and-sharing-kimchi-in-the-republic-of-korea-00881`},
-  {q:`下圖為旅客去亞洲旅遊拍攝之照片：（甲）為越南北部一景（請看照片遠處），（乙）為土耳其西 南部（請看照片近處）。二者皆屬於下列何種地形景觀？`, opts:[`溶蝕地形`, `火山地形`, `海蝕地形`, `河積地形`], ans:0, exp:`【資料依據】UNESCO:下龍灣資料；UNESCO:棉堡
+  {q:`下圖為旅客去亞洲旅遊拍攝之照片：（甲）為越南北部一景（請看照片遠處），（乙）為土耳其西南部（請看照片近處）。二者皆屬於下列何種地形景觀？<br><img src="img/0302_58.jpg" alt="第58題附圖" loading="lazy">`, opts:[`溶蝕地形`, `火山地形`, `海蝕地形`, `河積地形`], ans:0, exp:`【資料依據】UNESCO:下龍灣資料；UNESCO:棉堡
 【說明】越南下龍灣為淹沒喀斯特塔,土耳其棉堡為鈣華梯田,兩者皆與石灰岩溶蝕/沉積相關。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://whc.unesco.org/document/154005
 https://whc.unesco.org/en/list/485/`},
-  {q:`若導遊帶隊從臺灣前往印度旅遊，在印度當地要與團員們確認時間，以臺灣時間為準，如何能得到 正確的印度時間？`, opts:[`撥慢 4 小時`, `撥快 4 小時`, `撥慢 2.5 小時`, `撥快 2.5 小時`], ans:2, exp:`【資料依據】國家時間與頻率標準實驗室；Britannica:Indian time zone
+  {q:`若導遊帶隊從臺灣前往印度旅遊，在印度當地要與團員們確認時間，以臺灣時間為準，如何能得到正確的印度時間？`, opts:[`撥慢 4 小時`, `撥快 4 小時`, `撥慢 2.5 小時`, `撥快 2.5 小時`], ans:2, exp:`【資料依據】國家時間與頻率標準實驗室；Britannica:Indian time zone
 【說明】臺灣為UTC+8,印度為UTC+5:30,印度比臺灣慢2.5小時。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://stdtime.gov.tw/chinese/details/details.htm
 https://britannica.com/science/Indian-time-zone`},
-  {q:`百餘年來東南亞地區的雨林逐年減少，除商業性伐林外，該地區雨林的破壞與下列那一產業的發展 關係最密切？`, opts:[`游耕`, `礦業`, `製造業`, `熱帶栽培業`], ans:3, exp:`【資料依據】Britannica:deforestation；Britannica Kids:rainforest
+  {q:`百餘年來東南亞地區的雨林逐年減少，除商業性伐林外，該地區雨林的破壞與下列那一產業的發展關係最密切？`, opts:[`游耕`, `礦業`, `製造業`, `熱帶栽培業`], ans:3, exp:`【資料依據】Britannica:deforestation；Britannica Kids:rainforest
 【說明】油棕、橡膠等種植園與伐木是東南亞雨林消失主因。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/science/deforestation
 https://kids.britannica.com/students/article/rainforest/275197`},
-  {q:`我國外交部網頁中對某國的敘述如下：「是世界最大群島國家，全國共 17,508 個大小島嶼，陸地總 面積約 192 萬平方公里，居世界第 13 位。…為太平洋及印度洋間要衝，戰略地位重要。」該國的戰 略位置使其曾被下列那一個國家長期殖民？`, opts:[`美國`, `法國`, `荷蘭`, `西班牙`], ans:2, exp:`【資料依據】外交部:印尼國情；外交部通訊:印尼
+  {q:`我國外交部網頁中對某國的敘述如下：「是世界最大群島國家，全國共 17,508 個大小島嶼，陸地總面積約 192 萬平方公里，居世界第 13 位。…為太平洋及印度洋間要衝，戰略地位重要。」該國的戰略位置使其曾被下列那一個國家長期殖民？`, opts:[`美國`, `法國`, `荷蘭`, `西班牙`], ans:2, exp:`【資料依據】外交部:印尼國情；外交部通訊:印尼
 【說明】外交部稱印尼為世界最大群島國家,並提及曾歷經荷蘭、英國、日本殖民,其中荷蘭殖民最長。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://mofa.gov.tw/CountryInfo.aspx?CASN=5&n=5&sms=33&s=176
@@ -448,36 +449,36 @@ https://multilingual.mofa.gov.tw/web/web_UTF-8/out/2606/travel_6.htm`},
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/topic/slash-and-burn-agriculture
 https://britannica.com/science/deforestation`},
-  {q:`這個都市「是一神（論）的殿堂、是兩個民族的首都、是三個宗教的聖地，而且是唯一擁有兩種存 在的都市：天國與人間。」文中描述的最可能是：`, opts:[`麥加`, `拉薩`, `耶路撒冷`, `伊斯坦堡`], ans:2, exp:`【資料依據】Britannica:Jerusalem；Britannica:Modern Jerusalem
+  {q:`這個都市「是一神（論）的殿堂、是兩個民族的首都、是三個宗教的聖地，而且是唯一擁有兩種存在的都市：天國與人間。」文中描述的最可能是：`, opts:[`麥加`, `拉薩`, `耶路撒冷`, `伊斯坦堡`], ans:2, exp:`【資料依據】Britannica:Jerusalem；Britannica:Modern Jerusalem
 【說明】耶路撒冷為猶太教、基督教、伊斯蘭教聖城,以色列1949年宣布為首都,地位仍有爭議。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/place/Jerusalem
 https://britannica.com/place/Jerusalem/Modern-Jerusalem`},
-  {q:`菲律賓的官方語言為英語與菲律賓語，其中菲律賓語為該國最通行的他加祿語。該語言與下列何者 屬於同一個語系？`, opts:[`苗語`, `印地語`, `毛利語`, `澳洲原住民語`], ans:2, exp:`【資料依據】Britannica:Tagalog language；Britannica Kids:language
+  {q:`菲律賓的官方語言為英語與菲律賓語，其中菲律賓語為該國最通行的他加祿語。該語言與下列何者屬於同一個語系？`, opts:[`苗語`, `印地語`, `毛利語`, `澳洲原住民語`], ans:2, exp:`【資料依據】Britannica:Tagalog language；Britannica Kids:language
 【說明】他加祿語屬南島語系,毛利語亦屬南島語。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/topic/Tagalog-language
 https://kids.britannica.com/students/article/language/275372`},
-  {q:`曾在西元 2014 年造成恐慌的伊波拉病毒，已被發現了近 40 年，但仍然沒有疫苗可以防治。過去雖 曾爆發疫情，但病例數都僅數百人。西元 2014 年下半年，卻有超過一萬五千多名確定病例，這一波 疫情最嚴重的地區是：`, opts:[`北非`, `中非`, `西非`, `東非`], ans:2, exp:`【資料依據】依考選部公布答案
+  {q:`曾在西元 2014 年造成恐慌的伊波拉病毒，已被發現了近 40 年，但仍然沒有疫苗可以防治。過去雖曾爆發疫情，但病例數都僅數百人。西元 2014 年下半年，卻有超過一萬五千多名確定病例，這一波疫情最嚴重的地區是：`, opts:[`北非`, `中非`, `西非`, `東非`], ans:2, exp:`【資料依據】依考選部公布答案
 【說明】本題暫無可引用的公開來源
 【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
-  {q:`非洲礦產資源豐富，如西非多黃金，南非多鑽石，剛果盆地多銅礦。此一事實和下列何者關係最密 切？`, opts:[`火山噴發劇烈`, `板塊交接地帶`, `昔日曾為淺海`, `古老結晶岩層`], ans:3, exp:`【資料依據】Britannica:Congo Craton；Britannica:Kalahari Craton；Britannica:Africa Metallic deposits
+  {q:`非洲礦產資源豐富，如西非多黃金，南非多鑽石，剛果盆地多銅礦。此一事實和下列何者關係最密切？`, opts:[`火山噴發劇烈`, `板塊交接地帶`, `昔日曾為淺海`, `古老結晶岩層`], ans:3, exp:`【資料依據】Britannica:Congo Craton；Britannica:Kalahari Craton；Britannica:Africa Metallic deposits
 【說明】非洲由前寒武紀克拉通構成,古老結晶岩含金、銅、鈷等礦產。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/place/Congo-Craton
 https://britannica.com/place/Kalahari-Craton
 https://britannica.com/place/Africa/Metallic-deposits`},
-  {q:`鷸鴕（ kiwi ）又稱奇異鳥，是紐西蘭國鳥，其奇特之處在於因不用躲避蛇與走獸，且地面食物豐富， 不具飛行能力，過著陸棲的生活。造成紐西蘭出現這種特有鳥種的地理因素，主要為下列何者？`, opts:[`地處溫帶氣候區`, `地形高度落差大`, `位處板塊接觸帶`, `島嶼孤立基因庫`], ans:3, exp:`【資料依據】紐西蘭保育部:Kiwi；Britannica Kids:New Zealand
+  {q:`鷸鴕（ kiwi ）又稱奇異鳥，是紐西蘭國鳥，其奇特之處在於因不用躲避蛇與走獸，且地面食物豐富，不具飛行能力，過著陸棲的生活。造成紐西蘭出現這種特有鳥種的地理因素，主要為下列何者？`, opts:[`地處溫帶氣候區`, `地形高度落差大`, `位處板塊接觸帶`, `島嶼孤立基因庫`], ans:3, exp:`【資料依據】紐西蘭保育部:Kiwi；Britannica Kids:New Zealand
 【說明】奇異鳥不會飛,為紐西蘭特有;人類到來前無陸生掠食哺乳動物。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://doc.govt.nz/nature/native-animals/birds/birds-a-z/kiwi/
 https://kids.britannica.com/kids/article/New-Zealand/345755`},
-  {q:`澳大利亞的人口與政經重心，主要分布在東南沿海地帶。造成此一現象的主要原因，與該地的下列 何項特性關係最密切？`, opts:[`海岸線平直`, `東澳洋流流經`, `礦產資源豐富`, `氣候溫暖濕潤`], ans:3, exp:`【資料依據】Britannica Kids:Australia；Britannica:Australia Soils
+  {q:`澳大利亞的人口與政經重心，主要分布在東南沿海地帶。造成此一現象的主要原因，與該地的下列何項特性關係最密切？`, opts:[`海岸線平直`, `東澳洋流流經`, `礦產資源豐富`, `氣候溫暖濕潤`], ans:3, exp:`【資料依據】Britannica Kids:Australia；Britannica:Australia Soils
 【說明】澳洲人口集中於東與東南沿海,內陸乾旱,逾三分之二地區年雨量低於500毫米。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://kids.britannica.com/students/article/Australia/273020
 https://britannica.com/place/Australia/Soils`},
-  {q:`西元 1840 年代，歐洲探險家們開始從澳洲東部找尋一條貫通東、西兩岸的路線，但多壯志未酬，甚 至不幸喪生。探險家未能順利完成此項任務，最可能是受到下列那一項環境因素的限制？`, opts:[`高大崎嶇的山地`, `濕熱難耐的沼澤`, `綿亙無垠的沙漠`, `藤蔓叢生的雨林`], ans:2, exp:`【資料依據】Britannica:European exploration；Britannica:Charles Sturt；Britannica:Ludwig Leichhardt
+  {q:`西元 1840 年代，歐洲探險家們開始從澳洲東部找尋一條貫通東、西兩岸的路線，但多壯志未酬，甚至不幸喪生。探險家未能順利完成此項任務，最可能是受到下列那一項環境因素的限制？`, opts:[`高大崎嶇的山地`, `濕熱難耐的沼澤`, `綿亙無垠的沙漠`, `藤蔓叢生的雨林`], ans:2, exp:`【資料依據】Britannica:European exploration；Britannica:Charles Sturt；Britannica:Ludwig Leichhardt
 【說明】澳洲內陸為沙漠而非內海,探險家斯特、艾爾等深入內陸多受乾旱沙漠限制。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/topic/European-exploration/The-continental-interiors
@@ -488,17 +489,17 @@ https://britannica.com/biography/Ludwig-Leichhardt`},
 部分敘述本解析未逐一取得來源。
 【官方連結】https://britannica.com/place/Bering-Strait
 https://britannica.com/place/Bering-Sea`},
-  {q:`中國原產的獼猴桃，於西元 1904 年被引進紐西蘭後，經過品種改良成為該國最著名的外銷水果。該 水果又稱為下列何者？`, opts:[`開心果`, `鳳眼果`, `火龍果`, `奇異果`], ans:3, exp:`【資料依據】Te Ara:Kiwifruit；Te Ara:Kiwifruit page 2
+  {q:`中國原產的獼猴桃，於西元 1904 年被引進紐西蘭後，經過品種改良成為該國最著名的外銷水果。該水果又稱為下列何者？`, opts:[`開心果`, `鳳眼果`, `火龍果`, `奇異果`], ans:3, exp:`【資料依據】Te Ara:Kiwifruit；Te Ara:Kiwifruit page 2
 【說明】中國原產獼猴桃1904年引入紐西蘭,1959年改稱kiwifruit。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://teara.govt.nz/en/kiwifruit
 https://teara.govt.nz/en/kiwifruit/page-2`},
-  {q:`以下何者不是政府根據聯合國教科文組織所規範的世界遺產評定準則，選出之臺灣世界遺產潛力 點？`, opts:[`阿里山森林鐵路`, `棲蘭山檜木林`, `太魯閣國家公園`, `墾丁國家公園`], ans:3, exp:`【資料依據】文化部:臺灣世界遺產；文化部:Q&A
+  {q:`以下何者不是政府根據聯合國教科文組織所規範的世界遺產評定準則，選出之臺灣世界遺產潛力點？`, opts:[`阿里山森林鐵路`, `棲蘭山檜木林`, `太魯閣國家公園`, `墾丁國家公園`], ans:3, exp:`【資料依據】文化部:臺灣世界遺產；文化部:Q&A
 【說明】文化部公布臺灣世界遺產潛力點共18處,名單包含太魯閣、棲蘭山檜木林、阿里山林業暨鐵道文化景觀等,不含墾丁國家公園。
 部分敘述本解析未逐一取得來源。
 【官方連結】https://twh.boch.gov.tw/taiwan/index.aspx
 https://twh.boch.gov.tw/taiwan/qa_detail.aspx?id=47`},
-  {q:`下列那些敘述對韓國的介紹是正確的？①韓服原型源於高句麗壁畫，寬鬆的款式，適合韓屋的暖炕 生活，並予以穿者威嚴和優美的形象 ②代表韓國味的主要食品都屬於發酵的食品，其中最具代表 性的就是泡菜和各種醬料 ③一般韓國人所說的「烤肉」是指烤牛肉，如果用烤牛肉的作料來烤豬 肉，那則叫做「烤豬肉」，以區分兩者 ④韓國著名的人蔘因不同品種區分為白蔘和紅蔘，功效各異`, opts:[`僅①②④`, `僅①②③`, `僅②③④`, `①②③④`], ans:1, exp:`【資料依據】依考選部公布答案
+  {q:`下列那些敘述對韓國的介紹是正確的？①韓服原型源於高句麗壁畫，寬鬆的款式，適合韓屋的暖炕生活，並予以穿者威嚴和優美的形象 ②代表韓國味的主要食品都屬於發酵的食品，其中最具代表性的就是泡菜和各種醬料 ③一般韓國人所說的「烤肉」是指烤牛肉，如果用烤牛肉的作料來烤豬肉，那則叫做「烤豬肉」，以區分兩者 ④韓國著名的人蔘因不同品種區分為白蔘和紅蔘，功效各異`, opts:[`僅①②④`, `僅①②③`, `僅②③④`, `①②③④`], ans:1, exp:`【資料依據】依考選部公布答案
 【說明】本題暫無可引用的公開來源
 【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
   {q:`內政部針對「國家重要濕地」評選並予分級，下列何者不屬於國家重要濕地的級別？`, opts:[`國家級`, `國際級`, `區域級`, `地方級`], ans:2, exp:`【資料依據】全國法規資料庫:濕地保育法
