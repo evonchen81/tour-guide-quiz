@@ -32,6 +32,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
 .q-card.result-wrong{border-color:#fc8181;background:#fff5f5}
 .q-num{font-size:.8rem;color:#718096;margin-bottom:6px;font-weight:600}
 .q-text{font-size:1rem;color:#2d3748;margin-bottom:14px;line-height:1.6}
+.q-passage{white-space:pre-wrap;font-size:.95rem;color:#2d3748;line-height:1.7;background:#f7fafc;border-left:3px solid #cbd5e0;border-radius:6px;padding:12px 14px;margin-bottom:14px}
 .options{display:flex;flex-direction:column;gap:8px}
 .option-label{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:8px;border:1.5px solid #e2e8f0;cursor:pointer;transition:all .2s;line-height:1.5}
 .option-label:hover{background:#ebf8ff;border-color:#90cdf4}
@@ -101,7 +102,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
   <div class="header-top">
     <div>
       <div class="exam-title">106年 領隊英語 模擬測驗</div>
-      <div class="exam-sub">外語領隊人員 ／ 共81題・每題約1.23分・總分100分</div>
+      <div class="exam-sub">外語領隊人員 ／ 共80題・每題1.25分・總分100分</div>
     </div>
     <div class="timer-box" id="timerBox">
       <div class="timer-label">剩餘時間</div>
@@ -111,7 +112,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
   </div>
 </div>
 <div class="progress-area">
-  <div class="progress-info">已作答：<strong id="answeredCount">0</strong> / 81 題</div>
+  <div class="progress-info">已作答：<strong id="answeredCount">0</strong> / 80 題</div>
   <div class="dot-grid" id="dotGrid"></div>
 </div>
 </div>
@@ -141,87 +142,318 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
 </div>
 <script>
 const QUESTIONS = [
-  {q:`If you plan your trip carefully and learn to take____ , you can relax and enjoy yourself.`, opts:[`precipitation`, `precautions`, `presentations`, `precedence`], ans:1},
-  {q:`Having an important document ____ before or during your trip is the last thing you want to happen.`, opts:[`expire`, `exile`, `excel`, `exist`], ans:0},
-  {q:`Unlike local people, you’ll carry guide books, ____ maps, take photos and look up at buildings.`, opts:[`refer to`, `hang up`, `agree with`, `stand by`], ans:0},
-  {q:`How long before your ____ should you arrive at the airport?`, opts:[`depression`, `departure`, `deference`, `deficiency`], ans:1},
-  {q:`Companies use social network sites like Facebook ____ people can share information about the brand.`, opts:[`nonetheless`, `although`, `afterwards`, `so that`], ans:3},
-  {q:`Don’t ____trying to explain it to me. I’ll never understand.`, opts:[`pull my leg`, `see eye to eye`, `have a sweet tooth`, `waste your breath`], ans:3},
-  {q:`If the beach and the desert lose their ____ , visitors can always go skiing at Ski Dubai, an indoor ski resort.`, opts:[`approach`, `appeal`, `apparatus`, `appendix`], ans:1},
-  {q:`A: I’m so fed up! I lost my cell phone yesterday! B: ____`, opts:[`Cheer up. It’s not the end of the world.`, `Well done. Better late than never.`, `You can say that again. I couldn’t stand it.`, `I’m sure it’s tough, but time will heal all wounds.`], ans:0},
-  {q:`Tour operators regularly use ____ and the Internet to advertise their package holidays and tours.`, opts:[`brochures`, `brooches`, `brooks`, `brooms`], ans:0},
-  {q:`Find out why customers have come on holidays, what they want to do, and then help them to ____ their dream.`, opts:[`alternate`, `achieve`, `authorize`, `amend`], ans:1},
-  {q:`There is so much information to ____ through the Internet that it is easy not to find what you want.`, opts:[`aware`, `convince`, `browse`, `infer`], ans:2},
-  {q:`____ is a sum of money that is paid back to you, especially because you have paid too much or you are not happy with something you have.`, opts:[`Premium`, `Interest`, `Loan`, `Refund`], ans:3},
-  {q:`There is a ____ bus between the airport and the city center.`, opts:[`resort`, `shuttle`, `terminal`, `roundabout`], ans:1},
-  {q:`A terminal is an airport building that has all the ____ for passengers that are arriving or departing.`, opts:[`packages`, `stopovers`, `facilities`, `hubbubs`], ans:2},
-  {q:`If you want to change your booking, we will try to help you, but we cannot ____ that we will be able to do this.`, opts:[`assess`, `guarantee`, `propose`, `suppose`], ans:1},
-  {q:`Passenger: Are there any window seats available? Airport worker:____`, opts:[`I’m afraid there aren’t. The flight’s full.`, `Yes, of course. It’s just over there, next to the newsagent’s.`, `Right, I’ll go there. Gate G, you say?`, `Flight AZ402? Yes, that should be through by now.`], ans:0},
-  {q:`Passenger: ____ Airport worker: Yes. The cabin doors have been locked.`, opts:[`Is there any chance of an upgrade to First Class?`, `Is it too late to board?`, `Can I go to the front queue?`, `Is it OK to take my guitar on as hand luggage?`], ans:1},
-  {q:`Thinking about their medical needs ____ can save travelers a lot of time and trouble.`, opts:[`afterwards`, `irregularly`, `beforehand`, `abnormally`], ans:2},
-  {q:`Many tourists in Europe are Europeans themselves, ____ others come largely from Asia and the Americas.`, opts:[`while`, `once`, `since`, `thus`], ans:0},
-  {q:`When tourism is badly managed, it can destroy a place. Coasts, for example, are extremely ____.`, opts:[`voluntary`, `vulnerable`, `violent`, `various`], ans:1},
-  {q:`Overconsumption is having a serious ____ on natural resources.`, opts:[`demand`, `efficiency`, `component`, `impact`], ans:3},
-  {q:`As meat consumption grows, ____ the environmental and health consequences of producing it.`, opts:[`so do`, `so are`, `so have`, `so that`], ans:0},
-  {q:`If you ____ an event, you realize in advance that it may happen and you are prepared for it.`, opts:[`constitute`, `illustrate`, `anticipate`, `enhance`], ans:2},
-  {q:`An employee who can do business in more than one language is a valuable ____ to most companies.`, opts:[`asset`, `access`, `accent`, `alarm`], ans:0},
-  {q:`Even though Mandarin may soon become an important world language, it probably won’t be the ____ language because the writing system is too difficult.`, opts:[`regulated`, `ultimate`, `assimilated`, `dominant`], ans:3},
-  {q:`How many different kinds of ____ have you stayed in while traveling?`, opts:[`recommendation`, `organization`, `accommodation`, `complication`], ans:2},
-  {q:`In less developed regions, ____ eating uncooked dairy products, vegetables and salads.`, opts:[`avoid`, `maintain`, `convert`, `separate`], ans:0},
-  {q:`Anybody looking for a truly heavenly experience will think that they have walked into ____ at the Chocolate Show in New York.`, opts:[`lounge`, `paradise`, `festival`, `vision`], ans:1},
-  {q:`Your local travel agent can make a booking. Your booking must be _____ by a 10 percent deposit of the total amount of the fee.`, opts:[`accommodated`, `accompanied`, `composted`, `conserved`], ans:1},
-  {q:`Which dish sounds nicest to you, and which dish would you _____ like to try?`, opts:[`less`, `least`, `last`, `latest`], ans:1},
-  {q:`Hungry visitors mean good business, not only for our restauranteurs, but also for the farmers and fishermen who are their ____.`, opts:[`spices`, `starters`, `suppliers`, `symbols`], ans:2},
-  {q:`There is a piece of advice that responsible tourism organizations often give to travelers: “ Take only photographs; leave only ____”.`, opts:[`footprints`, `guidelines`, `leaflets`, `monuments`], ans:0},
-  {q:`Hong Kong ____ two parts: Hong Kong Island and Kowloon, separated by Victoria Harbors.`, opts:[`makes up`, `longs for`, `consists of`, `deals with`], ans:2},
-  {q:`A: Do you know____ tomorrow? B: I am afraid that it will have heavy showers.`, opts:[`what will the weather like`, `what the weather will be like`, `what the weather will like`, `what will be the weather like`], ans:1},
-  {q:`A: Which job might require some catering or ____ experience? B: Banquet server.`, opts:[`culinary`, `secretarial`, `engineering`, `political`], ans:0},
-  {q:`Tourist:____ Receptionist: It’s free.`, opts:[`Do you have an English version?`, `What can I do for you, sir?`, `What is the admission fee?`, `Are you ready to order?`], ans:2},
-  {q:`Tourist: May I take pictures here? Receptionist:____`, opts:[`Uh-huh, that’s interesting.`, `Oh, sorry! That’s not allowed.`, `Great! Here you go.`, `Yes, it’s on the second floor.`], ans:1},
-  {q:`Tourist: I’d like to buy a ____ to take back for my girlfriend. What do you recommend? Shop assistant: Would you like to take a look at these earrings?`, opts:[`sculpture`, `signature`, `sausage`, `souvenir`], ans:3},
-  {q:`Most visitors to Easter Island come specifically to see the 887 moai, _____ statues carved out of volcanic rock, scattered around the island.`, opts:[`instinctive`, `infinitesimal`, `enormous`, `encountered`], ans:2},
-  {q:`Over the years, Red Square has witnessed some of the most dramatic scenes in Russia’s noble but troubled history, from joyous _____ to bloody executions.`, opts:[`innoculation`, `coronations`, `meteorites`, `infrastructure`], ans:1},
-  {q:`Traveling from one city or country to another can _____ to the spread of disease.`, opts:[`contribute`, `object`, `subscribe`, `adhere`], ans:0},
-  {q:`A medium of exchange is anything that is used to _____ value during the exchange of goods and services.`, opts:[`pursue`, `dominate`, `progress`, `determine`], ans:3},
-  {q:`Homeless are, by definition, people who sleep in streets, parks, shelters, and places that were never _____ for living in, such as bus stations, lobbies, or empty buildings.`, opts:[`incorporated`, `evolved`, `engaged`, `intended`], ans:3},
-  {q:`The green sulphur spring only in Beitou and in Japan is especially rare and has many _____ health effects.`, opts:[`disguised`, `pleatiful`, `affecting`, `beneficial`], ans:3},
-  {q:`Cross India, poverty and a _____ environment are two increasingly difficult issues. Forests and glaciers are dwindling, air and land are being polluted, and coastlines are disappearing.`, opts:[`degraded`, `fermented`, `distinguished`, `fortified`], ans:0},
-  {q:`Until the 1970s, the Inuit people of North Canada _____ isolated and traditional lives, untouched by modern media and high technology.`, opts:[`found`, `were`, `led`, `made`], ans:2},
-  {q:`While both a social business and a business run by an _____ need to be profitable, the bottom line for a social business is how much impact it makes on society, not how much money it returns to the investors.`, opts:[`accelerator`, `entrepreneur`, `proponent`, `opponent`], ans:1},
-  {q:`If you need some cash, the new credit card will allow you to _____ up to $300 a day from a cash dispenser.`, opts:[`withdraw`, `deposit`, `withhold`, `deliver`], ans:0},
-  {q:`Our travel agent would love to _____ you that the contract covers all the details we’ve agreed.`, opts:[`individualize`, `reassure`, `interfere`, `recapitulate`], ans:1},
-  {q:`The catering for all wedding _____ at Princeton Hall is often done by Joy Eats.`, opts:[`checks`, `exhibition`, `receptions`, `mangagement`], ans:2},
-  {q:`His passport was _____ by the police to prevent him from leaving the country.`, opts:[`confiscated`, `released`, `conversed`, `relinquished`], ans:0},
-  {q:`Escalators carry foot passengers from the _____ on the ground floor to gangway level where a covered walkway leads to the ship gangway.`, opts:[`concordance`, `collateral`, `collision`, `concourse`], ans:3},
-  {q:`Fresh fruit and vegetables are an essential component of a healthy _____.`, opts:[`food`, `element`, `diet`, `consumption`], ans:2},
-  {q:`One _____ flight per week commence in November and will run for an initial period of six months from Taipei to Tokyo.`, opts:[`charter`, `aircraft`, `lease`, `board`], ans:0},
-  {q:`If you collect seven _____ from the grocery store, you can get a free mug.`, opts:[`checks`, `boosters`, `brands`, `coupons`], ans:3},
-  {q:`We have some rooms _____ for this weekend. What is the exact date of your arrival?`, opts:[`available`, `assumed`, `unexpected`, `unattainable`], ans:0},
-  {q:`In some parts of the world, sheep’s eyes are regarded as a great _____.`, opts:[`attraction`, `refinement`, `lightness`, `delicacy`], ans:3},
-  {q:`It is a very old hotel. I still have to make calls _____ the operator.`, opts:[`for`, `toward`, `through`, `with`], ans:2},
-  {q:`The native people used to collect _____ early in the morning from leaves in order to have water to drink.`, opts:[`snow`, `dew`, `frost`, `fog`], ans:1},
-  {q:`In some countries in Southern Asia, the _____ is scorching hot all year round.`, opts:[`climate`, `rainfall`, `atmosphere`, `forecast`], ans:0},
-  {q:`The hotel room was _____ and smelly so we opened all the windows and gave it a good airing.`, opts:[`drought`, `fluid`, `arid`, `damp`], ans:3},
-  {q:`The unusually noxious _____ in Peijing was caused by several factors, including industrial pollution and auto emission trapped by cold and windless weather.`, opts:[`haze`, `steam`, `vapour`, `storm`], ans:0},
-  {q:`In the UK, it is _____ to leave a tip of around 10-15% of the bill, for good service and food.`, opts:[`accidental`, `periodic`, `customary`, `obligatory`], ans:2},
-  {q:`Plans to label genetically modified foods has led to _____ between the food industry and the government.`, opts:[`conflict`, `affect`, `extract`, `virtue`], ans:0},
-  {q:`If you are up for a luxury _____ adventure, then try the fugu sashimi, which is made from the fresh of the poisonous puffer fish.`, opts:[`culinary`, `cookery`, `pleading`, `pleasure`], ans:0},
-  {q:`The top-rated luxury hotel is located in downtown Chicago, so it is very convenient and is equipped with all of the _____.`, opts:[`creatures`, `amenities`, `suggestions`, `features`], ans:1},
-  {q:`In the five-star resort with hot spring, the maximum _____ in the hot tub is ten people during the night time.`, opts:[`quality`, `amount`, `profile`, `capacity`], ans:3},
-  {q:`The hotel only has a few _____ left and they are all for single rooms.`, opts:[`vacancies`, `facilities`, `utilities`, `contributions`], ans:0},
-  {q:`People living in the _____ of the hurricane have been advised to leave their homes until it has passed.`, opts:[`storm`, `track`, `downfall`, `wind`], ans:1},
-  {q:`In Europe, illegal immigrants are used to seek _____ in a local church.`, opts:[`confinement`, `satisfaction`, `sanctuary`, `continuum No other city in India or in any country has a unique system like this. The men who make it work are called dabbawallas. In Hindi, the word dabba refers to lunch box and walla means carrier or deliver man.The 5000 dabbawallas carry lunch boxes—about 200,000 meals per day—to offices and workplaces throughout the city by lunch time in Mumbai. Every day, for a very modest fee (only 300 rupees per month), the dabbawallas collect freshly cooked meals from their customers’ home and deliver to the nearest train station by bicycle before 9:00 a.m.. At the train station, the dabbawallas sort through all the lunch boxes and put them onto trains that will bring them to the station nearest the customer’s office. The lunch boxes are delivered to the offices by bike. Each person gets their home-cooked meal by 12:30. To satisfy their customers, they use a complicated system of collection teams, sorting points and delivery zones, and a entirely manual system for routing the right meal to the right direction. In spite of difficult tasks like this, the organization has been recognized and celebrated for their incredible order accuracy 99.9999 percent. Recently, the organization makes their effort to assist Mumbai’s`], ans:2},
-  {q:`0,000 slum by giving some of the food they deliver which is never eaten or barely touched. This idea indeed helps the poverty without too much cost.`, opts:[``, ``, ``, ``], ans:1},
-  {q:`What is the best title for this passage?`, opts:[`The Transportation in Mumbai`, `Helping Slum in India`, `Delivering lunches in Mumbai`, `The Development of Mumbai`], ans:2},
-  {q:`According to the passage, what is the most essential requirement for a dabbawalla?`, opts:[`Being smart`, `Being diligent`, `Being nice`, `Being on time`], ans:3},
-  {q:`Which of the following statements is true according to the passage?`, opts:[`People in Mumbai prefer to eat home-cooked meal.`, `A dabbawalla makes lot of money.`, `All of the lunch boxes are always eaten by receivers.`, `The organization donates a lot of money to help people.`], ans:0},
-  {q:`Which of the followings is true about passage?`, opts:[`Dabbawallas don’t need bicycles for their job.`, `The delivery service is not cheap.`, `The organization is proud of their efficieny of delivery.`, `Not many people need food in Mumbai.`], ans:2},
-  {q:`As indicated in this passage, the word “recognized” means _____.`, opts:[`welcomed`, `known`, `preferred`, `told Geotourism provides an alternative to traditional mass tourism, the effects of which can be harmful to the local people as well as to the environment. Much of the infrastructure that supports mass tourism--large tourist hotels, restaurants, malls, tour companies--may be owned and operated by companies based on outside the tourist areas. Chain restaurants and stores may not always serve local food or sell local products. Large package tour companies may not always hire local experts and guides, who know the area’s history, environment, and culture. As a result, much of the money made from this type of tourism does not stay in the local community. Moreover, tourists whose only travel experience comes via big hotels, chain restaurants, or package tours typically have little contact with the local people, thus limiting their understanding of the nature and culture of the places they visit. In contrast, geotourism is like a partnership between travelers and locals. Geotravelers stay in locally owned hotels, managed by residents who care about protecting the area and environment. They buy from local merchants and craftspeople, hire local travel guides, and go to see traditional music, dance, and theater to broaden the scope of their understanding of the area’s history and culture. Geotravelers learn a lot from their close contact with local people while the money they spend stays in the community, helps local people earn a living, and helps preserve and sustain the area for future travelers. In this way, geotourism benefits both partners--travelers and residents.`], ans:1},
-  {q:`What might be the best title for this excerpt?`, opts:[`Transport in Tourism`, `The New Face of Tourism`, `What is Tourism?`, `Tourist Motivations`], ans:1},
-  {q:`Which of the following statements is true about geotourism based on the excerpt?`, opts:[`Geotourism tends to ignore the culture of the places travelers visit.`, `There are a lot of similarities between geotourism and mass tourism.`, `Geotourism helps build a relationship between travelers and the locals.`, `Geotourism does not encourage travelers to stay in locally owned hotels.`], ans:2},
-  {q:`Which of the followings might NOT contribute to traditional mass tourism based on the excerpt?`, opts:[`local tour experts`, `chain restaurants`, `package tours`, `malls`], ans:0},
-  {q:`What does the word“via”mean?`, opts:[`for`, `from`, `about`, `through`], ans:3},
-  {q:`What can be inferred based on the excerpt?`, opts:[`Local people might prefer geotourism to traditional mass tourism.`, `Geotourism will replace traditional mass tourism soon.`, `Traditional mass tourism should be abolished.`, `Geotavelers are more experienced travelers than package tourists.`], ans:0}
+  {q:`If you plan your trip carefully and learn to take____ , you can relax and enjoy yourself.`, opts:[`precipitation`, `precautions`, `presentations`, `precedence`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 precaution 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/precaution
+【說明】字典把 precaution 解釋為「a measure taken beforehand to prevent harm or secure good : safeguard」，也就是事先採取的防範措施，並列出片語用法「take the necessary precautions」，例句如「Every home owner should take precautions against fire.」。題目說只要仔細規劃旅程、學會「採取預防措施」(take precautions)，就能放鬆享受，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Having an important document ____ before or during your trip is the last thing you want to happen.`, opts:[`expire`, `exile`, `excel`, `exist`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 expire 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/expire
+【說明】字典把 expire 解釋為「to come to an end」，其中一義是「to exceed its period of validity」，也就是超過有效期限，例句有「The contract will expire next month.」和「My driver's license has expired.」。題目說旅行前或旅途中重要文件「過期」是最不希望發生的事，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Unlike local people, you’ll carry guide books, ____ maps, take photos and look up at buildings.`, opts:[`refer to`, `hang up`, `agree with`, `stand by`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 refer to 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/refer%20to
+【說明】字典把 refer to 解釋為「to look at or in (something) for information」，也就是查看、參考某物以取得資訊，例句如「She often refers to her notes when giving a speech.」。題目說遊客會帶旅遊書、「查看」地圖、拍照、抬頭看建築，refer to maps 就是看地圖找資訊，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`How long before your ____ should you arrive at the airport?`, opts:[`depression`, `departure`, `deference`, `deficiency`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 departure 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/departure
+【說明】字典把 departure 解釋為「the act or an instance of departing」，也就是出發、離開，例句正好是「You should plan to arrive at the airport an hour before departure.」和「What is your time of departure?」。題目問「出發」前多久應該到機場，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Companies use social network sites like Facebook ____ people can share information about the brand.`, opts:[`nonetheless`, `although`, `afterwards`, `so that`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 so that 詞條、that 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/so%20that https://www.merriam-webster.com/dictionary/that
+【說明】字典的 so that 詞條（連接詞）指向 that 的第 2a(1) 義，該義是「used as a function word to introduce a subordinate clause expressing purpose or desired result」，也就是引導表示目的的子句；兒童版定義也說 that「used alone or after so or in order to introduce a clause expressing purpose」，例句「saved money so that I could buy a bicycle」。題目說公司使用 Facebook 等社群網站，「目的是讓」人們能分享品牌資訊，後面接的是目的子句，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Don’t ____trying to explain it to me. I’ll never understand.`, opts:[`pull my leg`, `see eye to eye`, `have a sweet tooth`, `waste your breath`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 waste one's breath 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/waste%20one's%20breath
+【說明】字典把片語 waste one's breath 解釋為「to accomplish nothing by speaking」，也就是說了也是白說、白費唇舌。題目說「別白費唇舌跟我解釋了，我永遠不會懂的」，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`If the beach and the desert lose their ____ , visitors can always go skiing at Ski Dubai, an indoor ski resort.`, opts:[`approach`, `appeal`, `apparatus`, `appendix`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 appeal 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/appeal
+【說明】字典把名詞 appeal 解釋為「the power of arousing a sympathetic response」，同義詞是 attraction（吸引力），例句「Her jokes are quickly losing their appeal.」正是「失去吸引力」的用法。題目說如果海灘和沙漠「失去吸引力」，遊客還可以去杜拜室內滑雪場滑雪，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`A: I’m so fed up! I lost my cell phone yesterday! B: ____`, opts:[`Cheer up. It’s not the end of the world.`, `Well done. Better late than never.`, `You can say that again. I couldn’t stand it.`, `I’m sure it’s tough, but time will heal all wounds.`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 not the end of the world 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/end%20of%20the%20world
+【說明】字典說 the end of the world 是「the most terrible and unpleasant thing possible」，並註明「usually used in negative statements to mean something is not as terrible as it seems to be」，也就是說 It's not the end of the world 是「沒有那麼糟、不是世界末日」的安慰話。A 抱怨手機掉了很煩，B 回「Cheer up. It's not the end of the world.」（振作點，又不是世界末日）最合適，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Tour operators regularly use ____ and the Internet to advertise their package holidays and tours.`, opts:[`brochures`, `brooches`, `brooks`, `brooms`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 brochure 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/brochure
+【說明】字典把 brochure 解釋為「pamphlet, booklet; especially : one containing descriptive or advertising material」，也就是含有介紹或廣告內容的小冊子，例句就有「a travel brochure」。題目說旅行業者經常用「宣傳手冊」和網路來廣告套裝行程，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Find out why customers have come on holidays, what they want to do, and then help them to ____ their dream.`, opts:[`alternate`, `achieve`, `authorize`, `amend`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 achieve 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/achieve
+【說明】字典把 achieve 解釋為「to succeed at reaching or accomplishing (a goal, result, etc.) especially through effort」，也就是努力達成目標，引用例句有「You've worked hard, made sacrifices and have finally achieved your dream.」。題目說要了解顧客想做什麼，再幫助他們「實現」夢想，achieve their dream 是固定搭配，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`There is so much information to ____ through the Internet that it is easy not to find what you want.`, opts:[`aware`, `convince`, `browse`, `infer`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 browse 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/browse
+【說明】字典把 browse 解釋為「to look over casually : skim」，以及「to look over or through an aggregate of things casually especially in search of something of interest」，例句「browsing through the store's magazine section」；電腦用法另有「to access (a network) by means of a browser」。題目說網路上有太多資訊可以「瀏覽」，反而不容易找到想要的，所以答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`____ is a sum of money that is paid back to you, especially because you have paid too much or you are not happy with something you have.`, opts:[`Premium`, `Interest`, `Loan`, `Refund`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 refund 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/refund
+【說明】字典把名詞 refund 解釋為「the act of refunding」和「a sum refunded」，也就是退回的款項，例句「No refunds or exchanges are allowed.」。題目描述的是「因為付太多或不滿意而退還給你的一筆錢」，就是退款，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`There is a ____ bus between the airport and the city center.`, opts:[`resort`, `shuttle`, `terminal`, `roundabout`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 shuttle 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/shuttle
+【說明】字典把 shuttle 解釋為「a going back and forth regularly over an often short route by a vehicle」，也指「a vehicle used in a shuttle」，並舉「a shuttle bus」，例句「A shuttle takes people from the parking lot to the airport.」。題目說機場和市中心之間有「接駁」巴士，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`A terminal is an airport building that has all the ____ for passengers that are arriving or departing.`, opts:[`packages`, `stopovers`, `facilities`, `hubbubs`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 facility 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/facility
+【說明】字典說 facility（通常用複數）是「something that makes an action, operation, or course of conduct easier」，另一義是「something (such as a hospital) that is built, installed, or established to serve a particular purpose」，例句「The resort has a wide range of facilities for young and old alike.」。題目說航廈是擁有供出入境旅客使用的各種「設施」的機場建築，所以答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`If you want to change your booking, we will try to help you, but we cannot ____ that we will be able to do this.`, opts:[`assess`, `guarantee`, `propose`, `suppose`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 guarantee 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/guarantee
+【說明】字典把動詞 guarantee 解釋為「undertake to do or secure」及「to assert confidently」，例句「I guarantee that you'll be satisfied.」、「He guaranteed us that everything would go according to plan.」，都是「guarantee that 子句」的用法。題目說如果要更改訂位我們會盡力幫忙，但不能「保證」一定辦得到，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Passenger: Are there any window seats available? Airport worker:____`, opts:[`I’m afraid there aren’t. The flight’s full.`, `Yes, of course. It’s just over there, next to the newsagent’s.`, `Right, I’ll go there. Gate G, you say?`, `Flight AZ402? Yes, that should be through by now.`], ans:0, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Passenger: ____ Airport worker: Yes. The cabin doors have been locked.`, opts:[`Is there any chance of an upgrade to First Class?`, `Is it too late to board?`, `Can I go to the front queue?`, `Is it OK to take my guitar on as hand luggage?`], ans:1, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Thinking about their medical needs ____ can save travelers a lot of time and trouble.`, opts:[`afterwards`, `irregularly`, `beforehand`, `abnormally`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 beforehand 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/beforehand
+【說明】字典把 beforehand 解釋為「in advance」和「ahead of time」，也就是事先，例句「if you get ready beforehand, you won't have to rush at the last minute」。題目說「事先」考慮好自己的醫療需求，可以替旅客省下很多時間和麻煩，所以答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Many tourists in Europe are Europeans themselves, ____ others come largely from Asia and the Americas.`, opts:[`while`, `once`, `since`, `thus`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 while 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/while
+【說明】字典列出連接詞 while 的一個意思是「when on the other hand」、「whereas」，表示對比，例句「easy for an expert, while it is dangerous for a novice」。題目前半說歐洲的觀光客很多是歐洲人，後半說「而」其他人主要來自亞洲和美洲，是前後對比，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`When tourism is badly managed, it can destroy a place. Coasts, for example, are extremely ____.`, opts:[`voluntary`, `vulnerable`, `violent`, `various`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 vulnerable 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/vulnerable
+【說明】字典把 vulnerable 解釋為「open to attack, harm, or damage : assailable」，也就是容易受到傷害或破壞，例句「Your computer may be vulnerable to viruses.」。題目說觀光管理不善會毀掉一個地方，例如海岸就「極為脆弱、容易受損」，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Overconsumption is having a serious ____ on natural resources.`, opts:[`demand`, `efficiency`, `component`, `impact`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 impact 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/impact
+【說明】字典把名詞 impact 解釋為「the strong influence of one thing on another」和「a significant or major effect」，常和 on 連用，例句「the impact of science on our society」、「The book had a huge impact when it first came out.」。題目說過度消費正對自然資源造成嚴重的「衝擊」，have a serious impact on 是固定搭配，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`As meat consumption grows, ____ the environmental and health consequences of producing it.`, opts:[`so do`, `so are`, `so have`, `so that`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 so 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/so
+【說明】字典列出副詞 so 的一個意思是「in the same manner or way : also」，例句「worked hard and so did she」，也就是用「so + 助動詞 + 主詞」表示「後者也一樣」。題目前半句的動詞是一般動詞 grows，後半句要說生產肉品對環境和健康的影響「也同樣增加」，所以用助動詞 do 倒裝成 so do the environmental and health consequences，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`If you ____ an event, you realize in advance that it may happen and you are prepared for it.`, opts:[`constitute`, `illustrate`, `anticipate`, `enhance`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 anticipate 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/anticipate
+【說明】字典把 anticipate 解釋為「to foresee and deal with in advance」和「to look forward to as certain」，例句「The author anticipated objections to his theory.」、「We don't anticipate any problems during the construction.」。題目的定義是「事先意識到某事可能發生並為它做好準備」，正好是預料並事先應對，所以答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`An employee who can do business in more than one language is a valuable ____ to most companies.`, opts:[`asset`, `access`, `accent`, `alarm`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 asset 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/asset
+【說明】字典說 asset 有「advantage, resource」的意思，例句「His wit is his chief asset.」，兒童版定義是「a quality or thing that can be used to advantage」，例句「a real asset to the team」。題目說能用多種語言做生意的員工對大多數公司是寶貴的「資產」，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Even though Mandarin may soon become an important world language, it probably won’t be the ____ language because the writing system is too difficult.`, opts:[`regulated`, `ultimate`, `assimilated`, `dominant`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 dominant 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/dominant
+【說明】字典把 dominant 解釋為「commanding, controlling, or prevailing over all others」，例句「the dominant culture」。題目說中文也許很快會成為重要的世界語言，但因為書寫系統太難，大概不會成為「主導的、最強勢的」語言，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`How many different kinds of ____ have you stayed in while traveling?`, opts:[`recommendation`, `organization`, `accommodation`, `complication`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 accommodation 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/accommodation
+【說明】字典說 accommodation（通常用複數）是「lodging, food, and services or traveling space and related services」，也就是住宿，例句「overnight accommodations」、「tourist accommodations on the boat」。題目問旅行時住過多少種不同的「住宿」，所以答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`In less developed regions, ____ eating uncooked dairy products, vegetables and salads.`, opts:[`avoid`, `maintain`, `convert`, `separate`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 avoid 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/avoid
+【說明】字典把 avoid 解釋為「to refrain from」，例句「avoid overeating」，其他例句如「How can I avoid paying too much tax?」，都是 avoid 後接動名詞。題目說在較不發達的地區，要「避免」吃未煮過的乳製品、蔬菜和沙拉，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Anybody looking for a truly heavenly experience will think that they have walked into ____ at the Chocolate Show in New York.`, opts:[`lounge`, `paradise`, `festival`, `vision`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 paradise 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/paradise
+【說明】字典把 paradise 解釋為「a place or state of bliss, felicity, or delight」，也就是極樂、令人非常愉快的地方，例句「a marsh that is a birdwatcher's paradise」。題目說想找天堂般體驗的人，會覺得在紐約巧克力展像走進了「天堂」，和前面的 heavenly 呼應，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Your local travel agent can make a booking. Your booking must be _____ by a 10 percent deposit of the total amount of the fee.`, opts:[`accommodated`, `accompanied`, `composted`, `conserved`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 accompany 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/accompany
+【說明】字典把 accompany 解釋為「to cause to be in association」及「to be in association with」，例句「accompanied their advice with a warning」、「the pictures that accompany the text」，被動式例句「Children under 17 must be accompanied by an adult to see this movie.」。題目說訂位「必須附上」總費用百分之十的訂金，be accompanied by 表示訂位要伴隨訂金一起，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Which dish sounds nicest to you, and which dish would you _____ like to try?`, opts:[`less`, `least`, `last`, `latest`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 least 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/least
+【說明】字典把副詞 least 解釋為「in the smallest or lowest degree」，例句「He asked me to help him when I least expected it.」。題目問哪道菜聽起來最好吃、哪道菜你「最不」想嘗試，和前半句的 nicest 對比，would you least like to try 就是最不想試，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Hungry visitors mean good business, not only for our restauranteurs, but also for the farmers and fishermen who are their ____.`, opts:[`spices`, `starters`, `suppliers`, `symbols`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 supplier 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/supplier
+【說明】字典把 supplier 解釋為「one that supplies」，例句「a supplier to the auto industry」。題目說飢餓的遊客不只對餐廳老闆是好生意，對作為餐廳「供應商」的農夫和漁民也是，所以答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`There is a piece of advice that responsible tourism organizations often give to travelers: “ Take only photographs; leave only ____”.`, opts:[`footprints`, `guidelines`, `leaflets`, `monuments`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 footprint 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/footprint
+【說明】字典把 footprint 解釋為「an impression of the foot on a surface」，也就是腳印，例句「The child left her tiny footprints in the snow.」。題目引用負責任旅遊的建議「只帶走照片，只留下腳印」，意思是除了腳印之外什麼都不要留下、不要破壞環境，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Hong Kong ____ two parts: Hong Kong Island and Kowloon, separated by Victoria Harbors.`, opts:[`makes up`, `longs for`, `consists of`, `deals with`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 consist of 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/consist%20of
+【說明】字典把 consist of 解釋為「to be formed or made up of (specified things or people)」，例句「Breakfast consisted of cereal, fruit, and orange juice.」，主詞是整體、受詞是組成部分。題目說香港「由」香港島和九龍兩部分「組成」，主詞是整體香港，所以用 consists of，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`A: Do you know____ tomorrow? B: I am afraid that it will have heavy showers.`, opts:[`what will the weather like`, `what the weather will be like`, `what the weather will like`, `what will be the weather like`], ans:1, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`A: Which job might require some catering or ____ experience? B: Banquet server.`, opts:[`culinary`, `secretarial`, `engineering`, `political`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 culinary 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/culinary
+【說明】字典把 culinary 解釋為「of or relating to the kitchen or cookery」，也就是和廚房、烹飪有關，兒童版例句「culinary workers」、「culinary skills」。題目問哪種工作可能需要外燴或「烹飪」經驗，回答是宴會服務生，catering 和 culinary 都和餐飲有關，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Tourist:____ Receptionist: It’s free.`, opts:[`Do you have an English version?`, `What can I do for you, sir?`, `What is the admission fee?`, `Are you ready to order?`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 admission 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/admission
+【說明】字典說 admission 有「a fee paid for entering a place (such as a theater or museum)」的意思，也就是入場費，例句「a museum that offers reduced admission for children」。接待人員回答「It's free.」（免費），能對應的問題是「What is the admission fee?」（入場費多少），所以答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Tourist: May I take pictures here? Receptionist:____`, opts:[`Uh-huh, that’s interesting.`, `Oh, sorry! That’s not allowed.`, `Great! Here you go.`, `Yes, it’s on the second floor.`], ans:1, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Tourist: I’d like to buy a ____ to take back for my girlfriend. What do you recommend? Shop assistant: Would you like to take a look at these earrings?`, opts:[`sculpture`, `signature`, `sausage`, `souvenir`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 souvenir 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/souvenir
+【說明】字典把 souvenir 解釋為「something kept as a reminder (as of a place one has visited)」，也就是紀念品，例句「a souvenir of her travels」、「a souvenir shop」。遊客說想買個「紀念品」帶回去給女友，店員推薦耳環，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Most visitors to Easter Island come specifically to see the 887 moai, _____ statues carved out of volcanic rock, scattered around the island.`, opts:[`instinctive`, `infinitesimal`, `enormous`, `encountered`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 enormous 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/enormous
+【說明】字典把 enormous 解釋為「marked by extraordinarily great size, number, or degree」，也就是異常巨大，例句「They live in an enormous house.」。題目說復活節島的摩艾是用火山岩雕成的「巨大」石像，所以答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Over the years, Red Square has witnessed some of the most dramatic scenes in Russia’s noble but troubled history, from joyous _____ to bloody executions.`, opts:[`innoculation`, `coronations`, `meteorites`, `infrastructure`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 coronation 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/coronation
+【說明】字典把 coronation 解釋為「the act or occasion of crowning」，兒童版是「the act or ceremony of crowning a king or queen」，例句「the coronation of Queen Elizabeth」。題目說紅場見證了俄國歷史上的戲劇性場面，從歡樂的「加冕典禮」到血腥的處決，前後一喜一悲對比，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Traveling from one city or country to another can _____ to the spread of disease.`, opts:[`contribute`, `object`, `subscribe`, `adhere`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 contribute 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/contribute
+【說明】字典把 contribute 的一個意思解釋為「to play a significant part in making something happen」，也就是促成某事，例句「Many players have contributed to the team's success.」，也可用於壞事，例如引用例句「components that are contributing to the problem of emissions」。題目說從一個城市或國家旅行到另一處，可能「助長」疾病的傳播，contribute to 後接名詞，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`A medium of exchange is anything that is used to _____ value during the exchange of goods and services.`, opts:[`pursue`, `dominate`, `progress`, `determine`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 determine 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/determine
+【說明】字典把 determine 解釋為「to fix conclusively or authoritatively」，另一義是「to bring about as a result」，例句「demand determines the price」。題目說交易媒介是在商品和服務交換時用來「決定、確定」價值的東西，determine value 就是確定價值多少，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Homeless are, by definition, people who sleep in streets, parks, shelters, and places that were never _____ for living in, such as bus stations, lobbies, or empty buildings.`, opts:[`incorporated`, `evolved`, `engaged`, `intended`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 intend 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/intend
+【說明】字典把 intend 解釋為「to have in mind as a purpose or goal : plan」和「to design for a specified use or future」，也就是為特定用途而設計。題目說無家可歸者睡在街上、公園、收容所，以及公車站、大廳、空屋這些原本從來不是「打算」給人住的地方，be intended for living in 就是原本設計用來居住，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`The green sulphur spring only in Beitou and in Japan is especially rare and has many _____ health effects.`, opts:[`disguised`, `pleatiful`, `affecting`, `beneficial`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 beneficial 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/beneficial
+【說明】字典把 beneficial 解釋為「producing good results or helpful effects : conferring benefits」，例句「Regular exercise has many beneficial health effects.」，和題目的 beneficial health effects 是同樣搭配。題目說北投和日本才有的青磺泉很稀有，對健康有很多「有益的」效果，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Cross India, poverty and a _____ environment are two increasingly difficult issues. Forests and glaciers are dwindling, air and land are being polluted, and coastlines are disappearing.`, opts:[`degraded`, `fermented`, `distinguished`, `fortified`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 degrade 詞條、degraded 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/degrade https://www.merriam-webster.com/dictionary/degraded
+【說明】字典把動詞 degrade 解釋為「to lower to an inferior or less effective level」，例句「Pollution has degraded air quality.」，引用例句也提到「About 17% of the Amazon's forests have been lost and roughly as much has been degraded」；形容詞 degraded 則是「characterized by degeneration of structure or function」。題目後文說森林和冰河減少、空氣和土地被污染、海岸線消失，正是環境「惡化、退化」，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Until the 1970s, the Inuit people of North Canada _____ isolated and traditional lives, untouched by modern media and high technology.`, opts:[`found`, `were`, `led`, `made`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 lead 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/lead
+【說明】字典列出動詞 lead 的一個意思是「to go through : live」，例句「lead a quiet life」，也就是「過著某種生活」。題目說直到 1970 年代，加拿大北部的因紐特人都「過著」與世隔絕的傳統生活，lead ... lives 是固定搭配，所以答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`While both a social business and a business run by an _____ need to be profitable, the bottom line for a social business is how much impact it makes on society, not how much money it returns to the investors.`, opts:[`accelerator`, `entrepreneur`, `proponent`, `opponent`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 entrepreneur 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/entrepreneur
+【說明】字典把 entrepreneur 解釋為「the organizer of a business venture」，特別是「one who organizes, owns, manages, and assumes the risks of a business or enterprise」，也就是創業家、企業家。題目比較社會企業和由「企業家」經營的一般企業，兩者都需要獲利，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`If you need some cash, the new credit card will allow you to _____ up to $300 a day from a cash dispenser.`, opts:[`withdraw`, `deposit`, `withhold`, `deliver`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 withdraw 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/withdraw
+【說明】字典把 withdraw 的一個意思解釋為「to remove (money) from a place of deposit」，也就是提款，例句「She withdrew $200 from her checking account.」。題目說需要現金時，新信用卡讓你每天可從提款機「提領」最多 300 元，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Our travel agent would love to _____ you that the contract covers all the details we’ve agreed.`, opts:[`individualize`, `reassure`, `interfere`, `recapitulate`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 reassure 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/reassure
+【說明】字典把 reassure 解釋為「to assure anew」和「to restore to confidence」，例句「reassured him that the work was on schedule」、「Experts reassured the public that the accident wouldn't happen again.」，都是「reassure + 人 + that 子句」的用法。題目說旅行社很樂意「向你保證、讓你放心」合約涵蓋我們談好的所有細節，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`The catering for all wedding _____ at Princeton Hall is often done by Joy Eats.`, opts:[`checks`, `exhibition`, `receptions`, `mangagement`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 reception 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/reception
+【說明】字典說 reception 有「a social gathering often for the purpose of extending a formal welcome」的意思，兒童版定義「a social gathering」並舉例「a wedding reception」。題目說 Princeton Hall 所有婚禮「喜宴、宴客」的外燴通常由 Joy Eats 負責，wedding reception 是婚宴的固定說法，所以答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`His passport was _____ by the police to prevent him from leaving the country.`, opts:[`confiscated`, `released`, `conversed`, `relinquished`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 confiscate 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/confiscate
+【說明】字典把動詞 confiscate 解釋為「to seize by or as if by authority」，也就是依權力沒收，例句「Guards confiscated knives and other weapons from the prisoners.」。題目說警方「沒收」他的護照以防他出境，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Escalators carry foot passengers from the _____ on the ground floor to gangway level where a covered walkway leads to the ship gangway.`, opts:[`concordance`, `collateral`, `collision`, `concourse`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 concourse 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/concourse
+【說明】字典把 concourse 解釋為「an open space or hall (as in a railroad or airport terminal) where crowds gather」，也就是車站或航廈中人群聚集的大廳，例句「the concourse of the bus terminal」。題目說手扶梯把旅客從一樓「大廳」載到登船通道那一層，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Fresh fruit and vegetables are an essential component of a healthy _____.`, opts:[`food`, `element`, `diet`, `consumption`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 diet 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/diet
+【說明】字典把 diet 解釋為「food and drink regularly provided or consumed」和「habitual nourishment」，也就是日常飲食，例句「a diet of fruits and vegetables」。題目說新鮮蔬果是健康「飲食」不可或缺的部分，a healthy diet 指整體的日常飲食，所以答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`One _____ flight per week commence in November and will run for an initial period of six months from Taipei to Tokyo.`, opts:[`charter`, `aircraft`, `lease`, `board`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 charter 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/charter
+【說明】字典的 charter 詞條在形容詞用法下舉例「a charter flight」，指由特定團體包下、專供使用的班機，網路例句也有「charter flights home afterward would be unaffected by the upheaval」。題目說每週一班從台北到東京的「包機」航班 11 月開始，先飛六個月，charter flight 就是包機，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`If you collect seven _____ from the grocery store, you can get a free mug.`, opts:[`checks`, `boosters`, `brands`, `coupons`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 coupon 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/coupon
+【說明】字典把 coupon 解釋為「a small piece of paper that allows one to get a service or product for free or at a lower price」，例句「Bring in this coupon for a free oil change.」、「I'm always clipping coupons from the newspaper to use at the grocery store.」。題目說從雜貨店集滿七張「優惠券」就能換一個免費馬克杯，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`We have some rooms _____ for this weekend. What is the exact date of your arrival?`, opts:[`available`, `assumed`, `unexpected`, `unattainable`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 available 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/available
+【說明】字典把 available 解釋為「present or ready for immediate use」和「accessible, obtainable」，例句「the last available seat」、「the next available flight」。題目說這個週末我們還有一些「可供使用、空著的」房間，接著問確切抵達日期，rooms available 就是還有空房，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`In some parts of the world, sheep’s eyes are regarded as a great _____.`, opts:[`attraction`, `refinement`, `lightness`, `delicacy`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 delicacy 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/simple/delicacy
+【說明】字典把 delicacy 的第一個意思解釋為「something pleasing to eat that is considered rare or luxurious」，也就是珍饈、珍貴美食，例句「considered caviar a delicacy」、「The restaurant serves delicious sausages and other regional delicacies.」。題目說在世界某些地方，羊眼被視為一道「珍饈美味」，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`It is a very old hotel. I still have to make calls _____ the operator.`, opts:[`for`, `toward`, `through`, `with`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 through 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/through
+【說明】字典列出介系詞 through 有「by means of」、「by the agency of」的意思，也就是透過某人或某種媒介，例句「The leaders communicated through interpreters.」。題目說這是間很老的旅館，打電話還得「透過」總機轉接，所以答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`The native people used to collect _____ early in the morning from leaves in order to have water to drink.`, opts:[`snow`, `dew`, `frost`, `fog`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 dew 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/dew
+【說明】字典把 dew 解釋為「moisture condensed upon the surfaces of cool bodies especially at night」，也就是夜間凝結在冷物體表面的水氣（露水），例句「The grass was wet with the morning dew.」。題目說原住民以前會在清晨從葉子上收集「露水」來當飲用水，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`In some countries in Southern Asia, the _____ is scorching hot all year round.`, opts:[`climate`, `rainfall`, `atmosphere`, `forecast`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 climate 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/climate
+【說明】字典把 climate 解釋為「the average course or condition of the weather at a place usually over a period of years」，也就是一地長期的平均天氣狀況，例句「a warm, humid climate」。題目說南亞某些國家的「氣候」終年酷熱，all year round 指長期狀態，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`The hotel room was _____ and smelly so we opened all the windows and gave it a good airing.`, opts:[`drought`, `fluid`, `arid`, `damp`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 damp 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/damp
+【說明】字典把 damp 解釋為「slightly or moderately wet : moist; also : humid」，也就是潮濕，例句「damp weather」、「My hair's still damp from the rain.」。題目說旅館房間又「潮濕」又有臭味，所以我們打開所有窗戶好好通風，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`The unusually noxious _____ in Peijing was caused by several factors, including industrial pollution and auto emission trapped by cold and windless weather.`, opts:[`haze`, `steam`, `vapour`, `storm`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 haze 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/haze
+【說明】字典把 haze 解釋為「fine dust, smoke, or light vapor causing lack of transparency of the air」，也就是讓空氣不透明的細微塵埃、煙霧，例句「The bar was filled with a smoky haze.」。題目說北京異常有毒的「霧霾」是由工業污染和汽車廢氣被寒冷無風的天氣困住等因素造成，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`In the UK, it is _____ to leave a tip of around 10-15% of the bill, for good service and food.`, opts:[`accidental`, `periodic`, `customary`, `obligatory`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 customary 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/customary
+【說明】字典把 customary 解釋為「commonly practiced, used, or observed」，也就是習慣上普遍這樣做的，例句「It is customary to hold the door open for someone who is entering a building behind you.」，和題目的 it is customary to 句型相同。題目說在英國，若服務和餐點好，「習慣上」會留帳單金額約 10 至 15% 的小費，所以答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Plans to label genetically modified foods has led to _____ between the food industry and the government.`, opts:[`conflict`, `affect`, `extract`, `virtue`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 conflict 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/conflict
+【說明】字典把名詞 conflict 解釋為「a difference that prevents agreement : antagonistic state or action (as of divergent ideas, interests, or persons)」，也就是因意見或利益不同而對立。題目說基因改造食品標示的計畫造成食品業和政府之間的「衝突」，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`If you are up for a luxury _____ adventure, then try the fugu sashimi, which is made from the fresh of the poisonous puffer fish.`, opts:[`culinary`, `cookery`, `pleading`, `pleasure`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 culinary 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/culinary
+【說明】字典把 culinary 解釋為「of or relating to the kitchen or cookery」，網路例句有「Hotel guests can book Tour de José, a culinary experience that stops at Zaytinya, Bar Mar and Butterfly in one evening.」，culinary 可修飾 experience 這類名詞，指美食、飲食方面的。題目說如果想來一場奢華的「美食」冒險，就試試用河豚做的生魚片，culinary adventure 就是美食冒險，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`The top-rated luxury hotel is located in downtown Chicago, so it is very convenient and is equipped with all of the _____.`, opts:[`creatures`, `amenities`, `suggestions`, `features`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 amenity 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/amenity
+【說明】字典把 amenity 解釋為「something that helps to provide comfort, convenience, or enjoyment」，也就是提供舒適便利的設施，例句「hotels with modern amenities」、「The hotel has every amenity you could want.」。題目說這間頂級豪華飯店位在芝加哥市中心，交通方便，而且配備所有「便利設施」，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`In the five-star resort with hot spring, the maximum _____ in the hot tub is ten people during the night time.`, opts:[`quality`, `amount`, `profile`, `capacity`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 capacity 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/capacity
+【說明】字典把 capacity 解釋為「the maximum amount or number that can be contained or accommodated」，也就是最大容納量，例句「The nightclub has a 1,000-person capacity.」。題目說這間有溫泉的五星級度假村，夜間熱水池的最大「容納人數」是十人，maximum capacity 正是這個意思，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`The hotel only has a few _____ left and they are all for single rooms.`, opts:[`vacancies`, `facilities`, `utilities`, `contributions`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 vacancy 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/vacancy
+【說明】字典兒童版把 vacancy 解釋為「something (as an office or hotel room) that is vacant」，也就是空著的職位或旅館房間，例句「There were no vacancies at the hotel.」。題目說旅館只剩幾間「空房」，而且都是單人房，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`People living in the _____ of the hurricane have been advised to leave their homes until it has passed.`, opts:[`storm`, `track`, `downfall`, `wind`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 track 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/track
+【說明】字典把名詞 track 的一個意思解釋為「the course along which something moves or progresses」，也就是某物移動前進的路線，網路例句「Rainfall amounts remain dependent on the storm track」。題目說住在颶風「行進路徑」上的人被建議先離開家園直到颶風過去，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`In Europe, illegal immigrants are used to seek _____ in a local church.`, opts:[`confinement`, `satisfaction`, `sanctuary`, `continuum`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 sanctuary 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/sanctuary
+【說明】字典把 sanctuary 解釋為「a place of refuge and protection」，也就是避難、庇護之處，另一義是「a place (such as a church or a temple) for worship」，例句「The refugees found sanctuary when they crossed the border.」。題目說在歐洲，非法移民會在當地教堂尋求「庇護」，seek sanctuary 就是尋求庇護，所以答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`What is the best title for this passage?`, opts:[`The Transportation in Mumbai`, `Helping Slum in India`, `Delivering lunches in Mumbai`, `The Development of Mumbai`], ans:2, passage:`請閱讀下文，回答第 71 題至第 75 題：
+
+No other city in India or in any country has a unique system like this. The men who make it work are called dabbawallas. In Hindi, the word dabba refers to lunch box and walla means carrier or deliver man.The 5000 dabbawallas carry lunch boxes—about 200,000 meals per day—to offices and workplaces throughout the city by lunch time in Mumbai. Every day, for a very modest fee (only 300 rupees per month), the dabbawallas collect freshly cooked meals from their customers’ home and deliver to the nearest train station by bicycle before 9:00 a.m.. At the train station, the dabbawallas sort through all the lunch boxes and put them onto trains that will bring them to the station nearest the customer’s office. The lunch boxes are delivered to the offices by bike. Each person gets their home-cooked meal by 12:30. To satisfy their customers, they use a complicated system of collection teams, sorting points and delivery zones, and a entirely manual system for routing the right meal to the right direction. In spite of difficult tasks like this, the organization has been recognized and celebrated for their incredible order accuracy 99.9999 percent. Recently, the organization makes their effort to assist Mumbai’s 200,000 slum by giving some of the food they deliver which is never eaten or barely touched. This idea indeed helps the poverty without too much cost.`, exp:`【資料依據】106 年試題第 71 題至第 75 題閱讀文章（考選部公布試題）
+【說明】文章從「No other city in India or in any country has a unique system like this.」開始介紹孟買的便當送餐員 dabbawallas，主要內容是「The 5000 dabbawallas carry lunch boxes—about 200,000 meals per day—to offices and workplaces throughout the city by lunch time in Mumbai.」，接著說明他們如何收便當、分類、搭火車、騎腳踏車送到辦公室。全文主旨是在孟買遞送午餐，幫助貧民窟只是最後一小段，交通和城市發展也不是重點，所以最佳標題是 Delivering lunches in Mumbai，答 C。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`According to the passage, what is the most essential requirement for a dabbawalla?`, opts:[`Being smart`, `Being diligent`, `Being nice`, `Being on time`], ans:3, exp:`【資料依據】106 年試題第 71 題至第 75 題閱讀文章（考選部公布試題）
+【說明】文章一再強調時間：送餐員要把便當送到辦公室「by lunch time」，要在「before 9:00 a.m.」把收來的便當騎腳踏車送到最近的火車站，而且「Each person gets their home-cooked meal by 12:30.」。整個系統的重點就是準時把午餐送到，文章沒有提到聰明、勤奮或親切，所以送餐員最重要的條件是準時，答 D。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Which of the following statements is true according to the passage?`, opts:[`People in Mumbai prefer to eat home-cooked meal.`, `A dabbawalla makes lot of money.`, `All of the lunch boxes are always eaten by receivers.`, `The organization donates a lot of money to help people.`], ans:0, exp:`【資料依據】106 年試題第 71 題至第 75 題閱讀文章（考選部公布試題）
+【說明】文章說送餐員「collect freshly cooked meals from their customers' home」，而且「Each person gets their home-cooked meal by 12:30.」，每天送出約二十萬份家裡煮的餐點，可見孟買人偏好吃家常菜，A 正確。文章說有些送出的食物「is never eaten or barely touched」，所以 C「便當總是被吃完」錯；文章說組織是把沒吃的食物送給貧民窟，「without too much cost」，不是捐很多錢，所以 D 錯。答 A。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Which of the followings is true about passage?`, opts:[`Dabbawallas don’t need bicycles for their job.`, `The delivery service is not cheap.`, `The organization is proud of their efficieny of delivery.`, `Not many people need food in Mumbai.`], ans:2, exp:`【資料依據】106 年試題第 71 題至第 75 題閱讀文章（考選部公布試題）
+【說明】文章說「the organization has been recognized and celebrated for their incredible order accuracy 99.9999 percent」，也就是這個組織以極高的送餐準確率受到肯定與讚揚，所以 C「這個組織以其送餐效率為傲」正確。文章說便當是「by bicycle」、「by bike」送的，A 說不需要腳踏車錯；文章說收費是「a very modest fee (only 300 rupees per month)」，B 說不便宜錯；文章提到孟買有二十萬貧民窟人口需要幫助，D 說孟買不太有人需要食物也錯。答 C。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`As indicated in this passage, the word “recognized” means _____.`, opts:[`welcomed`, `known`, `preferred`, `told`], ans:1, exp:`【資料依據】106 年試題第 71 題至第 75 題閱讀文章（考選部公布試題）
+【說明】文章原句是「In spite of difficult tasks like this, the organization has been recognized and celebrated for their incredible order accuracy 99.9999 percent.」，recognized 和 celebrated 並列，意思是這個組織因為驚人的準確率而廣為人知、受到肯定，所以 recognized 在這裡最接近 known（為人所知），答 B。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`What might be the best title for this excerpt?`, opts:[`Transport in Tourism`, `The New Face of Tourism`, `What is Tourism?`, `Tourist Motivations`], ans:1, passage:`請閱讀下文，回答第 76 題至第 80 題：
+
+Geotourism provides an alternative to traditional mass tourism, the effects of which can be harmful to the local people as well as to the environment. Much of the infrastructure that supports mass tourism--large tourist hotels, restaurants, malls, tour companies--may be owned and operated by companies based on outside the tourist areas. Chain restaurants and stores may not always serve local food or sell local products. Large package tour companies may not always hire local experts and guides, who know the area’s history, environment, and culture. As a result, much of the money made from this type of tourism does not stay in the local community. Moreover, tourists whose only travel experience comes via big hotels, chain restaurants, or package tours typically have little contact with the local people, thus limiting their understanding of the nature and culture of the places they visit.
+
+In contrast, geotourism is like a partnership between travelers and locals. Geotravelers stay in locally owned hotels, managed by residents who care about protecting the area and environment. They buy from local merchants and craftspeople, hire local travel guides, and go to see traditional music, dance, and theater to broaden the scope of their understanding of the area’s history and culture. Geotravelers learn a lot from their close contact with local people while the money they spend stays in the community, helps local people earn a living, and helps preserve and sustain the area for future travelers. In this way, geotourism benefits both partners--travelers and residents.`, exp:`【資料依據】106 年試題第 76 題至第 80 題閱讀文章（考選部公布試題）
+【說明】文章第一句說「Geotourism provides an alternative to traditional mass tourism」，第一段說明傳統大眾觀光的缺點，第二段以「In contrast, geotourism is like a partnership between travelers and locals.」介紹地理觀光這種新的旅遊方式，最後說「geotourism benefits both partners--travelers and residents」。全文在介紹取代傳統大眾觀光的新型態旅遊，所以最佳標題是 The New Face of Tourism，答 B。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Which of the following statements is true about geotourism based on the excerpt?`, opts:[`Geotourism tends to ignore the culture of the places travelers visit.`, `There are a lot of similarities between geotourism and mass tourism.`, `Geotourism helps build a relationship between travelers and the locals.`, `Geotourism does not encourage travelers to stay in locally owned hotels.`], ans:2, exp:`【資料依據】106 年試題第 76 題至第 80 題閱讀文章（考選部公布試題）
+【說明】文章說「geotourism is like a partnership between travelers and locals」，也說「Geotravelers learn a lot from their close contact with local people」，所以 C「地理觀光幫助旅客和當地人建立關係」正確。文章說地理旅客去看傳統音樂舞蹈戲劇「to broaden the scope of their understanding of the area's history and culture」，A 說忽略文化錯；文章用「In contrast」對比兩者，B 說兩者很相似錯；文章說「Geotravelers stay in locally owned hotels」，D 說不鼓勵住當地人經營的旅館也錯。答 C。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`Which of the followings might NOT contribute to traditional mass tourism based on the excerpt?`, opts:[`local tour experts`, `chain restaurants`, `package tours`, `malls`], ans:0, exp:`【資料依據】106 年試題第 76 題至第 80 題閱讀文章（考選部公布試題）
+【說明】文章列出支撐大眾觀光的設施是「large tourist hotels, restaurants, malls, tour companies」，又說「Chain restaurants and stores may not always serve local food」，以及旅客的經驗來自「big hotels, chain restaurants, or package tours」，所以連鎖餐廳、套裝行程、購物中心都屬於大眾觀光。相反地，文章說「Large package tour companies may not always hire local experts and guides」，聘請當地導覽專家是地理觀光的做法（「hire local travel guides」），所以不會助長傳統大眾觀光的是 local tour experts，答 A。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`What does the word“via”mean?`, opts:[`for`, `from`, `about`, `through`], ans:3, exp:`【資料依據】106 年試題第 76 題至第 80 題閱讀文章；Merriam-Webster 英英字典 via 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/via
+【說明】文章原句是「tourists whose only travel experience comes via big hotels, chain restaurants, or package tours typically have little contact with the local people」，意思是旅遊經驗只「透過」大飯店、連鎖餐廳或套裝行程而來。字典把 via 解釋為「by way of」和「through the medium or agency of」，例句「I'll let her know via one of our friends.」，所以 via 的意思就是 through，答 D。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`},
+  {q:`What can be inferred based on the excerpt?`, opts:[`Local people might prefer geotourism to traditional mass tourism.`, `Geotourism will replace traditional mass tourism soon.`, `Traditional mass tourism should be abolished.`, `Geotavelers are more experienced travelers than package tourists.`], ans:0, exp:`【資料依據】106 年試題第 76 題至第 80 題閱讀文章（考選部公布試題）
+【說明】文章說傳統大眾觀光的影響「can be harmful to the local people as well as to the environment」，而且「much of the money made from this type of tourism does not stay in the local community」；相反地，地理旅客花的錢「stays in the community, helps local people earn a living」，最後說「geotourism benefits both partners--travelers and residents」。既然地理觀光對當地人有利、大眾觀光對當地人有害，可以推論當地人可能比較喜歡地理觀光，答 A。文章沒有說地理觀光很快會取代大眾觀光，也沒有說大眾觀光應該廢除。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2017&e=106040`}
 ];
 const KEYS=['A','B','C','D'];
 // ans：數字＝單一答案；陣列＝考選部更正後列出的選項皆給分；-1＝考選部更正一律給分
@@ -244,6 +476,7 @@ function buildQuiz(){
     const card=document.createElement('div');
     card.className='q-card';card.id=`q${i}`;
     card.innerHTML=`<div class="q-num">第 ${i+1} 題</div><div class="q-text">${q.q}</div><div class="options" id="opts${i}">${q.opts.map((opt,j)=>`<label class="option-label" id="lbl${i}_${j}" onclick="selectOption(${i},${j})"><input type="radio" name="q${i}" value="${j}"><span class="option-key">${KEYS[j]}</span><span>${opt}</span></label>`).join('')}</div>`;
+    if(q.passage){const pd=document.createElement('div');pd.className='q-passage';pd.textContent=q.passage;card.insertBefore(pd,card.querySelector('.q-text'));}
     form.appendChild(card);
   });
 }

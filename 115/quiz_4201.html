@@ -32,6 +32,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
 .q-card.result-wrong{border-color:#fc8181;background:#fff5f5}
 .q-num{font-size:.8rem;color:#718096;margin-bottom:6px;font-weight:600}
 .q-text{font-size:1rem;color:#2d3748;margin-bottom:14px;line-height:1.6}
+.q-passage{white-space:pre-wrap;font-size:.95rem;color:#2d3748;line-height:1.7;background:#f7fafc;border-left:3px solid #cbd5e0;border-radius:6px;padding:12px 14px;margin-bottom:14px}
 .options{display:flex;flex-direction:column;gap:8px}
 .option-label{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:8px;border:1.5px solid #e2e8f0;cursor:pointer;transition:all .2s;line-height:1.5}
 .option-label:hover{background:#ebf8ff;border-color:#90cdf4}
@@ -141,86 +142,320 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
 </div>
 <script>
 const QUESTIONS = [
-  {q:`Gluten ______ meal does not contain any gluten-based product.`, opts:[`accepting`, `indulgent`, `intolerant`, `rich`], ans:2},
-  {q:`Guests checked in at the hotel ______ before going to their rooms.`, opts:[`conference room`, `elevator`, `reception`, `concierge service`], ans:2},
-  {q:`Before entering the country, each visitor must have a valid ______ ready for inspection.`, opts:[`travel brochure`, `passport`, `souvenir`, `receipt`], ans:1},
-  {q:`Peter: Judy, I hope our ______ at the restaurant is confirmed. Judy: Don’t worry, I received the confirmation email this morning.`, opts:[`reservation`, `city map`, `travel guidebook`, `luggage tag`], ans:0},
-  {q:`If you plan to try some ______ dishes when traveling to a different country, please do some research about what those dishes are.`, opts:[`exotic`, `instinct`, `contrastive`, `known`], ans:0},
-  {q:`In many major US cities, people can visit the shopping ______ there to make purchases.`, opts:[`locales`, `hallmarks`, `mansions`, `districts`], ans:3},
-  {q:`Be ready for the warm-hearted ______ on these streets; they are super friendly and always eager to persuade you to buy their items.`, opts:[`vendors`, `passersby`, `pedestrians`, `residents`], ans:0},
-  {q:`If you buy some souvenirs from local vendors in Thailand, you should try to ______ for a good deal because the first price offered is usually much higher.`, opts:[`commute`, `disguise`, `strive`, `bargain`], ans:3},
-  {q:`Guest: The toilet won’t ______ . Receptionist: We’ll send a repairperson within half an hour.`, opts:[`block`, `flash`, `flush`, `crush`], ans:2},
-  {q:`This ancient city is a must-visit destination for every tourist to experience the ______ culture and old town atmosphere.`, opts:[`modern`, `temporary`, `traditional`, `brief`], ans:2},
-  {q:`The view gets even more romantic at night as cherry trees along the river are lighted up by charming paper ______ .`, opts:[`events`, `lanterns`, `festivals`, `rituals`], ans:1},
-  {q:`Hanle in Ladakh, northern India, rates “one” (the darkest) on the Bortle scale with 270 clear nights; locals switch off lights to ______ splendid starry skies.`, opts:[`reveal`, `ignore`, `replace`, `block`], ans:0},
-  {q:`We don’t recommend exchanging your money at the hotel because you won’t get a ______ rate.`, opts:[`limited`, `wrong`, `visible`, `fair`], ans:3},
-  {q:`To make getting around the city easier, the tour leader suggested that everyone buy a ______ , which allows unlimited travel on buses and trains for a set period.`, opts:[`brochure`, `transportation pass`, `boarding pass`, `luggage tag`], ans:1},
-  {q:`John: Mary, do we need to fill anything out for the souvenirs we bought abroad? Mary: Yes, we need to complete the ______ at the airport for items that may be restricted or taxable.`, opts:[`passport`, `travel insurance`, `boarding pass`, `customs declaration form`], ans:3},
-  {q:`As an effort to protect our environment, the hotels in this region do not provide ______ and you need to prepare those items by yourself.`, opts:[`booklets`, `notepads`, `issues`, `amenities`], ans:3},
-  {q:`Tour Leader: How much time should we allow inside the British Museum? Local Guide: About two hours is ideal to see the ______ .`, opts:[`highlights`, `tickets`, `staircases`, `restaurants`], ans:0},
-  {q:`The magnificent waterfall is truly the most ______ feature of this national park.`, opts:[`remote`, `average`, `breathtaking`, `boring`], ans:2},
-  {q:`When traveling to European countries, tourists are highly recommended to pay attention to the ______ hours of different museums because they vary a lot.`, opts:[`establishing`, `commercial`, `remodeling`, `opening`], ans:3},
-  {q:`We will stop at this location for two hours, and you are ______ to walk around and make some small purchases.`, opts:[`available`, `free`, `pleased`, `surprised`], ans:1},
-  {q:`The ______ Northeast Coast is a popular tourist destination that serves both as a fascinating natural classroom and as an enchanting coastal playground.`, opts:[`spectacular`, `hostile`, `artificial`, `ordinary`], ans:0},
-  {q:`Seriously impacted by a storm last year, this tourist site was under a major ______ for eight months.`, opts:[`renovation`, `rejuvenation`, `imposition`, `declaration`], ans:0},
-  {q:`In a tour package with a set content, if you want to ______ an additional service, you might not get it.`, opts:[`advocate`, `suggest`, `request`, `introduce`], ans:2},
-  {q:`When you enter churches or cathedrals, please remember to turn your phone to ______ mode.`, opts:[`quite`, `mobile`, `shared`, `silent`], ans:3},
-  {q:`We have prepared a pin for you to wear on your backpack, so the members in our group can ______ one another very easily.`, opts:[`recognize`, `witness`, `splash`, `conduct`], ans:0},
-  {q:`Even though this is an all-you-can-eat restaurant, you should still try to get only the ______ of food that you need to prevent unnecessary waste.`, opts:[`form`, `portion`, `value`, `mass`], ans:1},
-  {q:`If you have nothing to ______ , simply walk through the Green Channel, stopping only if asked to do so by a customs agent.`, opts:[`pay`, `declare`, `hide`, `regret`], ans:1},
-  {q:`Politely ______ and walk away if you feel uncomfortable with a taxi driver’s or a vendor’s offer.`, opts:[`hide`, `excite`, `decline`, `struggle`], ans:2},
-  {q:`Passenger: How long is my ticket good for? Station staff: It’s good until the ______ date written on the ticket.`, opts:[`inspiration`, `deduction`, `depression`, `expiration`], ans:3},
-  {q:`Mary: John, do you know when ______ will start for our flight? John: Yes, it begins at 9:15 A.M. at Gate 7.`, opts:[`boarding`, `duty-free shopping`, `terminal`, `luggage`], ans:0},
-  {q:`When visiting museums and other attractions in Paris, even if you have purchased a museum pass, making a(n) ______ is still required.`, opts:[`recommendation`, `reservation`, `accommodation`, `assimilation`], ans:1},
-  {q:`Officers at ______ check all passports and visas before travelers can enter the country.`, opts:[`baggage claim`, `lounge`, `information desk`, `immigration`], ans:3},
-  {q:`Please keep a safe ______ between yourself and the cliff edge while taking photos.`, opts:[`vehicle`, `direction`, `guide`, `distance`], ans:3},
-  {q:`The crowd waited anxiously at the terminal for the ______ of the VIP guests.`, opts:[`preference`, `decoration`, `agony`, `arrival`], ans:3},
-  {q:`The city’s urban center is quite compact and easy to ______ on foot or by bike.`, opts:[`permit`, `explore`, `break`, `restore`], ans:1},
-  {q:`Littering in natural parks can _____ the beauty tourists come to admire.`, opts:[`protect`, `repair`, `decorate`, `destroy`], ans:3},
-  {q:`Tourist: ______ Tour Guide: Yes, but please turn off the camera flash.`, opts:[`Can we take photos inside the temple?`, `How much does the entrance ticket cost today?`, `Where is the nearest souvenir shop located?`, `Do we have lunch included in today’s schedule?`], ans:0},
-  {q:`The destination is a big city with ______ tourist attractions; we plan to visit at least six or more of the most recommended ones.`, opts:[`few`, `limited`, `narrow`, `countless`], ans:3},
-  {q:`In England, tax ______ is done in airports rather than in the shops where you make purchases.`, opts:[`recharge`, `evasion`, `refund`, `production`], ans:2},
-  {q:`As a result of ______ caused by the air-traffic controllers’ strike, our flight couldn’t land in Paris.`, opts:[`disruption`, `construction`, `instruction`, `destination`], ans:0},
-  {q:`Before going on the adventure tour, the travel agency advised all participants to check their ______ to ensure medical expenses and trip cancellations are included.`, opts:[`hotel booking`, `travel itinerary`, `insurance coverage`, `flight ticket`], ans:2},
-  {q:`Passengers simply add value to a smart card and swipe it at the gate to enter. The fare is automatically ______ .`, opts:[`deducted`, `increased`, `reduced`, `returned`], ans:0},
-  {q:`______ the noise from the hallway, the couple decided to call the front desk and file a formal complaint.`, opts:[`Responsible for`, `In lieu of`, `Being stuck with`, `Fed up with`], ans:3},
-  {q:`Passenger: Is there Wi-Fi available on this flight? Flight Attendant: Yes, you can ______ after takeoff using the instructions provided.`, opts:[`connect`, `sleep`, `stretch`, `clap`], ans:0},
-  {q:`In Japan, if you want to enter a shrine to visit the inner structure and content, you have to pay attention to see if your outfit is ______ or not; for example, sandals are not suggested.`, opts:[`approximate`, `aggravating`, `accelerated`, `appropriate`], ans:3},
-  {q:`These essential travel ______ will help you avoid common travel mistakes and make the most of your journey.`, opts:[`pickpockets`, `tips`, `vouchers`, `peaks`], ans:1},
-  {q:`Tour Guide: Everyone, please form a ______ to enter the gallery in an orderly manner. Tour Member: Okay, we’ll wait our turn.`, opts:[`path`, `shortcut`, `queue`, `detour`], ans:2},
-  {q:`On the city tour, the guide asked everyone to take a photo in front of the famous ______ that represents the history of the area.`, opts:[`magnitude`, `landmark`, `brochure`, `souvenir`], ans:1},
-  {q:`Our hotel is a bit far away from the city center; if you need to buy some ______ , there is a small store nearby.`, opts:[`groceries`, `categories`, `warnings`, `reminders`], ans:0},
-  {q:`A local travel agency hung several scenic posters in the company window to ______ pedestrians to come inside and purchase their historical tour.`, opts:[`retract`, `attract`, `distract`, `deprive`], ans:1},
-  {q:`During a crowded flight, she requested ______ to avoid disturbing neighbors when standing up.`, opts:[`reclined seat`, `window seat`, `middle seat`, `aisle seat`], ans:3},
-  {q:`Passenger: Can I change my seat to 22K? Flight Attendant: I’ll check ______ and let you know immediately.`, opts:[`luggage`, `availability`, `passport`, `schedule`], ans:1},
-  {q:`Flight Attendant: Sir, please switch off your mobile phone as we are about to ______ .`, opts:[`get rid of`, `put off`, `remove`, `take off`], ans:3},
-  {q:`When you encounter crowds in a popular tourist site, remember to pay more attention to your ______ .`, opts:[`locals`, `simulations`, `indications`, `surroundings`], ans:3},
-  {q:`This is a non-smoking restaurant. Please ______ your cigarette at once.`, opts:[`put in`, `put on`, `put out`, `put up`], ans:2},
-  {q:`In the areas around this lake, you can find many ______ selling refined clothes and local handicrafts.`, opts:[`buildings`, `centers`, `cascades`, `boutiques`], ans:3},
-  {q:`Passenger: Could you help me place my bag overhead? Flight Attendant: ______`, opts:[`The movie will start on the in-flight screen in ten minutes.`, `Absolutely, let me lift it for you safely.`, `Would you like some water or juice with your meal?`, `The restroom is located at the back of the aircraft.`], ans:1},
-  {q:`Find out why customers have come on holidays, what they want to do, and then help them to ______ their dream.`, opts:[`alternate`, `achieve`, `authorize`, `amend`], ans:1},
-  {q:`When our group visited a church this morning, we got a glimpse of how the priest performed a local ______ .`, opts:[`holiday`, `contest`, `ritual`, `stanza`], ans:2},
-  {q:`In many museums, touching the exhibited items is a behavior that is absolutely ______ .`, opts:[`regulated`, `prohibited`, `discussed`, `persecuted`], ans:1},
-  {q:`Let me calculate your bill for you. It all ______ NT$15,000, Sir.`, opts:[`stands for`, `adds up to`, `checks out`, `brings down to`], ans:1},
-  {q:`Aliens who overstay their visas would be ______ back to their country of birth.`, opts:[`deported`, `discharged`, `departed`, `disclaimed`], ans:0},
-  {q:`This artist’s ______ are on exhibition at the museum.`, opts:[`workouts`, `presences`, `masterminds`, `masterpieces`], ans:3},
-  {q:`It is common sense that before booking your international flight, you should always check the ______ of your passport to ensure it meets the entry requirements for your destination country.`, opts:[`effect`, `validity`, `inquiry`, `limit`], ans:1},
-  {q:`Tourists on the plane were reminded how to use oxygen masks in case of ______ .`, opts:[`ambulance`, `emergency`, `evacuation`, `rescue`], ans:1},
-  {q:`Drawing many people’s attention, Jurassic World: The Experience at Cloud Forest is one of the most recently added ______ in Singapore.`, opts:[`enterprises`, `amenities`, `expenses`, `attractions`], ans:3},
-  {q:`That museum is very old and not friendly to tourists who need elevator ______ .`, opts:[`access`, `report`, `faculty`, `entrance`], ans:0},
-  {q:`The ______ of this building is typical of the Renaissance age, and many tourists enjoy visiting this place.`, opts:[`formulation`, `speculation`, `architecture`, `affiliation`], ans:2},
-  {q:`Escort: Could you pull over safely and switch on the ______ warning lights, please? We have a guest who needs medical help. Driver: Understood.`, opts:[`hazard`, `headlights`, `turn-signal`, `cabin`], ans:0},
-  {q:`While we are ______ to our next destination, I will point out the beautiful beach and the famous golf course for your reference.`, opts:[`en route 題至第75`, `scheduling 題：`, `declining`, `digressive`], ans:0},
-  {q:`What is a suitable title for this passage?`, opts:[`Making Plans for Traveling`, `Benefits Brought by Tourism`, `Effects Caused by Tourism`, `Tips on Tourism Development`], ans:2},
-  {q:`Which of the following statements is NOT true?`, opts:[`For an area rich in natural beauty, tourism often becomes a primary source of income.`, `Tourism-related industries are the only ones benefiting from the visits of tourists.`, `The money brought in by tourism development can create job opportunities.`, `One negative effect of tourism is that the money generated is not equally distributed.`], ans:1},
-  {q:`Based on the information presented in this passage, what can be inferred?`, opts:[`Towns around national parks often benefit from tourism development.`, `Most revenues generated from tourism development go to the companies owned by locals.`, `City governments benefit a lot from the income generated by tourism development.`, `The benefits brought by tourism development outweigh the disadvantages.`], ans:0},
-  {q:`According to this article, why is the money generated from tourism development not equitably distributed?`, opts:[`There are too many parties involved in the development of tourism.`, `The money generated often goes to the local companies rather than local communities.`, `The money generated mostly goes to large and foreign-owned companies, not to the small local businesses.`, `Most money from tourism development has gone to the central government.`], ans:2},
-  {q:`What can be described as the purpose of this passage? Moving forward, progress will depend on addressing various challenges, some common to all focus industries and some more specific to individual ones. These include emission measurement, especially Scope 3 emissions, the fragmented regulatory landscape, inconsistencies in reporting standards and insufficient budgets remains issues. Moreover, the special challenges for SMEs in the sector, which make up the majority of Travel & Tourism businesses, will require strong commitments from all stakeholders to increase collaboration and ensure inclusiveness. There are clear opportunities for Travel & Tourism to achieve net zero in many areas and industries even before 2050. However, as businesses define their commitments based on their respective corridors, they will require support, particularly for those businesses with hard-to-abate emissions. As the sector pushes for the highest ambitions and an acceleration of climate action overall, it will have to join forces to strengthen the innovation needed for new technologies and alternative fuels to decouple Travel & Tourism growth rates from resource use and emissions for a net zero future. There is no doubt, time is of the essence and our actions of today define our world of tomorrow.`, opts:[`Reminding readers the merits and concerns about tourism development`, `Warning readers about the existence of foreign-owned companies`, `Explaining why tourism development should be encouraged`, `Emphasizing the intervention of government agencies 題至第80 題：`], ans:0},
-  {q:`What is the main focus of this passage?`, opts:[`The economic growth of Travel & Tourism`, `The challenges and progress towards net zero in Travel & Tourism`, `The decline of SMEs in global industries`, `The development of new luxury travel destinations`], ans:1},
-  {q:`What does the article say about many businesses’ climate targets?`, opts:[`They are already fully aligned with the latest science.`, `They are not yet based on the latest science, but many are revising them.`, `They are mostly focused on reducing plastic waste.`, `They are unnecessary because of strong recovery in tourism.`], ans:1},
-  {q:`What does the word “fragmented” in the phrase “fragmented regulatory landscape” most nearly mean?`, opts:[`Well-organized`, `Strong and united`, `Broken into parts`, `Easy to manage`], ans:2},
-  {q:`Which of the following is NOT mentioned as a challenge to the environment-friendly goal of the Travel & Tourism sector?`, opts:[`Scope 3 emission measurement`, `Inconsistencies in reporting standards`, `Insufficient budgets`, `Lack of tourist interest`], ans:3},
-  {q:`According to the text, which of the following is necessary to achieve net zero before 2050?`, opts:[`Increasing the use of new technologies and alternative fuels`, `Reducing international travel completely`, `Closing SMEs to reduce emissions`, `Stopping volume recovery in tourism`], ans:0}
+  {q:`Gluten ______ meal does not contain any gluten-based product.`, opts:[`accepting`, `indulgent`, `intolerant`, `rich`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 intolerant 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/intolerant
+【說明】字典 intolerant 的第 3 義是「exhibiting physiological intolerance」，也就是身體對某種物質不耐受，醫學例句是「People who are lactose intolerant cannot digest lactose because their small intestines do not produce enough lactase」。題目 Gluten intolerant 就是「麩質不耐（者適用）」的意思，句子說這種餐點不含任何麩質製品，所以答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Guests checked in at the hotel ______ before going to their rooms.`, opts:[`conference room`, `elevator`, `reception`, `concierge service`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 reception 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/simple/reception
+【說明】字典 reception 有一義是「a desk or area in a hotel, office building, etc., where visitors first go after entering」，例句正好是「Check in at reception when you arrive. = Check in at the reception desk when you arrive.」。題目說客人先在飯店的 reception 辦理入住再進房間，指的就是飯店的接待櫃檯，所以答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Before entering the country, each visitor must have a valid ______ ready for inspection.`, opts:[`travel brochure`, `passport`, `souvenir`, `receipt`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 passport 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/passport
+【說明】字典把 passport 解釋為「a formal document issued by an authorized official of a country to one of its citizens that is usually necessary for exit from and reentry into the country」，也就是出入國境通常必須持有的正式證件。題目說入境前每位旅客都要備妥有效的證件供檢查，所以答 B 護照。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Peter: Judy, I hope our ______ at the restaurant is confirmed. Judy: Don’t worry, I received the confirmation email this morning.`, opts:[`reservation`, `city map`, `travel guidebook`, `luggage tag`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 reservation 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/reservation
+【說明】字典 reservation 有一義是「an arrangement to have something (such as a hotel room) held for one's use」，例句有「We made dinner reservations at the restaurant for 6 o'clock.」。Judy 回答已收到確認信，表示餐廳的訂位已確認，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`If you plan to try some ______ dishes when traveling to a different country, please do some research about what those dishes are.`, opts:[`exotic`, `instinct`, `contrastive`, `known`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 exotic 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/exotic
+【說明】字典 exotic 的釋義有「introduced from another country : not native to the place where found」和「strikingly, excitingly, or mysteriously different or unusual」，例句有「exotic flavors」。到別的國家旅行時想嘗試的異國、不熟悉的菜餚，正是 exotic dishes，所以要先查清楚是什麼菜，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`In many major US cities, people can visit the shopping ______ there to make purchases.`, opts:[`locales`, `hallmarks`, `mansions`, `districts`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 district 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/district
+【說明】字典 district 的第 2 義是「an area, region, or section with a distinguishing character」，並直接舉例「a shopping district」。題目說美國許多大城市都可以到 shopping districts 購物，也就是購物區，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Be ready for the warm-hearted ______ on these streets; they are super friendly and always eager to persuade you to buy their items.`, opts:[`vendors`, `passersby`, `pedestrians`, `residents`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 vendor 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/vendor
+【說明】字典把 vendor 解釋為「one that vends : seller」，例句有「a petty quarrel between a market vendor and a customer turned violent.」。題目說街上這些人很熱情、總想說服你買他們的東西，指的是賣東西的攤販，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`If you buy some souvenirs from local vendors in Thailand, you should try to ______ for a good deal because the first price offered is usually much higher.`, opts:[`commute`, `disguise`, `strive`, `bargain`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 bargain 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/bargain
+【說明】字典 bargain 當動詞的釋義是「to negotiate over the terms of a purchase, agreement, or contract」，例句是「The seller might be willing to bargain over the price.」。題目說泰國攤販第一次開價通常偏高，所以要議價爭取好價錢，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Guest: The toilet won’t ______ . Receptionist: We’ll send a repairperson within half an hour.`, opts:[`block`, `flash`, `flush`, `crush`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 flush 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/simple/flush
+【說明】字典把 flush 解釋為「to cause a strong flow of water to clean (a toilet)」，也就是沖馬桶，也可以用馬桶當主詞，例句是「The toilet flushes automatically.」。所以 The toilet won't flush 是「馬桶沖不下去」，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`This ancient city is a must-visit destination for every tourist to experience the ______ culture and old town atmosphere.`, opts:[`modern`, `temporary`, `traditional`, `brief`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 traditional 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/traditional
+【說明】字典 traditional 的釋義有「of or relating to tradition : consisting of or derived from tradition」和「handed down from age to age」，例句有「a traditional celebration」。題目說古城適合體驗代代相傳的文化和老城氛圍，所以答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`The view gets even more romantic at night as cherry trees along the river are lighted up by charming paper ______ .`, opts:[`events`, `lanterns`, `festivals`, `rituals`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 lantern 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/lantern
+【說明】字典把 lantern 解釋為「a usually portable protective case for a light with transparent openings」，也就是外面有透光外罩、裡面放光源的燈籠或提燈，例句有「Spend the afternoon personalizing a lantern with a message or intention before launching it across the water at sunset.」。題目說河邊的櫻花樹在夜裡被迷人的紙燈籠點亮，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Hanle in Ladakh, northern India, rates “one” (the darkest) on the Bortle scale with 270 clear nights; locals switch off lights to ______ splendid starry skies.`, opts:[`reveal`, `ignore`, `replace`, `block`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 reveal 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/reveal
+【說明】字典 reveal 的第 2 義是「to open up to view」，例句有「The curtain was lifted to reveal the grand prize.」，意思是讓原本看不到的東西顯露出來。題目說當地人關燈，好讓壯麗的星空顯現出來，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`We don’t recommend exchanging your money at the hotel because you won’t get a ______ rate.`, opts:[`limited`, `wrong`, `visible`, `fair`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 fair 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/fair
+【說明】字典 fair 有一義是「being or involving an equitable exchange」，例句有「a fair bargain/deal/trade」和「a fair valuation」，指交易條件公平合理。題目說不建議在飯店換錢，因為拿不到合理的匯率（a fair rate），所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`To make getting around the city easier, the tour leader suggested that everyone buy a ______ , which allows unlimited travel on buses and trains for a set period.`, opts:[`brochure`, `transportation pass`, `boarding pass`, `luggage tag`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 pass 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/pass
+【說明】字典 pass 當名詞有一義是「a permit or ticket allowing free transportation or free admission」，也就是讓人搭乘交通工具或入場的票券；同詞條的片語列表也列出 bus pass、day pass。題目說這種票可在一定期間內無限次搭乘公車和火車，就是交通周遊券（transportation pass），所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`John: Mary, do we need to fill anything out for the souvenirs we bought abroad? Mary: Yes, we need to complete the ______ at the airport for items that may be restricted or taxable.`, opts:[`passport`, `travel insurance`, `boarding pass`, `customs declaration form`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 declaration 詞條、declare 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/declaration https://www.merriam-webster.com/dictionary/declare
+【說明】字典 declare 有一義是「to make a full statement of (one's taxable or dutiable property)」，例句是「Large purchases must be declared at customs.」；declaration 的法律義項則是「a statement of the value of property that is subject to a tax (as a duty)」。題目說在國外買的紀念品若可能受限或需課稅，要在機場填寫申報用的表格，也就是海關申報單（customs declaration form），所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`As an effort to protect our environment, the hotels in this region do not provide ______ and you need to prepare those items by yourself.`, opts:[`booklets`, `notepads`, `issues`, `amenities`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 amenity 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/amenity
+【說明】字典 amenity 的第 1 義是「something that helps to provide comfort, convenience, or enjoyment」，例句有「hotels with modern amenities」和「The hotel has every amenity you could want.」。題目說為了環保，這區的飯店不提供這些讓住宿更方便的用品，旅客要自己準備，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Tour Leader: How much time should we allow inside the British Museum? Local Guide: About two hours is ideal to see the ______ .`, opts:[`highlights`, `tickets`, `staircases`, `restaurants`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 highlight 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/highlight
+【說明】字典 highlight 當名詞的第 1 義是「something (such as an event or detail) that is of major significance or special interest」，例句是「Visiting the Alps was a highlight of their trip to Europe.」。當地導遊說花大約兩小時看大英博物館最值得看的重點展品剛好，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`The magnificent waterfall is truly the most ______ feature of this national park.`, opts:[`remote`, `average`, `breathtaking`, `boring`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 breathtaking 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/breathtaking
+【說明】字典 breathtaking 的釋義有「exciting, thrilling」和「very great : astonishing」，例句有「The view of the mountains was breathtaking.」和「a scene of breathtaking beauty」。題目說壯觀的瀑布是這座國家公園最令人驚嘆的景觀，所以答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`When traveling to European countries, tourists are highly recommended to pay attention to the ______ hours of different museums because they vary a lot.`, opts:[`establishing`, `commercial`, `remodeling`, `opening`], ans:3, exp:`【資料依據】依交通部觀光署公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`We will stop at this location for two hours, and you are ______ to walk around and make some small purchases.`, opts:[`available`, `free`, `pleased`, `surprised`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 free 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/free
+【說明】字典 free 有一義是「enjoying personal freedom : not subject to the control or domination of another」，例句是「You are free to do whatever you want.」和「Please feel free to help yourself.」。題目說在這裡停兩小時，大家可以自由走走、買點小東西，be free to do 就是「可以自由做某事」，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`The ______ Northeast Coast is a popular tourist destination that serves both as a fascinating natural classroom and as an enchanting coastal playground.`, opts:[`spectacular`, `hostile`, `artificial`, `ordinary`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 spectacular 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/spectacular
+【說明】字典把 spectacular 解釋為「of, relating to, or being a spectacle : striking, sensational」，例句有「The autumn foliage was spectacular.」，意思是景色壯觀、令人驚豔。題目說東北角海岸是熱門景點，既是迷人的自然教室也是海岸遊樂場，用來形容的正是壯觀的，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Seriously impacted by a storm last year, this tourist site was under a major ______ for eight months.`, opts:[`renovation`, `rejuvenation`, `imposition`, `declaration`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 renovation 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/renovation
+【說明】字典把 renovation 解釋為「the act or process of renovating : making over : revival」，也就是翻修、整修的過程。題目說這個景點去年被暴風雨嚴重破壞，所以進行了八個月的大規模整修（under a major renovation），答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`In a tour package with a set content, if you want to ______ an additional service, you might not get it.`, opts:[`advocate`, `suggest`, `request`, `introduce`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 request 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/request
+【說明】字典 request 當動詞的釋義有「to ask for」，例句是「requested a brief delay」；名詞例句也有「available on request」。題目說內容固定的套裝行程，如果你要求額外服務，可能拿不到，所以答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`When you enter churches or cathedrals, please remember to turn your phone to ______ mode.`, opts:[`quite`, `mobile`, `shared`, `silent`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 silent 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/silent
+【說明】字典 silent 的釋義有「making no utterance : not speaking or making noise」和「free from sound or noise : still」，也就是不發出聲音、安靜。題目說進入教堂時要把手機切到不會發出聲音的模式，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`We have prepared a pin for you to wear on your backpack, so the members in our group can ______ one another very easily.`, opts:[`recognize`, `witness`, `splash`, `conduct`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 recognize 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/recognize
+【說明】字典 recognize 有一義是「to perceive to be something or someone previously known」，例句有「I can always recognize him from far away by the way he walks.」。題目說發給大家一個別在背包上的徽章，讓團員彼此很容易認出來，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Even though this is an all-you-can-eat restaurant, you should still try to get only the ______ of food that you need to prevent unnecessary waste.`, opts:[`form`, `portion`, `value`, `mass`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 portion 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/portion
+【說明】字典 portion 有一義是「enough food especially of one kind to serve one person at one meal」，例句有「The restaurant gives large portions.」。題目說即使是吃到飽餐廳，也只拿自己需要的食物份量以免浪費，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`If you have nothing to ______ , simply walk through the Green Channel, stopping only if asked to do so by a customs agent.`, opts:[`pay`, `declare`, `hide`, `regret`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 declare 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/declare
+【說明】字典 declare 有一義是「to make a full statement of (one's taxable or dutiable property)」，例句是「Large purchases must be declared at customs.」和「Do you have anything to declare?」。題目說若沒有東西要向海關申報，就直接走綠色通道，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Politely ______ and walk away if you feel uncomfortable with a taxi driver’s or a vendor’s offer.`, opts:[`hide`, `excite`, `decline`, `struggle`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 decline 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/decline
+【說明】字典 decline 當及物動詞的釋義是「to refuse especially courteously」，例句有「decline an invitation」；當不及物動詞也有「to withhold consent」，例句是「We invited them but they declined.」。題目說如果對計程車司機或攤販的提議感到不舒服，就禮貌地拒絕然後走開，所以答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Passenger: How long is my ticket good for? Station staff: It’s good until the ______ date written on the ticket.`, opts:[`inspiration`, `deduction`, `depression`, `expiration`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 expiration 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/expiration
+【說明】字典 expiration 有一義是「the fact of coming to an end or the point at which something ends」，例句是「one month after the expiration of the contract」。乘客問車票效期多長，站務員說到票上寫的到期日為止，expiration date 就是效期結束的日期，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Mary: John, do you know when ______ will start for our flight? John: Yes, it begins at 9:15 A.M. at Gate 7.`, opts:[`boarding`, `duty-free shopping`, `terminal`, `luggage`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 board 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/boarding
+【說明】查 boarding 時字典顯示的是 board 詞條，動詞 board 有登上飛機、車船的用法，例句有「we hurried to the gate just in time to board」和「We're now boarding all passengers.」。Mary 問班機什麼時候開始登機，John 回答 9:15 在 7 號登機門開始，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`When visiting museums and other attractions in Paris, even if you have purchased a museum pass, making a(n) ______ is still required.`, opts:[`recommendation`, `reservation`, `accommodation`, `assimilation`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 reservation 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/reservation
+【說明】字典 reservation 有一義是「an arrangement to have something (such as a hotel room) held for one's use」，例句有「I have a hotel reservation.」。題目說在巴黎參觀博物館等景點，即使已買博物館通行證，仍需要預約，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Officers at ______ check all passports and visas before travelers can enter the country.`, opts:[`baggage claim`, `lounge`, `information desk`, `immigration`], ans:3, exp:`【資料依據】依交通部觀光署公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Please keep a safe ______ between yourself and the cliff edge while taking photos.`, opts:[`vehicle`, `direction`, `guide`, `distance`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 distance 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/distance
+【說明】字典 distance 的釋義有「spatial remoteness」，例句有「She kept the children a safe distance from the road.」，正是「保持安全距離」的說法。題目說拍照時要和懸崖邊保持安全距離，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`The crowd waited anxiously at the terminal for the ______ of the VIP guests.`, opts:[`preference`, `decoration`, `agony`, `arrival`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 arrival 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/arrival
+【說明】字典 arrival 的第 1 義是「the act of arriving」，例句有「They were awaiting the arrival of guests.」和「They track the number of airport arrivals and departures.」。題目說群眾在航廈焦急地等待貴賓抵達，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`The city’s urban center is quite compact and easy to ______ on foot or by bike.`, opts:[`permit`, `explore`, `break`, `restore`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 explore 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/explore
+【說明】字典 explore 的釋義有「to travel over (new territory) for adventure or discovery」，例句是「They were sent to explore unknown regions of Africa.」。題目說市中心範圍小，很容易步行或騎腳踏車到處探索遊覽，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Littering in natural parks can _____ the beauty tourists come to admire.`, opts:[`protect`, `repair`, `decorate`, `destroy`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 destroy 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/destroy
+【說明】字典 destroy 的第 1 義是「to ruin the structure, organic existence, or condition of : damage beyond repair」，例句有「Their reputation was destroyed.」。題目說在自然公園亂丟垃圾會破壞遊客前來欣賞的美景，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Tourist: ______ Tour Guide: Yes, but please turn off the camera flash.`, opts:[`Can we take photos inside the temple?`, `How much does the entrance ticket cost today?`, `Where is the nearest souvenir shop located?`, `Do we have lunch included in today’s schedule?`], ans:0, exp:`【資料依據】依交通部觀光署公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`The destination is a big city with ______ tourist attractions; we plan to visit at least six or more of the most recommended ones.`, opts:[`few`, `limited`, `narrow`, `countless`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 countless 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/countless
+【說明】字典把 countless 解釋為「too numerous to be counted」，也就是多到數不清，例句有「I've been there countless times.」。題目說這座大城市有數不清的景點，我們打算至少去六個以上最推薦的，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`In England, tax ______ is done in airports rather than in the shops where you make purchases.`, opts:[`recharge`, `evasion`, `refund`, `production`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 refund 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/refund
+【說明】字典 refund 當動詞的釋義是「to return (money) in restitution, repayment, or balancing of accounts」，當名詞是「the act of refunding」和「a sum refunded」，例句有「No refunds or exchanges are allowed.」。題目說在英國，退稅（把已付的稅款退還）是在機場辦理而不是在購物的商店，tax refund 就是退稅，所以答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`As a result of ______ caused by the air-traffic controllers’ strike, our flight couldn’t land in Paris.`, opts:[`disruption`, `construction`, `instruction`, `destination`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 disruption 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/disruption
+【說明】字典 disruption 的釋義是「a break or interruption in the normal course or continuation of some activity, process, etc.」，例句有「disruptions in service」和網路例句「The disruption was limited to Delta and its regional carriers」。題目說航管人員罷工造成正常運作中斷，班機無法降落巴黎，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Before going on the adventure tour, the travel agency advised all participants to check their ______ to ensure medical expenses and trip cancellations are included.`, opts:[`hotel booking`, `travel itinerary`, `insurance coverage`, `flight ticket`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 coverage 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/coverage
+【說明】字典 coverage 的保險義項是「inclusion within the scope of an insurance policy or protective plan : insurance」和「all the risks covered by the terms of an insurance contract」，兒童版例句就是「insurance coverage」。題目說參加探險行程前，旅行社建議檢查保險的保障範圍，確定有包含醫療費用和行程取消，所以答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Passengers simply add value to a smart card and swipe it at the gate to enter. The fare is automatically ______ .`, opts:[`deducted`, `increased`, `reduced`, `returned`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 deduct 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/deduct
+【說明】字典 deduct 的第 1 義是「to take away (an amount) from a total : subtract」，例句有「after deducting taxes, what's left is your net pay for the week」。題目說乘客在智慧卡儲值後刷卡進站，票價會自動從卡片餘額扣除，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`______ the noise from the hallway, the couple decided to call the front desk and file a formal complaint.`, opts:[`Responsible for`, `In lieu of`, `Being stuck with`, `Fed up with`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 fed up 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/fed%20up
+【說明】字典把 fed up 解釋為「tired, sated, or disgusted beyond endurance」，例句是「fed up with the noise and bustle of the big city, the family decided to try country life」，句型和題目幾乎一樣。題目說受不了走廊的噪音，這對夫妻決定打電話到櫃檯正式投訴，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Passenger: Is there Wi-Fi available on this flight? Flight Attendant: Yes, you can ______ after takeoff using the instructions provided.`, opts:[`connect`, `sleep`, `stretch`, `clap`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 connect 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/connect
+【說明】字典 connect 有一義是「to establish a communications connection」，例句是「connect to the Internet」。乘客問班機上有沒有 Wi-Fi，空服員說有，起飛後照說明就可以連線上網，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`In Japan, if you want to enter a shrine to visit the inner structure and content, you have to pay attention to see if your outfit is ______ or not; for example, sandals are not suggested.`, opts:[`approximate`, `aggravating`, `accelerated`, `appropriate`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 appropriate 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/appropriate
+【說明】字典 appropriate 當形容詞的釋義是「especially suitable or compatible : fitting」，例句有「Red wine would have been a more appropriate choice with the meal.」。題目說在日本進入神社參觀內部時，要注意服裝是否合宜，例如不建議穿涼鞋，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`These essential travel ______ will help you avoid common travel mistakes and make the most of your journey.`, opts:[`pickpockets`, `tips`, `vouchers`, `peaks`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 tip 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/tip
+【說明】字典 tip 有一個名詞義項是「a piece of advice or expert or authoritative information」，例句是「got some tips from a horticulturist on how to get my violets to bloom」。題目說這些旅遊必備的訣竅可以幫你避免常見的旅行錯誤，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Tour Guide: Everyone, please form a ______ to enter the gallery in an orderly manner. Tour Member: Okay, we’ll wait our turn.`, opts:[`path`, `shortcut`, `queue`, `detour`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 queue 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/queue
+【說明】字典 queue 的第 1 義是「a waiting line especially of people or vehicles」，例句是「The crowd formed a queue at the ticket window.」。導遊請大家排成一列依序進入美術館，團員回答會等著輪到自己，form a queue 就是排隊，所以答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`On the city tour, the guide asked everyone to take a photo in front of the famous ______ that represents the history of the area.`, opts:[`magnitude`, `landmark`, `brochure`, `souvenir`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 landmark 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/landmark
+【說明】字典 landmark 的釋義有「a conspicuous object on land that marks a locality」和「a structure (such as a building) of unusual historical and usually aesthetic interest」，例句有「The Golden Gate Bridge is a famous landmark in San Francisco.」。題目說導遊請大家在代表當地歷史的著名地標前拍照，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Our hotel is a bit far away from the city center; if you need to buy some ______ , there is a small store nearby.`, opts:[`groceries`, `categories`, `warnings`, `reminders`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 grocery 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/grocery
+【說明】字典 grocery 的第 1 義是「the food and supplies sold by a grocer」（複數 groceries），例句是「She stopped to pick up some groceries for supper.」。題目說飯店離市中心有點遠，如果要買些食品雜貨，附近有家小店，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`A local travel agency hung several scenic posters in the company window to ______ pedestrians to come inside and purchase their historical tour.`, opts:[`retract`, `attract`, `distract`, `deprive`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 attract 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/attract
+【說明】字典 attract 有一義是「to draw by appeal to natural or excited interest, emotion, or aesthetic sense」，例句有「The museum attracts visitors.」。題目說旅行社在櫥窗掛了風景海報，吸引路人進來購買歷史之旅行程，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`During a crowded flight, she requested ______ to avoid disturbing neighbors when standing up.`, opts:[`reclined seat`, `window seat`, `middle seat`, `aisle seat`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 aisle 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/aisle
+【說明】字典 aisle 的第 1 義是「a passage (as in a theater or railroad passenger car) separating sections of seats」，也就是座位區之間的走道。靠走道的座位（aisle seat）起身時不必經過鄰座，題目說她在客滿的航班上要求這種座位，以免站起來時打擾鄰座，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Passenger: Can I change my seat to 22K? Flight Attendant: I’ll check ______ and let you know immediately.`, opts:[`luggage`, `availability`, `passport`, `schedule`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 availability 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/availability
+【說明】字典 availability 的第 1 義是「the quality or state of being available」，網路例句有「Supplies are distributed based on availability」。乘客想換到 22K 座位，空服員說會查一下那個座位是否還空著可用，再馬上告訴他，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Flight Attendant: Sir, please switch off your mobile phone as we are about to ______ .`, opts:[`get rid of`, `put off`, `remove`, `take off`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 take off 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/take%20off
+【說明】字典 take off 詞條中名詞 takeoff 的飛機義項是「a rise or leap from a surface in making a jump or flight or an ascent in an aircraft or in the launching of a rocket」，例句有「Please remain seated during takeoff.」，動詞 take off 也列有飛機離地開始飛行的義項。空服員請乘客關手機，因為飛機即將起飛，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`When you encounter crowds in a popular tourist site, remember to pay more attention to your ______ .`, opts:[`locals`, `simulations`, `indications`, `surroundings`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 surroundings 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/surroundings
+【說明】字典把 surroundings 解釋為「the circumstances, conditions, or objects by which one is surrounded : environment」，例句有「we relaxed and forgot our worries for a while in the plush surroundings of the hotel」。題目說在熱門景點遇到人潮時，要多注意身邊的環境，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`This is a non-smoking restaurant. Please ______ your cigarette at once.`, opts:[`put in`, `put on`, `put out`, `put up`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 put out 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/put%20out
+【說明】字典 put out 當及物動詞的第 1 義是「extinguish」，也就是熄滅，例句有「put the fire out」和「put out the campfire before leaving」。題目說這是禁菸餐廳，請立刻把香菸熄掉，所以答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`In the areas around this lake, you can find many ______ selling refined clothes and local handicrafts.`, opts:[`buildings`, `centers`, `cascades`, `boutiques`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 boutique 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/boutique
+【說明】字典 boutique 的第 1 義是「a small shop dealing in fashionable clothing or accessories」，網路例句有「a hotbed of trendy bars, coffee shops, matcha cafes and pricey boutiques.」。題目說湖邊一帶有許多販售精緻服飾和在地手工藝品的小店，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Passenger: Could you help me place my bag overhead? Flight Attendant: ______`, opts:[`The movie will start on the in-flight screen in ten minutes.`, `Absolutely, let me lift it for you safely.`, `Would you like some water or juice with your meal?`, `The restroom is located at the back of the aircraft.`], ans:1, exp:`【資料依據】依交通部觀光署公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Find out why customers have come on holidays, what they want to do, and then help them to ______ their dream.`, opts:[`alternate`, `achieve`, `authorize`, `amend`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 achieve 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/achieve
+【說明】字典 achieve 的釋義是「to succeed at reaching or accomplishing (a goal, result, etc.) especially through effort」，例句有「You've worked hard, made sacrifices and have finally achieved your dream.」，和題目 achieve their dream 的搭配一樣。題目說要了解顧客為什麼來度假、想做什麼，再幫他們實現夢想，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`When our group visited a church this morning, we got a glimpse of how the priest performed a local ______ .`, opts:[`holiday`, `contest`, `ritual`, `stanza`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 ritual 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/ritual
+【說明】字典 ritual 的釋義有「the established form for a ceremony」和「a ceremonial act or action」，例句正好是「The priest will perform the ritual.」。題目說參觀教堂時看到神父如何進行當地的宗教儀式，所以答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`In many museums, touching the exhibited items is a behavior that is absolutely ______ .`, opts:[`regulated`, `prohibited`, `discussed`, `persecuted`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 prohibit 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/prohibit
+【說明】字典 prohibit 的第 1 義是「to forbid by authority : enjoin」，例句有「The rules prohibit dating a coworker.」，網路例句也有「often strictly prohibit the removal of any plant material.」。題目說在許多博物館，觸摸展品是絕對禁止的行為，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Let me calculate your bill for you. It all ______ NT$15,000, Sir.`, opts:[`stands for`, `adds up to`, `checks out`, `brings down to`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 add up 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/add%20up
+【說明】字典 add up 的釋義有「to come to the expected total」，並註明可「used with to」表示總計；例句有「even if we pool all our money, it won't add up to enough to rent a beach house for a week」。題目說幫客人算帳，全部加起來總共新台幣 15,000 元，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Aliens who overstay their visas would be ______ back to their country of birth.`, opts:[`deported`, `discharged`, `departed`, `disclaimed`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 deport 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/deport
+【說明】字典 deport 的第 1 義是「to send (a foreign-born noncitizen) out of the country by legal order : to subject to deportation」，例句是「deported them back to their country of birth」，和題目的 back to their country of birth 一模一樣。題目說簽證逾期居留的外國人會被遣返出生國，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`This artist’s ______ are on exhibition at the museum.`, opts:[`workouts`, `presences`, `masterminds`, `masterpieces`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 masterpiece 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/masterpiece
+【說明】字典 masterpiece 的第 1 義是「a work done with extraordinary skill; especially: a supreme intellectual or artistic achievement」，例句有「The painting was immediately recognized as a masterpiece.」，網路例句也有「the basilica unites masterpieces by Michelangelo, Bernini and others.」。題目說這位藝術家的傑作正在博物館展出，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`It is common sense that before booking your international flight, you should always check the ______ of your passport to ensure it meets the entry requirements for your destination country.`, opts:[`effect`, `validity`, `inquiry`, `limit`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 validity 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/validity
+【說明】字典 validity 的釋義是「the quality or state of being valid」，其中一義是「the state of being acceptable according to the law」，例句有「The validity of the contract is being questioned.」。題目說訂國際機票前要先確認護照的效期與有效性，確定符合目的地國家的入境規定，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Tourists on the plane were reminded how to use oxygen masks in case of ______ .`, opts:[`ambulance`, `emergency`, `evacuation`, `rescue`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 emergency 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/emergency
+【說明】字典 emergency 的第 1 義是「an unforeseen combination of circumstances or the resulting state that calls for immediate action」，例句有「Her quick thinking in an emergency saved the baby's life.」。題目說飛機上提醒旅客遇到緊急狀況時如何使用氧氣面罩，in case of emergency 就是「萬一發生緊急情況」，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Drawing many people’s attention, Jurassic World: The Experience at Cloud Forest is one of the most recently added ______ in Singapore.`, opts:[`enterprises`, `amenities`, `expenses`, `attractions`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 attraction 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/attraction
+【說明】字典 attraction 有一義是「something that attracts or is intended to attract people by appealing to their desires and tastes」，例句有「The waterfall continues to be the main attraction at the park.」。題目說雲頂森林裡的侏羅紀世界展覽吸引許多人注意，是新加坡最新加入的景點之一，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`That museum is very old and not friendly to tourists who need elevator ______ .`, opts:[`access`, `report`, `faculty`, `entrance`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 access 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/access
+【說明】字典 access 的釋義有「a way or means of entering or approaching」，例句是「a building that provides wheelchair access [=a way for people in wheelchairs to enter]」，也就是讓坐輪椅的人能進出的通道。題目說那間博物館很老舊，對需要電梯通行設施的遊客不友善，elevator access 和 wheelchair access 是同樣的用法，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`The ______ of this building is typical of the Renaissance age, and many tourists enjoy visiting this place.`, opts:[`formulation`, `speculation`, `architecture`, `affiliation`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 architecture 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/architecture
+【說明】字典 architecture 的釋義有「a method or style of building」，例句有「Gothic architecture」和「The architecture of the building is modern.」。題目說這棟建築的建築風格是典型的文藝復興時期風格，所以答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Escort: Could you pull over safely and switch on the ______ warning lights, please? We have a guest who needs medical help. Driver: Understood.`, opts:[`hazard`, `headlights`, `turn-signal`, `cabin`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 hazard 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/hazard
+【說明】字典 hazard 的第 1 義是「a source of danger」，另有複數 hazards 指車輛上閃爍以警告其他駕駛的警示燈，例句是「If you do break down or crash, immediately turn on your hazards.」，片語區也列有 hazard lights。隨團人員請司機安全靠邊停車並打開危險警示燈，因為有團員需要醫療協助，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`While we are ______ to our next destination, I will point out the beautiful beach and the famous golf course for your reference.`, opts:[`en route`, `scheduling`, `declining`, `digressive`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 en route 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/en%20route
+【說明】字典把 en route 解釋為「on or along the way」，例句有「The train then cuts through northwestern Ontario's forests, en route to its final destination」，和題目 en route to our next destination 的用法相同。題目說在前往下一個目的地的路上，會順便指出美麗的海灘和著名的高爾夫球場給大家參考，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`What is a suitable title for this passage?`, opts:[`Making Plans for Traveling`, `Benefits Brought by Tourism`, `Effects Caused by Tourism`, `Tips on Tourism Development`], ans:2, passage:`請閱讀下文，回答第 71 題至第 75 題：
+
+When people travel to other parts of the world, their footprints often leave effects on the visited places. One of the most immediate and visible effects brought by tourism onto local communities can be seen in the aspect of economic growth. Tourism is often a primary source of income for many regions, especially those rich in natural beauty, historical importance, or cultural heritage. When most tourists visit a location, they spend money on accommodation, food, transportation, and entertainment, all directly contributing to the local economy. This influx of capital also creates many job opportunities, not only in tourism-related industries like hotels, restaurants, and travel agencies but also in other sectors that support tourism, such as construction and retail business. However, some negative effects also exist. For example, the economic benefits of tourism are not always equitably distributed. In some cases, the majority of profits go to large, foreign-owned companies, leaving local businesses and workers with only a small percentage of the generated income. In other cases, tourism leads to inflation and drives up the cost of living for local residents, particularly in areas where the demand for goods and services rises sharply during peak tourist seasons. Clearly, when promoting tourism, both the positive and negative effects must be taken into consideration.`, exp:`【資料依據】115 年試題第 71 題至第 75 題閱讀文章（交通部觀光署公布試題）
+【說明】文章開頭說「When people travel to other parts of the world, their footprints often leave effects on the visited places.」，接著先談經濟成長、就業等正面影響，再用「However, some negative effects also exist.」轉到利潤分配不均和通貨膨脹等負面影響，最後總結「Clearly, when promoting tourism, both the positive and negative effects must be taken into consideration.」。全文談的是觀光帶來的各種影響，所以最適合的標題是 Effects Caused by Tourism，答 C。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Which of the following statements is NOT true?`, opts:[`For an area rich in natural beauty, tourism often becomes a primary source of income.`, `Tourism-related industries are the only ones benefiting from the visits of tourists.`, `The money brought in by tourism development can create job opportunities.`, `One negative effect of tourism is that the money generated is not equally distributed.`], ans:1, exp:`【資料依據】115 年試題第 71 題至第 75 題閱讀文章（交通部觀光署公布試題）
+【說明】文章說觀光創造的工作機會「not only in tourism-related industries like hotels, restaurants, and travel agencies but also in other sectors that support tourism, such as construction and retail business」，可見受惠的不只觀光相關產業，B 說「只有」觀光相關產業受惠與文章不符，所以答 B。其餘選項文章都有提到：A 對應「Tourism is often a primary source of income for many regions, especially those rich in natural beauty」，C 對應「This influx of capital also creates many job opportunities」，D 對應「the economic benefits of tourism are not always equitably distributed」。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Based on the information presented in this passage, what can be inferred?`, opts:[`Towns around national parks often benefit from tourism development.`, `Most revenues generated from tourism development go to the companies owned by locals.`, `City governments benefit a lot from the income generated by tourism development.`, `The benefits brought by tourism development outweigh the disadvantages.`], ans:0, exp:`【資料依據】115 年試題第 71 題至第 75 題閱讀文章（交通部觀光署公布試題）
+【說明】文章說「Tourism is often a primary source of income for many regions, especially those rich in natural beauty, historical importance, or cultural heritage.」，國家公園周邊正是自然美景豐富的地區，因此可推論這些城鎮常因觀光發展而受惠，答 A。B 與文章「the majority of profits go to large, foreign-owned companies」相反；D 則與結尾「both the positive and negative effects must be taken into consideration」不符，文章沒有說好處大於壞處。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`According to this article, why is the money generated from tourism development not equitably distributed?`, opts:[`There are too many parties involved in the development of tourism.`, `The money generated often goes to the local companies rather than local communities.`, `The money generated mostly goes to large and foreign-owned companies, not to the small local businesses.`, `Most money from tourism development has gone to the central government.`], ans:2, exp:`【資料依據】115 年試題第 71 題至第 75 題閱讀文章（交通部觀光署公布試題）
+【說明】文章說「the economic benefits of tourism are not always equitably distributed. In some cases, the majority of profits go to large, foreign-owned companies, leaving local businesses and workers with only a small percentage of the generated income.」，也就是大部分利潤流向大型外資公司，在地小商家只分到一小部分，所以答 C。B 說錢流向在地公司，與文章相反。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`What can be described as the purpose of this passage?`, opts:[`Reminding readers the merits and concerns about tourism development`, `Warning readers about the existence of foreign-owned companies`, `Explaining why tourism development should be encouraged`, `Emphasizing the intervention of government agencies`], ans:0, exp:`【資料依據】115 年試題第 71 題至第 75 題閱讀文章（交通部觀光署公布試題）
+【說明】文章前半說觀光帶來收入與工作機會，後半以「However, some negative effects also exist.」談利潤分配不均和生活成本上升，最後提醒「Clearly, when promoting tourism, both the positive and negative effects must be taken into consideration.」。可見作者的目的是提醒讀者觀光發展的好處與隱憂，所以答 A。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`What is the main focus of this passage?`, opts:[`The economic growth of Travel & Tourism`, `The challenges and progress towards net zero in Travel & Tourism`, `The decline of SMEs in global industries`, `The development of new luxury travel destinations`], ans:1, passage:`請閱讀下文，回答第 76 題至第 80 題：
+
+While progress towards decarbonisation has been made, this research highlights the diversity within the sector, differences in context as well as variety in commitments across industries and companies in Travel & Tourism. The sector must continue developing long-term strategies and targets consistent with the Paris Agreement and latest scientific recommendations, aligned to relevant national and international policies and strategies, to achieve net zero emissions goals. The analysis showed that 53% of the Travel & Tourism businesses analysed currently have publicly announced climate targets. Though many targets are not yet based on the latest science, it is promising to see that many businesses are currently in the process of revising and adapting their targets to reach standards like those set by SBTi, and many others, putting climate action much higher on their priority lists. Of course, key for monitoring this progress will also be the transparent sharing of these activities through more harmonised methodologies. Overall, the Travel & Tourism sector has made progress since the 2021 edition of Net Zero Roadmap but still needs to accelerate efforts to meet the 2050 target. More businesses have climate targets, but implementation and execution have been slower than what is needed. A strong volume recovery highlights the need for continued focus on decarbonisation, particularly in certain geographies experiencing strong growth. New target frameworks and net zero pathways have been established, but challenges remain in carbon data measurement, regulation, and infrastructure.
+
+Moving forward, progress will depend on addressing various challenges, some common to all focus industries and some more specific to individual ones. These include emission measurement, especially Scope 3 emissions, the fragmented regulatory landscape, inconsistencies in reporting standards and insufficient budgets remains issues. Moreover, the special challenges for SMEs in the sector, which make up the majority of Travel & Tourism businesses, will require strong commitments from all stakeholders to increase collaboration and ensure inclusiveness.
+
+There are clear opportunities for Travel & Tourism to achieve net zero in many areas and industries even before 2050. However, as businesses define their commitments based on their respective corridors, they will require support, particularly for those businesses with hard-to-abate emissions. As the sector pushes for the highest ambitions and an acceleration of climate action overall, it will have to join forces to strengthen the innovation needed for new technologies and alternative fuels to decouple Travel & Tourism growth rates from resource use and emissions for a net zero future. There is no doubt, time is of the essence and our actions of today define our world of tomorrow.`, exp:`【資料依據】115 年試題第 76 題至第 80 題閱讀文章（交通部觀光署公布試題）
+【說明】文章開頭說「While progress towards decarbonisation has been made」，接著談產業要「achieve net zero emissions goals」，又說「challenges remain in carbon data measurement, regulation, and infrastructure」，第 2 段專講要克服的挑戰，最後說「There are clear opportunities for Travel & Tourism to achieve net zero in many areas and industries even before 2050.」。全文重點是旅遊觀光業邁向淨零排放的進展與挑戰，所以答 B。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`What does the article say about many businesses’ climate targets?`, opts:[`They are already fully aligned with the latest science.`, `They are not yet based on the latest science, but many are revising them.`, `They are mostly focused on reducing plastic waste.`, `They are unnecessary because of strong recovery in tourism.`], ans:1, exp:`【資料依據】115 年試題第 76 題至第 80 題閱讀文章（交通部觀光署公布試題）
+【說明】文章說「Though many targets are not yet based on the latest science, it is promising to see that many businesses are currently in the process of revising and adapting their targets」，也就是許多氣候目標還沒依據最新科學，但不少企業正在修訂，與 B 完全對應，所以答 B。A 說已完全符合最新科學，與原文相反。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`What does the word “fragmented” in the phrase “fragmented regulatory landscape” most nearly mean?`, opts:[`Well-organized`, `Strong and united`, `Broken into parts`, `Easy to manage`], ans:2, exp:`【資料依據】115 年試題第 76 題至第 80 題閱讀文章（交通部觀光署公布試題）
+【說明】文章把「the fragmented regulatory landscape」和「inconsistencies in reporting standards」並列為挑戰，又在第 1 段提到需要「more harmonised methodologies」，表示各地法規分散、不一致，沒有統一。fragmented 在這裡就是「分裂成許多部分的」，所以答 C；A 的 well-organized 和 B 的 strong and united 都和文章把它列為挑戰的意思相反。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`Which of the following is NOT mentioned as a challenge to the environment-friendly goal of the Travel & Tourism sector?`, opts:[`Scope 3 emission measurement`, `Inconsistencies in reporting standards`, `Insufficient budgets`, `Lack of tourist interest`], ans:3, exp:`【資料依據】115 年試題第 76 題至第 80 題閱讀文章（交通部觀光署公布試題）
+【說明】文章列出的挑戰是「These include emission measurement, especially Scope 3 emissions, the fragmented regulatory landscape, inconsistencies in reporting standards and insufficient budgets remains issues.」，A、B、C 都在其中；文章反而提到「A strong volume recovery」，旅遊量強勁回升，完全沒有說遊客缺乏興趣，所以答 D。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`},
+  {q:`According to the text, which of the following is necessary to achieve net zero before 2050?`, opts:[`Increasing the use of new technologies and alternative fuels`, `Reducing international travel completely`, `Closing SMEs to reduce emissions`, `Stopping volume recovery in tourism`], ans:0, exp:`【資料依據】115 年試題第 76 題至第 80 題閱讀文章（交通部觀光署公布試題）
+【說明】文章說「There are clear opportunities for Travel & Tourism to achieve net zero in many areas and industries even before 2050.」，接著說產業「will have to join forces to strengthen the innovation needed for new technologies and alternative fuels to decouple Travel & Tourism growth rates from resource use and emissions for a net zero future」，也就是要靠新技術和替代燃料達成淨零，所以答 A。文章沒有提到完全減少國際旅遊、關閉中小企業或停止旅遊量回升。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=115`}
 ];
 const KEYS=['A','B','C','D'];
 // ans：數字＝單一答案；陣列＝考選部更正後列出的選項皆給分；-1＝考選部更正一律給分
@@ -243,6 +478,7 @@ function buildQuiz(){
     const card=document.createElement('div');
     card.className='q-card';card.id=`q${i}`;
     card.innerHTML=`<div class="q-num">第 ${i+1} 題</div><div class="q-text">${q.q}</div><div class="options" id="opts${i}">${q.opts.map((opt,j)=>`<label class="option-label" id="lbl${i}_${j}" onclick="selectOption(${i},${j})"><input type="radio" name="q${i}" value="${j}"><span class="option-key">${KEYS[j]}</span><span>${opt}</span></label>`).join('')}</div>`;
+    if(q.passage){const pd=document.createElement('div');pd.className='q-passage';pd.textContent=q.passage;card.insertBefore(pd,card.querySelector('.q-text'));}
     form.appendChild(card);
   });
 }

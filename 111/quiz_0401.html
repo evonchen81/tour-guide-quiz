@@ -32,6 +32,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
 .q-card.result-wrong{border-color:#fc8181;background:#fff5f5}
 .q-num{font-size:.8rem;color:#718096;margin-bottom:6px;font-weight:600}
 .q-text{font-size:1rem;color:#2d3748;margin-bottom:14px;line-height:1.6}
+.q-passage{white-space:pre-wrap;font-size:.95rem;color:#2d3748;line-height:1.7;background:#f7fafc;border-left:3px solid #cbd5e0;border-radius:6px;padding:12px 14px;margin-bottom:14px}
 .options{display:flex;flex-direction:column;gap:8px}
 .option-label{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:8px;border:1.5px solid #e2e8f0;cursor:pointer;transition:all .2s;line-height:1.5}
 .option-label:hover{background:#ebf8ff;border-color:#90cdf4}
@@ -141,86 +142,342 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
 </div>
 <script>
 const QUESTIONS = [
-  {q:`If you take this ______ , maybe you can get to the bus station in 15 minutes.`, opts:[`shortcut`, `sign`, `angle`, `landmark`], ans:0},
-  {q:`Do you have a(n) ______ proof to verify that you have enough money to stay in this country?`, opts:[`laborious`, `racial`, `healthy`, `financial`], ans:3},
-  {q:`Airline agent: Are there any ______ items in your luggage, such as hairspray or scissors? Traveler: No, sir. There is none.`, opts:[`banned`, `disabled`, `refreshed`, `renewed`], ans:0},
-  {q:`Guest: Could you please help me put my carry-on bag into the overhead ______ . Flight attendant: Yes, no problem.`, opts:[`obstacle`, `cabin`, `compartment`, `booth`], ans:2},
-  {q:`The coach is leaving Taipei on Friday half an hour later, at a quarter ______ seven in the morning, not a quarter past six.`, opts:[`on`, `off`, `to`, `in`], ans:2},
-  {q:`I prefer to pack ______ . Does your hotel provide free toiletries?`, opts:[`light`, `afield`, `atop`, `live`], ans:0},
-  {q:`Guest: Would the white wine go well with my meal? Waiter: Yes, the wine should ______ it nicely.`, opts:[`compile`, `compete`, `complement`, `compliment`], ans:2},
-  {q:`Grandpa: Where are your table ______ ? Sit up straight and get your elbows off the table. Grandson: Okay, my bad.`, opts:[`manners`, `matters`, `banners`, `trainers`], ans:0},
-  {q:`Ladies and gentlemen, please return to your seats and fasten your seatbelts. We will experience ______ soon. Please remain seated for your own safety.`, opts:[`turbo`, `trouble`, `turbulence`, `tremble`], ans:2},
-  {q:`How much is the taxi ______ from Kaohsiung to Taipei?`, opts:[`route`, `room`, `fair`, `fare`], ans:3},
-  {q:`Receptionist: Our one-day package tour includes a guided tour of the city and free ______ . Guest: That sounds perfect.`, opts:[`recommendation`, `operation`, `transportation`, `destination`], ans:2},
-  {q:`Guest: I’d like to shop at the night market if they accept ______ payment such as Line Pay, Apple Pay, or Google Pay. Tour guide: Some vendors even accept Taiwan Pay or JKO Pay. Let’s give it a try.`, opts:[`device`, `engine`, `mobile`, `media`], ans:2},
-  {q:`Guest: Could I pay with traveler’s checks? Clerk: Sorry, Sir. Traveler’s checks are no longer accepted. They can’t be easily cashed, even at the banks that ______ them.`, opts:[`pursued`, `issued`, `rocked`, `tagged`], ans:1},
-  {q:`Foreign guest: How could I use this ______ phone to make a collect call? Tour leader: Please dial 108.`, opts:[`redundant`, `dramatic`, `parallel`, `public`], ans:3},
-  {q:`Tourist: I’d like to report a theft case. Police: Could you ______ the situation? I’ll create a record for your case. You may need to stop by the police station.`, opts:[`decide`, `describe`, `deploy`, `decline`], ans:1},
-  {q:`Tourist: Sir, a car accident just happened across the street. Police: Do they need an ambulance? Tourist: No, Sir. But I think they need help. Police: OK, I’ll ______ a police squad, and it will be there within five minutes.`, opts:[`dispatch`, `dismiss`, `disclose`, `disconnect`], ans:0},
-  {q:`In 1666, the Great Fire burnt for three days and destroyed most buildings in London. The famous architect, Christopher Wren, ______ many buildings after the Great Fire.`, opts:[`designed`, `disobeyed`, `clarified`, `paralyzed`], ans:0},
-  {q:`Have you ______ the news report on the new variant of COVID-19?`, opts:[`moved`, `read`, `thrown`, `slipped`], ans:1},
-  {q:`Door man: Good day, Ma’am. You like watermelon, don’t you? Guest: Yes, I do. It tastes great and is inexpensive. This melon only ______ me $200 dollars.`, opts:[`spends`, `borrows`, `costs`, `pays`], ans:2},
-  {q:`International calls to mobile phones registered in another country are ______ higher rates. The first zero of an international number must be deleted since it is a “trunk prefix” only for domestic calls within many countries.`, opts:[`told`, `changed`, `elected`, `charged`], ans:3},
-  {q:`Traveler: I think my visa is no longer valid. Border agent: Yes, you are right. Please ______ to the immigration service counter.`, opts:[`plead`, `preach`, `proceed`, `process`], ans:2},
-  {q:`Kaeng Krachan Forest Complex is ______ as a UNESCO World Heritage Site in 2021. This area is located between the Himalayan, Indochina, and Sumatran faunal with rich biodiversity and home to many endangered plants and wildlife species.`, opts:[`designated`, `diminished`, `cemented`, `adjusted`], ans:0},
-  {q:`Those who overstay their visa need to fill out an application form, provide a copy of passport, and ______ a ticket to leave the country in 7 days.`, opts:[`push`, `loose`, `hang`, `book`], ans:3},
-  {q:`Customer: Could you give me a 30% discount for this shirt? Vendor: No. It is already a real ______ . That’s the best we can offer.`, opts:[`bargain`, `parade`, `circle`, `bill`], ans:0},
-  {q:`Your suitcase ______ the weight limit by two kilograms. You might want to give up some items, or put them away in your carry-on bag.`, opts:[`expresses`, `excludes`, `explores`, `exceeds`], ans:3},
-  {q:`Guest: I ______ if I could have a straw for the juice. Flight attendant: Sorry, Sir. Due to environmental concern, we do not provide straws to our customers.`, opts:[`wander`, `wonder`, `cheat`, `shout`], ans:1},
-  {q:`Guest: How much ______ do we need to wait in line before the take-off ? Flight attendant: It depends on how many planes are ahead of us.`, opts:[`greater`, `slower`, `lighter`, `longer`], ans:3},
-  {q:`Reclaim on Demand is an automated system designed for the future of ______ . It gives passengers visibility into when and where their bags will appear. Passengers will be contacted via an in-app message to collect their bags.`, opts:[`air circulation`, `baggage claim`, `air control`, `computer programming`], ans:1},
-  {q:`Guest: Do you charge handling fee for foreign exchange? Cashier: Yes, we do. We charge NT$100 dollars per ______ .`, opts:[`sample`, `court`, `extention`, `transaction`], ans:3},
-  {q:`Customs officer: Do you have anything to ______ ? Traveler: Yes, I have NT$100,000 dollars in cash with me.`, opts:[`detect`, `depart`, `declare`, `develop`], ans:2},
-  {q:`A cellphone parking lot is a parking lot where people wait for their friends to complete their ______ procedures.`, opts:[`validating`, `constructing`, `decreasing`, `landing`], ans:3},
-  {q:`Ground staff: You have been selected for a ______ luggage search. Please open your luggage. Traveler: Sure, no problem.`, opts:[`resourceful`, `spacious`, `random`, `competent`], ans:2},
-  {q:`Tourist: I’ve lost my key and I need to get into my room. Can I get a ______ ?`, opts:[`trolley`, `patent`, `replacement`, `recipe`], ans:2},
-  {q:`Hotel Customer: Do you provide ______ for disabled people, such as adjustable beds, shower chairs, and barrier-free paths?`, opts:[`premises`, `facilities`, `members`, `chains`], ans:1},
-  {q:`Guest: Excuse me. Where is the nearest drugstore? Tour leader: Turn right when you leave the hotel. Keep walking for 5 minutes. The drugstore is three ______ away from the hotel.`, opts:[`bricks`, `blocks`, `tiles`, `curbs`], ans:1},
-  {q:`Foreign guest: Where could I find a(n) ______ phone? My cellphone doesn’t work here. Tour leader: You can probably find one at a gas station or a convenience store.`, opts:[`direct`, `milky`, `milestone`, `pay`], ans:3},
-  {q:`If you are calling a(n) ______ from one city to another, you need to dial the area code.`, opts:[`outline`, `headline`, `landline`, `online`], ans:2},
-  {q:`Receptionist: How may I direct your call? Guest: Please ______ my call to an international operator. Receptionist: I’ll put you through. One moment, please.`, opts:[`transfer`, `transcend`, `transform`, `transcribe`], ans:0},
-  {q:`Doctor: How long have you had these ______ ? Patient: I was alright till this morning.`, opts:[`systems`, `syntheses`, `symbols`, `symptoms`], ans:3},
-  {q:`If your passport is lost or stolen abroad, and you need to return to Taiwan right away, you may apply for a(n) “ ______ Certificate for the Republic of China Nationals.”`, opts:[`Critical`, `Joint`, `Entry`, `Departure`], ans:2},
-  {q:`______ happens when there is not enough water and rainfall.`, opts:[`Earthquake`, `Drought`, `Flood`, `Landslide`], ans:1},
-  {q:`Customer: I would like to ______ my flight from Taipei to Los Angeles. Airline agent: May I have your name and ticket number, please?`, opts:[`target`, `confirm`, `require`, `construct`], ans:1},
-  {q:`Flight attendant: I am sorry. Your bag is too large to take on board. Since we have a full flight today, we have to be strict about ______ . Passenger: But I never had any problem with this bag before. Flight attendant: I am afraid we have to check in your suitcase at the boarding gate.`, opts:[`expansion`, `charge`, `commodity`, `allowance`], ans:3},
-  {q:`Flight attendant: Your flight has been cancelled due to a hurricane in Florida. Passenger: Will the airline company arrange ______ for us?`, opts:[`application`, `accommodation`, `charity`, `schedule`], ans:1},
-  {q:`Passenger: Could you show me how to operate the in-flight ______ ? Flight attendant: You can start by touching the screen. It covers music, movies, news, information, video games, TV shows, and radio programs. You can also switch languages on the screen.`, opts:[`safety`, `newspaper`, `entertainment`, `brochure`], ans:2},
-  {q:`Passenger: Excuse me, sir. Flight attendant: How may I help you? Passenger: I feel like vomiting. Flight attendant: Here is a ______ bag. Now, please cover your mouth and nose with it. Then, you could breathe slowly through your mouth till you feel much better.`, opts:[`hand`, `post`, `goodie`, `sickness`], ans:3},
-  {q:`I hereby certify that I have made a truthful ______ . I understand that if I provide false information, I may be issued with a fixed penalty notice and/or a direction to return home.`, opts:[`declaration`, `prescription`, `detection`, `detention`], ans:0},
-  {q:`Passenger: Excuse me. I would like to report a missing suitcase. I just arrived on flight 714 from Tokyo. Airline representative: Please fill out this form. We’ll ______ you for up to $100 so that you could buy the things you need. We will try our best to locate your suitcase as quickly as possible.`, opts:[`relay`, `review`, `issue`, `restore`], ans:2},
-  {q:`Many hotels in New York provide free airport ______ service. You could also take the subway if you are comfortable with public transportation.`, opts:[`shuttle`, `chanting`, `shopping`, `catalog`], ans:0},
-  {q:`Receptionist: The Sheraton Hotel. How can I help you? Tourist: I would like to reserve a room for this weekend. Is there any suite ______ ?`, opts:[`alone`, `available`, `aloft`, `adrift`], ans:1},
-  {q:`Traveler: I would like to check out. My room number is 608 and here is the room key. Receptionist: OK, sir. You pay a deposit in advance to ______ the reservation. In total, your bill is 800, including taxes and 15% service charge. How would you like to pay?`, opts:[`commit`, `secure`, `slide`, `occupy`], ans:1},
-  {q:`This particular restaurant in Marriott features and serves ______ Greek dishes.`, opts:[`insistent`, `tolerant`, `athletic`, `authentic`], ans:3},
-  {q:`Many immigrants live in Australia, so ______ food is very popular here.`, opts:[`impractical`, `ethnic`, `temporary`, `constant`], ans:1},
-  {q:`Visitor Information Center could ______ regional tourism since it provides free information and encourages tourists to participate in local events and visit local attractions.`, opts:[`delay`, `juggle`, `retrieve`, `promote`], ans:3},
-  {q:`Tourist: How much is this coat? Clerk: It’s 200 dollars. Tourist: One hundred and fifty. This is my final ______ .`, opts:[`index`, `offer`, `reward`, `comment`], ans:1},
-  {q:`Visitors to the EU may buy goods free of VAT at the check-out. The clerk will ask you to show your passport and fill out a tax ______ form.`, opts:[`independence`, `conduct`, `deduction`, `refund`], ans:3},
-  {q:`If you are sick when travelling, you could call the hospital and schedule an appointment. When you visit the hospital, you need to bring your health ______ policy documents.`, opts:[`notation`, `insurance`, `immigration`, `annotation`], ans:1},
-  {q:`If a traveler loses his or her passport, he or she needs to find his or her country’s ______ to apply for a temporary passport.`, opts:[`terminal`, `code`, `embassy`, `guardian`], ans:2},
-  {q:`In a Japanese restaurant, your personal chef brings in the ______ and cooks the food in front of you. He then serves the steaming hot gourmet dish.`, opts:[`purses`, `ingredients`, `recipients`, `feathers`], ans:1},
-  {q:`There are many kinds of short-term ______ jobs in the touring industry. People doing these jobs need to respond to different challenges every day.`, opts:[`apparent`, `souvenir`, `seasonal`, `signal`], ans:2},
-  {q:`Tourist: Hello, I would like to schedule an appointment to see a doctor. I have a high fever and feel terrible now. Hospital staff: Please directly come to our ______ room now.`, opts:[`veterinary`, `fatal`, `changing`, `emergency`], ans:3},
-  {q:`Most people were vaccinated last year, but Mary refused to get the vaccination because she had a ______ about needles.`, opts:[`demand`, `phobia`, `favor`, `fantasy`], ans:1},
-  {q:`Many factors ______ to increased level of toxic gases and one factor which is often ignored by people is the emissions of the public transportation.`, opts:[`align`, `contribute`, `happen`, `manage`], ans:1},
-  {q:`At public places such as libraries, hotels, and airports, free Wi-Fi is very convenient but not secure. Travelers should avoid ______ into bank accounts and entering passwords at these public areas because someone else might see them.`, opts:[`reading`, `writing`, `loading`, `logging`], ans:3},
-  {q:`John: Some customers mentioned that the meals are good but they are a bit expensive. Mary: We could provide them with some more ______ side dishes such as salad. Most customers feel like getting something free.`, opts:[`empty`, `covert`, `complimentary`, `controversial`], ans:2},
-  {q:`Receptionist: Good afternoon. Welcome to the Sheraton hotel. How can I help you? Tourist: Good afternoon. I have a ______ for two nights and here is my confirmation number.`, opts:[`conversation`, `preservation`, `reservation`, `observation`], ans:2},
-  {q:`The ______ rate between New Taiwan Dollars and the Euros has not changed much recently.`, opts:[`option`, `interchange`, `failure`, `exchange`], ans:3},
-  {q:`Travelers selecting Program C (7+7+7 days) are required to be fully ______ against COVID-19 for 14 days if they would like to enter Taiwan, as stipulated by the Lunar New Year quarantine program.`, opts:[`vaccinated`, `accused`, `charged`, `inflicted`], ans:0},
-  {q:`Pilots and air traffic controllers are all ______ in aviation English as well as everyday English.`, opts:[`adaptive`, `productive`, `proficient`, `ancient`], ans:2},
-  {q:`Passenger: Is there any chance for a(n) ______ to the business class? Check-in clerk: Let me check if there are any business class seats available. It’s noon. You’re starving, and you need some food now—right now. Back in the old days, if you ordered some delivery, that food might come from a driver or bicycle delivery person. But this is the age of the drone. ______ Therefore, your takeaway might not come with a knock at the door, but with a drone hovering ______ outside your window. Drone delivery hasn’t advanced to the point that it will fly up to your 14th floor office window, but in Shanghai’s Jinshan Industrial Park, drone delivery has already started. There, online retail giant Alibaba directs the service through its Ele.me food delivery brand. Drones fly along 17 specific routes. Customers can order from any one of 100 restaurants operating in the park. After the order is received and made, a member of the restaurant staff places the meal in the drone. It then flies to a delivery point nearest the customer. It is then picked up by an Alibaba employee and carried the rest of the way. All of this takes just 20 minutes. Ele.me says the drone delivery method greatly reduces operating costs. If it’s faster and cheaper, what’s not to love about flying food?`, opts:[`dismay`, `installment`, `upgrade`, `coverage`], ans:2},
-  {q:`What is the passage mainly about?`, opts:[`fried food`, `new way to deliver food`, `new food sold in an amusing park`, `machine-made food`], ans:1},
-  {q:`What is “drone”? ______`, opts:[`dolphin cruise`, `camera eye`, `monitor system`, `unmanned plane`], ans:3},
-  {q:`Which word is closest in meaning to the word “hovering” ______ in the passage?`, opts:[`circling`, `hugging`, `hoping`, `waiting`], ans:0},
-  {q:`Which is true according to the passage?`, opts:[`Technology has made big progress to deliver food up to the 14th floor.`, `Drones of Ele.me fly fixed paths only.`, `Ele.me cooks all the food.`, `Drone delivery doesn’t need a human to complete the delivery job.`], ans:1},
-  {q:`According to the passage, what may not be the incentive for people to use the service of Ele. me food delivery? Shift from international to local The various travel restrictions and the reluctance of many people to travel abroad has meant many in the tourism industry are having to focus on local customers, rather than international ones. This does not mean giving up on international travelers entirely, but it is likely to require a change in your core marketing strategies. With hotels, it could be best to highlight the kinds of facilities that may appeal to the local market, such as your restaurant, your gym facilities, your Wi-Fi and even the fact that your hotel rooms are ideal for remote work. Airlines and tourism management companies may also need to shift gears to domestic tourists. It is worth remembering that local customers are less likely to cancel too, as they will only have to pay attention to local restrictions and are not as likely to have to quarantine after their visit. Virtual reality tourism trends Virtual reality is another of the major tourism trends disrupting the industry and capitalizing on the technology can give you an edge over rivals who have not yet adopted it. Through online VR tours, customers can experience hotel interiors, restaurant interiors, outdoor tourist attractions and more, all from their home. Importantly, they are able to do this at the decision-making phase of the customer journey. This can then be the difference between customers completing a booking or backing out, and VR is especially useful within the context of COVID-19, where customers may have second thoughts and may need extra encouragement to press ahead with their plans.`, opts:[`lower cost`, `faster delivery`, `better packaging`, `more innovative delivery method`], ans:2},
-  {q:`Which is the best title of the whole passage?`, opts:[`The Security Guidelines for the Local Tourism Industry`, `The Latest Trends in the Tourism Industry`, `Promoting Tourism Industry through Virtual Reality`, `Increasing Contactless Payment during the Pandemic`], ans:1},
-  {q:`What does the word, “paramount,” in the first paragraph mean?`, opts:[`crucial`, `mentioned`, `total`, `evaluated`], ans:0},
-  {q:`In paragraph 5, which of the following words is closest in meaning to “quarantine”?`, opts:[`promise`, `qualification`, `separation`, `property`], ans:2},
-  {q:`What does the author mean “Virtual reality can give you an edge over rivals who have not yet adopted it”?`, opts:[`Virtual reality pushes tourism industry to the corner.`, `Virtual reality makes tourism industry recognize the reality.`, `Virtual reality is a good means to increase competitiveness.`, `Virtual reality benefits enemies.`], ans:2},
-  {q:`If a similar section is going to be added to this passage, which is a possible section to fit in?`, opts:[`Growth of Contactless Payments`, `Knowing Various Pandemic Prevention Policies`, `Taking Action to Keep Customers Safe`, `Closing Business to Avoid Financial Loss`], ans:0}
+  {q:`If you take this ______ , maybe you can get to the bus station in 15 minutes.`, opts:[`shortcut`, `sign`, `angle`, `landmark`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 shortcut 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/shortcut
+【說明】字典把 shortcut 解釋為「a route more direct than the one ordinarily taken」，也就是比平常走的路更直接的路線，也就是捷徑，例句有「We took a shortcut home.」。題目說走這條捷徑也許 15 分鐘就能到公車站，所以 take this shortcut 最合理，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Do you have a(n) ______ proof to verify that you have enough money to stay in this country?`, opts:[`laborious`, `racial`, `healthy`, `financial`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 financial 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/financial
+【說明】字典把 financial 解釋為「relating to finance or financiers」，也就是和財務、資金有關的，例句有「I would like some financial advice before I buy this house.」。題目要證明你有足夠的錢可以在這個國家停留，需要的是財力證明 financial proof，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Airline agent: Are there any ______ items in your luggage, such as hairspray or scissors? Traveler: No, sir. There is none.`, opts:[`banned`, `disabled`, `refreshed`, `renewed`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 ban 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/ban
+【說明】字典把動詞 ban 解釋為「to prohibit especially by legal means」，也就是（尤其依法）禁止，例句有「The use of cell phones is banned in the restaurant.」。題目問行李裡有沒有髮膠、剪刀這類被禁止的物品，banned items 就是違禁品，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Guest: Could you please help me put my carry-on bag into the overhead ______ . Flight attendant: Yes, no problem.`, opts:[`obstacle`, `cabin`, `compartment`, `booth`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 compartment 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/compartment
+【說明】字典把 compartment 解釋為「a separate division or section」以及「one of the parts into which an enclosed space is divided」，也就是封閉空間裡隔出來的一格，例句有「The suitcase has a zippered compartment for personal items.」。飛機座位上方用來放隨身行李的置物櫃就是客艙裡隔出來的空間，稱為 overhead compartment，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`The coach is leaving Taipei on Friday half an hour later, at a quarter ______ seven in the morning, not a quarter past six.`, opts:[`on`, `off`, `to`, `in`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 quarter to 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/quarter%20to
+【說明】字典把 quarter to 解釋為「15 minutes before (a stated hour)」，也就是某個整點前 15 分鐘，例句是「It is now (a) quarter to four.」。題目說原本 6 點 15 分（a quarter past six）的車晚半小時開，也就是 6 點 45 分，等於 7 點差 15 分，a quarter to seven，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`I prefer to pack ______ . Does your hotel provide free toiletries?`, opts:[`light`, `afield`, `atop`, `live`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 light 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/light
+【說明】字典把副詞 light 解釋為「with few bags or personal items」，也就是只帶少量行李或個人物品，例句是「were told to arrive early and pack light」。題目說我喜歡輕裝打包，所以才問飯店有沒有提供免費盥洗用品，pack light 正是這個意思，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Guest: Would the white wine go well with my meal? Waiter: Yes, the wine should ______ it nicely.`, opts:[`compile`, `compete`, `complement`, `compliment`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 complement 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/complement
+【說明】字典把動詞 complement 解釋為「to complete or enhance by providing something additional」，也就是補足、襯托使更好，例句有「The shirt complements the suit nicely.」和「a delicious dinner complemented by a splendid dessert」。字典的用法說明也提醒「Do not confuse complement with compliment.」，並說 compliment 是和讚美有關，例如「compliments to the chef.」。題目說白酒能很好地搭配、襯托這道菜，所以用 complement，不是表示讚美的 compliment，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Grandpa: Where are your table ______ ? Sit up straight and get your elbows off the table. Grandson: Okay, my bad.`, opts:[`manners`, `matters`, `banners`, `trainers`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 table manners 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/table%20manners
+【說明】字典把 table manners 解釋為「behavior while eating a meal at a table」，也就是在餐桌上用餐時的行為舉止，例句是「He needs to learn good table manners.」。爺爺要孫子坐直、手肘離開桌面，正是在提醒餐桌禮儀，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Ladies and gentlemen, please return to your seats and fasten your seatbelts. We will experience ______ soon. Please remain seated for your own safety.`, opts:[`turbo`, `trouble`, `turbulence`, `tremble`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 turbulence 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/turbulence
+【說明】字典對 turbulence 的釋義之一是「irregular atmospheric motion especially when characterized by up-and-down currents」，也就是忽上忽下的不規則氣流，例句是「The plane hit quite a bit of turbulence during our flight.」。機上廣播請乘客回座繫好安全帶，是因為即將遇到亂流，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`How much is the taxi ______ from Kaohsiung to Taipei?`, opts:[`route`, `room`, `fair`, `fare`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 fare 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/fare
+【說明】字典把名詞 fare 解釋為「the price charged to transport a person」，也就是載運乘客所收的費用，例句有「I need some coins for the bus fare.」。題目問從高雄到台北的計程車資，所以是 taxi fare，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Receptionist: Our one-day package tour includes a guided tour of the city and free ______ . Guest: That sounds perfect.`, opts:[`recommendation`, `operation`, `transportation`, `destination`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 transportation 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/transportation
+【說明】字典把 transportation 解釋為「means of conveyance or travel from one place to another」，也就是從一地到另一地的交通工具或交通方式，例句有「She arranged for the transportation of her furniture to her new apartment.」。一日遊行程包含市區導覽和免費交通接送，free transportation 最合理，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Guest: I’d like to shop at the night market if they accept ______ payment such as Line Pay, Apple Pay, or Google Pay. Tour guide: Some vendors even accept Taiwan Pay or JKO Pay. Let’s give it a try.`, opts:[`device`, `engine`, `mobile`, `media`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 mobile 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/mobile
+【說明】字典對形容詞 mobile 有一個義項是「taking place on or utilizing a mobile device」，也就是在行動裝置上進行或使用行動裝置的，例句是「mobile gaming/streaming」，另一義項的例句是「a mobile phone」。Line Pay、Apple Pay、Google Pay 都是用手機付款，所以是 mobile payment（行動支付），答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Guest: Could I pay with traveler’s checks? Clerk: Sorry, Sir. Traveler’s checks are no longer accepted. They can’t be easily cashed, even at the banks that ______ them.`, opts:[`pursued`, `issued`, `rocked`, `tagged`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 issue 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/issue
+【說明】字典把動詞 issue 解釋為「to put forth or distribute usually officially」，也就是正式發出、發行，例句有「Each employee will be issued an identification card.」，另一義項的例句是「The bank will be issuing a new credit card.」。旅行支票是由銀行發行的，題目說就算到發行旅行支票的銀行也不容易兌現，所以用 issued，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Foreign guest: How could I use this ______ phone to make a collect call? Tour leader: Please dial 108.`, opts:[`redundant`, `dramatic`, `parallel`, `public`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 public 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/public
+【說明】字典對形容詞 public 有一個義項是「accessible to or shared by all members of the community」，也就是社會大眾都可以使用、共用的。外國旅客問怎麼用這支電話打對方付費電話，指的是大家都能用的公用電話 public phone，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Tourist: I’d like to report a theft case. Police: Could you ______ the situation? I’ll create a record for your case. You may need to stop by the police station.`, opts:[`decide`, `describe`, `deploy`, `decline`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 describe 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/describe
+【說明】字典把 describe 解釋為「to represent or give an account of in words」，也就是用言語敘述、描述，例句有「The police asked her to describe the thief.」。遊客來報竊案，警察請他描述一下狀況好做紀錄，所以用 describe，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Tourist: Sir, a car accident just happened across the street. Police: Do they need an ambulance? Tourist: No, Sir. But I think they need help. Police: OK, I’ll ______ a police squad, and it will be there within five minutes.`, opts:[`dispatch`, `dismiss`, `disclose`, `disconnect`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 dispatch 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/dispatch
+【說明】字典把動詞 dispatch 解釋為「to send off or away with promptness or speed」，特別是「especially to send off on official business」，也就是迅速派遣（尤指因公務派遣），例句有「dispatch an ambulance to the scene」和「Rescue workers were immediately dispatched to the area.」。警察說會派一組警力，五分鐘內到場，所以用 dispatch，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`In 1666, the Great Fire burnt for three days and destroyed most buildings in London. The famous architect, Christopher Wren, ______ many buildings after the Great Fire.`, opts:[`designed`, `disobeyed`, `clarified`, `paralyzed`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 design 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/design
+【說明】字典對動詞 design 有一個義項是「to draw the plans for」，也就是畫出設計圖、設計，例句是「design a building」。題目說名建築師 Christopher Wren 在倫敦大火後設計了許多建築，所以用 designed，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Have you ______ the news report on the new variant of COVID-19?`, opts:[`moved`, `read`, `thrown`, `slipped`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 read 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/read
+【說明】字典對動詞 read 有一個義項是「to become acquainted with or look over the contents of (something, such as a book)」，也就是閱讀、瀏覽內容，例句有「He likes reading the newspaper.」。字典也說明 read 的過去分詞同樣拼作 read。題目用現在完成式問你讀過關於新冠新變種的新聞報導了嗎，所以用 read，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Door man: Good day, Ma’am. You like watermelon, don’t you? Guest: Yes, I do. It tastes great and is inexpensive. This melon only ______ me $200 dollars.`, opts:[`spends`, `borrows`, `costs`, `pays`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 cost 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/cost
+【說明】字典把及物動詞 cost 解釋為「to have a price of」，也就是價格是多少，例句有「Each ticket costs 25 dollars.」和「The trip will cost you about $100 each way.」，可以用「東西 + cost + 人 + 金額」的句型。題目說這顆瓜只花了我 200 元，主詞是東西（melon），所以用 costs，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`International calls to mobile phones registered in another country are ______ higher rates. The first zero of an international number must be deleted since it is a “trunk prefix” only for domestic calls within many countries.`, opts:[`told`, `changed`, `elected`, `charged`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 charge 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/charge
+【說明】字典把動詞 charge 解釋為「to fix or ask as fee or payment」，也就是訂定或索取費用，例句是「charges $50 for an office visit」，另有「Do you charge for this service?」。題目說打到外國登記的手機的國際電話會被收取較高的費率，所以用 charged，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Traveler: I think my visa is no longer valid. Border agent: Yes, you are right. Please ______ to the immigration service counter.`, opts:[`plead`, `preach`, `proceed`, `process`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 proceed 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/proceed
+【說明】字典對 proceed 有一個義項是「to move along a course : advance」，也就是前進、往某處走，例句有「All passengers must proceed to the baggage claim area.」。邊境人員請旅客前往移民署服務櫃台，用的就是 proceed to 某地點，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Kaeng Krachan Forest Complex is ______ as a UNESCO World Heritage Site in 2021. This area is located between the Himalayan, Indochina, and Sumatran faunal with rich biodiversity and home to many endangered plants and wildlife species.`, opts:[`designated`, `diminished`, `cemented`, `adjusted`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 designate 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/designate
+【說明】字典把 designate 解釋為「to indicate and set apart for a specific purpose, office, or duty」，也就是指定、劃定作某種用途，例句是「land designated as a wildlife refuge」。題目說 Kaeng Krachan 森林群在 2021 年被列為聯合國教科文組織世界遺產，正是 be designated as 的用法，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Those who overstay their visa need to fill out an application form, provide a copy of passport, and ______ a ticket to leave the country in 7 days.`, opts:[`push`, `loose`, `hang`, `book`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 book 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/book
+【說明】字典對動詞 book 有一個義項是「to reserve in advance」，也就是事先預訂，例句有「book two seats at the theater」和「They booked tickets for a direct flight from London to New York.」。題目說逾期居留的人要填申請表、附護照影本，並訂好 7 天內離境的機票，所以用 book a ticket，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Customer: Could you give me a 30% discount for this shirt? Vendor: No. It is already a real ______ . That’s the best we can offer.`, opts:[`bargain`, `parade`, `circle`, `bill`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 bargain 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/bargain
+【說明】字典對名詞 bargain 的義項之一是「something acquired by or as if by negotiating over the terms of a purchase, agreement, or contract」，並註明「especially: an advantageous purchase」，也就是划算的買賣、便宜貨，例句有「At that price the car is a bargain.」。客人要求打七折，小販說這價錢已經很划算了，a real bargain 就是「真的很便宜」，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Your suitcase ______ the weight limit by two kilograms. You might want to give up some items, or put them away in your carry-on bag.`, opts:[`expresses`, `excludes`, `explores`, `exceeds`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 exceed 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/exceed
+【說明】字典把 exceed 解釋為「to go beyond a limit set by」，也就是超過某個限制，例句有「exceed the speed limit」和「The cost must not exceed 10 dollars.」。題目說行李超過重量限制兩公斤，所以用 exceeds the weight limit，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Guest: I ______ if I could have a straw for the juice. Flight attendant: Sorry, Sir. Due to environmental concern, we do not provide straws to our customers.`, opts:[`wander`, `wonder`, `cheat`, `shout`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 wonder 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/wonder
+【說明】字典把及物動詞 wonder 解釋為「to be curious or in doubt about」，也就是想知道、不確定某事，例句有「wonders why birds sing」和「She wondered aloud what to do with the money.」。I wonder if I could have a straw 字面是「我想知道能不能給我一根吸管」，是客氣地提出請求，所以用 wonder，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Guest: How much ______ do we need to wait in line before the take-off ? Flight attendant: It depends on how many planes are ahead of us.`, opts:[`greater`, `slower`, `lighter`, `longer`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 long 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/long
+【說明】字典對副詞 long 有一個義項是「after or beyond a specified or implied time」，也就是超過某個時間點，例句有「didn't stay longer than midnight」，另有例句「They'll have to wait a bit longer.」。旅客問起飛前還要排隊等多久，How much longer do we need to wait 就是「還要再等多久」，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Reclaim on Demand is an automated system designed for the future of ______ . It gives passengers visibility into when and where their bags will appear. Passengers will be contacted via an in-app message to collect their bags.`, opts:[`air circulation`, `baggage claim`, `air control`, `computer programming`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 baggage claim 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/baggage%20claim
+【說明】字典把 baggage claim 解釋為「the area in an airport where arriving passengers pick up their checked baggage」，也就是機場裡抵達旅客領取託運行李的區域。題目說這套系統讓旅客知道行李何時、在哪裡出現，並用 app 通知旅客來領行李，所以是為行李提領設計的系統，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Guest: Do you charge handling fee for foreign exchange? Cashier: Yes, we do. We charge NT$100 dollars per ______ .`, opts:[`sample`, `court`, `extention`, `transaction`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 transaction 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/transaction
+【說明】字典把 transaction 解釋為「something transacted」，尤指「an exchange or transfer of goods, services, or funds」，也就是貨物、服務或款項的交換或轉移，例句有「a record of your recent banking transactions」。外幣兌換是一筆一筆的交易，每筆收 100 元手續費就是 per transaction，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Customs officer: Do you have anything to ______ ? Traveler: Yes, I have NT$100,000 dollars in cash with me.`, opts:[`detect`, `depart`, `declare`, `develop`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 declare 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/declare
+【說明】字典對 declare 有一個義項是「to make a full statement of (one's taxable or dutiable property)」，也就是申報應稅物品，例句有「Large purchases must be declared at customs.」和「Do you have anything to declare?」。海關人員問旅客有沒有東西要申報，旅客回答身上帶了十萬元現金，所以用 declare，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`A cellphone parking lot is a parking lot where people wait for their friends to complete their ______ procedures.`, opts:[`validating`, `constructing`, `decreasing`, `landing`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 landing 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/landing
+【說明】字典把 landing 解釋為「an act or process of one that lands」，也就是「a going or bringing to a surface (such as land or shore) after a voyage or flight」，飛行後降落的過程，例句有「The plane made a smooth landing.」。手機等候停車場是讓人在那裡等朋友搭的飛機降落、完成入境手續後再去接，所以是 landing procedures，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Ground staff: You have been selected for a ______ luggage search. Please open your luggage. Traveler: Sure, no problem.`, opts:[`resourceful`, `spacious`, `random`, `competent`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 random 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/random
+【說明】字典把 random 解釋為「made, done, or chosen at random」，也就是隨機做的、隨機選出的，例句有「A random sample of doctors from around the country were selected for the study.」。地勤人員說你被選中接受行李抽查，random luggage search 就是隨機抽檢行李，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Tourist: I’ve lost my key and I need to get into my room. Can I get a ______ ?`, opts:[`trolley`, `patent`, `replacement`, `recipe`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 replacement 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/replacement
+【說明】字典把 replacement 解釋為「one that replaces another especially in a job or function」，也就是取代原來那一個的東西，例句有「We need a replacement for our old vacuum cleaner.」。遊客鑰匙掉了要進房間，所以問能不能拿一把替代的鑰匙，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Hotel Customer: Do you provide ______ for disabled people, such as adjustable beds, shower chairs, and barrier-free paths?`, opts:[`premises`, `facilities`, `members`, `chains`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 facility 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/facility
+【說明】字典對 facility 有一個義項是「something that makes an action, operation, or course of conduct easier」（通常用複數），例句是「The resort has a wide range of facilities for young and old alike.」。可調整的床、淋浴椅、無障礙通道都是方便身障者使用的設施，所以用 facilities，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Guest: Excuse me. Where is the nearest drugstore? Tour leader: Turn right when you leave the hotel. Keep walking for 5 minutes. The drugstore is three ______ away from the hotel.`, opts:[`bricks`, `blocks`, `tiles`, `curbs`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 block 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/block
+【說明】字典對名詞 block 有一個義項是「the distance along one of the sides of such a block」，也就是一個街區一邊的距離，例句有「The store is three blocks down on the right.」和「lived a block away from the school」。導遊說藥局離飯店三個街區遠，所以是 three blocks away，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Foreign guest: Where could I find a(n) ______ phone? My cellphone doesn’t work here. Tour leader: You can probably find one at a gas station or a convenience store.`, opts:[`direct`, `milky`, `milestone`, `pay`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 pay phone 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/pay%20phone
+【說明】字典把 pay phone 解釋為「a usually coin-operated public telephone」，也就是通常投幣使用的公用電話，網路例句有「Emory occasionally sent money, and the brothers would walk to a pay phone to call him.」。外國旅客手機不通，導遊說加油站或便利商店可能找得到，指的就是公用付費電話 pay phone，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`If you are calling a(n) ______ from one city to another, you need to dial the area code.`, opts:[`outline`, `headline`, `landline`, `online`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 landline 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/landline
+【說明】字典把 landline 解釋為「a telephone that connects by wire」，也就是有線電話、市話，例句有「Of course, if you're really worried, you could ditch your cell phone for a quaint landline.」。從一個城市打市話到另一個城市要撥區域號碼，所以用 landline，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Receptionist: How may I direct your call? Guest: Please ______ my call to an international operator. Receptionist: I’ll put you through. One moment, please.`, opts:[`transfer`, `transcend`, `transform`, `transcribe`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 transfer 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/transfer
+【說明】字典把動詞 transfer 解釋為「to convey from one person, place, or situation to another : move, shift」，也就是從一處轉移到另一處，例句有「He transferred my call to another line.」。客人請總機把電話轉給國際接線生，總機回答 I'll put you through，所以是 transfer my call，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Doctor: How long have you had these ______ ? Patient: I was alright till this morning.`, opts:[`systems`, `syntheses`, `symbols`, `symptoms`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 symptom 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/symptom
+【說明】字典把 symptom 解釋為「subjective evidence of disease or physical disturbance」，廣義指「something that indicates the presence of bodily disorder」，也就是疾病或身體不適的症狀。醫生問病人這些症狀出現多久了，病人說今天早上之前都還好，所以用 symptoms，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`If your passport is lost or stolen abroad, and you need to return to Taiwan right away, you may apply for a(n) “ ______ Certificate for the Republic of China Nationals.”`, opts:[`Critical`, `Joint`, `Entry`, `Departure`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 entry 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/entry
+【說明】字典把 entry 解釋為「the right or privilege of entering」以及「the act of entering : entrance」，也就是進入的權利或進入的行為，例句有「She was denied entry into the courtroom.」。護照在國外遺失或被偷、需要馬上回台灣時，申請的是讓國人進入國境的文件，所以是 Entry Certificate（入國證明書），答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`______ happens when there is not enough water and rainfall.`, opts:[`Earthquake`, `Drought`, `Flood`, `Landslide`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 drought 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/drought
+【說明】字典把 drought 解釋為「a period of dryness especially when prolonged」，特別是「one that causes extensive damage to crops or prevents their successful growth」，也就是長期乾旱，例句有「The drought caused serious damage to crops.」。題目說水和雨量不足時就會發生，指的是乾旱，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Customer: I would like to ______ my flight from Taipei to Los Angeles. Airline agent: May I have your name and ticket number, please?`, opts:[`target`, `confirm`, `require`, `construct`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 confirm 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/confirm
+【說明】字典把 confirm 解釋為「to give new assurance of the validity of : remove doubt about by authoritative act or indisputable fact」，也就是確認某事有效，例句有「confirm an order」和「We have a reservation for you for tomorrow night. Please call to confirm.」。客人要確認從台北到洛杉磯的班機，航空公司人員接著要他的名字和機票號碼，所以是 confirm my flight，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Flight attendant: I am sorry. Your bag is too large to take on board. Since we have a full flight today, we have to be strict about ______ . Passenger: But I never had any problem with this bag before. Flight attendant: I am afraid we have to check in your suitcase at the boarding gate.`, opts:[`expansion`, `charge`, `commodity`, `allowance`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 allowance 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/allowance
+【說明】字典對 allowance 有一個義項是「a fixed or available amount」，也就是固定的或可用的額度，另一義項是「a share or portion allotted or granted」，例句有「the recommended daily allowance of vitamin C」。空服員說包包太大不能帶上機，因為今天客滿，必須嚴格執行行李限額，所以用 allowance，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Flight attendant: Your flight has been cancelled due to a hurricane in Florida. Passenger: Will the airline company arrange ______ for us?`, opts:[`application`, `accommodation`, `charity`, `schedule`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 accommodation 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/accommodation
+【說明】字典對 accommodation 的義項之一是「lodging, food, and services or traveling space and related services」（特別用複數），也就是住宿、餐食與相關服務，例句有「overnight accommodations」。班機因颶風取消，乘客問航空公司會不會安排住宿，所以用 accommodation，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Passenger: Could you show me how to operate the in-flight ______ ? Flight attendant: You can start by touching the screen. It covers music, movies, news, information, video games, TV shows, and radio programs. You can also switch languages on the screen.`, opts:[`safety`, `newspaper`, `entertainment`, `brochure`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 entertainment 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/entertainment
+【說明】字典把 entertainment 解釋為「amusement or diversion provided especially by performers」，也就是娛樂、消遣，例句有「plays, movies, and other forms of entertainment」。空服員說螢幕上有音樂、電影、新聞、電玩、電視節目和廣播，正是機上娛樂系統 in-flight entertainment，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Passenger: Excuse me, sir. Flight attendant: How may I help you? Passenger: I feel like vomiting. Flight attendant: Here is a ______ bag. Now, please cover your mouth and nose with it. Then, you could breathe slowly through your mouth till you feel much better.`, opts:[`hand`, `post`, `goodie`, `sickness`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 sickness 詞條、airsickness 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/sickness https://www.merriam-webster.com/dictionary/airsickness
+【說明】字典對 sickness 有一個義項是「nausea, queasiness」，也就是噁心、反胃；airsickness 則解釋為「motion sickness associated with flying and the modifying factors of high speed and altitude」，也就是搭飛機引起的暈機。乘客說想吐，空服員遞上讓人嘔吐用的袋子，也就是 sickness bag（嘔吐袋），答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`I hereby certify that I have made a truthful ______ . I understand that if I provide false information, I may be issued with a fixed penalty notice and/or a direction to return home.`, opts:[`declaration`, `prescription`, `detection`, `detention`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 declaration 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/declaration
+【說明】字典把 declaration 解釋為「the act of declaring : announcement」以及「something that is declared」，也就是聲明、申報的內容，例句有「You will need to make a declaration of your income.」。題目是一份聲明書：本人在此證明我做了真實的申報，如提供不實資料可能被罰款或被要求返國，所以是 make a truthful declaration，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Passenger: Excuse me. I would like to report a missing suitcase. I just arrived on flight 714 from Tokyo. Airline representative: Please fill out this form. We’ll ______ you for up to $100 so that you could buy the things you need. We will try our best to locate your suitcase as quickly as possible.`, opts:[`relay`, `review`, `issue`, `restore`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 issue 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/issue
+【說明】字典把動詞 issue 解釋為「to put forth or distribute usually officially」，也就是正式發給、發放，例句有「Each employee will be issued an identification card.」。航空公司人員說會發給旅客最多 100 美元，讓他買需要的東西，取的是「正式發給」的意思，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Many hotels in New York provide free airport ______ service. You could also take the subway if you are comfortable with public transportation.`, opts:[`shuttle`, `chanting`, `shopping`, `catalog`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 shuttle 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/shuttle
+【說明】字典對 shuttle 有一個義項是「a vehicle used in a shuttle」，也就是往返固定路線的接駁車，例句有「a shuttle bus」和「A shuttle takes people from the parking lot to the airport.」。題目說紐約許多飯店提供免費機場接駁服務，也可以改搭地鐵，所以是 airport shuttle service，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Receptionist: The Sheraton Hotel. How can I help you? Tourist: I would like to reserve a room for this weekend. Is there any suite ______ ?`, opts:[`alone`, `available`, `aloft`, `adrift`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 available 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/available
+【說明】字典把 available 解釋為「present or ready for immediate use」，例句有「the last available seat」，另一義項是「accessible, obtainable」，例句有「the next available flight」。遊客想訂這週末的房間，問還有沒有空的套房，所以是 Is there any suite available，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Traveler: I would like to check out. My room number is 608 and here is the room key. Receptionist: OK, sir. You pay a deposit in advance to ______ the reservation. In total, your bill is 800, including taxes and 15% service charge. How would you like to pay?`, opts:[`commit`, `secure`, `slide`, `occupy`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 secure 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/secure
+【說明】字典對動詞 secure 有一個義項是「to put beyond hazard of losing or of not receiving; guarantee」，也就是確保不會失去、擔保，例句有「He secured a loan using his house as collateral.」。櫃台說你事先付了訂金來確保訂房，也就是用訂金保證這筆預訂，所以用 secure，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`This particular restaurant in Marriott features and serves ______ Greek dishes.`, opts:[`insistent`, `tolerant`, `athletic`, `authentic`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 authentic 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/authentic
+【說明】字典對 authentic 有一個義項是「made or done the same way as an original」，也就是照原本的方式做的、道地的，例句有「authentic Mexican fare」和「She prepared a very authentic Mexican meal.」。題目說這家萬豪飯店裡的餐廳主打道地希臘菜，所以用 authentic，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Many immigrants live in Australia, so ______ food is very popular here.`, opts:[`impractical`, `ethnic`, `temporary`, `constant`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 ethnic 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/ethnic
+【說明】字典對 ethnic 有一個義項是「of, relating to, or characteristic of a minority ethnic group」，也就是屬於少數族群的、具少數族群特色的，例詞有「ethnic foods」，另有例句「a festival featuring ethnic food and music」。題目說澳洲有很多移民，所以各族群的異國料理很受歡迎，ethnic food 正是這個意思，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Visitor Information Center could ______ regional tourism since it provides free information and encourages tourists to participate in local events and visit local attractions.`, opts:[`delay`, `juggle`, `retrieve`, `promote`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 promote 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/promote
+【說明】字典對 promote 有一個義項是「to contribute to the growth or prosperity of : further」，也就是促進成長或繁榮，例句有「promote international understanding」和「Good soil promotes plant growth.」。旅客服務中心提供免費資訊、鼓勵遊客參加地方活動、參觀在地景點，可以促進地區觀光，所以用 promote，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Tourist: How much is this coat? Clerk: It’s 200 dollars. Tourist: One hundred and fifty. This is my final ______ .`, opts:[`index`, `offer`, `reward`, `comment`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 offer 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/offer
+【說明】字典對名詞 offer 有一個義項是「a price named by one proposing to buy」，也就是想買的人開出的價錢，例句有「“How much do you want for the bike?” “I don't know. Make me an offer.”」和「We decided to hold out for a better offer.」。店員開價 200 元，遊客還價 150 元並說這是我最後的出價，所以是 my final offer，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Visitors to the EU may buy goods free of VAT at the check-out. The clerk will ask you to show your passport and fill out a tax ______ form.`, opts:[`independence`, `conduct`, `deduction`, `refund`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 refund 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/refund
+【說明】字典把名詞 refund 解釋為「the act of refunding」和「a sum refunded」，也就是退款、退還的金額；動詞 refund 是「to return (money) in restitution, repayment, or balancing of accounts」。題目說到歐盟的旅客結帳時可以免加值稅購物，店員會請你出示護照並填寫退稅表，所以是 tax refund form，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`If you are sick when travelling, you could call the hospital and schedule an appointment. When you visit the hospital, you need to bring your health ______ policy documents.`, opts:[`notation`, `insurance`, `immigration`, `annotation`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 insurance 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/insurance
+【說明】字典把 insurance 解釋為「coverage by contract whereby one party undertakes to indemnify or guarantee another against loss」，也就是以契約約定由一方賠償或保障另一方損失的保險，例句有「insurance against theft or damage」。旅行時生病去醫院看診，需要帶健康保險的保單文件，所以是 health insurance policy documents，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`If a traveler loses his or her passport, he or she needs to find his or her country’s ______ to apply for a temporary passport.`, opts:[`terminal`, `code`, `embassy`, `guardian`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 embassy 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/embassy
+【說明】字典把 embassy 解釋為「a body of diplomatic representatives」，特指「one headed by an ambassador」，也指「the official residence and offices of an ambassador」，也就是以大使為首的外交使團及其辦公處所，例句是「Protesters marched outside the American embassy.」。旅客護照遺失，要到自己國家的駐外大使館申請臨時護照，所以用 embassy，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`In a Japanese restaurant, your personal chef brings in the ______ and cooks the food in front of you. He then serves the steaming hot gourmet dish.`, opts:[`purses`, `ingredients`, `recipients`, `feathers`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 ingredient 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/ingredient
+【說明】字典把 ingredient 解釋為「something that enters into a compound or is a component part of any combination or mixture : constituent」，也就是組成成分，例句有「He uses only the finest ingredients in his cooking.」和「the ingredients of a salad」。日本料理餐廳的主廚把食材端進來，在你面前烹調，所以是 ingredients，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`There are many kinds of short-term ______ jobs in the touring industry. People doing these jobs need to respond to different challenges every day.`, opts:[`apparent`, `souvenir`, `seasonal`, `signal`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 seasonal 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/seasonal
+【說明】字典對 seasonal 有一個義項是「affected or caused by seasonal need or availability」，也就是受季節需求影響的，例句有「seasonal industries」和「The store hires seasonal workers during the holidays.」。題目說旅遊業有很多短期的季節性工作，所以是 seasonal jobs，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Tourist: Hello, I would like to schedule an appointment to see a doctor. I have a high fever and feel terrible now. Hospital staff: Please directly come to our ______ room now.`, opts:[`veterinary`, `fatal`, `changing`, `emergency`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 emergency room 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/emergency%20room
+【說明】字典把 emergency room 解釋為「a hospital room or area staffed and equipped for the reception and treatment of persons requiring immediate medical care」，也就是醫院裡專門收治需要立即醫療的病人的區域，即急診室。遊客發高燒、很不舒服，醫院人員請他直接到急診室，所以是 emergency room，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Most people were vaccinated last year, but Mary refused to get the vaccination because she had a ______ about needles.`, opts:[`demand`, `phobia`, `favor`, `fantasy`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 phobia 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/phobia
+【說明】字典把 phobia 解釋為「an exaggerated usually inexplicable and illogical fear of a particular object, class of objects, or situation」，也就是對某種東西或情境過度、無法解釋的恐懼，網路例句有「But there was already a phobia about speaking Spanish in government settings or schools.」。Mary 拒絕打疫苗是因為她有針頭恐懼症，所以是 a phobia about needles，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Many factors ______ to increased level of toxic gases and one factor which is often ignored by people is the emissions of the public transportation.`, opts:[`align`, `contribute`, `happen`, `manage`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 contribute 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/contribute
+【說明】字典對 contribute 有一個義項是「to play a significant part in making something happen」，也就是在促成某事上起重要作用，例句有「Many players have contributed to the team's success.」和「We cannot address climate change without looking at all the components that are contributing to the problem of emissions.」。題目說許多因素導致有毒氣體濃度上升，其中常被忽略的是大眾運輸的排放，所以用 contribute to，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`At public places such as libraries, hotels, and airports, free Wi-Fi is very convenient but not secure. Travelers should avoid ______ into bank accounts and entering passwords at these public areas because someone else might see them.`, opts:[`reading`, `writing`, `loading`, `logging`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 log in 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/log%20in
+【說明】字典把 log on（又作 log in）解釋為「to establish communication and initiate interaction with a computer or system」，也就是登入電腦或系統，並註明「often written as log onto and log into」，例句有「… almost seven million paying subscribers, who can log into the game and interact with other players.」和「Customers can still delete their data by logging on to their 23andMe account」。題目說在公共場所用免費 Wi-Fi 不安全，旅客應避免登入銀行帳戶、輸入密碼，所以是 logging into bank accounts，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`John: Some customers mentioned that the meals are good but they are a bit expensive. Mary: We could provide them with some more ______ side dishes such as salad. Most customers feel like getting something free.`, opts:[`empty`, `covert`, `complimentary`, `controversial`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 complimentary 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/complimentary
+【說明】字典對 complimentary 有一個義項是「given free as a courtesy or favor」，也就是作為禮遇免費贈送的，例句有「complimentary tickets」和「The restaurant offers valet parking as a complimentary service.」。Mary 建議多提供一些免費附贈的配菜（例如沙拉），因為大部分客人喜歡拿到免費的東西，所以用 complimentary，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Receptionist: Good afternoon. Welcome to the Sheraton hotel. How can I help you? Tourist: Good afternoon. I have a ______ for two nights and here is my confirmation number.`, opts:[`conversation`, `preservation`, `reservation`, `observation`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 reservation 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/reservation
+【說明】字典對 reservation 有一個義項是「an arrangement to have something (such as a hotel room) held for one's use」，也就是預訂、保留（例如飯店房間）給自己使用的安排，例句有「I have a hotel reservation.」。遊客到喜來登飯店櫃台說我訂了兩晚，並出示確認號碼，所以是 I have a reservation，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`The ______ rate between New Taiwan Dollars and the Euros has not changed much recently.`, opts:[`option`, `interchange`, `failure`, `exchange`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 exchange rate 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/exchange%20rate
+【說明】字典把 exchange rate 解釋為「the ratio at which the principal unit of two currencies may be traded」，也就是兩種貨幣之間的兌換比率，網路例句有「for market forces to determine its currency’s exchange rate.」。題目說新台幣和歐元之間的匯率最近沒什麼變動，所以是 exchange rate，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Travelers selecting Program C (7+7+7 days) are required to be fully ______ against COVID-19 for 14 days if they would like to enter Taiwan, as stipulated by the Lunar New Year quarantine program.`, opts:[`vaccinated`, `accused`, `charged`, `inflicted`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 vaccinate 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/vaccinate
+【說明】字典把 vaccinate 解釋為「to administer a vaccine to usually by injection」，也就是（通常以注射方式）接種疫苗，網路例句有「those who have not been fully vaccinated or have not previously had measles are most at risk」和「Most people in the US have been vaccinated against the measles」。題目說選擇方案 C 的旅客要入境台灣，必須已完整接種新冠疫苗滿 14 天，所以是 fully vaccinated against COVID-19，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Pilots and air traffic controllers are all ______ in aviation English as well as everyday English.`, opts:[`adaptive`, `productive`, `proficient`, `ancient`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 proficient 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/proficient
+【說明】字典把 proficient 解釋為「able to do something to a higher than average standard : skilled」，也就是精通的、熟練的，例句有「proficient in three languages」和「She is proficient in two foreign languages.」。題目說飛行員和航管人員都精通航空英語和日常英語，所以是 proficient in，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Passenger: Is there any chance for a(n) ______ to the business class? Check-in clerk: Let me check if there are any business class seats available.`, opts:[`dismay`, `installment`, `upgrade`, `coverage`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 upgrade 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/upgrade
+【說明】字典對名詞 upgrade 有一個義項的例句是「a room upgrade」，不及物動詞 upgrade 的義項之一是「to get something of better quality than the original」，例句是「We were able to upgrade to first class seats.」。乘客問有沒有機會升等到商務艙，櫃台人員說查查看有沒有商務艙空位，所以是 an upgrade to the business class，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`What is the passage mainly about?`, opts:[`fried food`, `new way to deliver food`, `new food sold in an amusing park`, `machine-made food`], ans:1, passage:`請閱讀下文，回答第 71 題至第 75 題：
+
+It’s noon. You’re starving, and you need some food now—right now. Back in the old days, if you ordered some delivery, that food might come from a driver or bicycle delivery person. But this is the age of the drone. Therefore, your takeaway might not come with a knock at the door, but with a drone hovering outside your window.
+
+Drone delivery hasn’t advanced to the point that it will fly up to your 14th floor office window, but in Shanghai’s Jinshan Industrial Park, drone delivery has already started. There, online retail giant Alibaba directs the service through its Ele.me food delivery brand. Drones fly along 17 specific routes. Customers can order from any one of 100 restaurants operating in the park. After the order is received and made, a member of the restaurant staff places the meal in the drone. It then flies to a delivery point nearest the customer. It is then picked up by an Alibaba employee and carried the rest of the way.
+
+All of this takes just 20 minutes. Ele.me says the drone delivery method greatly reduces operating costs. If it’s faster and cheaper, what’s not to love about flying food?`, exp:`【資料依據】111 年試題第 71 題至第 75 題閱讀文章（考選部公布試題）
+【說明】文章開頭說以前叫外送是由司機或騎單車的外送員送來，接著說「But this is the age of the drone. Therefore, your takeaway might not come with a knock at the door, but with a drone hovering outside your window.」，後面又說「in Shanghai’s Jinshan Industrial Park, drone delivery has already started」，全文都在介紹用無人機送餐這種新的外送方式，所以主旨是 new way to deliver food，答 B。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`What is “drone”? ______`, opts:[`dolphin cruise`, `camera eye`, `monitor system`, `unmanned plane`], ans:3, exp:`【資料依據】111 年試題第 71 題至第 75 題閱讀文章（考選部公布試題）
+【說明】文章把無人機和以前送餐的「a driver or bicycle delivery person」對比，說現在是「the age of the drone」，又說「Drones fly along 17 specific routes.」，以及「a member of the restaurant staff places the meal in the drone. It then flies to a delivery point nearest the customer.」，餐廳員工只負責把餐放進去，無人機自己飛到取餐點，可見 drone 是沒有人駕駛、會飛的機器，也就是 unmanned plane，答 D。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Which word is closest in meaning to the word “hovering” ______ in the passage?`, opts:[`circling`, `hugging`, `hoping`, `waiting`], ans:0, exp:`【資料依據】111 年試題第 71 題至第 75 題閱讀文章；Merriam-Webster 英英字典 hover 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/hover
+【說明】文章說你的外賣不會是有人敲門送來，而是「with a drone hovering outside your window」，也就是無人機在窗外盤旋、停在空中。字典對 hover 的釋義有「to remain suspended over a place or object」，例句「Helicopters hovered above us.」，以及「to move to and fro near a place」，也就是在某處附近來回移動。選項中最接近在窗外空中來回盤旋的是 circling，答 A。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Which is true according to the passage?`, opts:[`Technology has made big progress to deliver food up to the 14th floor.`, `Drones of Ele.me fly fixed paths only.`, `Ele.me cooks all the food.`, `Drone delivery doesn’t need a human to complete the delivery job.`], ans:1, exp:`【資料依據】111 年試題第 71 題至第 75 題閱讀文章（考選部公布試題）
+【說明】文章說「Drones fly along 17 specific routes.」，也就是餓了麼的無人機只沿著 17 條固定路線飛，所以 (B) 正確，答 B。其他選項和文章不符：文章說「Drone delivery hasn’t advanced to the point that it will fly up to your 14th floor office window」，所以 (A) 錯；文章說顧客可以向園區內 100 家餐廳點餐，由「a member of the restaurant staff places the meal in the drone」，餐點是餐廳做的，所以 (C) 錯；最後一段路是「picked up by an Alibaba employee and carried the rest of the way」，仍需要人來完成，所以 (D) 錯。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`According to the passage, what may not be the incentive for people to use the service of Ele. me food delivery?`, opts:[`lower cost`, `faster delivery`, `better packaging`, `more innovative delivery method`], ans:2, exp:`【資料依據】111 年試題第 71 題至第 75 題閱讀文章（考選部公布試題）
+【說明】題目問哪一項不是使用餓了麼外送服務的誘因。文章說「Ele.me says the drone delivery method greatly reduces operating costs. If it’s faster and cheaper, what’s not to love about flying food?」，提到成本較低、速度較快，而全文介紹的無人機外送本身就是新的外送方式；文章完全沒有提到包裝，所以 better packaging 不是誘因，答 C。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`Which is the best title of the whole passage?`, opts:[`The Security Guidelines for the Local Tourism Industry`, `The Latest Trends in the Tourism Industry`, `Promoting Tourism Industry through Virtual Reality`, `Increasing Contactless Payment during the Pandemic`], ans:1, passage:`請閱讀下文，回答第 76 題至第 80 題：
+
+The best title: ______ Safety & hygiene tourism trends
+
+Whether it is airlines, cruises, hotels, restaurants or bars, since the outbreak of COVID-19, safety and hygiene standards have been absolutely paramount. With this in mind, there are a number of tourism trends that are related to this, such as increased cleaning, socially distanced seating, providing hand gel and enforcing masks in some settings.
+
+This is also now a vital part of tourism marketing, with companies needing to make clear what their hygiene and safety policies are and what measures they are taking to keep customers safe. The threat of COVID-19 has meant people are more reluctant to travel and visit tourism hot spots, so they will need to be persuaded that it is safe.
+
+Shift from international to local
+
+The various travel restrictions and the reluctance of many people to travel abroad has meant many in the tourism industry are having to focus on local customers, rather than international ones. This does not mean giving up on international travelers entirely, but it is likely to require a change in your core marketing strategies.
+
+With hotels, it could be best to highlight the kinds of facilities that may appeal to the local market, such as your restaurant, your gym facilities, your Wi-Fi and even the fact that your hotel rooms are ideal for remote work. Airlines and tourism management companies may also need to shift gears to domestic tourists.
+
+It is worth remembering that local customers are less likely to cancel too, as they will only have to pay attention to local restrictions and are not as likely to have to quarantine after their visit.
+
+Virtual reality tourism trends
+
+Virtual reality is another of the major tourism trends disrupting the industry and capitalizing on the technology can give you an edge over rivals who have not yet adopted it. Through online VR tours, customers can experience hotel interiors, restaurant interiors, outdoor tourist attractions and more, all from their home.
+
+Importantly, they are able to do this at the decision-making phase of the customer journey. This can then be the difference between customers completing a booking or backing out, and VR is especially useful within the context of COVID-19, where customers may have second thoughts and may need extra encouragement to press ahead with their plans.`, exp:`【資料依據】111 年試題第 76 題至第 80 題閱讀文章（考選部公布試題）
+【說明】文章由三個小標組成：「Safety & hygiene tourism trends」、「Shift from international to local」、「Virtual reality tourism trends」，內容也說「Virtual reality is another of the major tourism trends disrupting the industry」，每一段都在介紹疫情下觀光業的一種新趨勢，所以最適合的標題是 The Latest Trends in the Tourism Industry，答 B。虛擬實境只是其中一段，所以 (C) 範圍太窄。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`What does the word, “paramount,” in the first paragraph mean?`, opts:[`crucial`, `mentioned`, `total`, `evaluated`], ans:0, exp:`【資料依據】111 年試題第 76 題至第 80 題閱讀文章；Merriam-Webster 英英字典 paramount 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/paramount
+【說明】文章第一段說「since the outbreak of COVID-19, safety and hygiene standards have been absolutely paramount」，下一段接著說「This is also now a vital part of tourism marketing」，可見安全衛生標準在疫情後變得極為重要。字典把 paramount 解釋為「superior to all others : supreme」，也就是比其他一切都重要、至高的，例句有「a matter of paramount importance」。選項中意思最接近的是 crucial（極重要的），答 A。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`In paragraph 5, which of the following words is closest in meaning to “quarantine”?`, opts:[`promise`, `qualification`, `separation`, `property`], ans:2, exp:`【資料依據】111 年試題第 76 題至第 80 題閱讀文章；Merriam-Webster 英英字典 quarantine 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/quarantine
+【說明】文章第五段說本地客人比較不會取消行程，因為「they will only have to pay attention to local restrictions and are not as likely to have to quarantine after their visit」，意思是旅遊後比較不需要隔離。字典對 quarantine 的釋義有「a state of enforced isolation」，動詞是「to isolate from normal relations or communication」，例句有「The infected people were put into quarantine.」，也就是強制隔離。選項中最接近「隔離」的是 separation（分開、隔開），答 C。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`What does the author mean “Virtual reality can give you an edge over rivals who have not yet adopted it”?`, opts:[`Virtual reality pushes tourism industry to the corner.`, `Virtual reality makes tourism industry recognize the reality.`, `Virtual reality is a good means to increase competitiveness.`, `Virtual reality benefits enemies.`], ans:2, exp:`【資料依據】111 年試題第 76 題至第 80 題閱讀文章（考選部公布試題）
+【說明】文章說「Virtual reality is another of the major tourism trends disrupting the industry and capitalizing on the technology can give you an edge over rivals who have not yet adopted it.」，意思是善用虛擬實境技術，可以讓你比還沒採用的競爭對手更有優勢；後面又說它「can then be the difference between customers completing a booking or backing out」，能左右顧客是否完成訂購。所以這句話是說虛擬實境是提高競爭力的好方法，答 C。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`},
+  {q:`If a similar section is going to be added to this passage, which is a possible section to fit in?`, opts:[`Growth of Contactless Payments`, `Knowing Various Pandemic Prevention Policies`, `Taking Action to Keep Customers Safe`, `Closing Business to Avoid Financial Loss`], ans:0, exp:`【資料依據】111 年試題第 76 題至第 80 題閱讀文章（考選部公布試題）
+【說明】文章的各段都以一種觀光業趨勢為小標，例如「Safety & hygiene tourism trends」和「Virtual reality tourism trends」，再加上「Shift from international to local」。若要再加一段同類的段落，也應該是一種新的產業趨勢，Growth of Contactless Payments（非接觸式付款的成長）符合這種寫法，答 A。(C) 讓顧客安全的措施，文章第一段已談過「what measures they are taking to keep customers safe」，不會另成新段落。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2022&e=111040`}
 ];
 const KEYS=['A','B','C','D'];
 // ans：數字＝單一答案；陣列＝考選部更正後列出的選項皆給分；-1＝考選部更正一律給分
@@ -243,6 +500,7 @@ function buildQuiz(){
     const card=document.createElement('div');
     card.className='q-card';card.id=`q${i}`;
     card.innerHTML=`<div class="q-num">第 ${i+1} 題</div><div class="q-text">${q.q}</div><div class="options" id="opts${i}">${q.opts.map((opt,j)=>`<label class="option-label" id="lbl${i}_${j}" onclick="selectOption(${i},${j})"><input type="radio" name="q${i}" value="${j}"><span class="option-key">${KEYS[j]}</span><span>${opt}</span></label>`).join('')}</div>`;
+    if(q.passage){const pd=document.createElement('div');pd.className='q-passage';pd.textContent=q.passage;card.insertBefore(pd,card.querySelector('.q-text'));}
     form.appendChild(card);
   });
 }

@@ -32,6 +32,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
 .q-card.result-wrong{border-color:#fc8181;background:#fff5f5}
 .q-num{font-size:.8rem;color:#718096;margin-bottom:6px;font-weight:600}
 .q-text{font-size:1rem;color:#2d3748;margin-bottom:14px;line-height:1.6}
+.q-passage{white-space:pre-wrap;font-size:.95rem;color:#2d3748;line-height:1.7;background:#f7fafc;border-left:3px solid #cbd5e0;border-radius:6px;padding:12px 14px;margin-bottom:14px}
 .options{display:flex;flex-direction:column;gap:8px}
 .option-label{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:8px;border:1.5px solid #e2e8f0;cursor:pointer;transition:all .2s;line-height:1.5}
 .option-label:hover{background:#ebf8ff;border-color:#90cdf4}
@@ -141,101 +142,321 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
 </div>
 <script>
 const QUESTIONS = [
-  {q:`Guest: My friend has just fallen over and cut his leg badly. It is Ms. Lin from room 510. Clerk: ______`, opts:[`That’s right, ma’am. I hope you will have a good rest.`, `I’m afraid we do not have any ambulance.`, `Someone will get the first aid equipment and come straight up immediately. Don’t move him.`, `Can you call a doctor?`], ans:2},
-  {q:`Susan Lee is a sales manager at a travel agency. It specializes in selling flight tickets, hotel reservation, and tours ______ .`, opts:[`aboard`, `abroad`, `board`, `broad`], ans:1},
-  {q:`Tom: Do not go into it for money. The most ______ aspect of my job is that I go to different places and talk about my own travel experiences.`, opts:[`anxious`, `incomplete`, `rewarding`, `suggestive`], ans:2},
-  {q:`If the tobacco products we bring exceed the travelers’ ______ , we may have to pay customs duties and other charges.`, opts:[`allowance`, `budget`, `payment`, `expectation`], ans:0},
+  {q:`Guest: My friend has just fallen over and cut his leg badly. It is Ms. Lin from room 510. Clerk: ______`, opts:[`That’s right, ma’am. I hope you will have a good rest.`, `I’m afraid we do not have any ambulance.`, `Someone will get the first aid equipment and come straight up immediately. Don’t move him.`, `Can you call a doctor?`], ans:2, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Susan Lee is a sales manager at a travel agency. It specializes in selling flight tickets, hotel reservation, and tours ______ .`, opts:[`aboard`, `abroad`, `board`, `broad`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 abroad 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/abroad
+【說明】字典把 abroad 解釋為「beyond the boundaries of one's country : in or to a foreign country」，例句有「traveling abroad」「hopes to study abroad next year」。題目說旅行社專門賣機票、訂飯店和「出國」的旅遊行程，tours abroad 就是國外旅遊，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Tom: Do not go into it for money. The most ______ aspect of my job is that I go to different places and talk about my own travel experiences.`, opts:[`anxious`, `incomplete`, `rewarding`, `suggestive`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 rewarding 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/rewarding
+【說明】字典把 rewarding 解釋為「yielding or likely to yield a reward : valuable, satisfying」，例句有「a rewarding experience」「pursued a rewarding career providing medical care to poor children in rural areas」。Tom 說做這份工作不是為了錢，最「有收穫、令人滿足」的是可以到各地分享旅行經驗，所以答 C rewarding。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`If the tobacco products we bring exceed the travelers’ ______ , we may have to pay customs duties and other charges.`, opts:[`allowance`, `budget`, `payment`, `expectation`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 allowance 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/allowance
+【說明】字典 allowance 的一個義項是「a fixed or available amount」，例句「provide an allowance of time for recreation」；另一義項是「a share or portion allotted or granted」。旅客入境時菸品有規定的「可攜帶額度」，超過這個額度就要繳關稅，travelers' allowance 就是旅客免稅額度，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
   {q:`Clerk: Your suitcase is a bit heavy. You’ll need to pay for an excess baggage fee. Passenger: Oh. What’s the weight ______ ?`, opts:[`limit`, `limitation`, `limited`, `limiting`], ans:[0,1], exp:`【資料依據】考選部「測驗題標準答案更正」：110年專門職業及技術人員普通考試導遊人員、領隊人員考試，外語領隊人員（英語）類科（本頁科目：領隊英語）
 【說明】考選部的更正答案公告註明本題答A或B者均給分，所以選A、B都算對，選C、D不給分。公告沒有寫更正原因，本解析不另作推論。
 【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040
 （更正答案檔：https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=M&code=110040&c=501&s=0401&q=1）`},
-  {q:`Clerk: Good afternoon, Miss. Your flight on next Monday has been ______ . You need to be at the airport by 10:00.`, opts:[`repeated`, `confirmed`, `relocated`, `ordered`], ans:1},
-  {q:`Yosemite National Park, Yellowstone National Park, and Central Park all are on the top ______ spots in USA.`, opts:[`sightseeing`, `convention`, `gallery`, `inhabitant`], ans:0},
-  {q:`Our hotel is equipped with in-room ______ , such as air-conditioning, hairdryer, Wi-Fi, iron and hypoallergenic bedding.`, opts:[`appointments`, `facilities`, `entertainments`, `servants`], ans:1},
-  {q:`Make the reservation early if you would like to attend next Tuesday’s ______ on project management.`, opts:[`seminar`, `reason`, `policy`, `scene`], ans:0},
-  {q:`Ainokura cultural heritage largely remains ______ , creating an extraordinary atmosphere.`, opts:[`unskilled`, `unrelated`, `unspoiled`, `unspotted`], ans:2},
-  {q:`Sharon: ______ Front desk: Local calls and room to room calls are free of charge. Domestic long distance calls are 3 dollars per minute. International calls are various depending on which country.`, opts:[`How do you charge for each call?`, `Do you have Wi-Fi services?`, `How can I pay for room services?`, `How can I get to the airport?`], ans:0},
-  {q:`People often keep ______ animals as pets for fun. However, when pet owners release these animals back into the wild, indigenous animals may be unable to compete.`, opts:[`non-native`, `non-stop`, `non-stick`, `non-union`], ans:0},
-  {q:`Passenger: Could I have an aisle seat? I want to keep my guitar with me. Check- in clerk: Oh, I’m sorry. The aisle should not be ______ by any personal belonging.`, opts:[`banned`, `blocked`, `backed`, `bridged`], ans:1},
-  {q:`Fresh herbs such as chives and parsley are essential ingredients in the sauces that ______ most French savory dishes.`, opts:[`accompany`, `steam`, `escort`, `follow`], ans:0},
-  {q:`To keep guests and employees safe, a hotel in Burbank ______ a thermal imaging and fever detection system that can read body temperatures as guests and employees enter the hotel.`, opts:[`implemented`, `implanted`, `lodged`, `planted`], ans:0},
-  {q:`Customer: I would like to return this shirt because it doesn’t fit. Clerk: I’m sorry. This shirt was on sale. We don’t give a ______ if the item is on sale.`, opts:[`refund`, `reunion`, `request`, `reply`], ans:0},
-  {q:`Traveler: I missed the connecting flight due to the weather. Can you rebook me on the next available flight? By the way, will the airline offer any ______ for meals or accommodations?`, opts:[`compliment`, `companion`, `compensation`, `punishment`], ans:2},
-  {q:`A: Oh, my God! My passport is missing. B: Calm down! Let us report it to the local police authorities and contact the nearest Embassy. They can help us ______ your passport.`, opts:[`remind`, `reissue`, `represent`, `reject`], ans:1},
-  {q:`Guest: I would like to check out, please. Reception clerk: Sir, your credit card has been ______ . Do you have another card?`, opts:[`approved`, `declined`, `unexpired`, `valued`], ans:1},
-  {q:`______ shopping is a kind of mental health disorder in which an individual cannot resist the temptation to buy something, even if one does not need it.`, opts:[`Comparable`, `Compatible`, `Comprehensive`, `Compulsive`], ans:3},
-  {q:`Angela: Don’t I get a discount? That sign on the wall says 20 percent off on all purchases. Clerk: ______`, opts:[`It is a good offer.`, `Yes, but the discount doesn’t apply to sales items.`, `Yes, buy one get one free.`, `They will go on sale soon.`], ans:1},
-  {q:`Guest: I’d like to make an international call to Taiwan. Operator: Certainly, sir. Is this a paid call? Guest: ______`, opts:[`It is a collect call.`, `The phone number is 2-234-5678.`, `It is a confirmation call.`, `The country code is 886 plus area code is 2, and the number is 234-5678.`], ans:0},
-  {q:`Wearing seat belts is ______ in all vehicles for drivers globally.`, opts:[`voluntary`, `mandatory`, `impermanent`, `momentary`], ans:1},
-  {q:`A: Excuse me. Can you tell me how to take the subway to the museum? B: You can take the green line to Harrington stop and ______ to the orange line. Get out at Central Park and take the museum exit.`, opts:[`switch`, `replace`, `substitute`, `remove`], ans:0},
-  {q:`It’s pretty hot today. Would you mind ______ the air conditioning a little?`, opts:[`turning down`, `turning in`, `turning off`, `turning up`], ans:3},
-  {q:`Guest: I would like to make a reservation for the bus tour tomorrow. Travel agent: Oh, I’m sorry, sir. We just ______ the last seats on that one.`, opts:[`booked`, `bought`, `retrieved`, `contracted`], ans:0},
-  {q:`ABC Duty Free is the best place for duty free shopping. The prices are generally better than other duty free places, and it has got a big ______ , too.`, opts:[`entity`, `selection`, `separation`, `unit`], ans:1},
-  {q:`Guest: I will have a grilled chicken sandwich. Does that ______ with anything? Waiter: Yes, it includes French fries and a soup.`, opts:[`collect`, `come`, `compare`, `connect`], ans:1},
+  {q:`Clerk: Good afternoon, Miss. Your flight on next Monday has been ______ . You need to be at the airport by 10:00.`, opts:[`repeated`, `confirmed`, `relocated`, `ordered`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 confirm 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/confirm
+【說明】字典 confirm 的義項是「to give new assurance of the validity of : remove doubt about by authoritative act or indisputable fact」，例句有「confirm an order」，以及和訂位有關的「We have a reservation for you for tomorrow night. Please call to confirm.」。航班訂位「已經確認」，所以請旅客 10 點前到機場，答 B confirmed。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Yosemite National Park, Yellowstone National Park, and Central Park all are on the top ______ spots in USA.`, opts:[`sightseeing`, `convention`, `gallery`, `inhabitant`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 sightseeing 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/sightseeing
+【說明】字典 sightseeing 當形容詞解釋為「devoted to or used for seeing sights」，當名詞是「the activity of visiting the famous or interesting places of an area」，例句「We did a lot of sightseeing on our vacation.」。優勝美地、黃石公園和中央公園都是美國熱門的「觀光」景點，sightseeing spots 就是觀光景點，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Our hotel is equipped with in-room ______ , such as air-conditioning, hairdryer, Wi-Fi, iron and hypoallergenic bedding.`, opts:[`appointments`, `facilities`, `entertainments`, `servants`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 facility 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/facility
+【說明】字典 facility 有一個義項是「something that makes an action, operation, or course of conduct easier」（通常用複數 facilities），例句「The resort has a wide range of facilities for young and old alike.」。冷氣、吹風機、Wi-Fi、熨斗、防過敏寢具都是讓住客方便的房內「設施」，所以答 B facilities。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Make the reservation early if you would like to attend next Tuesday’s ______ on project management.`, opts:[`seminar`, `reason`, `policy`, `scene`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 seminar 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/seminar
+【說明】字典 seminar 的義項有「a meeting for giving and discussing information」，例句「a seminar on career planning」。題目的 seminar on project management 和例句同樣是「seminar on 主題」的用法，指專案管理的研討會，要參加最好提早報名，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Ainokura cultural heritage largely remains ______ , creating an extraordinary atmosphere.`, opts:[`unskilled`, `unrelated`, `unspoiled`, `unspotted`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 unspoiled 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/unspoiled
+【說明】字典把 unspoiled 解釋為「not damaged, ruined, or lacking freshness : not spoiled」，例句「unspoiled forests」。相倉（Ainokura）合掌村的文化遺產大致保持「未受破壞、原汁原味」，才營造出特別的氛圍，所以答 C unspoiled。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Sharon: ______ Front desk: Local calls and room to room calls are free of charge. Domestic long distance calls are 3 dollars per minute. International calls are various depending on which country.`, opts:[`How do you charge for each call?`, `Do you have Wi-Fi services?`, `How can I pay for room services?`, `How can I get to the airport?`], ans:0, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`People often keep ______ animals as pets for fun. However, when pet owners release these animals back into the wild, indigenous animals may be unable to compete.`, opts:[`non-native`, `non-stop`, `non-stick`, `non-union`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 nonnative 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/nonnative
+【說明】字典 non-native 用在動植物時解釋為「living or growing in a place that is not the location of its natural occurrence」，例句「a non-native fish species」。題目說飼主把這些寵物放生到野外後，原生（indigenous）動物可能競爭不過它們，可見這些是「外來種」動物，所以答 A non-native。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Passenger: Could I have an aisle seat? I want to keep my guitar with me. Check- in clerk: Oh, I’m sorry. The aisle should not be ______ by any personal belonging.`, opts:[`banned`, `blocked`, `backed`, `bridged`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 block 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/block
+【說明】字典 block 的義項是「to make (something) unsuitable for passage or progress by obstruction」，例句「A rock slide blocked the road.」「The entrance was blocked by a gate.」。走道不能被個人物品「擋住」，所以不能把吉他放在走道，答 B blocked。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Fresh herbs such as chives and parsley are essential ingredients in the sauces that ______ most French savory dishes.`, opts:[`accompany`, `steam`, `escort`, `follow`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 accompany 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/accompany
+【說明】字典 accompany 有義項「to be in association with」，頁面例句有「A delicious sauce accompanied the grilled fish.」，正是醬汁「搭配」主菜的用法。題目說醬汁搭配大部分法式鹹味料理，所以答 A accompany。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`To keep guests and employees safe, a hotel in Burbank ______ a thermal imaging and fever detection system that can read body temperatures as guests and employees enter the hotel.`, opts:[`implemented`, `implanted`, `lodged`, `planted`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 implement 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/implement
+【說明】字典 implement 當動詞解釋為「to take steps to put into practice : carry out, accomplish」，例句「implement a plan」。飯店為了保護客人和員工，「實施、啟用」熱成像體溫偵測系統，所以答 A implemented。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Customer: I would like to return this shirt because it doesn’t fit. Clerk: I’m sorry. This shirt was on sale. We don’t give a ______ if the item is on sale.`, opts:[`refund`, `reunion`, `request`, `reply`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 refund 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/refund
+【說明】字典 refund 當名詞解釋為「a sum refunded」，動詞是「to return (money) in restitution, repayment, or balancing of accounts」，例句「No refunds or exchanges are allowed.」。客人想退貨，店員說特價品不「退款」，所以答 A refund。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Traveler: I missed the connecting flight due to the weather. Can you rebook me on the next available flight? By the way, will the airline offer any ______ for meals or accommodations?`, opts:[`compliment`, `companion`, `compensation`, `punishment`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 compensation 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/compensation
+【說明】字典 compensation 解釋為「something that constitutes an equivalent or recompense」，例句「She offered to pay for lunch as compensation for keeping me waiting.」。旅客因天候錯過轉機，問航空公司會不會提供餐點或住宿的「補償」，所以答 C compensation。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`A: Oh, my God! My passport is missing. B: Calm down! Let us report it to the local police authorities and contact the nearest Embassy. They can help us ______ your passport.`, opts:[`remind`, `reissue`, `represent`, `reject`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 reissue 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/reissue
+【說明】字典 reissue 當及物動詞解釋為「to issue again」，特別指「to cause to become available again」。護照遺失後向警方報案並聯絡大使館，他們可以幫忙「補發」護照，所以答 B reissue。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Guest: I would like to check out, please. Reception clerk: Sir, your credit card has been ______ . Do you have another card?`, opts:[`approved`, `declined`, `unexpired`, `valued`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 decline 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/decline https://www.merriam-webster.com/simple/decline
+【說明】字典 decline 有義項「to withhold consent」，及物用法「to refuse especially courteously」，例句「decline an invitation」。櫃台人員接著問客人有沒有別張卡，表示這張信用卡交易「被拒絕」了，所以答 B declined。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`______ shopping is a kind of mental health disorder in which an individual cannot resist the temptation to buy something, even if one does not need it.`, opts:[`Comparable`, `Compatible`, `Comprehensive`, `Compulsive`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 compulsive 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/compulsive
+【說明】字典 compulsive 的義項是「of, relating to, caused by, or suggestive of psychological compulsion or obsession」，例句有「a compulsive gambler」「compulsive eating」。題目說這種心理疾病讓人無法抗拒購物的誘惑，即使用不到也要買，就是「強迫性」購物，所以答 D Compulsive。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Angela: Don’t I get a discount? That sign on the wall says 20 percent off on all purchases. Clerk: ______`, opts:[`It is a good offer.`, `Yes, but the discount doesn’t apply to sales items.`, `Yes, buy one get one free.`, `They will go on sale soon.`], ans:1, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Guest: I’d like to make an international call to Taiwan. Operator: Certainly, sir. Is this a paid call? Guest: ______`, opts:[`It is a collect call.`, `The phone number is 2-234-5678.`, `It is a confirmation call.`, `The country code is 886 plus area code is 2, and the number is 234-5678.`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 collect 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/collect
+【說明】字典 collect 當形容詞或副詞時解釋為「to be paid for by the receiver」，兒童版例子是「a collect phone call」「call collect」。接線生問是不是付費電話，客人回答這是「對方付費電話」（collect call），所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Wearing seat belts is ______ in all vehicles for drivers globally.`, opts:[`voluntary`, `mandatory`, `impermanent`, `momentary`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 mandatory 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/mandatory
+【說明】字典把 mandatory 解釋為「required by a law or rule : obligatory」，例句「the tests are mandatory for all students wishing to graduate」。各國都規定駕駛必須繫安全帶，是「強制性」的，所以答 B mandatory。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`A: Excuse me. Can you tell me how to take the subway to the museum? B: You can take the green line to Harrington stop and ______ to the orange line. Get out at Central Park and take the museum exit.`, opts:[`switch`, `replace`, `substitute`, `remove`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 switch 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/switch
+【說明】字典 switch 當不及物動詞解釋為「to make a shift or exchange」，例句「I switched to a new doctor.」「We switched over to a different telephone service.」，都是 switch to 換到另一個的用法。題目說搭綠線到 Harrington 站再「轉乘」橘線，switch to the orange line，所以答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`It’s pretty hot today. Would you mind ______ the air conditioning a little?`, opts:[`turning down`, `turning in`, `turning off`, `turning up`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 turn up 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/turn%20up
+【說明】字典 turn up 有及物義項「to raise or increase by or as if by turning a control」，例句「turn up the volume on the radio」，兒童版例句「turn up the heat」。今天很熱，請對方把冷氣「開強一點」，就是把冷氣的控制調高，所以答 D turning up。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Guest: I would like to make a reservation for the bus tour tomorrow. Travel agent: Oh, I’m sorry, sir. We just ______ the last seats on that one.`, opts:[`booked`, `bought`, `retrieved`, `contracted`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 book 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/book
+【說明】字典 book 當動詞有義項，例句「book two seats at the theater」「They booked tickets for a direct flight from London to New York.」，以及「tried to make reservations, but they were all booked up」。客人要訂明天的巴士行程，旅行社說最後幾個座位剛剛被「訂走」了，所以答 A booked。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`ABC Duty Free is the best place for duty free shopping. The prices are generally better than other duty free places, and it has got a big ______ , too.`, opts:[`entity`, `selection`, `separation`, `unit`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 selection 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/selection
+【說明】字典 selection 的義項是「one that is selected : choice; also : a collection of selected things」，同義詞說明指出 selection「implies a range of choice」，例句「a varied selection of furniture」。免稅店價格好，商品「選擇」也多，has got a big selection，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Guest: I will have a grilled chicken sandwich. Does that ______ with anything? Waiter: Yes, it includes French fries and a soup.`, opts:[`collect`, `come`, `compare`, `connect`], ans:1, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
   {q:`I am allergic to milk products. Would it be possible to request a ______ meal?`, opts:[`meat`, `non-dairy`, `vegan`, `vegetarian`], ans:[1,2], exp:`【資料依據】考選部「測驗題標準答案更正」：110年專門職業及技術人員普通考試導遊人員、領隊人員考試，外語領隊人員（英語）類科（本頁科目：領隊英語）
 【說明】考選部的更正答案公告註明本題答B或C者均給分，所以選B、C都算對，選A、D不給分。公告沒有寫更正原因，本解析不另作推論。
 【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040
 （更正答案檔：https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=M&code=110040&c=501&s=0401&q=1）`},
-  {q:`Singapore is well known for its strict laws. Graffiti on both public and private properties can receive ______ ranging from fines, jail, to caning.`, opts:[`assessments`, `quotas`, `opportunities`, `punishments`], ans:3},
-  {q:`To provide a disabled-friendly lodging environment, the ______ of a guest room for people in a wheelchair include lower cloth rails, an adjustable bed, a shower chair, and a raised toilet.`, opts:[`signs`, `capacities`, `features`, `formalities`], ans:2},
-  {q:`I would like a seafood fried rice. Please make it to ______ .`, opts:[`eat`, `get`, `take`, `take away`], ans:3},
-  {q:`Waitress: You order one Farmer’s Breakfast. How would you like your eggs? Guest: ______`, opts:[`I like them very much.`, `Over-easy.`, `Not at all.`, `Medium.`], ans:1},
+  {q:`Singapore is well known for its strict laws. Graffiti on both public and private properties can receive ______ ranging from fines, jail, to caning.`, opts:[`assessments`, `quotas`, `opportunities`, `punishments`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 punishment 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/punishment
+【說明】字典 punishment 的義項有「suffering, pain, or loss that serves as retribution」「a penalty inflicted on an offender through judicial procedure」，例句「The punishment for murder is life imprisonment.」。新加坡法律嚴格，塗鴉會受到罰款、監禁到鞭刑等「懲罰」，所以答 D punishments。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`To provide a disabled-friendly lodging environment, the ______ of a guest room for people in a wheelchair include lower cloth rails, an adjustable bed, a shower chair, and a raised toilet.`, opts:[`signs`, `capacities`, `features`, `formalities`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 feature 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/feature
+【說明】字典 feature 有義項「a prominent part or characteristic」，例句「This year's models include several new safety features.」「This camera has several features that make it easy to use.」。無障礙客房的「特色、配備」包括較低的衣架、可調式床、洗澡椅和加高馬桶，所以答 C features。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`I would like a seafood fried rice. Please make it to ______ .`, opts:[`eat`, `get`, `take`, `take away`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 take away 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/take%20away
+【說明】字典此頁收錄的 takeaway 有一個義項標為「chiefly British : takeout」，也就是外帶，例句「We ordered some Chinese takeaway.」。點海鮮炒飯後說 Please make it to take away，就是「請做成外帶」，所以答 D take away。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Waitress: You order one Farmer’s Breakfast. How would you like your eggs? Guest: ______`, opts:[`I like them very much.`, `Over-easy.`, `Not at all.`, `Medium.`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 over easy 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/over%20easy
+【說明】字典把 over easy 解釋為「fried on one side then turned and fried lightly on the other side」，例句「eggs over easy」。服務生問蛋要怎麼煮，回答 Over-easy 就是「兩面煎、另一面稍微煎一下」，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
   {q:`Guest: This is room 221. The air conditioning and recessed light are not working. They do not even turn on. Clerk: Sir, to turn on the electricity in the room you need to place the key card in the ______ next to the door.`, opts:[`hole`, `nook`, `switch`, `socket`], ans:[2,3], exp:`【資料依據】考選部「測驗題標準答案更正」：110年專門職業及技術人員普通考試導遊人員、領隊人員考試，外語領隊人員（英語）類科（本頁科目：領隊英語）
 【說明】考選部的更正答案公告註明本題答C或D者均給分，所以選C、D都算對，選A、B不給分。公告沒有寫更正原因，本解析不另作推論。
 【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040
 （更正答案檔：https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=M&code=110040&c=501&s=0401&q=1）`},
-  {q:`Guest: We have waited over at least 30 minutes. Please tell the kitchen to speed it up. ………………………… Waitress: Here is your meal, sir. We are truly sorry for the delay. We would like to offer you a/an ______ drink.`, opts:[`approving`, `apologetic`, `complimentary`, `friendly`], ans:2},
-  {q:`I only bought a pair of blue jeans at US$20, but here it says US$40. You seem to have ______ me.`, opts:[`overburdened`, `overcharged`, `overfilled`, `overloaded`], ans:1},
-  {q:`There are three flights available on August 10. Do you have a ______ for a particular airline?`, opts:[`product`, `performance`, `problem`, `preference`], ans:3},
-  {q:`Technology allows people to go on ______ tours on their computers to see museums, world heritage sites, and other attractions before they plan a trip.`, opts:[`various`, `vehicular`, `visionary`, `virtual`], ans:3},
-  {q:`In the last decade, online shopping has experienced an explosive growth due to the fact it represents a more economic and convenient approach to purchasing in ______ to traditional shopping.`, opts:[`adaption`, `comparison`, `addition`, `communication`], ans:1},
-  {q:`Emily: I would like to claim a tax refund. Clerk: Sure, please have a seat. You need to fill in this application form and also provide me all ______ that you need to refund, and a 5% fee will be charged from the total amount.`, opts:[`receipts`, `recipes`, `reception`, `recreation`], ans:0},
-  {q:`Lisa: ______ Hotel clerk: You can go to the 15th floor where our gym is and as long as you have running shoes with you, you can use all of our equipment with no extra charge.`, opts:[`How would you like your room?`, `Do you want a non-smoking room?`, `We offer various kinds of breakfast.`, `Do you have any exercise facilities?`], ans:3},
-  {q:`Mary: I love seafood. What would you recommend me to order? Attendant: ______`, opts:[`You will love to have an ice cream.`, `How about our signature house steak?`, `Mojito.`, `Oyster Omelet.`], ans:3},
-  {q:`Captain: Good afternoon, passengers. This is your captain speaking. First, I’d like to welcome everyone on Rightwing flight 86A. We are currently ______ at an altitude of 3,300 feet at an airspeed of 400 miles per hour.`, opts:[`cruising`, `sailing`, `running`, `moving`], ans:0},
-  {q:`Clerk: This is the final boarding call for John and Mary Smith booked on flight 321C to Salt Lake City. Please ______ to gate 3 immediately.`, opts:[`sign`, `select`, `produce`, `proceed`], ans:3},
-  {q:`Captain: We are going to take off. Please fasten your seatbelt at this time and ______ all baggage underneath your seat or in the overhead compartment.`, opts:[`take`, `replace`, `secure`, `buy`], ans:2},
-  {q:`Flight attendants can help travelers with young kids to ______ earlier for their convenience.`, opts:[`board`, `leave`, `sleep`, `eat`], ans:0},
-  {q:`Traveler: May I pay by new Taiwan dollar here? Clerk: ______`, opts:[`Sorry, we only take US dollar.`, `How would you like the shirt?`, `Would you like to try it on?`, `Hopefully, you would come again.`], ans:0},
-  {q:`Traveler: Excuse me, I need some hot water to make the milk for my baby. Flight attendant: ______`, opts:[`Yes, I can give you a blanket.`, `Sure, I can fill the bottle for you.`, `Yes, I can take you to the toilet.`, `Sure, you can get off the plane.`], ans:1},
-  {q:`Traveler: May I have a local map? Receptionist: ______`, opts:[`Sure, here is the menu.`, `Sure, here you go.`, `Yes, here is a paper.`, `Yes, there is the cup.`], ans:1},
-  {q:`I am having a headache. Do you have any ______ to ease the uncomfortable feeling?`, opts:[`painkiller`, `coke`, `hot soup`, `soy sauce`], ans:0},
-  {q:`Jean always puts ______ on to keep her hands away from water when she washes the dishes.`, opts:[`jackets`, `rings`, `socks`, `gloves`], ans:3},
-  {q:`Can you ______ your feet a little off the floor? I want to clean the floor under the table.`, opts:[`raise`, `check`, `kick`, `show`], ans:0},
-  {q:`The beach near our hotel is a very ______ place. Every summer at least one kid is killed there in the water.`, opts:[`popular`, `exciting`, `dangerous`, `happy`], ans:2},
-  {q:`I just brought back some pineapple cakes from Taiwan. Do you want to try some? Please ______ .`, opts:[`behave yourself`, `help yourself`, `watch yourself`, `love yourself`], ans:1},
-  {q:`It’s great that we can buy flight tickets via both phone and internet without calling the travel agents. It ______ us a lot of time.`, opts:[`lends`, `prepares`, `saves`, `takes`], ans:2},
-  {q:`Jonny has planned to make a trip to Houston and visits some popular ______ attractions.`, opts:[`tourist`, `seeing`, `sight`, `park`], ans:0},
-  {q:`For Jean, the price is ______ important thing when she shops for jeans. She cares even more about the shape and the size of pockets.`, opts:[`the more`, `the most`, `the less`, `the least`], ans:3},
-  {q:`Clerk: Your luggage seems ______ . I will suggest you to find a scale to measure its weight.`, opts:[`overweight`, `overpriced`, `too colorful`, `too shiny`], ans:0},
-  {q:`Alice has learned from the news that ______ cannot enter Taiwan because of the COVID-19.`, opts:[`foreigners`, `locals`, `idiots`, `humans`], ans:0},
-  {q:`Due to the COVID-19, now everyone who takes the public transportation is required to wear a ______ .`, opts:[`hat`, `jacket`, `glove`, `mask`], ans:3},
+  {q:`Guest: We have waited over at least 30 minutes. Please tell the kitchen to speed it up. ………………………… Waitress: Here is your meal, sir. We are truly sorry for the delay. We would like to offer you a/an ______ drink.`, opts:[`approving`, `apologetic`, `complimentary`, `friendly`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 complimentary 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/complimentary
+【說明】字典 complimentary 的義項 2 是「given free as a courtesy or favor」，例句「complimentary tickets」「The restaurant offers valet parking as a complimentary service.」。上菜太慢，服務生道歉並送一杯「免費招待」的飲料，所以答 C complimentary。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`I only bought a pair of blue jeans at US$20, but here it says US$40. You seem to have ______ me.`, opts:[`overburdened`, `overcharged`, `overfilled`, `overloaded`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 overcharge 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/overcharge
+【說明】字典 overcharge 解釋為「to charge too much or too fully」，例句「The store overcharged me for my skirt.」。牛仔褲 20 美元卻被算成 40 美元，是被「多收錢」了，所以答 B overcharged。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`There are three flights available on August 10. Do you have a ______ for a particular airline?`, opts:[`product`, `performance`, `problem`, `preference`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 preference 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/preference
+【說明】字典 preference 解釋為「the act of preferring : the state of being preferred」和「one that is preferred」，例句「We could drive there, but my preference is to walk.」。8 月 10 日有三個航班，問旅客對航空公司有沒有「偏好」，have a preference for，所以答 D preference。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Technology allows people to go on ______ tours on their computers to see museums, world heritage sites, and other attractions before they plan a trip.`, opts:[`various`, `vehicular`, `visionary`, `virtual`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 virtual 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/virtual
+【說明】字典 virtual 有義項「being on or simulated on a computer or computer network」，其下例句正好是「a virtual tour」和「The website provides a virtual tour of the stadium.」。在電腦上參觀博物館和世界遺產，就是「虛擬」導覽，所以答 D virtual。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`In the last decade, online shopping has experienced an explosive growth due to the fact it represents a more economic and convenient approach to purchasing in ______ to traditional shopping.`, opts:[`adaption`, `comparison`, `addition`, `communication`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 comparison 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/comparison
+【說明】字典 comparison 解釋為「the act or process of comparing」，其中一義是「examination of two or more items」，例句「His faults seem minor by comparison.」，片語列表也列有「by/in comparison」。題目把網購和傳統購物拿來比較，in comparison to traditional shopping 是「和傳統購物相比」，所以答 B comparison。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Emily: I would like to claim a tax refund. Clerk: Sure, please have a seat. You need to fill in this application form and also provide me all ______ that you need to refund, and a 5% fee will be charged from the total amount.`, opts:[`receipts`, `recipes`, `reception`, `recreation`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 receipt 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/receipt
+【說明】字典 receipt 的義項是「a writing acknowledging the receiving of goods or money」，例句「Keep your receipt in case you need to return anything.」。辦退稅時要提供購物「收據」，所以答 A receipts。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Lisa: ______ Hotel clerk: You can go to the 15th floor where our gym is and as long as you have running shoes with you, you can use all of our equipment with no extra charge.`, opts:[`How would you like your room?`, `Do you want a non-smoking room?`, `We offer various kinds of breakfast.`, `Do you have any exercise facilities?`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 facility 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/facility
+【說明】字典 facility 有義項「something that makes an action, operation, or course of conduct easier」（通常用複數），例句「The resort has a wide range of facilities for young and old alike.」。櫃台回答 15 樓有健身房和器材可免費使用，所以 Lisa 問的是有沒有運動「設施」，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Mary: I love seafood. What would you recommend me to order? Attendant: ______`, opts:[`You will love to have an ice cream.`, `How about our signature house steak?`, `Mojito.`, `Oyster Omelet.`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 oyster 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/oyster
+【說明】字典 oyster 解釋為「any of various marine bivalve mollusks (family Ostreidae) that have a rough irregular shell」，並說明牡蠣屬於「commercially important shellfish」。Mary 說她喜歡海鮮，推薦用牡蠣做的蚵仔煎（Oyster Omelet）最符合，所以答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Captain: Good afternoon, passengers. This is your captain speaking. First, I’d like to welcome everyone on Rightwing flight 86A. We are currently ______ at an altitude of 3,300 feet at an airspeed of 400 miles per hour.`, opts:[`cruising`, `sailing`, `running`, `moving`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 cruise 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/cruise
+【說明】字典 cruise 有義項「of an airplane: to fly at the most efficient operating speed」，例句「The plane was cruising at 30,000 feet.」。機長廣播飛機目前在某個高度、以某個速度「巡航」，所以答 A cruising。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Clerk: This is the final boarding call for John and Mary Smith booked on flight 321C to Salt Lake City. Please ______ to gate 3 immediately.`, opts:[`sign`, `select`, `produce`, `proceed`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 proceed 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/proceed
+【說明】字典 proceed 的義項 4 是「to move along a course : advance」，例句「All passengers must proceed to the baggage claim area.」。最後登機廣播請旅客立刻「前往」3 號登機門，proceed to gate 3，所以答 D proceed。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Captain: We are going to take off. Please fasten your seatbelt at this time and ______ all baggage underneath your seat or in the overhead compartment.`, opts:[`take`, `replace`, `secure`, `buy`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 secure 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/secure
+【說明】字典 secure 有義項「to make fast」，例句「Secure your belongings under the seat.」。飛機要起飛，請旅客把行李「放好固定」在座位下或上方置物櫃，所以答 C secure。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Flight attendants can help travelers with young kids to ______ earlier for their convenience.`, opts:[`board`, `leave`, `sleep`, `eat`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 board 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/board
+【說明】字典 board 當不及物動詞解釋為「to get into or onto a means of transportation」，例句「A bit late, we hurried to the gate just in time to board.」。空服人員可以協助帶小孩的旅客提早「登機」，所以答 A board。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Traveler: May I pay by new Taiwan dollar here? Clerk: ______`, opts:[`Sorry, we only take US dollar.`, `How would you like the shirt?`, `Would you like to try it on?`, `Hopefully, you would come again.`], ans:0, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Traveler: Excuse me, I need some hot water to make the milk for my baby. Flight attendant: ______`, opts:[`Yes, I can give you a blanket.`, `Sure, I can fill the bottle for you.`, `Yes, I can take you to the toilet.`, `Sure, you can get off the plane.`], ans:1, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Traveler: May I have a local map? Receptionist: ______`, opts:[`Sure, here is the menu.`, `Sure, here you go.`, `Yes, here is a paper.`, `Yes, there is the cup.`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 here 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/here
+【說明】字典 here 有一個副詞義項是「—used when giving something to someone」，例句「Here's my number.」。旅客要地圖，櫃台遞給對方時說 Sure, here you go（好的，給你），所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`I am having a headache. Do you have any ______ to ease the uncomfortable feeling?`, opts:[`painkiller`, `coke`, `hot soup`, `soy sauce`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 painkiller 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/painkiller
+【說明】字典把 painkiller 解釋為「something (such as a drug) that relieves pain」，例句「I took some over-the-counter painkillers for my headache.」。頭痛想舒緩不適，要的是「止痛藥」，所以答 A painkiller。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Jean always puts ______ on to keep her hands away from water when she washes the dishes.`, opts:[`jackets`, `rings`, `socks`, `gloves`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 glove 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/glove
+【說明】字典把 glove 解釋為「a covering for the hand having separate sections for each of the fingers and the thumb」，也就是手套。Jean 洗碗時為了讓手不碰到水而戴上的是「手套」，所以答 D gloves。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Can you ______ your feet a little off the floor? I want to clean the floor under the table.`, opts:[`raise`, `check`, `kick`, `show`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 raise 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/raise
+【說明】字典 raise 有義項「to lift up」，例句「raise your hand」「Raise your arms above your head.」。要清掃桌子下面的地板，請對方把腳「抬高」離開地面一點，所以答 A raise。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`The beach near our hotel is a very ______ place. Every summer at least one kid is killed there in the water.`, opts:[`popular`, `exciting`, `dangerous`, `happy`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 dangerous 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/dangerous
+【說明】字典把 dangerous 解釋為「involving possible injury, pain, harm, or loss : characterized by danger」，例句「The city can be a dangerous place to live.」。每年夏天至少有一個孩子在那片海灘溺斃，可見是很「危險」的地方，所以答 C dangerous。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`I just brought back some pineapple cakes from Taiwan. Do you want to try some? Please ______ .`, opts:[`behave yourself`, `help yourself`, `watch yourself`, `love yourself`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 help oneself 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/help%20oneself
+【說明】字典 help oneself 解釋為「to serve oneself as much food or drink as one would like」，例句「There's plenty of food, so help yourself.」。請對方吃鳳梨酥時說 Please help yourself，就是「請自己拿、別客氣」，所以答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`It’s great that we can buy flight tickets via both phone and internet without calling the travel agents. It ______ us a lot of time.`, opts:[`lends`, `prepares`, `saves`, `takes`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 save 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/save
+【說明】字典 save 有及物義項「to make unnecessary : avoid」，例句「it saves an hour's driving」，也就是省下時間。可以用電話和網路直接買機票，不必打給旅行社，「省」了很多時間，所以答 C saves。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Jonny has planned to make a trip to Houston and visits some popular ______ attractions.`, opts:[`tourist`, `seeing`, `sight`, `park`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 tourist 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/tourist
+【說明】字典 tourist 當名詞解釋為「one that makes a tour for pleasure or culture」，頁面也標示 tourist 可作形容詞用，並在片語列表列出 tourist attractions。題目說 Jonny 要去休士頓參觀熱門的「觀光」景點，tourist attractions 就是觀光景點，所以答 A tourist。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`For Jean, the price is ______ important thing when she shops for jeans. She cares even more about the shape and the size of pockets.`, opts:[`the more`, `the most`, `the less`, `the least`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 least 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/least
+【說明】字典 least 當形容詞的義項 1 是「lowest in importance or position」，例句「It's least on my list of worries.」；副詞例句有「That was the least important of her reasons.」。題目後一句說她更在乎口袋的形狀和大小，表示價格是她買牛仔褲時「最不重要」的事，所以答 D the least。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Clerk: Your luggage seems ______ . I will suggest you to find a scale to measure its weight.`, opts:[`overweight`, `overpriced`, `too colorful`, `too shiny`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 overweight 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/overweight
+【說明】字典 overweight 當名詞解釋為「weight over and above what is required or allowed」，當形容詞是「exceeding expected, normal, or proper weight」。店員建議找秤量重量，表示行李看起來「超重」了，所以答 A overweight。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Alice has learned from the news that ______ cannot enter Taiwan because of the COVID-19.`, opts:[`foreigners`, `locals`, `idiots`, `humans`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 foreigner 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/foreigner
+【說明】字典把 foreigner 解釋為「a person belonging to or owing allegiance to a foreign country」，網路例句有「The president's announcement doesn't detail when or how foreigners can begin to apply」。因疫情不能入境台灣的是「外國人」，所以答 A foreigners。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Due to the COVID-19, now everyone who takes the public transportation is required to wear a ______ .`, opts:[`hat`, `jacket`, `glove`, `mask`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 mask 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/mask
+【說明】字典 mask 有義項「a protective covering for the face or part of the face」，另一義項說明這類覆蓋物是用來「to prevent the inhalation or dispersal of exhaled infectious material」，例句「Doctors wear surgical masks in the operating room.」。因應新冠疫情，搭大眾運輸都要戴「口罩」，所以答 D mask。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
   {q:`Due to the influences of the COVID-19, our ______ has been closed since last March.`, opts:[`border`, `boundary`, `bucket`, `budget`], ans:[0,1], exp:`【資料依據】考選部「測驗題標準答案更正」：110年專門職業及技術人員普通考試導遊人員、領隊人員考試，外語領隊人員（英語）類科（本頁科目：領隊英語）
 【說明】考選部的更正答案公告註明本題答A或B者均給分，所以選A、B都算對，選C、D不給分。公告沒有寫更正原因，本解析不另作推論。
 【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040
 （更正答案檔：https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=M&code=110040&c=501&s=0401&q=1）`},
-  {q:`Cathy: ______ your trip in Japan, Jerry? Jerry: I really enjoyed it.`, opts:[`How’s`, `What’s`, `When is`, `Which is`], ans:0},
-  {q:`What’s the ______ rate for US dollar? I have heard that it’s a good time to buy US dollar.`, opts:[`exchange`, `buying`, `purchasing`, `change`], ans:0},
-  {q:`Clerk: It’s going to be a long flight. What is your preference for seat option? Traveler: I don’t like to be disturbed so I prefer a/an ______ seat.`, opts:[`aisle`, `window`, `middle`, `median`], ans:1},
-  {q:`Passenger: I need to fly to the destination at the shortest time. Please help me find the best flight. Clerk: Okay, I will arrange a ______ flight with no stop for you but it will cost more. Is that okay for you?`, opts:[`connecting`, `indirect`, `direct`, `transfer`], ans:2},
-  {q:`The medical service is very different from Taiwan to the US. In the US, you need a ______ to buy contact lenses.`, opts:[`direction`, `reception`, `prescription`, `prediction`], ans:2},
-  {q:`When going through the security check, you need to ______ your water bottle.`, opts:[`refill`, `empty`, `throw`, `give`], ans:1},
-  {q:`The weather is going to be really ______ , so I don’t think you should take a heavy coat on your trip.`, opts:[`clear but windy`, `cold but dry`, `cool and wet`, `hot and sunny`], ans:3},
-  {q:`Waiter: Would you like a cup of coffee? Customer: No, thanks. I ______ drink coffee. Coffee hurts my stomach.`, opts:[`almost`, `already`, `seldom`, `still`], ans:2},
-  {q:`John: You really like the afternoon tea at Paul’s, right? Sharon: Sure, I love it. What are their afternoon tea hours in Taichung? John: The afternoon tea hours run from 2 pm to 4 pm. Sharon: Ok, I will call and make a reservation at ______ for next Monday.`, opts:[`11 am`, `3 pm`, `5 pm`, `8 am`], ans:1},
-  {q:`Which of the following is closest in meaning to “devastating”?`, opts:[`destined`, `destructive`, `determinate`, `striking`], ans:1},
-  {q:`Which of the following best explains “… most of the money from tourism may undergo leakage” in the second paragraph?`, opts:[`Most of the money from tourism may leave the destination.`, `Most of the money from tourism may come from the destination.`, `Most of the money from tourism may be repatriated to the destination.`, `Most of the money from tourism may recover from the destination.`], ans:0},
-  {q:`According to the passage, which of the following statements is NOT true?`, opts:[`Businesses use the term of low-impact tourism to appeal to travelers without actually having any environmentally responsible policies.`, `Travellers are recommended to make conscious, deliberate choices that increase the positive impact of travel.`, `Sourcing locally-produced products for restaurants and gift shops should be encouraged.`, `Low-impact tourism sustains the well-being of the local people.`], ans:0},
-  {q:`Which of the following can be inferred from the second paragraph?`, opts:[`Local food is the best way to taste the culinary culture of the destination.`, `Food preparation and related services contribute substantially to tourism employment.`, `Quality of taste is a primary motivational factor by visitors to consume local food during their trips.`, `Local food could be a great medium for differentiating destinations and attract tightly scheduled travelers.`], ans:0},
-  {q:`According to the passage, what “key factor” minimizes damage? Pei was convinced that, in addition to educating the public, with competition from many other recreation businesses, museums needed to be attractive enough to make people want to spend the day there. The architecture must provide comfortable surroundings. Most importantly, a museum should not only be a place to see art but also should be an aesthetic experience in itself. Louvre’s glass pyramid was once decried as an architectural “obscenity” but nowadays, it has become a cherished icon of the French capital, drawing over a million visitors every year.`, opts:[`Keeping tourists in one place as long as they can.`, `Restricting access to sites of interest.`, `Keeping groups to a manageable size and controlling their behavior.`, `Making sure tourism does not impinge on local ways of life too much.`], ans:2},
-  {q:`What is the passage mainly about?`, opts:[`History of Louvre Museum.`, `The most beautiful skyscrapers of the late 20th century.`, `Modernity in harmony with a historical building.`, `Failure of modernizing a historical setting.`], ans:2},
-  {q:`What does the word “repository” mean?`, opts:[`computing`, `observatory`, `vessel`, `storehouse`], ans:3},
+  {q:`Cathy: ______ your trip in Japan, Jerry? Jerry: I really enjoyed it.`, opts:[`How’s`, `What’s`, `When is`, `Which is`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 how 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/how
+【說明】字典 how 當副詞有義項「in what state or condition」，例句「How are you?」「How do you feel?」。Cathy 問 Jerry 日本之行「怎麼樣」，Jerry 回答玩得很開心，問的是旅行的狀況和感受，所以答 A How's。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`What’s the ______ rate for US dollar? I have heard that it’s a good time to buy US dollar.`, opts:[`exchange`, `buying`, `purchasing`, `change`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 exchange rate 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/exchange%20rate
+【說明】字典把 exchange rate 解釋為「the ratio at which the principal unit of two currencies may be traded」，也就是兩種貨幣兌換的比率。問美元的「匯率」，又說聽說現在是買美元的好時機，所以答 A exchange。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Clerk: It’s going to be a long flight. What is your preference for seat option? Traveler: I don’t like to be disturbed so I prefer a/an ______ seat.`, opts:[`aisle`, `window`, `middle`, `median`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 window seat 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/window%20seat
+【說明】字典 window seat 的義項 2 是「a seat next to a window (as in a bus or airplane)」，網路例句有「With him was his sister, who was seated in the window seat of their row.」。靠窗座位在一排的最內側，旅客說不想被打擾，選靠窗座位比較不會有人進出經過，所以答 B window。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Passenger: I need to fly to the destination at the shortest time. Please help me find the best flight. Clerk: Okay, I will arrange a ______ flight with no stop for you but it will cost more. Is that okay for you?`, opts:[`connecting`, `indirect`, `direct`, `transfer`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 direct 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/direct
+【說明】字典 direct 當形容詞解釋為「proceeding from one point to another in time or space without deviation or interruption」，另一義是「proceeding by the shortest way」，例句「the direct route」；副詞例句有「flew direct to Miami」。旅客要用最短時間抵達，櫃台安排一班中途不停的「直飛」班機，所以答 C direct。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`The medical service is very different from Taiwan to the US. In the US, you need a ______ to buy contact lenses.`, opts:[`direction`, `reception`, `prescription`, `prediction`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 prescription 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/prescription
+【說明】字典 prescription 有義項「a written direction for a therapeutic or corrective agent」，例句「The drug is only sold with a prescription.」。隱形眼鏡屬於矯正用品，在美國要有醫師開的「處方」才能買，所以答 C prescription。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`When going through the security check, you need to ______ your water bottle.`, opts:[`refill`, `empty`, `throw`, `give`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 empty 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/empty
+【說明】字典 empty 當及物動詞解釋為「to make empty」「remove the contents of」，例句「empty a purse」「It's your turn to empty the trash.」。過安檢時不能帶液體，要把水瓶裡的水「倒空」，所以答 B empty。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`The weather is going to be really ______ , so I don’t think you should take a heavy coat on your trip.`, opts:[`clear but windy`, `cold but dry`, `cool and wet`, `hot and sunny`], ans:3, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Waiter: Would you like a cup of coffee? Customer: No, thanks. I ______ drink coffee. Coffee hurts my stomach.`, opts:[`almost`, `already`, `seldom`, `still`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 seldom 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/seldom
+【說明】字典把 seldom 解釋為「in few instances : rarely, infrequently」，例句「We seldom go to the movies.」。客人說咖啡會傷胃，所以婉拒並說自己「很少」喝咖啡，所以答 C seldom。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`John: You really like the afternoon tea at Paul’s, right? Sharon: Sure, I love it. What are their afternoon tea hours in Taichung? John: The afternoon tea hours run from 2 pm to 4 pm. Sharon: Ok, I will call and make a reservation at ______ for next Monday.`, opts:[`11 am`, `3 pm`, `5 pm`, `8 am`], ans:1, exp:`【資料依據】依考選部公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Which of the following is closest in meaning to “devastating”?`, opts:[`destined`, `destructive`, `determinate`, `striking`], ans:1, passage:`請閱讀下文，回答第 71 題至第 75 題：
+
+Tourism represents an important source of income. Most resource-poor countries, therefore, cannot afford to neglect the economic opportunities tourism offers. However, tourism often ends up destroying the landscape and culture that attracted visitors in the first place. Low-impact tourism is sustainable travel and leisure activities that directly benefit local communities. The society and culture and environment of the people who live in the tourist destinations are not damaged or destroyed either.
+
+Unfortunately, the environmental impacts of tourism can be devastating when profit takes precedence. As a result, it heavily depends on individuals travel responsibly as a “green tourist”. Being a green tourist starts eating out on trips with a philosophy of “buy local, eat and drink local.” Tourism expenditure within the destination can create induced benefits. Try not to go for the international fast-food chains, because most of the money from tourism may undergo leakage. Furthermore, food is an important part of the culture of a region, through its consumption gaining in-depth knowledge about the local cuisine and of the destination’s culture. Choosing locally made souvenirs and presents is another area where the tourist can be either a help or a hindrance, but never buy anything that’s made from an endangered species. Never pick any plants or flowers either.
+
+However, sometimes tourists behave very poorly while traveling. Therefore, the key factor in minimizing damage through tourism is to keep tourist groups to a management size and manage their movements and behavior. In fact, some popular attractions have tourist group size limit. For example, La Boqueria, the most famous market in Barcelona worldwide, banned tourist groups of more than 15 people in 2015.`, exp:`【資料依據】110 年試題第 71 題至第 75 題閱讀文章；Merriam-Webster 英英字典 devastating 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/devastating
+【說明】文章說「Unfortunately, the environmental impacts of tourism can be devastating when profit takes precedence.」，上下文是觀光為了賺錢而破壞環境；第一段也說觀光「often ends up destroying the landscape and culture」。字典把 devastating 解釋為「causing great damage or harm」，例句「a devastating flood/earthquake」。造成巨大破壞，意思最接近 destructive（破壞性的），所以答 B。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Which of the following best explains “… most of the money from tourism may undergo leakage” in the second paragraph?`, opts:[`Most of the money from tourism may leave the destination.`, `Most of the money from tourism may come from the destination.`, `Most of the money from tourism may be repatriated to the destination.`, `Most of the money from tourism may recover from the destination.`], ans:0, exp:`【資料依據】110 年試題第 71 題至第 75 題閱讀文章；Merriam-Webster 英英字典 leakage 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/leakage
+【說明】文章說「Tourism expenditure within the destination can create induced benefits. Try not to go for the international fast-food chains, because most of the money from tourism may undergo leakage.」，意思是旅客在國際連鎖速食店消費，錢不會留在當地。字典把 leakage 解釋為「the act or process or an instance of leaking」和「something or the amount that leaks」，也就是流出、漏掉。所以 undergo leakage 是觀光收入流出目的地，答 A。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`According to the passage, which of the following statements is NOT true?`, opts:[`Businesses use the term of low-impact tourism to appeal to travelers without actually having any environmentally responsible policies.`, `Travellers are recommended to make conscious, deliberate choices that increase the positive impact of travel.`, `Sourcing locally-produced products for restaurants and gift shops should be encouraged.`, `Low-impact tourism sustains the well-being of the local people.`], ans:0, exp:`【資料依據】110 年試題第 71 題至第 75 題閱讀文章（考選部公布試題）
+【說明】題目問哪一項「不是」真的。文章說「Low-impact tourism is sustainable travel and leisure activities that directly benefit local communities.」，支持 D；又說要「travel responsibly as a "green tourist"」並以「buy local, eat and drink local.」為原則，支持 B 和 C。至於 A 說業者只是拿低衝擊旅遊這個名詞吸引旅客、其實沒有環保政策，文章完全沒有提到，所以 A 不是文章內容，答 A。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`Which of the following can be inferred from the second paragraph?`, opts:[`Local food is the best way to taste the culinary culture of the destination.`, `Food preparation and related services contribute substantially to tourism employment.`, `Quality of taste is a primary motivational factor by visitors to consume local food during their trips.`, `Local food could be a great medium for differentiating destinations and attract tightly scheduled travelers.`], ans:0, exp:`【資料依據】110 年試題第 71 題至第 75 題閱讀文章（考選部公布試題）
+【說明】第二段說「food is an important part of the culture of a region, through its consumption gaining in-depth knowledge about the local cuisine and of the destination's culture.」，也就是吃當地食物能深入認識當地料理和文化，可以推論在地食物是體驗目的地飲食文化最好的方式，所以答 A。其他選項提到的就業貢獻、吸引行程緊湊的旅客等，第二段都沒有提到。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`According to the passage, what “key factor” minimizes damage?`, opts:[`Keeping tourists in one place as long as they can.`, `Restricting access to sites of interest.`, `Keeping groups to a manageable size and controlling their behavior.`, `Making sure tourism does not impinge on local ways of life too much.`], ans:2, exp:`【資料依據】110 年試題第 71 題至第 75 題閱讀文章（考選部公布試題）
+【說明】文章第三段說「the key factor in minimizing damage through tourism is to keep tourist groups to a management size and manage their movements and behavior.」，也就是減少觀光破壞的關鍵是控制團體人數並管理旅客的行動和行為，和 C「Keeping groups to a manageable size and controlling their behavior.」一致，所以答 C。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`What is the passage mainly about?`, opts:[`History of Louvre Museum.`, `The most beautiful skyscrapers of the late 20th century.`, `Modernity in harmony with a historical building.`, `Failure of modernizing a historical setting.`], ans:2, passage:`請閱讀下文，回答第 76 題至第 80 題：
+
+The renovation project of the Louvre signifies the possibility of harmony between modernity and history. Louvre, originally constructed as a fortress, was the home of the kings of France until Louis XIV chose Versailles for his household, leaving the Louvre primarily as a home for artists and intellectuals. In the late 1800s, the Louvre was damaged in a fire. The fire entirely destroyed the interior of the palace, spreading to the museum next to it.
+
+The decision to turn the Louvre into a massive repository of the world’s greatest fine art collection was proposed in 1981 by the French President François Mitterrand. However, the old royal palace was barely functional as a museum. The challenge was in turning a historical building into a modern museum equipped to cater for a large ever-growing number of visitors. The architect Ieoh Ming Pei was named to design the Grand Louvre project. His proposal for a glass pyramid was extremely controversial. Many believed that this historic site was already “saturated with architectural styles⋯.” Pei overcame the negative response from officials and historians to his design.
+
+Pei was convinced that, in addition to educating the public, with competition from many other recreation businesses, museums needed to be attractive enough to make people want to spend the day there. The architecture must provide comfortable surroundings. Most importantly, a museum should not only be a place to see art but also should be an aesthetic experience in itself. Louvre’s glass pyramid was once decried as an architectural “obscenity” but nowadays, it has become a cherished icon of the French capital, drawing over a million visitors every year.`, exp:`【資料依據】110 年試題第 76 題至第 80 題閱讀文章（考選部公布試題）
+【說明】文章第一句就說「The renovation project of the Louvre signifies the possibility of harmony between modernity and history.」，全文接著談把歷史建築改造成現代博物館的大羅浮宮計畫和玻璃金字塔，所以主旨是現代與歷史建築的和諧，答 C。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`What does the word “repository” mean?`, opts:[`computing`, `observatory`, `vessel`, `storehouse`], ans:3, exp:`【資料依據】110 年試題第 76 題至第 80 題閱讀文章；Merriam-Webster 英英字典 repository 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/repository
+【說明】文章說「The decision to turn the Louvre into a massive repository of the world's greatest fine art collection」，也就是把羅浮宮變成收藏世界頂尖藝術品的地方。字典把 repository 解釋為「a place, room, or container where something is deposited or stored : depository」，例句「a repository for nuclear waste」。存放東西的地方就是 storehouse（倉庫、寶庫），所以答 D。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
   {q:`According to the passage, which of the following is NOT true about the Louvre?`, opts:[`It is the world’s largest museum.`, `It was originally constructed as a fortress.`, `The past Louvre as it used to be was successfully restored.`, `The French people first opposed a change to the symbol of their national culture.`], ans:[0,2], exp:`【資料依據】考選部「測驗題標準答案更正」：110年專門職業及技術人員普通考試導遊人員、領隊人員考試，外語領隊人員（英語）類科（本頁科目：領隊英語）
 【說明】考選部的更正答案公告註明本題答A或C者均給分，所以選A、C都算對，選B、D不給分。公告沒有寫更正原因，本解析不另作推論。
 【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040
 （更正答案檔：https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=M&code=110040&c=501&s=0401&q=1）`},
-  {q:`What was the aim of the Grand Louvre project?`, opts:[`To rediscover western art and Egyptian art.`, `To safeguard the Louvre Museum and its collections.`, `To use accessible digital tools to explore and reason about collection.`, `To turn a historical building into a modern museum.`], ans:3},
-  {q:`What is the purpose of a museum according to I.M. Pei?`, opts:[`To display its architectural style.`, `To preserve and store national treasures.`, `To entertain officials and historians.`, `To educate the public and have aesthetic experiences.`], ans:3}
+  {q:`What was the aim of the Grand Louvre project?`, opts:[`To rediscover western art and Egyptian art.`, `To safeguard the Louvre Museum and its collections.`, `To use accessible digital tools to explore and reason about collection.`, `To turn a historical building into a modern museum.`], ans:3, exp:`【資料依據】110 年試題第 76 題至第 80 題閱讀文章（考選部公布試題）
+【說明】文章說「The challenge was in turning a historical building into a modern museum equipped to cater for a large ever-growing number of visitors. The architect Ieoh Ming Pei was named to design the Grand Louvre project.」，大羅浮宮計畫的目標就是把歷史建築變成現代博物館，所以答 D。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`},
+  {q:`What is the purpose of a museum according to I.M. Pei?`, opts:[`To display its architectural style.`, `To preserve and store national treasures.`, `To entertain officials and historians.`, `To educate the public and have aesthetic experiences.`], ans:3, exp:`【資料依據】110 年試題第 76 題至第 80 題閱讀文章（考選部公布試題）
+【說明】文章說貝聿銘認為「in addition to educating the public」，博物館還要吸引人，而且「a museum should not only be a place to see art but also should be an aesthetic experience in itself.」。也就是博物館的目的是教育大眾，並且本身就是一種美感體驗，所以答 D。
+【官方連結】https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?y=2021&e=110040`}
 ];
 const KEYS=['A','B','C','D'];
 // ans：數字＝單一答案；陣列＝考選部更正後列出的選項皆給分；-1＝考選部更正一律給分
@@ -258,6 +479,7 @@ function buildQuiz(){
     const card=document.createElement('div');
     card.className='q-card';card.id=`q${i}`;
     card.innerHTML=`<div class="q-num">第 ${i+1} 題</div><div class="q-text">${q.q}</div><div class="options" id="opts${i}">${q.opts.map((opt,j)=>`<label class="option-label" id="lbl${i}_${j}" onclick="selectOption(${i},${j})"><input type="radio" name="q${i}" value="${j}"><span class="option-key">${KEYS[j]}</span><span>${opt}</span></label>`).join('')}</div>`;
+    if(q.passage){const pd=document.createElement('div');pd.className='q-passage';pd.textContent=q.passage;card.insertBefore(pd,card.querySelector('.q-text'));}
     form.appendChild(card);
   });
 }

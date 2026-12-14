@@ -32,6 +32,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
 .q-card.result-wrong{border-color:#fc8181;background:#fff5f5}
 .q-num{font-size:.8rem;color:#718096;margin-bottom:6px;font-weight:600}
 .q-text{font-size:1rem;color:#2d3748;margin-bottom:14px;line-height:1.6}
+.q-passage{white-space:pre-wrap;font-size:.95rem;color:#2d3748;line-height:1.7;background:#f7fafc;border-left:3px solid #cbd5e0;border-radius:6px;padding:12px 14px;margin-bottom:14px}
 .options{display:flex;flex-direction:column;gap:8px}
 .option-label{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:8px;border:1.5px solid #e2e8f0;cursor:pointer;transition:all .2s;line-height:1.5}
 .option-label:hover{background:#ebf8ff;border-color:#90cdf4}
@@ -141,86 +142,325 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
 </div>
 <script>
 const QUESTIONS = [
-  {q:`The Maui wildfire in Hawaii last year took 102 lives and ______ 80% of the town of Lahaina.`, opts:[`saved`, `destroyed`, `improved`, `built`], ans:1},
-  {q:`People who are in the U.S. illegally are not taking native citizens’ jobs because they often take on positions that native workers are ______ to fill, such as agriculture and food processing jobs.`, opts:[`delighted`, `delight`, `willing`, `unwilling`], ans:3},
-  {q:`Nature is very ______ . If you destroy nature, nature will destroy you.`, opts:[`kind`, `unforgiving`, `generous`, `patient`], ans:1},
-  {q:`The only real mistake is the one from which we learn ______ . Mistakes teach us only if we choose to learn.`, opts:[`anything`, `something`, `nothing`, `everything`], ans:2},
-  {q:`Far and away the best prize that life offers is the chance to work hard at work worth ______ .`, opts:[`to do`, `to be doing`, `doing`, `done`], ans:2},
-  {q:`Time is running out, so we must ______ the problem right away.`, opts:[`deal with`, `throw up`, `run into`, `take in`], ans:0},
-  {q:`I ______ my coworkers quite well. We often collaborate on projects and enjoy spending time together during breaks.`, opts:[`argue with`, `get along with`, `compete against`, `disagree with`], ans:1},
-  {q:`I didn’t expect to meet such friendly people. It ______ be a great day after all, despite the misfortune earlier in the day.`, opts:[`turned out to`, `fell apart to`, `gave up to`, `turned over to`], ans:0},
-  {q:`A famous ______ from Shakespeare is “To be, or not to be, that is a question.”`, opts:[`character`, `quote`, `act`, `scene`], ans:1},
-  {q:`Leaders of European Union countries arrived in Brussels for a ______ , where migration is an urgent topic.`, opts:[`festival`, `summit`, `celebration`, `competition`], ans:1},
-  {q:`Many national parks have trails and reachable adventures, ______ everyone to enjoy the beauty of America’s protected spaces.`, opts:[`allowing`, `preventing`, `restricting`, `forcing`], ans:0},
-  {q:`Due to the restrictions on the size of the carry-on luggage, it can be ______ to choose the ideal personal bag for flights.`, opts:[`easy`, `delighting`, `hostile`, `challenging`], ans:3},
-  {q:`All humans are born with a ______ for competence and mastery, which grows stronger when they are with confident and skilled people.`, opts:[`indifference`, `hesitation`, `drive`, `failure`], ans:2},
-  {q:`Eco-friendly travel is now one of the fastest-growing ______ in the industry, and many people embrace this promising development.`, opts:[`problems`, `trends`, `conflicts`, `setbacks`], ans:1},
-  {q:`Scientists found harmful particles in dolphins’ breath off Florida, raising ______ for their health and the environment.`, opts:[`delight`, `satisfaction`, `indifference`, `concerns`], ans:3},
-  {q:`In a ______ relationship, the partners are likely to stay together for long.`, opts:[`casual`, `difficult`, `steady`, `unhealthy`], ans:2},
-  {q:`The past few weeks have been busy, and I’m ______ the vacation next month.`, opts:[`getting used to`, `looking back on`, `getting over`, `looking forward to`], ans:3},
-  {q:`The baby was crawling on her ______ last week, and suddenly she could stand on her feet and chase the cat.`, opts:[`eyebrows`, `knees`, `ponytail`, `nails`], ans:1},
-  {q:`Common sense tells us that behavior that disrupts a classroom and disrupts the learning of others is not ______ .`, opts:[`acceptable`, `offensive`, `unreasonable`, `inappropriate`], ans:0},
-  {q:`There are many causes of water ______ . For example, factories can dump waste into waterways, and broken pipes can allow pollutants into the water.`, opts:[`treatment`, `contamination`, `storage`, `distribution`], ans:1},
-  {q:`The global scientific community comes together and calls for ______ action on the urgent global problem—air pollution.`, opts:[`immediate`, `delayed`, `optional`, `unnecessary`], ans:0},
-  {q:`At the large, unruly gathering, glass bottles and cans were thrown at police officers as they tried to break up the ______ .`, opts:[`desert`, `forest`, `crowd`, `building`], ans:2},
-  {q:`John’s ______ plan was to move to Ecuador after he retired, but with the rising violence in the country, he decided to look elsewhere.`, opts:[`sudden`, `conventional`, `original`, `tragic`], ans:2},
-  {q:`To avoid exaggeration of the news which may influence the readers’ judgement, journalists should report people’s stories ______ .`, opts:[`carelessly`, `accur ately`, `dramatically`, `subjectively`], ans:1},
-  {q:`Remember to wear several ______ of clothes to stay warm during travel to protect yourself from the cold.`, opts:[`bags`, `layers`, `cases`, `boxes`], ans:1},
-  {q:`The ______ machines offer everything you might need, ranging from snacks to pajamas.`, opts:[`ticket`, `coffee`, `vending`, `laundry`], ans:2},
-  {q:`I apologize ______ the company for our waitress’s error, and we will cover the cost of dry cleaning.`, opts:[`in front of`, `instead of`, `on behalf of`, `next to`], ans:2},
-  {q:`Make sure to purchase a strong and ______ carry-on bag to ensure your belongings are safe during travel.`, opts:[`light`, `durable`, `fancy`, `colorful`], ans:1},
-  {q:`Medical tourism refers to traveling for medical ______ in other countries, often for better services or lower costs.`, opts:[`treatment`, `argument`, `management`, `development`], ans:0},
-  {q:`To bring more tourists to Taiwan, the government should offer attractive ______ like discounts and special deals.`, opts:[`objective`, `incentive`, `relative`, `creative`], ans:1},
-  {q:`The SDGs Asia Expo highlights Taiwan’s firm ______ to transforming sustainability from a concept into tangible action.`, opts:[`commitment`, `development`, `involvement`, `encouragement`], ans:0},
-  {q:`Tourists now seek more ______ experiences involving real communities and people instead of simply following a tour guide’s flag.`, opts:[`generic`, `authentic`, `automatic`, `systematic`], ans:1},
-  {q:`European airlines are increasing their ______ as the expansion trend that began late last year continues.`, opts:[`capacity`, `schedule`, `speed`, `performance`], ans:0},
-  {q:`Passengers often get upset due to long lines and confusion about ticket ______ hidden in the small print of discounted fares.`, opts:[`benefits`, `restrictions`, `options`, `offers`], ans:1},
-  {q:`Kate: Could you please tell me where the pharmacy is? Clerk: Sure. When you leave the hotel, turn left and ______ for two blocks until you get to the intersection.`, opts:[`go back`, `go straight`, `turn around`, `stop`], ans:1},
-  {q:`Ground Staff: Can you ______ which one resembles your luggage? (Showing a card with various types of luggage.) Amy: Mine looks similar to Type D.`, opts:[`identify`, `identity`, `identical`, `identikit`], ans:0},
-  {q:`Kevin: Oh no! I’ve lost my bag, and my passport and boarding pass were in it. What should I do? Linda: Stay calm. Do you remember where you might have lost it? When was the last time you ______ your wallet?`, opts:[`put up`, `took out`, `looked out`, `handed in`], ans:1},
-  {q:`The hotel provided each guest with a ______ for a complimentary breakfast.`, opts:[`map`, `voucher`, `brochure`, `baggage`], ans:1},
-  {q:`The airline made an ______ over the loudspeaker, informing passengers of a delay due to weather conditions.`, opts:[`announcement`, `advertisement`, `interview`, `impact`], ans:0},
-  {q:`The registration form asks for an ______ in case you fall ill during your travels.`, opts:[`emergency contact`, `itinerary number`, `address`, `incident`], ans:0},
-  {q:`Make sure you confirm your ______ before arriving at the hotel.`, opts:[`payment`, `baggage`, `itinerary`, `reservation`], ans:0},
-  {q:`When traveling between two cities by train, you may need to make a ______ at an intermediate station.`, opts:[`transfer`, `spot`, `journey`, `detour`], ans:0},
-  {q:`The Eiffel Tower is a famous ______ that draws millions of visitors to Paris each year.`, opts:[`lounge`, `eyesore`, `hotel`, `landmark`], ans:3},
-  {q:`Roger: What time do we need to ______ of the hotel tomorrow? Alice: We should do it before 11 a.m. to avoid extra charges.`, opts:[`check in`, `check on`, `check off`, `check out`], ans:3},
-  {q:`Linda: After we land, we need to go through ______ before leaving the airport. Nora: Right! Make sure to declare any items you bought abroad.`, opts:[`Security`, `Customs`, `Immigration`, `Baggage Claim`], ans:1},
-  {q:`The security officer had to ______ the prohibited items from the passenger’s luggage.`, opts:[`reward`, `purchase`, `ignore`, `confiscate`], ans:3},
-  {q:`Wilson: Before we leave for the trip, can you fill out this ______ about your preferences? Marianne: Sure! It will help the tour company plan better for us.`, opts:[`itinerary`, `registration form`, `questionnaire`, `application`], ans:2},
-  {q:`Vicky: Did you remember to pack the ______ for our hiking trip? Sheila: Yes, I included it! It’s important to be prepared for any minor injuries.`, opts:[`first aid kit`, `cooking gear`, `sleeping bag`, `water bottle`], ans:0},
-  {q:`Wife: I called the hotel to see if we could get an ______ for our room. Husband: That would be great! A nicer room would really enhance our stay.`, opts:[`upgrade`, `extension`, `adjustment`, `encounter`], ans:0},
-  {q:`Tom: Our flight to Barcelona has a long ______ in London. We’ll have to wait for three hours! Nancy: At least we can explore the airport shops while we wait.`, opts:[`overture`, `cancellation`, `departure`, `layover`], ans:3},
-  {q:`Peggy: Do you know if there’s an ______ to get into the museum? John: Yes, it’s $15 for adults and $10 for students.`, opts:[`audio earphone`, `admission fee`, `service charge`, `registration cost`], ans:1},
-  {q:`During the emergency landing, the flight crew followed the safety ______ to ensure everyone’s safety.`, opts:[`agenda`, `protocol`, `registration`, `report`], ans:1},
-  {q:`Before takeoff and landing, flight attendants instruct passengers to place their seats in the ______ position.`, opts:[`uprigh t`, `reclining`, `folded`, `relaxed`], ans:0},
-  {q:`In the tourism industry, maintaining strong relationships with each ______ is essential for repeat business and referrals.`, opts:[`delegate`, `employee`, `judge`, `client`], ans:3},
-  {q:`The team made an incredible discovery at the ______ site, uncovering artifacts that were thousands of years old.`, opts:[`archaeological`, `biological`, `retrieval`, `geological`], ans:0},
-  {q:`Practices that minimize environmental impact and support local communities are key principles of ______ .`, opts:[`luxury travel`, `mass tourism`, `sustainabl e tourism`, `adventure tourism`], ans:2},
-  {q:`Any ______ you’re carrying through checkpoints must be less than 3.4 ounces and placed in a see- through bag no larger than a quart.`, opts:[`switches`, `liquids`, `motives`, `injuries`], ans:1},
-  {q:`You can buy some ______ wipes in order to eliminate viruses and bacteria on surfaces.`, opts:[`evacuating`, `participating`, `skyrocketing`, `disinfecting`], ans:3},
-  {q:`Don’t drink. After all, when you’re ______ , you’re more likely to have a solid night of sleep.`, opts:[`harsh`, `bunch`, `sober`, `token`], ans:2},
-  {q:`Before leaving the table, please place your napkin on your chair or to the left of your plate as a ______ to the server that you will be returning.`, opts:[`launch`, `signal`, `volume`, `tenant`], ans:1},
-  {q:`We should avoid ______ two people who are engaged in deep conversation.`, opts:[`subscribing`, `postponing`, `approaching`, `decorating`], ans:2},
-  {q:`To have good table manners please gently ______ your soup to cool it instead of blowing on it during the meal.`, opts:[`deem`, `lash`, `gaze`, `stir`], ans:3},
-  {q:`Leave your plates in the same position when you finish the meal. Do not ______ the plates or push them aside.`, opts:[`blush`, `stack`, `decay`, `mince`], ans:1},
-  {q:`We thoroughly examined each pair of shoes for qualities like comfort, ______ , and design to recommend the very best styles for every tourist.`, opts:[`durability`, `discipline`, `resolution`, `retraction`], ans:0},
-  {q:`The new ______ to the northern coast region creates more opportunities for tourists to enjoy all the spectacular view of the area.`, opts:[`cockpit`, `fable`, `kettle`, `route`], ans:3},
-  {q:`Travelers are urged to use ______ repellent and wear long-sleeved shirts and long pants when outdoors to prevent mosquito bites.`, opts:[`insect`, `portion`, `appeal`, `leisure`], ans:0},
-  {q:`People who haven’t ______ contracted the virus are advised to get vaccinated at least four weeks before the travel.`, opts:[`measurably`, `marginally`, `previously`, `preferably`], ans:2},
-  {q:`There is a wide variety of hotels conveniently located near the airport and many of them offer hotel ______ shuttles.`, opts:[`strength`, `exposure`, `accuracy`, `courtesy`], ans:3},
-  {q:`Some local boutiques may offer ______ pricing, especially on off-season items.`, opts:[`obstructive`, `competitive`, `progressive`, `sympathetic`], ans:1},
-  {q:`The inspector expressed his concerns about the lack of an adequate effort to ______ customs laws along the border. the view below you. “If I’m flying a polar route, I try to be on the side of the plane that will face north during local nightfall in case I have an opportunity to witness the northern lights,” says atmospheric scientist Matthew Cappucci. But if you’re flying on a daytime flight, the sun is a more important consideration. “Since I don’t like having the sun in my eyes, I try to sit on the opposite side of the sun,” says Cappucci. “Sitting on the sunny side also means being on the noticeably warmer side of the plane.” Sleeping Preference—Do you tend to lean right or left when dozing off on a plane? If you’re one to sleep on planes, you’ll probably find yourself leaning one way or another as you drift off. “I prefer the right side of the plane, next to the window, when booking economy. I love looking out the window, but more importantly, I tend to lean to the right when I fall asleep, especially on long-haul flights,” says Dominika Dryjski, an operating officer. Right-handedness or Left-handedness—This might be a smaller consideration for nonbusiness travelers, but if you plan on working from a flight, consider your dominant hand. “As a right-handed person, I prefer to sit on the left side of the plane, in an aisle seat, as this makes it easier to work on a laptop if there’s work I have to do,” says John Lyotier, CEO of a travel magazine.`, opts:[`enforce`, `emerge`, `collide`, `conform`], ans:0},
-  {q:`What is the best title for this passage?`, opts:[`Choosing a seat for your flight`, `Getting work done during your flight`, `Why passengers prefer window seats`, `How to sleep bett er on a plane`], ans:0},
-  {q:`What would passengers expect to see when flying a polar route?`, opts:[`The aurora borealis`, `The Thames and central London`, `The atmospheric circulation`, `The southern hemisphere`], ans:0},
-  {q:`According to the passage, if a passenger tends to lean to the right when falling asleep, what will be the best seat for the passenger?`, opts:[`A window seat on the right side of the plane`, `An aisle seat on the right side of the plane`, `A window seat on the left side of the plane`, `An aisle seat on the left side of the plane`], ans:0},
-  {q:`What will be the best seat implied by the article for a passenger who is left-handed and has work to do?`, opts:[`An aisle seat on the left side of the plane`, `A window seat on the left side of the plane`, `An aisle seat on the right side of the plane`, `A window seat on the right side of the plane`], ans:2},
-  {q:`According to the passage, what does the sentence “… no matter how much research you do, your flight might have other plans” suggest? However, the Braemar changed its name to Odyssey and heralded a new era. Nowadays, the notion of perpetual cruises—where passengers live full-time on cruise ships—has attracted widespread attention of the wealthy. Despite some technical issues, the Odyssey eventually embarked on the voyage and offered passengers an alternative lifestyle at sea, where the ship serves as a floating home. Unlike traditional vacation cruises, the Odyssey offers a new growing trend: cruises are a new living option for the rich. Passengers can purchase or rent cabins for up to 15 years. The prices range from $99,999 to $899,000, based on the cabin size. Only mid-range cabins are available, and two-thirds of them have been sold or rented. One of the critical elements is a sense of ownership, as they can customize their cabin to their liking. Also, wealthy residents do not want to share their space with tourists. Following a Manhattan-style co-op, the cruise ship The World was relaunched in 2002 and is still the world’s only residential community at sea, ensuring exclusivity and ownership to its residents. However, this business model has faced challenges, such as managing short-term tourists and long-term residents. Another challenge was that they may grow sick of the sea after spending a long period of time. To address these issues, the residents decide the ship’s itinerary, with stops every two or three days and no return to the original port of departure for at least three years. The ship Odyssey followed a similar business model of the ship The World and updated services, providing long-term living options for the wealthy. While living at sea full-time is not the norm for most people, it is clear that this trend is gaining popularity among the wealthy. With more ships being designed to accommodate long-term residents and offer more exclusive services, the idea of a perpetual home at sea is becoming a viable option for those who can afford it.`, opts:[`Flight paths may change.`, `You may cancel your travel plan.`, `Research on flight plans is essential.`, `Airline fuel surcharges vary.`], ans:0},
-  {q:`According to the passage, what is the main feature of the Odyssey?`, opts:[`No passengers can afford the price.`, `Passengers can rent cabins for up to 15 years.`, `It provides only short-term leisure vacations.`, `Adventure a nd exploration are not provided.`], ans:1},
-  {q:`What makes the Odyssey different from traditional cruise ships?`, opts:[`It offers only short-term vacations.`, `It is the largest cruise ship in the world.`, `It provides long-term living options.`, `It sails around the same region all year.`], ans:2},
-  {q:`What challenge did “The World” face when it was first launched?`, opts:[`Lack of interest from potential buyers.`, `Poor onboard amenities.`, `High operating costs.`, `Difficulties managing short -term guests and long-term residents.`], ans:3},
-  {q:`What does the word “perpetual” (in the second paragraph) mean?`, opts:[`Temporary`, `Occasional`, `Expensive`, `Never -ending`], ans:3},
-  {q:`What does the word “viable” (in the last paragraph) mean?`, opts:[`Unlikely`, `Practical`, `Undesirable`, `Unnecessary`], ans:1}
+  {q:`The Maui wildfire in Hawaii last year took 102 lives and ______ 80% of the town of Lahaina.`, opts:[`saved`, `destroyed`, `improved`, `built`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 destroy 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/destroy
+【說明】字典把 destroy 解釋為「to ruin the structure, organic existence, or condition of : damage beyond repair」，也就是徹底毀壞，例句有「The bomb blast destroyed the village.」。野火奪走 102 條人命，又把拉海納鎮 80% 燒毀，用 destroyed 最合理，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`People who are in the U.S. illegally are not taking native citizens’ jobs because they often take on positions that native workers are ______ to fill, such as agriculture and food processing jobs.`, opts:[`delighted`, `delight`, `willing`, `unwilling`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 unwilling 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/unwilling
+【說明】字典把 unwilling 解釋為「not willing」，同義字是「loath, reluctant」，例句「was unwilling to learn」。句意是非法移民沒有搶本地人的工作，因為他們做的是本地人「不願意」去做的農業、食品加工工作，所以是 unwilling to fill，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Nature is very ______ . If you destroy nature, nature will destroy you.`, opts:[`kind`, `unforgiving`, `generous`, `patient`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 unforgiving 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/unforgiving
+【說明】字典把 unforgiving 解釋為「unwilling or unable to forgive」以及「having or making no allowance for error or weakness」，例句有「an unforgiving environment where false moves can prove fatal.」。後句說你破壞自然、自然就會毀滅你，表示自然不會原諒錯誤，所以用 unforgiving，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`The only real mistake is the one from which we learn ______ . Mistakes teach us only if we choose to learn.`, opts:[`anything`, `something`, `nothing`, `everything`], ans:2, exp:`【資料依據】依交通部觀光署公布答案
+【說明】本題暫無可引用的公開來源
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Far and away the best prize that life offers is the chance to work hard at work worth ______ .`, opts:[`to do`, `to be doing`, `doing`, `done`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 worth 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/worth
+【說明】字典把介系詞 worth 解釋為「deserving of」，例句有「Do you think the car is worth buying?」和「This book is not worth reading.」，可見 worth 後面接動名詞（V-ing）表示「值得做」。所以 work worth doing 是「值得做的工作」，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Time is running out, so we must ______ the problem right away.`, opts:[`deal with`, `throw up`, `run into`, `take in`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 deal with 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/deal%20with
+【說明】字典把 deal with 解釋為「to do something about (a person or thing that causes a problem or difficult situation)」，也就是處理造成麻煩的人事物。時間不多了，必須馬上「處理」這個問題，所以用 deal with，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`I ______ my coworkers quite well. We often collaborate on projects and enjoy spending time together during breaks.`, opts:[`argue with`, `get along with`, `compete against`, `disagree with`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 get along 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/get%20along
+【說明】字典把 get along 的一個義項解釋為「to be or remain on congenial terms」，也就是相處融洽，網路例句有「who in the extended royal family gets along with whom」。後句說我們常合作、休息時也喜歡待在一起，表示和同事相處得很好，所以用 get along with，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`I didn’t expect to meet such friendly people. It ______ be a great day after all, despite the misfortune earlier in the day.`, opts:[`turned out to`, `fell apart to`, `gave up to`, `turned over to`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 turn out 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/turn%20out
+【說明】字典把 turn out 解釋為「to prove to be in the result or end」，例句是「the play turned out to be a flop」。句意是沒想到遇到這麼友善的人，雖然早上倒楣，最後「結果還是」很棒的一天，所以用 turned out to，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`A famous ______ from Shakespeare is “To be, or not to be, that is a question.”`, opts:[`character`, `quote`, `act`, `scene`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 quote 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/quote
+【說明】字典名詞 quote 的意思是「quotation」（引文），例句有「She included quotes from the poem in her essay.」。To be, or not to be 是莎士比亞作品裡被引用的名句，所以是 a famous quote，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Leaders of European Union countries arrived in Brussels for a ______ , where migration is an urgent topic.`, opts:[`festival`, `summit`, `celebration`, `competition`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 summit 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/summit
+【說明】字典 summit 有「最高層級官員（如政府首長）的會議」這個義項，例句有「Leaders of several nations attended the economic summit.」和「an economic summit」。歐盟各國領袖齊聚布魯塞爾開會討論移民議題，正是高峰會，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Many national parks have trails and reachable adventures, ______ everyone to enjoy the beauty of America’s protected spaces.`, opts:[`allowing`, `preventing`, `restricting`, `forcing`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 allow 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/allow
+【說明】字典把 allow 解釋為「permit」，例句有「The system allows you to transfer data easily from one computer to another.」，即 allow 某人 to do 某事＝讓某人能夠做某事。國家公園有步道和可親近的冒險活動，「讓」每個人都能欣賞美國保護區的美景，所以用 allowing everyone to enjoy，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Due to the restrictions on the size of the carry-on luggage, it can be ______ to choose the ideal personal bag for flights.`, opts:[`easy`, `delighting`, `hostile`, `challenging`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 challenging 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/challenging
+【說明】字典把 challenging 解釋為「arousing competitive interest, thought, or action」，例句有「Teaching is challenging but rewarding work.」和「The slope was challenging for even the most experienced climbers.」，表示需要費心、有難度。因為登機行李尺寸受限，挑選理想的隨身包就變得有難度，所以用 challenging，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`All humans are born with a ______ for competence and mastery, which grows stronger when they are with confident and skilled people.`, opts:[`indifference`, `hesitation`, `drive`, `failure`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 drive 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/drive
+【說明】字典名詞 drive 有「urgent, basic, or instinctual need」與「impelling culturally acquired concern, interest, or longing」的意思，例句有「the drive to succeed」，醫學釋義的例句是「a drive for perfection」，可見 a drive for 某事＝追求某事的內在動力。人天生就有追求能力與精通的動力，所以用 drive，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Eco-friendly travel is now one of the fastest-growing ______ in the industry, and many people embrace this promising development.`, opts:[`problems`, `trends`, `conflicts`, `setbacks`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 trend 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/trend
+【說明】字典把 trend 解釋為「a prevailing tendency or inclination」及「a current style or preference」，例句有「new fashion trends」和「Digital technology is the latest trend in television.」。生態旅遊是產業中成長最快的「趨勢」之一，而且很多人擁抱這個有前景的發展，所以用 trends，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Scientists found harmful particles in dolphins’ breath off Florida, raising ______ for their health and the environment.`, opts:[`delight`, `satisfaction`, `indifference`, `concerns`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 concern 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/concern
+【說明】字典把名詞 concern 解釋為「a matter that causes feelings of unease, uncertainty, or apprehension」，例句有「health/safety concerns」和「They have raised concerns about the cost of the project.」。在海豚呼氣中發現有害微粒，引發對牠們健康與環境的「擔憂」，raise concerns 正是字典例句的搭配，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`In a ______ relationship, the partners are likely to stay together for long.`, opts:[`casual`, `difficult`, `steady`, `unhealthy`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 steady 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/simple/steady
+【說明】簡明版字典 steady 有一個義項是「Describing a romantic relationship with one person that lasts for a long time」，例句「He's never really had a steady relationship with one woman.」。題目說伴侶可能會長久在一起，正是穩定的感情關係，所以用 steady，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`The past few weeks have been busy, and I’m ______ the vacation next month.`, opts:[`getting used to`, `looking back on`, `getting over`, `looking forward to`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 look forward to 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/look%20forward%20to
+【說明】字典把 look forward to 解釋為「to anticipate with pleasure or satisfaction」，例句「looking forward to your visit」。前幾週很忙，所以很「期待」下個月的假期，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`The baby was crawling on her ______ last week, and suddenly she could stand on her feet and chase the cat.`, opts:[`eyebrows`, `knees`, `ponytail`, `nails`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 crawl 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/crawl
+【說明】字典把 crawl 解釋為「to move on one's hands and knees」，例句有「The baby crawled toward her mother.」。嬰兒爬行是用手和膝蓋，所以 crawling on her knees，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Common sense tells us that behavior that disrupts a classroom and disrupts the learning of others is not ______ .`, opts:[`acceptable`, `offensive`, `unreasonable`, `inappropriate`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 acceptable 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/acceptable
+【說明】字典把 acceptable 解釋為「capable or worthy of being accepted」，例句有「socially acceptable behavior」。擾亂課堂、妨礙別人學習的行為當然「不可接受」，not acceptable 符合常識，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`There are many causes of water ______ . For example, factories can dump waste into waterways, and broken pipes can allow pollutants into the water.`, opts:[`treatment`, `contamination`, `storage`, `distribution`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 contamination 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/contamination
+【說明】字典把 contamination 解釋為「a process of contaminating : a state of being contaminated」，例句有「swimming in the lake is banned until the contamination is identified and neutralized」。後句舉的例子是工廠把廢棄物倒進水道、破管讓污染物流進水裡，說的都是水被污染的原因，所以是 water contamination，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`The global scientific community comes together and calls for ______ action on the urgent global problem—air pollution.`, opts:[`immediate`, `delayed`, `optional`, `unnecessary`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 immediate 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/immediate
+【說明】字典把 immediate 解釋為「occurring, acting, or accomplished without loss or interval of time : instant」，例句有「took immediate action」和「This crisis calls for immediate action.」。面對空氣污染這個急迫的全球問題，科學界呼籲「立即」行動，calls for immediate action 正是字典例句的用法，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`At the large, unruly gathering, glass bottles and cans were thrown at police officers as they tried to break up the ______ .`, opts:[`desert`, `forest`, `crowd`, `building`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 crowd 詞條、break up 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/crowd https://www.merriam-webster.com/dictionary/break%20up
+【說明】字典把 crowd 解釋為「a large number of persons especially when collected together」，例句有「a huge crowd of fans was on hand to greet the returning World Series champions」；break up 則有「to cease to exist as a unified whole」、「disperse」及「to bring to an end」的意思。題目說的是一場人多又失控的聚集（large, unruly gathering），警察要驅散的正是這群人，所以 break up the crowd，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`John’s ______ plan was to move to Ecuador after he retired, but with the rising violence in the country, he decided to look elsewhere.`, opts:[`sudden`, `conventional`, `original`, `tragic`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 original 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/original
+【說明】字典把 original 解釋為「of, relating to, or constituting an origin or beginning : initial」，例句是「Their original idea was to fix their old car, but they decided to buy a new one instead.」，和本題「原本打算…但後來改變主意」的句型完全相同。John 原本計畫退休後搬到厄瓜多，後來因暴力上升改找別處，所以用 original，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`To avoid exaggeration of the news which may influence the readers’ judgement, journalists should report people’s stories ______ .`, opts:[`carelessly`, `accur ately`, `dramatically`, `subjectively`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 accurately 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/accurately
+【說明】字典把 accurately 解釋為「in an accurate manner : without mistakes or errors」，例句有「The book's title does not accurately reflect its subject.」。為了避免誇大新聞影響讀者判斷，記者應該「準確地」報導，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Remember to wear several ______ of clothes to stay warm during travel to protect yourself from the cold.`, opts:[`bags`, `layers`, `cases`, `boxes`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 layer 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/layer
+【說明】字典把 layer 解釋為「one thickness, course, or fold laid or lying over or under another」，例句有「He was wearing several layers of clothing.」，和題目 several layers of clothes 的說法一致。多穿幾層衣服才能保暖防寒，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`The ______ machines offer everything you might need, ranging from snacks to pajamas.`, opts:[`ticket`, `coffee`, `vending`, `laundry`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 vending machine 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/vending%20machine
+【說明】字典把 vending machine 解釋為「a coin-operated machine for selling merchandise」，網路例句還提到「vending machines that offer free Narcan」。投幣販賣各種商品的就是自動販賣機，從零食到睡衣都賣，所以用 vending，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`I apologize ______ the company for our waitress’s error, and we will cover the cost of dry cleaning.`, opts:[`in front of`, `instead of`, `on behalf of`, `next to`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 on behalf of 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/on%20behalf%20of
+【說明】字典把 on behalf of 解釋為「as a representative of someone」，例句「The teacher accepted the award on behalf of the class.」。說話者是「代表」公司為女服務生的錯誤道歉，並承諾負擔乾洗費，所以用 on behalf of，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Make sure to purchase a strong and ______ carry-on bag to ensure your belongings are safe during travel.`, opts:[`light`, `durable`, `fancy`, `colorful`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 durable 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/durable
+【說明】字典把 durable 解釋為「able to exist for a long time without significant deterioration in quality or value」，例句正好是「a durable suitcase」，網路例句也有「durable hard-shell luggage」。要買堅固「耐用」的隨身行李，確保物品安全，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Medical tourism refers to traveling for medical ______ in other countries, often for better services or lower costs.`, opts:[`treatment`, `argument`, `management`, `development`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 treatment 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/treatment
+【說明】字典 treatment 有醫療上治療、照護病人的義項，例句有「treatment of accident victims」、「infertility treatments」和「patients requiring numerous chemotherapy treatments」。醫療觀光就是出國接受「醫療治療」，所以是 medical treatment，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`To bring more tourists to Taiwan, the government should offer attractive ______ like discounts and special deals.`, opts:[`objective`, `incentive`, `relative`, `creative`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 incentive 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/incentive
+【說明】字典把 incentive 解釋為「something that incites or has a tendency to incite to determination or action」，例句有「The government offers special tax incentives for entrepreneurs.」和「The company is offering a special low price as an added incentive for new customers.」。用折扣和特別優惠吸引觀光客，正是提供「誘因」，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`The SDGs Asia Expo highlights Taiwan’s firm ______ to transforming sustainability from a concept into tangible action.`, opts:[`commitment`, `development`, `involvement`, `encouragement`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 commitment 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/commitment
+【說明】字典 commitment 有承諾、投入的意思，例句有「a commitment to improve working conditions」、「questioned the company's commitment to safety」和「The church has a commitment to helping the poor.」，後面接 to 加名詞或動名詞。題目 firm commitment to transforming sustainability… 是「堅定致力於把永續從概念化為行動」，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Tourists now seek more ______ experiences involving real communities and people instead of simply following a tour guide’s flag.`, opts:[`generic`, `authentic`, `automatic`, `systematic`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 authentic 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/authentic
+【說明】字典把 authentic 解釋為「not false or imitation : real, actual」，例句正好是「offers tourists an authentic cultural experience」。遊客想要接觸真實社區和人們的「道地」體驗，而不是只跟著導遊旗子走，所以用 authentic，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`European airlines are increasing their ______ as the expansion trend that began late last year continues.`, opts:[`capacity`, `schedule`, `speed`, `performance`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 capacity 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/capacity
+【說明】字典 capacity 有「the facility or power to produce, perform, or deploy : capability」以及「maximum output」的意思，例句有「a plan to double the factory's capacity」；另一義項是「the maximum amount or number that can be contained or accommodated」。航空公司增加運能（可載客量），延續去年底開始的擴張趨勢，所以用 capacity，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Passengers often get upset due to long lines and confusion about ticket ______ hidden in the small print of discounted fares.`, opts:[`benefits`, `restrictions`, `options`, `offers`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 restriction 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/restriction
+【說明】字典把 restriction 解釋為「a regulation that restricts or restrains」，例句有「Building in that area came with some restrictions.」。折扣機票的限制條款常藏在小字裡，讓旅客搞不清楚而不高興，所以是 ticket restrictions，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Kate: Could you please tell me where the pharmacy is? Clerk: Sure. When you leave the hotel, turn left and ______ for two blocks until you get to the intersection.`, opts:[`go back`, `go straight`, `turn around`, `stop`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 straight 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/straight
+【說明】字典副詞 straight 是「in a straight manner」，例句有「The library is straight ahead.」。指路時說出飯店左轉後「直走」兩個街口到路口，所以用 go straight，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Ground Staff: Can you ______ which one resembles your luggage? (Showing a card with various types of luggage.) Amy: Mine looks similar to Type D.`, opts:[`identify`, `identity`, `identical`, `identikit`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 identify 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/identify
+【說明】字典把 identify 解釋為「to perceive or state the identity of (someone or something)」，例句有「She identified the dog as her lost pet.」。地勤拿出各種行李樣式的卡片，請旅客「指認」哪一種像她的行李，空格前有助動詞 can，要填動詞 identify，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Kevin: Oh no! I’ve lost my bag, and my passport and boarding pass were in it. What should I do? Linda: Stay calm. Do you remember where you might have lost it? When was the last time you ______ your wallet?`, opts:[`put up`, `took out`, `looked out`, `handed in`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 take out 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/take%20out
+【說明】字典 take out 的動詞義項有「withdraw」，兒童版釋義另列「remove」，也就是把東西拿出來、移開。Linda 問「你最後一次拿出錢包是什麼時候」，用 took out 表示把錢包拿出來，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`The hotel provided each guest with a ______ for a complimentary breakfast.`, opts:[`map`, `voucher`, `brochure`, `baggage`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 voucher 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/voucher
+【說明】字典把 voucher 解釋為「a form or check indicating a credit against future purchases or expenditures」，也就是可抵用消費的憑券。飯店給每位客人一張可兌換免費早餐的「餐券」，所以用 voucher，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`The airline made an ______ over the loudspeaker, informing passengers of a delay due to weather conditions.`, opts:[`announcement`, `advertisement`, `interview`, `impact`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 announcement 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/announcement
+【說明】字典把 announcement 解釋為「a public notification or declaration」，例句是「I heard an announcement on the loudspeaker saying that the store was closing in 10 minutes.」，和題目透過擴音器廣播的情境相同。航空公司用擴音器「廣播」通知因天候延誤，make an announcement，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`The registration form asks for an ______ in case you fall ill during your travels.`, opts:[`emergency contact`, `itinerary number`, `address`, `incident`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 emergency 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/emergency
+【說明】字典把 emergency 解釋為「an unforeseen combination of circumstances or the resulting state that calls for immediate action」，例句有「Her quick thinking in an emergency saved the baby's life.」。旅途中突然生病就是需要立即處理的緊急狀況，報名表要填的是這種時候可以聯絡的人，也就是緊急聯絡人 emergency contact，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Make sure you confirm your ______ before arriving at the hotel.`, opts:[`payment`, `baggage`, `itinerary`, `reservation`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 payment 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/payment
+【說明】字典把 payment 解釋為「the act of paying」，例句有「We require payment in advance for all goods purchased.」。題意是抵達飯店前要先確認好「付款」，官方答案為 A payment。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`When traveling between two cities by train, you may need to make a ______ at an intermediate station.`, opts:[`transfer`, `spot`, `journey`, `detour`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 transfer 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/transfer
+【說明】字典 transfer 有「a place where a transfer is made (as of trains to ferries…)」和「a ticket entitling a passenger on a public conveyance to continue the trip on another route」的義項，例句有「We switched to another car, and the transfer only took a few minutes.」。搭火車往返兩城市時可能要在中途站「轉車」，make a transfer，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`The Eiffel Tower is a famous ______ that draws millions of visitors to Paris each year.`, opts:[`lounge`, `eyesore`, `hotel`, `landmark`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 landmark 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/landmark
+【說明】字典把 landmark 解釋為「a conspicuous object on land that marks a locality」以及「a structure (such as a building) of unusual historical and usually aesthetic interest」，例句是「The Golden Gate Bridge is a famous landmark in San Francisco.」。艾菲爾鐵塔是每年吸引數百萬遊客的巴黎著名「地標」，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Roger: What time do we need to ______ of the hotel tomorrow? Alice: We should do it before 11 a.m. to avoid extra charges.`, opts:[`check in`, `check on`, `check off`, `check out`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 check out 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/check%20out
+【說明】字典把 check out 解釋為「to vacate and pay for one's lodging (as at a hotel)」，名詞 checkout 也指「the time at which a lodger must vacate a room (as in a hotel) or be charged for retaining it」。Alice 說要在上午 11 點前辦好以免額外收費，指的就是退房，所以 check out of the hotel，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Linda: After we land, we need to go through ______ before leaving the airport. Nora: Right! Make sure to declare any items you bought abroad.`, opts:[`Security`, `Customs`, `Immigration`, `Baggage Claim`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 customs 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/customs
+【說明】字典 customs 指「duties, tolls, or imposts imposed by the sovereign law of a country on imports or exports」以及「the agency, establishment, or procedure for collecting such customs」，例句是「We went through customs at the airport without any difficulty.」。Nora 提醒要申報在國外買的東西，申報物品是通關（海關）的程序，所以 go through Customs，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`The security officer had to ______ the prohibited items from the passenger’s luggage.`, opts:[`reward`, `purchase`, `ignore`, `confiscate`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 confiscate 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/confiscate
+【說明】字典把 confiscate 解釋為「to seize by or as if by authority」，例句有「Guards confiscated knives and other weapons from the prisoners.」。安檢人員依職權把違禁品從旅客行李中「沒收」，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Wilson: Before we leave for the trip, can you fill out this ______ about your preferences? Marianne: Sure! It will help the tour company plan better for us.`, opts:[`itinerary`, `registration form`, `questionnaire`, `application`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 questionnaire 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/questionnaire
+【說明】字典把 questionnaire 解釋為「a set of questions for obtaining statistically useful or personal information from individuals」，網路例句有「Participants also completed questionnaires about depression and anxiety symptoms.」。出發前填寫一份關於個人偏好的「問卷」，讓旅行社規劃得更好，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Vicky: Did you remember to pack the ______ for our hiking trip? Sheila: Yes, I included it! It’s important to be prepared for any minor injuries.`, opts:[`first aid kit`, `cooking gear`, `sleeping bag`, `water bottle`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 first aid kit 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/first%20aid%20kit
+【說明】字典把 first aid kit 解釋為「a set of materials and tools used for giving emergency treatment to a sick or injured person」。Sheila 說要為任何輕微受傷做好準備，所以帶的是「急救包」，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Wife: I called the hotel to see if we could get an ______ for our room. Husband: That would be great! A nicer room would really enhance our stay.`, opts:[`upgrade`, `extension`, `adjustment`, `encounter`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 upgrade 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/upgrade
+【說明】字典名詞 upgrade 有「improvement」的意思，例句有「a room upgrade」和「The hotel offered us a room upgrade.」。丈夫說換一間更好的房間會讓住宿更愉快，所以太太是打電話問能不能「升等」房間，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Tom: Our flight to Barcelona has a long ______ in London. We’ll have to wait for three hours! Nancy: At least we can explore the airport shops while we wait.`, opts:[`overture`, `cancellation`, `departure`, `layover`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 layover 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/layover
+【說明】字典把名詞 layover 解釋為「stopover」，例句是「our flight from New York to San Francisco made a layover in Chicago」。Tom 說飛巴塞隆納的班機在倫敦要停很久、得等三小時，指的就是轉機停留，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Peggy: Do you know if there’s an ______ to get into the museum? John: Yes, it’s $15 for adults and $10 for students.`, opts:[`audio earphone`, `admission fee`, `service charge`, `registration cost`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 admission 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/admission
+【說明】字典 admission 有一個義項是「a fee paid for entering a place (such as a theater or museum)」，例句「a museum that offers reduced admission for children」，兒童版也解釋為「the price of entrance」。John 回答成人 15 元、學生 10 元，說的就是進博物館的門票費，所以是 admission fee，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`During the emergency landing, the flight crew followed the safety ______ to ensure everyone’s safety.`, opts:[`agenda`, `protocol`, `registration`, `report`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 protocol 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/protocol
+【說明】字典把 protocol 解釋為「a system of rules that explain the correct conduct and procedures to be followed in formal situations」，例句有「concussion protocol in the NFL」。緊急降落時機組人員依照安全「規範程序」確保每個人安全，所以是 safety protocol，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Before takeoff and landing, flight attendants instruct passengers to place their seats in the ______ position.`, opts:[`uprigh t`, `reclining`, `folded`, `relaxed`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 upright 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/upright
+【說明】字典把 upright 解釋為「perpendicular, vertical」，例句正好是「Put your seat back in the upright position.」和「put the car's seat in the upright position」。起飛和降落前空服員會請乘客把椅背豎直，所以是 the upright position，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`In the tourism industry, maintaining strong relationships with each ______ is essential for repeat business and referrals.`, opts:[`delegate`, `employee`, `judge`, `client`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 client 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/client
+【說明】字典把 client 解釋為「a person who engages the professional advice or services of another」及「customer」，例句有「hotel clients」。在觀光業裡，和每一位「客戶」維持良好關係，才會有回頭生意和轉介紹，所以用 client，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`The team made an incredible discovery at the ______ site, uncovering artifacts that were thousands of years old.`, opts:[`archaeological`, `biological`, `retrieval`, `geological`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 archaeological 詞條、archaeology 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/archaeological https://www.merriam-webster.com/dictionary/archaeology
+【說明】字典把 archaeological 解釋為「of, belonging to, or relating to archaeology」，而 archaeology 是「the scientific study of material remains (such as tools, pottery, jewelry, stone walls, and monuments)」「of past human life and activities」。在遺址挖出數千年前的古物，研究的正是古人留下的物質遺存，所以是 archaeological site（考古遺址），答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Practices that minimize environmental impact and support local communities are key principles of ______ .`, opts:[`luxury travel`, `mass tourism`, `sustainabl e tourism`, `adventure tourism`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 sustainable 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/sustainable
+【說明】字典把 sustainable 解釋為「of, relating to, or being a method of harvesting or using a resource so that the resource is not depleted or permanently damaged」，例句有「sustainable agriculture」和「a sustainable future」。把對環境的衝擊降到最低、又支持在地社區，正是永續旅遊的原則，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Any ______ you’re carrying through checkpoints must be less than 3.4 ounces and placed in a see- through bag no larger than a quart.`, opts:[`switches`, `liquids`, `motives`, `injuries`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 liquid 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/liquid
+【說明】字典把名詞 liquid 解釋為「a fluid (such as water) that has no independent shape but has a definite volume」，例句有「Water and milk are liquids.」和「a bottle of green liquid」。題目用 3.4 盎司（容量單位）和不超過一夸脱的透明袋來限制，指的是機場安檢帶液體的規定，所以是 liquids，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`You can buy some ______ wipes in order to eliminate viruses and bacteria on surfaces.`, opts:[`evacuating`, `participating`, `skyrocketing`, `disinfecting`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 disinfect 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/disinfect
+【說明】字典把 disinfect 解釋為「to cleanse (a surface, a device, a supply of water, etc.) by destroying, inactivating, or significantly reducing」「the concentration of pathogenic agents (such as bacteria, viruses, and fungi)」，也就是消毒、殺死病毒細菌。要清除表面上的病毒和細菌，買的是消毒濕紙巾 disinfecting wipes，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Don’t drink. After all, when you’re ______ , you’re more likely to have a solid night of sleep.`, opts:[`harsh`, `bunch`, `sober`, `token`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 sober 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/sober
+【說明】字典把 sober 解釋為「not intoxicated」以及「abstaining from drinking alcohol or taking intoxicating drugs」，例句有「I'm driving, so I have to stay sober tonight.」。前句叫人不要喝酒，接著說「清醒（沒喝酒）」時比較能睡個好覺，所以用 sober，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Before leaving the table, please place your napkin on your chair or to the left of your plate as a ______ to the server that you will be returning.`, opts:[`launch`, `signal`, `volume`, `tenant`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 signal 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/signal
+【說明】字典名詞 signal 有「sign, indication」以及「something (such as a sound, gesture, or object) that conveys notice or warning」的意思，例句有「The teacher gave us the signal to finish what we were working on and hand in our tests.」。把餐巾放在椅子上或盤子左邊，是用物品向服務生傳達「我還會回來」的訊號，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`We should avoid ______ two people who are engaged in deep conversation.`, opts:[`subscribing`, `postponing`, `approaching`, `decorating`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 approach 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/approach
+【說明】字典把 approach 解釋為「to draw closer to : near」，例句有「The cat approached the baby cautiously.」和「The supervisor is quite easy to approach, so don't hesitate to bring up any problems you have.」。兩個人正深談時，應避免「走近」去打擾他們，所以用 approaching，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`To have good table manners please gently ______ your soup to cool it instead of blowing on it during the meal.`, opts:[`deem`, `lash`, `gaze`, `stir`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 stir 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/stir
+【說明】字典把 stir 解釋為「to disturb the relative position of the particles or parts of especially by a continued circular movement」，也有「to pass an implement through a substance with a circular movement」，例句有「stir one's coffee」。湯太燙時用湯匙輕輕「攪拌」讓它變涼，而不是用嘴吹，所以用 stir，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Leave your plates in the same position when you finish the meal. Do not ______ the plates or push them aside.`, opts:[`blush`, `stack`, `decay`, `mince`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 stack 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/stack
+【說明】字典把 stack 解釋為「to arrange in a stack」（pile），例句有「She stacked the plates in the cupboard.」。用完餐要把盤子留在原位，不要把盤子「疊起來」或推到一邊，所以用 stack，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`We thoroughly examined each pair of shoes for qualities like comfort, ______ , and design to recommend the very best styles for every tourist.`, opts:[`durability`, `discipline`, `resolution`, `retraction`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 durability 詞條、durable 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/durability https://www.merriam-webster.com/dictionary/durable
+【說明】字典把 durability 解釋為「the quality or state of being durable」，而 durable 是「able to exist for a long time without significant deterioration in quality or value」，也就是耐用。評鑑鞋子時看舒適度、耐用度和設計，三個都是名詞並列，所以用 durability，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`The new ______ to the northern coast region creates more opportunities for tourists to enjoy all the spectacular view of the area.`, opts:[`cockpit`, `fable`, `kettle`, `route`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 route 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/route
+【說明】字典把 route 解釋為「a traveled way : highway」以及「a line of travel : course」，例句有「the main route north」和「took the scenic route」。通往北海岸地區的新「路線」讓遊客有更多機會欣賞壯觀景色，所以用 route，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Travelers are urged to use ______ repellent and wear long-sleeved shirts and long pants when outdoors to prevent mosquito bites.`, opts:[`insect`, `portion`, `appeal`, `leisure`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 repellent 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/repellent
+【說明】字典名詞 repellent 是「something that repels」，特別指「a substance that repels insects」，例句有「a can of insect repellent」，形容詞例句也有「a mosquito-repellent spray」。為了防蚊蟲叮咬要擦的是防蚊液 insect repellent，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`People who haven’t ______ contracted the virus are advised to get vaccinated at least four weeks before the travel.`, opts:[`measurably`, `marginally`, `previously`, `preferably`], ans:2, exp:`【資料依據】Merriam-Webster 英英字典 previously 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/previously
+【說明】字典把 previously 解釋為「beforehand, hitherto, antecedently」，例句有「had served previously in the army」。題目說「之前」沒有感染過這種病毒的人，建議在旅行前至少四週接種疫苗，haven't previously contracted 就是「以前沒得過」，答 C。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`There is a wide variety of hotels conveniently located near the airport and many of them offer hotel ______ shuttles.`, opts:[`strength`, `exposure`, `accuracy`, `courtesy`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 courtesy 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/courtesy
+【說明】字典形容詞 courtesy 解釋為「granted, provided, or performed as a courtesy or by way of courtesy」，例句有「Important visitors to the conference were provided with courtesy cars.」，指為了禮遇而免費提供的車輛。機場附近的飯店提供的免費接駁車就是 hotel courtesy shuttles，答 D。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`Some local boutiques may offer ______ pricing, especially on off-season items.`, opts:[`obstructive`, `competitive`, `progressive`, `sympathetic`], ans:1, exp:`【資料依據】Merriam-Webster 英英字典 competitive 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/competitive
+【說明】字典把 competitive 解釋為「relating to, characterized by, or based on competition」，例句有「competitive interest rates」和「a competitive marketplace」，指在競爭中有優勢的價格或利率。在地精品店可能提供有競爭力的價格，尤其是過季商品，所以是 competitive pricing，答 B。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`The inspector expressed his concerns about the lack of an adequate effort to ______ customs laws along the border.`, opts:[`enforce`, `emerge`, `collide`, `conform`], ans:0, exp:`【資料依據】Merriam-Webster 英英字典 enforce 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/enforce
+【說明】字典把 enforce 解釋為「to carry out effectively」，法律釋義是「to cause to take effect or to be fulfilled」，例句有「the duty of the police is to enforce the law」和「enforce laws」。稽查員擔心邊境缺乏足夠的努力去「執行」海關法規，enforce customs laws 正是字典例句的搭配，答 A。
+選項中其餘字詞本解析未逐一引用字典。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`What is the best title for this passage?`, opts:[`Choosing a seat for your flight`, `Getting work done during your flight`, `Why passengers prefer window seats`, `How to sleep bett er on a plane`], ans:0, passage:`請閱讀下文，回答第 71 題至第 75 題：
+
+Most travelers have a preference for window or aisle seats when it comes to air travel, but have you ever given thought to which side of the plane you should sit on? We polled some passengers about which side of the aisle they prefer—here’s what they suggest when selecting your seat on an airplane. Potential Views—If you prefer a window seat, you might want to check your potential flight path before picking a side. “I really like the window seat and often try and predict which side will have a better view based on the logical flight path into the airport,” says Richard Campbell, founder of Travel Platform. “I still remember my first international flight almost 25 years ago. I was flying into London Heathrow and sat on the right-hand side of the plane, looking out on the Thames and central London as we circled over the city for our approach into the airport. What a way to start a trip!” But keep in mind that no matter how much research you do, your flight might have other plans. What’s Going on in the Sky—It’s not all about the view below you. “If I’m flying a polar route, I try to be on the side of the plane that will face north during local nightfall in case I have an opportunity to witness the northern lights,” says atmospheric scientist Matthew Cappucci. But if you’re flying on a daytime flight, the sun is a more important consideration. “Since I don’t like having the sun in my eyes, I try to sit on the opposite side of the sun,” says Cappucci. “Sitting on the sunny side also means being on the noticeably warmer side of the plane.” Sleeping Preference—Do you tend to lean right or left when dozing off on a plane? If you’re one to sleep on planes, you’ll probably find yourself leaning one way or another as you drift off. “I prefer the right side of the plane, next to the window, when booking economy. I love looking out the window, but more importantly, I tend to lean to the right when I fall asleep, especially on long-haul flights,” says Dominika Dryjski, an operating officer. Right-handedness or Left-handedness—This might be a smaller consideration for nonbusiness travelers, but if you plan on working from a flight, consider your dominant hand. “As a right-handed person, I prefer to sit on the left side of the plane, in an aisle seat, as this makes it easier to work on a laptop if there’s work I have to do,” says John Lyotier, CEO of a travel magazine.`, exp:`【資料依據】114 年試題第 71 題至第 75 題閱讀文章（交通部觀光署公布試題）
+【說明】文章開頭就說「Most travelers have a preference for window or aisle seats when it comes to air travel, but have you ever given thought to which side of the plane you should sit on?」，接著說「here’s what they suggest when selecting your seat on an airplane.」，後面分別從景觀、天空現象、睡覺習慣、慣用手談怎麼挑座位。全文主旨是挑選機上座位，工作、靠窗、睡覺都只是其中一段，所以最適合的標題是 Choosing a seat for your flight，答 A。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`What would passengers expect to see when flying a polar route?`, opts:[`The aurora borealis`, `The Thames and central London`, `The atmospheric circulation`, `The southern hemisphere`], ans:0, exp:`【資料依據】114 年試題第 71 題至第 75 題閱讀文章（交通部觀光署公布試題）
+【說明】文章引用大氣科學家 Matthew Cappucci 的話：「If I’m flying a polar route, I try to be on the side of the plane that will face north during local nightfall in case I have an opportunity to witness the northern lights」。飛極地航線時有機會看到的是北極光（northern lights），選項 A 的 aurora borealis 就是北極光的正式名稱；泰晤士河和倫敦市中心是另一位受訪者降落希斯洛機場時看到的景色，不是極地航線，答 A。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`According to the passage, if a passenger tends to lean to the right when falling asleep, what will be the best seat for the passenger?`, opts:[`A window seat on the right side of the plane`, `An aisle seat on the right side of the plane`, `A window seat on the left side of the plane`, `An aisle seat on the left side of the plane`], ans:0, exp:`【資料依據】114 年試題第 71 題至第 75 題閱讀文章（交通部觀光署公布試題）
+【說明】文章中 Dominika Dryjski 說：「I prefer the right side of the plane, next to the window, when booking economy. I love looking out the window, but more importantly, I tend to lean to the right when I fall asleep」。睡覺習慣往右靠的人，選右側、靠窗的位子最適合，答 A。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`What will be the best seat implied by the article for a passenger who is left-handed and has work to do?`, opts:[`An aisle seat on the left side of the plane`, `A window seat on the left side of the plane`, `An aisle seat on the right side of the plane`, `A window seat on the right side of the plane`], ans:2, exp:`【資料依據】114 年試題第 71 題至第 75 題閱讀文章（交通部觀光署公布試題）
+【說明】文章中 John Lyotier 說：「As a right-handed person, I prefer to sit on the left side of the plane, in an aisle seat, as this makes it easier to work on a laptop if there’s work I have to do」。右撇子要工作選左側走道位，慣用手那一側朝向走道比較好施展；反過來推，左撇子要工作就該選右側走道位，題目也說是 implied（文章暗示），答 C。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`According to the passage, what does the sentence “… no matter how much research you do, your flight might have other plans” suggest?`, opts:[`Flight paths may change.`, `You may cancel your travel plan.`, `Research on flight plans is essential.`, `Airline fuel surcharges vary.`], ans:0, exp:`【資料依據】114 年試題第 71 題至第 75 題閱讀文章（交通部觀光署公布試題）
+【說明】這句話接在 Richard Campbell 談「try and predict which side will have a better view based on the logical flight path into the airport」之後，原文是「But keep in mind that no matter how much research you do, your flight might have other plans.」。意思是就算事先研究好航線來選邊，實際飛行路線還是可能改變，所以答 A Flight paths may change。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`According to the passage, what is the main feature of the Odyssey?`, opts:[`No passengers can afford the price.`, `Passengers can rent cabins for up to 15 years.`, `It provides only short-term leisure vacations.`, `Adventure a nd exploration are not provided.`], ans:1, passage:`請閱讀下文，回答第 76 題至第 80 題：
+
+During the pandemic, the cruise industry faced many challenges and financial losses. The cruise ship The Braemar was denied entry to the Bahamas after several passengers tested positive for COVID-19. The Diamond Princess was quarantined for a month in Japan as the virus spread onboard. The Diamond and the Ruby had death cases, 9 and 28 fatalities, respectively. Almost overnight, these luxury liners became symbols of death and contagion. Even some critics claimed that the global cruise industry was sinking.
+
+However, the Braemar changed its name to Odyssey and heralded a new era. Nowadays, the notion of perpetual cruises—where passengers live full-time on cruise ships—has attracted widespread attention of the wealthy. Despite some technical issues, the Odyssey eventually embarked on the voyage and offered passengers an alternative lifestyle at sea, where the ship serves as a floating home.
+
+Unlike traditional vacation cruises, the Odyssey offers a new growing trend: cruises are a new living option for the rich. Passengers can purchase or rent cabins for up to 15 years. The prices range from $99,999 to $899,000, based on the cabin size. Only mid-range cabins are available, and two-thirds of them have been sold or rented. One of the critical elements is a sense of ownership, as they can customize their cabin to their liking. Also, wealthy residents do not want to share their space with tourists.
+
+Following a Manhattan-style co-op, the cruise ship The World was relaunched in 2002 and is still the world’s only residential community at sea, ensuring exclusivity and ownership to its residents. However, this business model has faced challenges, such as managing short-term tourists and long-term residents. Another challenge was that they may grow sick of the sea after spending a long period of time. To address these issues, the residents decide the ship’s itinerary, with stops every two or three days and no return to the original port of departure for at least three years. The ship Odyssey followed a similar business model of the ship The World and updated services, providing long-term living options for the wealthy. While living at sea full-time is not the norm for most people, it is clear that this trend is gaining popularity among the wealthy. With more ships being designed to accommodate long-term residents and offer more exclusive services, the idea of a perpetual home at sea is becoming a viable option for those who can afford it.`, exp:`【資料依據】114 年試題第 76 題至第 80 題閱讀文章（交通部觀光署公布試題）
+【說明】文章說 Odyssey 不同於傳統度假郵輪，「Passengers can purchase or rent cabins for up to 15 years.」，這是它最主要的特色；文章也說客艙「two-thirds of them have been sold or rented」，可見並非沒人負擔得起，也不是只提供短期度假，所以答 B。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`What makes the Odyssey different from traditional cruise ships?`, opts:[`It offers only short-term vacations.`, `It is the largest cruise ship in the world.`, `It provides long-term living options.`, `It sails around the same region all year.`], ans:2, exp:`【資料依據】114 年試題第 76 題至第 80 題閱讀文章（交通部觀光署公布試題）
+【說明】文章說「Unlike traditional vacation cruises, the Odyssey offers a new growing trend: cruises are a new living option for the rich.」，最後一段又說 Odyssey「updated services, providing long-term living options for the wealthy」。它和傳統郵輪不同之處在於提供長期居住的選擇，答 C。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`What challenge did “The World” face when it was first launched?`, opts:[`Lack of interest from potential buyers.`, `Poor onboard amenities.`, `High operating costs.`, `Difficulties managing short -term guests and long-term residents.`], ans:3, exp:`【資料依據】114 年試題第 76 題至第 80 題閱讀文章（交通部觀光署公布試題）
+【說明】文章提到 The World 時說「However, this business model has faced challenges, such as managing short-term tourists and long-term residents.」，也就是同時管理短期遊客和長期住戶的困難，答 D。文章沒有提到缺乏買家興趣、設施差或營運成本高。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`What does the word “perpetual” (in the second paragraph) mean?`, opts:[`Temporary`, `Occasional`, `Expensive`, `Never -ending`], ans:3, exp:`【資料依據】114 年試題第 76 題至第 80 題閱讀文章；Merriam-Webster 英英字典 perpetual 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/perpetual
+【說明】第二段說「the notion of perpetual cruises—where passengers live full-time on cruise ships」，破折號後面直接解釋 perpetual cruises 是乘客全年住在船上，最後一段也用「a perpetual home at sea」。字典把 perpetual 解釋為「continuing forever : everlasting」和「occurring continually : indefinitely long-continued」，例句有「The region is in a state of perpetual war.」。所以 perpetual 是「永久的、無止盡的」，和 Never-ending 相同；文章也說可住長達 15 年，不是 Temporary 或 Occasional，答 D。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`},
+  {q:`What does the word “viable” (in the last paragraph) mean?`, opts:[`Unlikely`, `Practical`, `Undesirable`, `Unnecessary`], ans:1, exp:`【資料依據】114 年試題第 76 題至第 80 題閱讀文章；Merriam-Webster 英英字典 viable 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/viable
+【說明】最後一段說「With more ships being designed to accommodate long-term residents and offer more exclusive services, the idea of a perpetual home at sea is becoming a viable option for those who can afford it.」，前文也說這股趨勢在富人間越來越受歡迎，可見是「可行的選擇」。字典把 viable 解釋為「capable of working, functioning, or developing adequately」，兒童版釋義是「capable of being put into practice」，例句有「a viable solution to the problem」。所以 viable 意思是 Practical（實際可行的），答 B。
+【官方連結】https://register-exam.tad.gov.tw/tourism/ExamQandAh?y=114`}
 ];
 const KEYS=['A','B','C','D'];
 // ans：數字＝單一答案；陣列＝考選部更正後列出的選項皆給分；-1＝考選部更正一律給分
@@ -243,6 +483,7 @@ function buildQuiz(){
     const card=document.createElement('div');
     card.className='q-card';card.id=`q${i}`;
     card.innerHTML=`<div class="q-num">第 ${i+1} 題</div><div class="q-text">${q.q}</div><div class="options" id="opts${i}">${q.opts.map((opt,j)=>`<label class="option-label" id="lbl${i}_${j}" onclick="selectOption(${i},${j})"><input type="radio" name="q${i}" value="${j}"><span class="option-key">${KEYS[j]}</span><span>${opt}</span></label>`).join('')}</div>`;
+    if(q.passage){const pd=document.createElement('div');pd.className='q-passage';pd.textContent=q.passage;card.insertBefore(pd,card.querySelector('.q-text'));}
     form.appendChild(card);
   });
 }
