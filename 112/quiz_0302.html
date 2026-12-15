@@ -140,6 +140,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
   <button class="btn-submit" onclick="submitQuiz()">交卷對答案</button>
   <button id="resetBtn" onclick="resetQuiz()">🔄 重新作答</button>
 </div>
+<script src="../tracker.js"></script>
 <script>
 const QUESTIONS = [
   {q:`主張廢除鎖國，推動朝鮮改革開化，試圖恢復與日本的友好關係。但在洞悉日本野心後，多次引進外國勢力對抗日本，1895年遭日本派人暗殺，被追謚為「明成太皇后」的是那位？`, opts:[`李熙`, `閔妃`, `尚宮李氏`, `貴人張氏`], ans:1, exp:`【資料依據】Britannica:日本統治下的朝鮮(乙未事變1895)；Britannica:高宗(Gojong)傳記
@@ -468,6 +469,7 @@ function submitQuiz(forced=false){
   document.getElementById('statWrong').textContent=wrong;
   document.getElementById('statSkip').textContent=skip;
   document.getElementById('statTime').textContent=String(em).padStart(2,'0')+':'+String(es).padStart(2,'0');
+  try{if(window.Tracker)Tracker.save({score:score,correct:correct,wrong:wrong,skip:skip,total:QUESTIONS.length,elapsed:elapsed});}catch(e){}
   document.getElementById('score-panel').style.display='block';
   document.getElementById('unansMsg').innerHTML='';
   document.querySelector('.btn-submit').style.display='none';

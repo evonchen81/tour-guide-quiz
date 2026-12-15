@@ -139,6 +139,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
   <button class="btn-submit" onclick="submitQuiz()">交卷對答案</button>
   <button id="resetBtn" onclick="resetQuiz()">🔄 重新作答</button>
 </div>
+<script src="../tracker.js"></script>
 <script>
 const QUESTIONS = [
   {q:`臺灣出土的史前文化中，「其年代距今約 7,000 至 5,000 年前，最早發現於今新北市八里山區，從遺址內容中可知其已會製作陶器，陶器口緣下方常飾以粗繩紋。」這段敘述中的史前文化，最有可能是下列何者？`, opts:[`長濱文化`, `大坌坑文化`, `芝山岩文化`, `蔦松文化`], ans:1, exp:`【資料依據】文化部文化資產局國家考古遺址出土遺物典藏系統，大坌坑考古遺址；國立臺灣史前文化博物館葉美珍，〈館藏臺灣西部大坌坑文化陶片刻劃紋研究〉（《南島研究學報》第6卷第1期，文化部檔案）
@@ -437,6 +438,7 @@ function submitQuiz(forced=false){
   document.getElementById('statWrong').textContent=wrong;
   document.getElementById('statSkip').textContent=skip;
   document.getElementById('statTime').textContent=String(em).padStart(2,'0')+':'+String(es).padStart(2,'0');
+  try{if(window.Tracker)Tracker.save({score:score,correct:correct,wrong:wrong,skip:skip,total:QUESTIONS.length,elapsed:elapsed});}catch(e){}
   document.getElementById('score-panel').style.display='block';
   document.getElementById('unansMsg').innerHTML='';
   document.querySelector('.btn-submit').style.display='none';
