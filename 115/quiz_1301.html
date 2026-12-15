@@ -139,6 +139,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
   <button class="btn-submit" onclick="submitQuiz()">交卷對答案</button>
   <button id="resetBtn" onclick="resetQuiz()">🔄 重新作答</button>
 </div>
+<script src="../tracker.js"></script>
 <script>
 const QUESTIONS = [
   {q:`下列有關解說的定義，何者錯誤？`, opts:[`一種教育活動，藉由原始事物的使用，以揭示其意義與關聯`, `幫助遊客感受環境與人員所展現的事物，增進對環境的理解與態度`, `一種專為導遊人員設計的翻譯技巧，目的在提升溝通能力`, `一種人類與文化、自然資源交流的方式`], ans:2, exp:`【資料依據】Northwestern University in Qatar Media Majlis，Exhibitions: What Exactly is Interpretation?（引述 Freeman Tilden 1957 年解說定義）
@@ -410,6 +411,7 @@ function submitQuiz(forced=false){
   document.getElementById('statWrong').textContent=wrong;
   document.getElementById('statSkip').textContent=skip;
   document.getElementById('statTime').textContent=String(em).padStart(2,'0')+':'+String(es).padStart(2,'0');
+  try{if(window.Tracker)Tracker.save({score:score,correct:correct,wrong:wrong,skip:skip,total:QUESTIONS.length,elapsed:elapsed});}catch(e){}
   document.getElementById('score-panel').style.display='block';
   document.getElementById('unansMsg').innerHTML='';
   document.querySelector('.btn-submit').style.display='none';
