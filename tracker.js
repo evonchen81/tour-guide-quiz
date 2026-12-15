@@ -116,7 +116,7 @@
       if (!done && !window.confirm('要離開這份試卷嗎？\n還沒交卷的作答不會保留。')) return;
       location.href = url;
     }
-    [['小秘書首頁', '../secretary/'], ['題庫首頁（選試卷）', '../index.html']].forEach(function (it, i) {
+    [['回小秘書首頁', '../secretary/'], ['回題庫進度（選試卷）', '../secretary/#prog']].forEach(function (it, i) {
       var a = document.createElement('button');
       a.type = 'button';
       a.textContent = it[0];
