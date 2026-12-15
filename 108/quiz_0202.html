@@ -139,6 +139,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
   <button class="btn-submit" onclick="submitQuiz()">交卷對答案</button>
   <button id="resetBtn" onclick="resetQuiz()">🔄 重新作答</button>
 </div>
+<script src="../tracker.js"></script>
 <script>
 const QUESTIONS = [
   {q:`依發展觀光條例之規定，下列何種民間機構經營觀光產業之貸款，無法適用由中央主管機關依配合發展觀光政策之需要，洽請相關機關或金融機構提供優惠貸款之獎勵規定？`, opts:[`民宿`, `觀光旅館業`, `旅館業`, `觀光遊樂業`], ans:0, exp:`【法條依據】發展觀光條例第48條
@@ -400,6 +401,7 @@ function submitQuiz(forced=false){
   document.getElementById('statWrong').textContent=wrong;
   document.getElementById('statSkip').textContent=skip;
   document.getElementById('statTime').textContent=String(em).padStart(2,'0')+':'+String(es).padStart(2,'0');
+  try{if(window.Tracker)Tracker.save({score:score,correct:correct,wrong:wrong,skip:skip,total:QUESTIONS.length,elapsed:elapsed});}catch(e){}
   document.getElementById('score-panel').style.display='block';
   document.getElementById('unansMsg').innerHTML='';
   document.querySelector('.btn-submit').style.display='none';
