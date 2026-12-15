@@ -139,6 +139,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
   <button class="btn-submit" onclick="submitQuiz()">交卷對答案</button>
   <button id="resetBtn" onclick="resetQuiz()">🔄 重新作答</button>
 </div>
+<script src="../tracker.js"></script>
 <script>
 const QUESTIONS = [
   {q:`蔣經國擔任中華民國總統的後期，對臺灣政治環境進行變革，下列何者非其任內之措施？`, opts:[`解除戒嚴`, `宣告動員戡亂時期臨時條款廢止`, `廢除黨禁、報禁`, `開放赴中國大陸探親`], ans:1, exp:`【資料依據】中央通訊社，解嚴30週年相關報導（2017年7月14日）；中央通訊社，蔣經國與解嚴、解除報禁黨禁相關報導（2021年4月27日）
@@ -452,6 +453,7 @@ function submitQuiz(forced=false){
   document.getElementById('statWrong').textContent=wrong;
   document.getElementById('statSkip').textContent=skip;
   document.getElementById('statTime').textContent=String(em).padStart(2,'0')+':'+String(es).padStart(2,'0');
+  try{if(window.Tracker)Tracker.save({score:score,correct:correct,wrong:wrong,skip:skip,total:QUESTIONS.length,elapsed:elapsed});}catch(e){}
   document.getElementById('score-panel').style.display='block';
   document.getElementById('unansMsg').innerHTML='';
   document.querySelector('.btn-submit').style.display='none';
