@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>考試小秘書</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#1d3557">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="考試小秘書">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{
+  --bg:#eef1f6; --panel:#ffffff; --panel2:#f3f5f9; --fg:#18202c; --mute:#5d6878; --line:#d5dbe5;
+  --ink:#1d3557; --ink-fg:#f4f7fb; --seal:#c8392b; --seal-soft:#f7dcd8;
+  --ok:#1f7a4d; --ok-soft:#d9efe3; --mid:#2a5fa8; --mid-soft:#dce8f7; --low:#b4382b; --low-soft:#f6dcd8;
+  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,sans-serif;
+  --f-num:"Space Grotesk","SF Pro Display",system-ui,-apple-system,"Noto Sans TC",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0c1118; --panel:#161d27; --panel2:#1d2531; --fg:#e8edf4; --mute:#97a3b4; --line:#2b3544;
+  --ink:#2c4a78; --ink-fg:#f4f7fb; --seal:#ee6a5a; --seal-soft:#43201c;
+  --ok:#5fd19a; --ok-soft:#173528; --mid:#7fb1f0; --mid-soft:#1b2c44; --low:#f08a7d; --low-soft:#3d2320; color-scheme:dark}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55}
+button,a.btn{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
+.app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;
+  padding:max(16px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) calc(84px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.hd{margin-bottom:12px}
+.app-name{font-size:20px;font-weight:700}
+.sub{font-size:12.5px;color:var(--mute)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.card h3{margin:0 0 4px;font-size:15.5px}
+.eyebrow{font-size:11.5px;letter-spacing:.06em;color:var(--mute);font-weight:700}
+.muted{color:var(--mute);font-size:13px;margin:0}
+.count{background:var(--ink);color:var(--ink-fg);border-color:var(--ink)}
+.count .eyebrow{color:#b9c8de}
+.count .big{display:flex;align-items:baseline;gap:6px;margin:2px 0 8px}
+.count .num{font-family:var(--f-num);font-size:68px;line-height:1;font-weight:700;letter-spacing:-.02em}
+.count .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;border-top:1px solid rgba(255,255,255,.2);padding-top:10px}
+.count .two b{display:block;font-size:11.5px;color:#b9c8de;font-weight:500}
+.alert{background:var(--seal-soft);border:1px solid var(--seal);color:var(--fg);border-radius:14px;padding:11px 13px;margin-bottom:12px;font-size:14px}
+.alert b{color:var(--seal)}
+.alert div+div{margin-top:3px}
+.todo{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.todo label{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;background:var(--panel2);border-radius:10px;cursor:pointer;font-size:14px}
+.todo input{margin-top:3px;accent-color:var(--seal);width:17px;height:17px;flex:none}
+.todo input:checked+span{text-decoration:line-through;color:var(--mute)}
+.pg{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--panel);text-decoration:none;color:inherit}
+.ring{position:relative;width:96px;height:96px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .t{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-family:var(--f-num);font-weight:700;font-size:22px;line-height:1}
+.ring .t small{font-size:11px;color:var(--mute);font-weight:500;font-family:var(--f-body);margin-top:3px}
+.kv{display:grid;gap:3px;font-size:13.5px;min-width:0;flex:1}
+.kv div{display:flex;justify-content:space-between;gap:10px}
+.kv b{font-family:var(--f-num)}
+.seg{display:flex;gap:6px;margin-bottom:12px}
+.seg button{border:1px solid var(--line);background:var(--panel);padding:5px 15px;border-radius:99px;font-size:14px}
+.seg button.on{background:var(--ink);color:var(--ink-fg);border-color:var(--ink)}
+.tl{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line);display:grid;gap:10px}
+.ev{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px 12px;position:relative}
+.ev::before{content:"";position:absolute;left:-22px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--line);border:2px solid var(--bg)}
+.ev.next::before{background:var(--seal)}
+.ev.past{opacity:.55}
+.ev .row{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ev h4{margin:0;font-size:15px}
+.tag{font-size:11.5px;padding:0 8px;border-radius:99px;background:var(--panel2);color:var(--mute);white-space:nowrap}
+.ev .when{font-family:var(--f-num);font-size:13.5px;margin:2px 0 6px}
+.ev .rem{display:inline-flex;gap:6px;align-items:center;font-size:12.5px;font-weight:700;color:var(--seal);background:var(--seal-soft);padding:1px 10px;border-radius:99px}
+.ev.past .rem,.ev .rem.gone{color:var(--mute);background:var(--panel2)}
+.ev .do{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.sum{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.sum b{font-family:var(--f-num);font-size:22px}
+.pbar{height:8px;background:var(--panel2);border-radius:5px;overflow:hidden;margin-bottom:10px}
+.pbar i{display:block;height:100%;background:var(--ink);border-radius:5px}
+.mx{display:grid;gap:4px;align-items:center}
+.mx .gh{font-size:11.5px;font-weight:700;text-align:center;color:var(--ink-fg);background:var(--ink);border-radius:6px;padding:1px 0}
+.mx .sh{font-size:11.5px;text-align:center;color:var(--mute)}
+.mx .yr{font-family:var(--f-num);font-size:13.5px;font-weight:700;line-height:1.1}
+.mx .yr small{display:block;font-family:var(--f-body);font-weight:400;font-size:10.5px;color:var(--mute)}
+.cell{height:38px;border-radius:9px;border:1.5px dashed var(--line);background:transparent;display:grid;place-content:center;position:relative;padding:0;color:var(--mute)}
+.cell.na{border:1.5px solid var(--line);background:var(--panel2);color:var(--mute);opacity:.7;font-size:11px}
+.cell.d{border:1.5px solid transparent;font-family:var(--f-num);font-weight:700;font-size:14.5px}
+.cell.hi{background:var(--ok-soft);color:var(--ok)}.cell.md{background:var(--mid-soft);color:var(--mid)}.cell.lo{background:var(--low-soft);color:var(--low)}
+.cell i{position:absolute;right:2px;bottom:0;font-style:normal;font-size:9.5px;font-weight:500}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:4px}
+.legend em{width:12px;height:12px;border-radius:4px;display:inline-block}
+.btn{display:block;text-align:center;text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:10px 14px;border-radius:10px;font-weight:500;width:100%;margin-top:8px}
+.btn.pri{background:var(--ink);color:var(--ink-fg);border-color:var(--ink);font-weight:700}
+.btn.warn{color:var(--low)}
+.row2{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.row2:first-of-type{border-top:0}
+ol.how{margin:6px 0 0;padding-left:18px;font-size:13.5px;color:var(--mute)}
+.tabs{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);background:var(--panel);border-top:1px solid var(--line);padding:6px 4px calc(8px + env(safe-area-inset-bottom))}
+.tabs a{display:grid;justify-items:center;gap:1px;font-size:11.5px;color:var(--mute);padding:4px 0;text-decoration:none}
+.tabs svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs a.on{color:var(--ink);font-weight:700}
+@media (prefers-color-scheme:dark){.tabs a.on{color:var(--fg)}}
+.shade{position:fixed;inset:0;background:rgba(10,16,26,.5);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.shade.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;background:var(--panel);border-radius:22px 22px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .25s;z-index:21;max-height:82vh;overflow:auto}
+.sheet.on{transform:none}
+.sheet h3{margin:0 0 2px;font-size:17px}
+.att{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-radius:9px;background:var(--panel2);margin-top:6px;font-size:13.5px}
+.att b{font-family:var(--f-num)}
+.att button{border:0;background:transparent;color:var(--mute);font-size:12px;text-decoration:underline;padding:0 0 0 6px}
+.avg{display:flex;gap:10px;align-items:baseline;margin:8px 0 4px}
+.avg b{font-family:var(--f-num);font-size:36px;line-height:1}
+.toast{position:fixed;left:14px;right:14px;max-width:452px;margin:0 auto;top:max(12px,env(safe-area-inset-top));background:var(--fg);color:var(--bg);border-radius:12px;padding:10px 14px;font-size:14px;z-index:30;transform:translateY(-160%);transition:transform .25s}
+.toast.on{transform:none}
+.hide{display:none!important}
+@media(prefers-reduced-motion:reduce){.sheet,.toast,.shade{transition:none}}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<nav class="tabs" id="tabs">
+  <a href="#home" data-v="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>首頁</a>
+  <a href="#sched" data-v="sched"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>日程</a>
+  <a href="#prog" data-v="prog"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 17l2 2 4-4"/></svg>題庫進度</a>
+  <a href="#set" data-v="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>設定</a>
+</nav>
+<div class="shade" id="shade"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../tracker.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var WK='日一二三四五六', BASE='../';
+function D(y,m,d){return new Date(y,m-1,d)}
+function today(){var n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())}
+function dayDiff(a,b){return Math.round((a-b)/864e5)}
+function md(d){return (d.getMonth()+1)+'/'+d.getDate()+'（'+WK[d.getDay()]+'）'}
+function ymd(d){return d.getFullYear()+'/'+md(d)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function lsGet(k,def){try{var v=JSON.parse(localStorage.getItem(k));return v==null?def:v}catch(e){return def}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+
+/* ---------- 日程（來源：觀光署 116 年重要日程；年份為西元，民國 115＝2026、116＝2027）---------- */
+var EV=[
+ {id:1,n:'簡章公布',tag:'公告',who:'all',s:D(2026,11,16),w:'',todo:['下載簡章，確認報考資格、費用與考科']},
+ {id:2,n:'筆試報名與繳費',tag:'報名',who:'all',s:D(2026,12,1),e:D(2026,12,10),w:'12/1 10:00 起至 12/10 17:00 止',todo:['先註冊報名網站帳號','備妥報名資料（以簡章為準）','確認繳費方式；領隊與導遊都要報']},
+ {id:3,n:'筆試入場通知書',tag:'通知書',who:'all',s:D(2027,2,19),e:D(2027,3,7),w:'2/19 10:00 起至 3/7 15:00 止',todo:['線上下載並列印入場通知書','登入系統查詢試場']},
+ {id:4,n:'筆試・領隊人員',tag:'考試',who:'L',s:D(2027,3,6),w:'外語領隊、華語領隊',todo:['確認交通與到場時間','準備證件與文具']},
+ {id:5,n:'筆試・導遊人員',tag:'考試',who:'G',s:D(2027,3,7),w:'外語導遊、華語導遊',todo:['確認交通與到場時間','準備證件與文具']},
+ {id:6,n:'筆試成績公布',tag:'成績',who:'all',s:D(2027,4,27),w:'',todo:['上網查成績','外語導遊評估是否報名口試']},
+ {id:7,n:'外語導遊口試報名',tag:'報名',who:'G',s:D(2027,4,27),e:D(2027,5,4),w:'4/27 10:00 起至 5/4 17:00 止',todo:['筆試通過者報名並繳費（以簡章為準）']},
+ {id:8,n:'口試入場通知書',tag:'通知書',who:'G',s:D(2027,5,14),e:D(2027,5,23),w:'5/14 10:00 起至 5/23 15:00 止',todo:['下載並列印入場通知書','登入系統查詢試場']},
+ {id:9,n:'外語導遊口試',tag:'考試',who:'G',s:D(2027,5,22),e:D(2027,5,23),w:'',todo:['複習口試','確認交通與時間']},
+ {id:10,n:'口試成績公布',tag:'成績',who:'G',s:D(2027,6,10),w:'',todo:['上網查詢口試成績']}
+];
+EV.forEach(function(e){e.r=new Date(e.s.getTime()-7*864e5)});
+var EXAM_L=D(2027,3,6), EXAM_G=D(2027,3,7), START=D(2026,11,1), GOAL=D(2027,2,27);
+
+/* ---------- 題庫清單：讀取題庫首頁的卡片 ---------- */
+var COLS=[['leader','P','實務','實'],['leader','F','法規','法'],['leader','R','資源','資'],['leader','E','英語','英'],
+          ['guide','P','實務','實'],['guide','F','法規','法'],['guide','R','資源','資'],['guide','E','英語','英']];
+function kindOf(t){return /實務/.test(t)?'P':/法規/.test(t)?'F':/資源/.test(t)?'R':/英語/.test(t)?'E':null}
+var PAPERS=lsGet('tgq.papers',[]);   // {id,year,role,kind,title,href}
+var AVAIL=lsGet('tgq.avail',{});     // id -> true/false
+function parseIndex(html){
+  var doc=new DOMParser().parseFromString(html,'text/html'), out=[];
+  $$('.year-section',doc).forEach(function(sec){
+    var year=+sec.getAttribute('data-year');
+    $$('a.card',sec).forEach(function(a){
+      var href=a.getAttribute('href'), titleEl=a.querySelector('.card-title'), title=titleEl?titleEl.textContent.trim():'';
+      var kind=kindOf(title), role=a.getAttribute('data-role');
+      if(href&&kind&&role) out.push({id:href.replace(/^\.\//,''),year:year,role:role,kind:kind,title:title,href:href});
+    });
+  });
+  return out;
+}
+function loadPapers(){
+  return fetch(BASE+'index.html',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+    var p=parseIndex(t); if(p.length){PAPERS=p;lsSet('tgq.papers',p)}
+  }).catch(function(){});
+}
+function checkAvail(){
+  var jobs=PAPERS.map(function(p){
+    return fetch(BASE+p.href,{method:'HEAD',cache:'no-cache'}).then(function(r){
+      if(r.status===404)AVAIL[p.id]=false; else if(r.ok)AVAIL[p.id]=true;
+    }).catch(function(){});
+  });
+  return Promise.all(jobs).then(function(){lsSet('tgq.avail',AVAIL)});
+}
+function isAvail(id){return AVAIL[id]!==false}
+function paperAt(year,col){
+  for(var i=0;i<PAPERS.length;i++){var p=PAPERS[i];if(p.year===year&&p.role===col[0]&&p.kind===col[1])return p}
+  return null;
+}
+var YEARS=function(){var s={};PAPERS.forEach(function(p){s[p.year]=1});var a=Object.keys(s).map(Number).sort(function(a,b){return b-a});return a.length?a:[115,114,113,112,111,110,109,108,107,106]};
+
+/* ---------- 成績 ---------- */
+function byPaper(){var m={};Tracker.load().attempts.forEach(function(a){(m[a.paper]=m[a.paper]||[]).push(a)});
+  Object.keys(m).forEach(function(k){m[k].sort(function(x,y){return x.ts-y.ts})});return m}
+function stat(l){if(!l||!l.length)return null;var s=0;l.forEach(function(a){s+=a.score});return {n:l.length,avg:s/l.length}}
+function band(v){return v>=80?'hi':v>=60?'md':'lo'}
+function fmtTime(ts){var d=new Date(ts);return (d.getMonth()+1)+'/'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+function summary(){
+  var m=byPaper(), ids=PAPERS.map(function(p){return p.id}), done=0, availN=0, n=0, sum=0, week=0, wk={};
+  var now=Date.now();
+  PAPERS.forEach(function(p){if(isAvail(p.id))availN++});
+  ids.forEach(function(id){if(m[id]&&m[id].length)done++});
+  Tracker.load().attempts.forEach(function(a){if(ids.indexOf(a.paper)<0)return;n++;sum+=a.score;if(now-a.ts<7*864e5)wk[a.paper]=1});
+  week=Object.keys(wk).length;
+  var total=PAPERS.length||80, weeks=Math.max(dayDiff(GOAL,today())/7,0.1);
+  return {done:done,availN:availN,total:total,n:n,avg:n?sum/n:0,week:week,per:Math.ceil((total-done)/weeks)};
+}
+
+/* ---------- 畫面 ---------- */
+var view='home', fs='all', fp='all';
+function todoState(){return lsGet('tgq.todo',{})}
+function home(){
+  var t=today(), dl=dayDiff(EXAM_L,t), dg=dayDiff(EXAM_G,t), s=summary();
+  var upcoming=EV.filter(function(e){return dayDiff(e.s,t)>=0});
+  var active=upcoming.filter(function(e){return dayDiff(e.r,t)<=0 && dayDiff(e.s,t)<=7});
+  var nx=upcoming[0], ts=todoState();
+  function dayTxt(n){return n>0?'還有 '+n+' 天':n===0?'就是今天':'已過'}
+  var h='<div class="hd"><div class="app-name">考試小秘書</div><div class="sub">116年導遊人員及領隊人員評量測驗</div></div>';
+  if(active.length) h+='<div class="alert" role="alert">'+active.map(function(e){return '<div>⏰ <b>'+esc(e.n)+'</b>：'+md(e.s)+'，'+dayTxt(dayDiff(e.s,t))+'</div>'}).join('')+'</div>';
+  h+='<section class="card count"><div class="eyebrow">距離筆試</div>'+
+     (dl>=0?'<div class="big"><span class="num">'+dl+'</span><span>天</span></div>':'<div class="big"><span class="num" style="font-size:34px">已結束</span></div>')+
+     '<div class="two"><div><b>領隊人員</b>'+ymd(EXAM_L)+'</div><div><b>導遊人員'+(dg>=0?'（還有 '+dg+' 天）':'')+'</b>'+ymd(EXAM_G)+'</div></div></section>';
+  if(nx){
+    var left=dayDiff(nx.r,t), saved=ts[nx.id]||[];
+    h+='<section class="card"><div class="eyebrow">下一個重要日期</div><h3>'+esc(nx.n)+'：'+md(nx.s)+'（'+dayTxt(dayDiff(nx.s,t))+'）</h3>'+
+       '<p class="muted">'+(nx.w?esc(nx.w)+'。':'')+(left>0?'前一週提醒：'+md(nx.r)+'，還有 '+left+' 天':'已進入前一週提醒期')+'</p>'+
+       '<ul class="todo">'+nx.todo.map(function(x,i){return '<li><label><input type="checkbox" data-ev="'+nx.id+'" data-i="'+i+'"'+(saved.indexOf(i)>=0?' checked':'')+'><span>'+esc(x)+'</span></label></li>'}).join('')+'</ul></section>';
+  }
+  var C=2*Math.PI*40, ratio=s.availN?s.done/s.availN:0;
+  h+='<a class="card pg" href="#prog"><div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="var(--panel2)" stroke-width="11"/><circle cx="50" cy="50" r="40" fill="none" stroke="var(--ink)" stroke-width="11" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-Math.min(1,ratio)))+'"/></svg><div class="t">'+s.done+'/'+s.availN+'<small>已上線份數</small></div></div>'+
+     '<div class="kv"><div><span>全部試卷</span><b>'+s.total+' 份</b></div><div><span>準備中</span><b>'+(s.total-s.availN)+' 份</b></div><div><span>累計作答</span><b>'+s.n+' 次</b></div><div><span>全部平均</span><b>'+(s.n?s.avg.toFixed(1)+' 分':'—')+'</b></div><div><span>近 7 天</span><b>'+s.week+' 份</b></div></div></a>'+
+     '<p class="muted" style="padding:0 4px">若 80 份要在 '+md(GOAL)+' 前都做過一次，平均每週約需 <b>'+s.per+'</b> 份。</p>';
+  return h;
+}
+function sched(){
+  var t=today(), list=EV.filter(function(e){return fs==='all'||e.who==='all'||e.who===fs});
+  var nx=EV.filter(function(e){return dayDiff(e.s,t)>=0})[0];
+  return '<div class="hd"><div class="app-name">重要日程</div><div class="sub">每項日期自動算出「前一週」提醒日</div></div>'+
+  '<div class="seg" id="segS">'+[['all','全部'],['L','領隊'],['G','導遊']].map(function(x){return '<button data-f="'+x[0]+'" class="'+(fs===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>'+
+  '<ol class="tl">'+list.map(function(e){
+    var past=dayDiff(e.s,t)<0&&!(e.e&&dayDiff(e.e,t)>=0), left=dayDiff(e.r,t);
+    var when=md(e.s)+(e.e&&!/起/.test(e.w)?' ～ '+md(e.e):'');
+    return '<li class="ev'+(e===nx?' next':'')+(past?' past':'')+'"><div class="row"><h4>'+esc(e.n)+'</h4><span class="tag">'+e.tag+(e.who==='G'?'・導遊':e.who==='L'?'・領隊':'')+'</span></div>'+
+      '<div class="when">'+when+'</div>'+(e.w?'<p class="muted">'+esc(e.w)+'</p>':'')+
+      '<span class="rem'+(left<0?' gone':'')+'">⏰ '+md(e.r)+' 提醒'+(left<0?'（已過）':left===0?'・就是今天':left<=14?'・還有 '+left+' 天':'')+'</span>'+
+      '<p class="do">'+e.todo.map(esc).join('、')+'</p></li>'}).join('')+'</ol>'+
+  '<p class="muted" style="margin-top:12px">日程如有異動，以交通部觀光署公告及簡章為準。</p>';
+}
+function prog(){
+  var m=byPaper(), s=summary(), cols=COLS.filter(function(c){return fp==='all'||c[0]===fp}), g=cols.length, yrs=YEARS();
+  var head='<span></span>'+(fp==='all'?'<span class="gh" style="grid-column:span 4">領隊</span><span class="gh" style="grid-column:span 4">導遊</span>':'<span class="gh" style="grid-column:span 4">'+(fp==='leader'?'領隊':'導遊')+'</span>');
+  var rows=yrs.map(function(y){
+    var dn=0, cells=cols.map(function(c){
+      var p=paperAt(y,c); if(!p) return '<span class="cell na" aria-label="'+y+'年沒有這一科">–</span>';
+      var st=stat(m[p.id]); if(st)dn++;
+      if(st) return '<button class="cell d '+band(st.avg)+'" data-p="'+esc(p.id)+'" aria-label="'+y+'年'+esc(p.title)+'，平均 '+Math.round(st.avg)+' 分，作答 '+st.n+' 次">'+Math.round(st.avg)+(st.n>1?'<i>×'+st.n+'</i>':'')+'</button>';
+      if(!isAvail(p.id)) return '<button class="cell na" data-p="'+esc(p.id)+'" aria-label="'+y+'年'+esc(p.title)+'，題庫準備中">備</button>';
+      return '<button class="cell" data-p="'+esc(p.id)+'" aria-label="'+y+'年'+esc(p.title)+'，尚未作答">·</button>';
+    }).join('');
+    return '<div class="yr">'+y+'<small>'+dn+'/'+g+'</small></div>'+cells;
+  }).join('');
+  return '<div class="hd"><div class="app-name">考古題進度</div><div class="sub">做過就算完成，每次成績都會保留</div></div>'+
+  '<section class="card"><div class="sum"><span class="muted">已上線的試卷，做過幾份</span><span><b>'+s.done+'</b> / '+s.availN+'</span></div><div class="pbar"><i style="width:'+(s.availN?s.done/s.availN*100:0)+'%"></i></div>'+
+  '<div class="muted">全部 '+s.total+' 份，其中 '+(s.total-s.availN)+' 份題庫準備中。累計作答 '+s.n+' 次'+(s.n?'，全部平均 '+s.avg.toFixed(1)+' 分':'')+'。</div></section>'+
+  '<div class="seg" id="segP">'+[['all','全部'],['leader','領隊'],['guide','導遊']].map(function(x){return '<button data-f="'+x[0]+'" class="'+(fp===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>'+
+  '<div class="mx" style="grid-template-columns:46px repeat('+g+',minmax(0,1fr))">'+head+'<span></span>'+cols.map(function(c){return '<span class="sh">'+c[3]+'</span>'}).join('')+rows+'</div>'+
+  '<div class="legend"><span><em style="background:var(--ok-soft)"></em>80 分以上</span><span><em style="background:var(--mid-soft)"></em>60～79</span><span><em style="background:var(--low-soft)"></em>未滿 60</span><span><em style="border:1.5px dashed var(--line)"></em>未作答</span><span><em style="background:var(--panel2);border:1.5px solid var(--line)"></em>備＝準備中</span></div>'+
+  '<p class="muted" style="margin-top:8px">格內數字是平均分，×N 是作答次數。實、法、資、英＝執業實務、執業法規、觀光資源概要、英語。點一格看每次成績。</p>';
+}
+function setv(){
+  var n=Tracker.load().attempts.length;
+  return '<div class="hd"><div class="app-name">設定與備份</div><div class="sub">提醒、備份、安裝方式</div></div>'+
+  '<section class="card"><h3>提醒寫入手機行事曆</h3><p class="muted">一次匯入全部日期。每項日期的前 7 天、前 1 天都會由手機通知，不需要開著網頁。</p><a class="btn pri" href="schedule.ics">下載行事曆檔（.ics）</a></section>'+
+  '<section class="card"><h3>備份你的成績</h3><p class="muted">目前共 '+n+' 筆作答紀錄，存在這支手機的瀏覽器裡。換機或清除瀏覽資料前，請先匯出。</p>'+
+    '<button class="btn" id="bkExport">匯出備份檔</button><button class="btn" id="bkImport">匯入備份檔</button><input type="file" id="bkFile" accept="application/json,.json" class="hide"></section>'+
+  '<section class="card"><h3>兩支手機同步</h3><p class="muted">雲端自動同步尚未開通，會在下一階段加入。在那之前，可用上面的匯出、匯入在兩支手機之間搬移，匯入時不會覆蓋，只會補上缺少的紀錄。</p></section>'+
+  '<section class="card"><h3>安裝到手機桌面</h3><ol class="how"><li>iPhone：用 Safari 開啟本頁，點分享，選「加入主畫面」</li><li>Android：用 Chrome 開啟本頁，點選單，選「安裝應用程式」</li><li>之後都從桌面圖示進來，題庫也從本 App 內的連結開啟，成績才會記在同一處</li></ol></section>'+
+  '<section class="card"><h3>目標</h3><div class="row2"><span>報考類別</span><span>領隊 ＋ 導遊</span></div><div class="row2"><span>題庫完成目標日</span><span>'+ymd(GOAL)+'</span></div><div class="row2"><span>及格線</span><span>60 分</span></div></section>';
+}
+var VIEWS={home:home,sched:sched,prog:prog,set:setv};
+function render(){
+  var app=$('#app'); if(!VIEWS[view])view='home';
+  app.innerHTML=VIEWS[view]();
+  $$('#tabs a').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-v')===view)});
+}
+function route(){var h=location.hash.replace('#','');var changed=view!==h;view=VIEWS[h]?h:'home';closeSheet();render();if(changed)window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+
+/* ---------- 互動 ---------- */
+function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('on')},2400)}
+function openSheet(id){
+  var p=PAPERS.filter(function(x){return x.id===id})[0]; if(!p)return;
+  var l=byPaper()[id]||[], st=stat(l), name=p.year+'年 '+(p.role==='leader'?'領隊':'導遊')+p.title.replace(/^(領隊|導遊)/,'');
+  var h='<h3>'+esc(name)+'</h3>';
+  if(!isAvail(id)&&!l.length){
+    h+='<p class="muted">題庫準備中。這份試卷上線後會自動變成可以作答。</p>';
+  } else {
+    h+='<p class="muted">'+(st?'已作答 '+st.n+' 次':'還沒做過這一份')+'</p>';
+    if(st) h+=st.n>=2?'<div class="avg"><b>'+st.avg.toFixed(1)+'</b><span>平均分（'+st.n+' 次）</span></div>':'<div class="avg"><b>'+l[0].score+'</b><span>第 1 次成績。再做一次就會算出平均</span></div>';
+    h+=l.map(function(a,i){return '<div class="att"><span>第 '+(i+1)+' 次・'+fmtTime(a.ts)+'</span><span>用時 '+Tracker.mmss(a.elapsed||0)+'　<b>'+a.score+' 分</b><button data-del="'+esc(a.id)+'">刪除</button></span></div>'}).join('');
+    h+='<a class="btn pri" href="'+BASE+esc(p.href)+'">'+(st?'再做一次':'開始作答')+'</a>';
+  }
+  h+='<button class="btn" id="sheetClose">關閉</button>';
+  $('#sheet').innerHTML=h; $('#shade').classList.add('on'); $('#sheet').classList.add('on'); $('#sheet').dataset.id=id;
+}
+function closeSheet(){$('#shade').classList.remove('on');$('#sheet').classList.remove('on')}
+$('#shade').addEventListener('click',closeSheet);
+$('#sheet').addEventListener('click',function(e){
+  if(e.target.closest('#sheetClose')){closeSheet();return}
+  var d=e.target.closest('[data-del]');
+  if(d){
+    if(d.dataset.sure){Tracker.remove(d.dataset.del);var id=$('#sheet').dataset.id;render();openSheet(id);toast('已刪除這筆紀錄')}
+    else{d.dataset.sure='1';d.textContent='再按一次刪除';d.style.color='var(--low)'}
+  }
+});
+$('#app').addEventListener('click',function(e){
+  var t=e.target;
+  var f=t.closest('#segS button'); if(f){fs=f.dataset.f;render();return}
+  var g=t.closest('#segP button'); if(g){fp=g.dataset.f;render();return}
+  var c=t.closest('[data-p]'); if(c){openSheet(c.dataset.p);return}
+  if(t.closest('#bkExport')){exportData();return}
+  if(t.closest('#bkImport')){$('#bkFile').click();return}
+});
+$('#app').addEventListener('change',function(e){
+  var k=e.target;
+  if(k.matches('.todo input')){
+    var ts=todoState(), id=k.dataset.ev, i=+k.dataset.i, a=ts[id]||[];
+    a=a.filter(function(x){return x!==i}); if(k.checked)a.push(i); ts[id]=a; lsSet('tgq.todo',ts);
+  } else if(k.id==='bkFile'&&k.files&&k.files[0]){
+    var r=new FileReader();
+    r.onload=function(){
+      try{var d=JSON.parse(r.result);var added=Tracker.merge(d.attempts);if(d.todo){var cur=todoState();Object.keys(d.todo).forEach(function(x){if(!cur[x])cur[x]=d.todo[x]});lsSet('tgq.todo',cur)}
+        toast('匯入完成，新增 '+added+' 筆紀錄');render()}catch(err){toast('這個檔案無法讀取，請選擇先前匯出的備份檔')}
+    };
+    r.readAsText(k.files[0]); k.value='';
+  }
+});
+function exportData(){
+  var data={app:'tgq-secretary',exported:new Date().toISOString(),attempts:Tracker.load().attempts,todo:todoState()};
+  var blob=new Blob([JSON.stringify(data,null,1)],{type:'application/json'}), a=document.createElement('a'), n=new Date();
+  a.href=URL.createObjectURL(blob); a.download='考試小秘書備份_'+n.getFullYear()+('0'+(n.getMonth()+1)).slice(-2)+('0'+n.getDate()).slice(-2)+'.json';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+  toast('已匯出備份檔，請確認它已儲存到手機');
+}
+
+/* ---------- 啟動 ---------- */
+if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(function(){})}
+route();
+loadPapers().then(function(){render();return checkAvail()}).then(render);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)render()});
+window.addEventListener('pageshow',function(e){if(e.persisted)render()});
+})();
+</script>
+</body>
+</html>
