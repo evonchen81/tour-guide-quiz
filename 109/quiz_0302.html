@@ -140,6 +140,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
   <button class="btn-submit" onclick="submitQuiz()">交卷對答案</button>
   <button id="resetBtn" onclick="resetQuiz()">🔄 重新作答</button>
 </div>
+<script src="../tracker.js"></script>
 <script>
 const QUESTIONS = [
   {q:`西元 1941 年，臺灣人林阿生受臺灣殖民政府徵召，前往海南島。他的身分最可能是下列那一項？`, opts:[`少年工`, `志願兵`, `義勇隊隊員`, `軍伕`], ans:3, exp:`【資料依據】國家圖書館:海南臺人返鄉(總督府徵調海南島人力,多為軍屬)；國家臺灣文學館資料庫:軍夫時期1937.07–1941.02、志願兵時期1941.12–1944.09；客家委員會:太平洋戰爭紀念(1942年實施陸軍特別志願兵)
@@ -473,6 +474,7 @@ function submitQuiz(forced=false){
   document.getElementById('statWrong').textContent=wrong;
   document.getElementById('statSkip').textContent=skip;
   document.getElementById('statTime').textContent=String(em).padStart(2,'0')+':'+String(es).padStart(2,'0');
+  try{if(window.Tracker)Tracker.save({score:score,correct:correct,wrong:wrong,skip:skip,total:QUESTIONS.length,elapsed:elapsed});}catch(e){}
   document.getElementById('score-panel').style.display='block';
   document.getElementById('unansMsg').innerHTML='';
   document.querySelector('.btn-submit').style.display='none';
