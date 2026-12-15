@@ -67,6 +67,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .ev{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px 12px;position:relative}
 .ev::before{content:"";position:absolute;left:-22px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--line);border:2px solid var(--bg)}
 .ev.next::before{background:var(--seal)}
+.ev.rule{background:var(--panel2);border-style:dashed}
+.ev.rule::before{display:none}
+.ev.rule .rl{margin-top:8px;font-size:13.5px}
+.ev.rule .rl b{display:block;font-size:14px}
+.ev.rule ul{margin:2px 0 0;padding-left:18px;color:var(--mute)}
+.ev.rule .muted{margin-top:8px;font-size:12px}
 .ev.past{opacity:.55}
 .ev .row{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .ev h4{margin:0;font-size:15px}
@@ -264,18 +270,34 @@ function home(){
      '<p class="muted" style="padding:0 4px">若 80 份要在 '+md(GOAL)+' 前都做過一次，平均每週約需 <b>'+s.per+'</b> 份。</p>';
   return h;
 }
+/* 筆試及格標準（使用者提供的整理；正式以簡章為準）。依「領隊／導遊」篩選顯示相關的部分 */
+function passRule(show){
+  if(!show) return '';
+  var S=[
+    {who:'LG', h:{all:'華語領隊／華語導遊（僅筆試 3 科）',L:'華語領隊（僅筆試 3 科）',G:'華語導遊（僅筆試 3 科）'},
+     p:['筆試科目：執業實務、執業法規、觀光資源概要（各 50 題選擇題，滿分 100 分）','及格：3 科平均滿 60 分（總分須達 180 分），且任一科不得為 0 分']},
+    {who:'L', h:{all:'外語領隊（筆試 4 科）',L:'外語領隊（筆試 4 科）'},
+     p:['筆試科目：上述 3 科專業科目＋外國語（80 題選擇題，滿分 100 分）','及格：4 科平均滿 60 分（總分 240 分），外國語單科不得低於 50 分，且任一科不得為 0 分']},
+    {who:'G', h:{all:'外語導遊（筆試 4 科＋口試）',G:'外語導遊（筆試 4 科＋口試）'},
+     p:['第一試（筆試）：門檻與外語領隊相同（4 科平均 60 分、外國語低標 50 分、單科不為 0 分）','第二試（口試）：筆試合格後進入口試，口試成績須達 60 分才算及格']}
+  ].filter(function(x){return fs==='all'||x.who.indexOf(fs)>=0});
+  return '<li class="ev rule"><div class="row"><h4>筆試及格標準</h4><span class="tag">60 分</span></div>'+
+    S.map(function(x){return '<div class="rl"><b>'+x.h[fs]+'</b><ul>'+x.p.map(function(l){return '<li>'+esc(l)+'</li>'}).join('')+'</ul></div>'}).join('')+
+    '<p class="muted">此標準為整理資料，實際以當年度簡章為準。</p></li>';
+}
 function sched(){
   var t=today(), list=EV.filter(function(e){return fs==='all'||e.who==='all'||e.who===fs});
   var nx=EV.filter(function(e){return dayDiff(e.s,t)>=0})[0];
   return '<div class="hd"><div class="app-name">重要日程</div><div class="sub">每項日期自動算出「前一週」提醒日</div></div>'+
   '<div class="seg" id="segS">'+[['all','全部'],['L','領隊'],['G','導遊']].map(function(x){return '<button data-f="'+x[0]+'" class="'+(fs===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>'+
-  '<ol class="tl">'+list.map(function(e){
+  '<ol class="tl">'+list.map(function(e,i){
     var past=dayDiff(e.s,t)<0&&!(e.e&&dayDiff(e.e,t)>=0), left=dayDiff(e.r,t);
     var when=md(e.s)+(e.e&&!/起/.test(e.w)?' ～ '+md(e.e):'');
+    var lastWritten=(e.id===4||e.id===5)&&!list.slice(i+1).some(function(x){return x.id===4||x.id===5});
     return '<li class="ev'+(e===nx?' next':'')+(past?' past':'')+'"><div class="row"><h4>'+esc(e.n)+'</h4><span class="tag">'+e.tag+(e.who==='G'?'・導遊':e.who==='L'?'・領隊':'')+'</span></div>'+
       '<div class="when">'+when+'</div>'+(e.w?'<p class="muted">'+esc(e.w)+'</p>':'')+
       '<span class="rem'+(left<0?' gone':'')+'">⏰ '+md(e.r)+' 提醒'+(left<0?'（已過）':left===0?'・就是今天':left<=14?'・還有 '+left+' 天':'')+'</span>'+
-      '<p class="do">'+e.todo.map(esc).join('、')+'</p></li>'}).join('')+'</ol>'+
+      '<p class="do">'+e.todo.map(esc).join('、')+'</p></li>'+passRule(lastWritten)}).join('')+'</ol>'+
   '<p class="muted" style="margin-top:12px">日程如有異動，以交通部觀光署公告及簡章為準。</p>';
 }
 function prog(){
