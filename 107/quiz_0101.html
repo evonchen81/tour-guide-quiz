@@ -139,6 +139,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
   <button class="btn-submit" onclick="submitQuiz()">交卷對答案</button>
   <button id="resetBtn" onclick="resetQuiz()">🔄 重新作答</button>
 </div>
+<script src="../tracker.js"></script>
 <script>
 const QUESTIONS = [
   {q:`解說對象為 12 歲以下的兒童時，下列何種解說方式最不適當？`, opts:[`盡量運用人類三種基本的表達模式：動作、想像與指示`, `由於其吸收能力較大人低，只須選擇其所喜好的部分稀釋解說即可`, `可用有獎問答的方式，來吸引小朋友參與`, `結合行動與幻想來吸引小朋友在角色扮演的遊戲中去了解過去的人事物`], ans:1, exp:`【資料依據】美國國家公園管理局（NPS），Foundations of Interpretation 課程講義（引用 Freeman Tilden《Interpreting Our Heritage》解說六原則）
@@ -423,6 +424,7 @@ function submitQuiz(forced=false){
   document.getElementById('statWrong').textContent=wrong;
   document.getElementById('statSkip').textContent=skip;
   document.getElementById('statTime').textContent=String(em).padStart(2,'0')+':'+String(es).padStart(2,'0');
+  try{if(window.Tracker)Tracker.save({score:score,correct:correct,wrong:wrong,skip:skip,total:QUESTIONS.length,elapsed:elapsed});}catch(e){}
   document.getElementById('score-panel').style.display='block';
   document.getElementById('unansMsg').innerHTML='';
   document.querySelector('.btn-submit').style.display='none';
