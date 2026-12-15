@@ -89,6 +89,25 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .cell.d{border:1.5px solid transparent;font-family:var(--f-num);font-weight:700;font-size:14.5px}
 .cell.hi{background:var(--ok-soft);color:var(--ok)}.cell.md{background:var(--mid-soft);color:var(--mid)}.cell.lo{background:var(--low-soft);color:var(--low)}
 .cell i{position:absolute;right:2px;bottom:0;font-style:normal;font-size:9.5px;font-weight:500}
+.frow{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px}
+.frow .fl{flex:none;width:34px;padding-top:8px;font-size:12.5px;color:var(--mute)}
+.frow .seg{flex:1;flex-wrap:wrap;margin-bottom:0;gap:6px}
+.frow .seg button{min-height:40px;padding:6px 14px;white-space:nowrap}
+.frow .seg#segY{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px;min-width:0}
+.frow .seg#segY::-webkit-scrollbar{display:none}
+.frow .seg#segY button{flex:none}
+.yh{display:flex;justify-content:space-between;align-items:baseline;margin:16px 2px 6px;font-weight:700;font-size:16px}
+.yh small{font-weight:400;font-size:12.5px;color:var(--mute)}
+.pr{display:flex;align-items:center;gap:10px;width:100%;min-height:60px;text-align:left;background:var(--panel);border:1px solid var(--line);border-left-width:6px;border-radius:12px;padding:8px 12px;margin-bottom:8px}
+.pr.leader{border-left-color:#2b5fa8}.pr.guide{border-left-color:#2f9e63}
+.pr .nm{flex:1;min-width:0;font-size:16px;font-weight:700;line-height:1.35}
+.pr .rt{flex:none;display:grid;justify-items:end;line-height:1.2}
+.pr .rt .n{font-size:12.5px;color:var(--mute)}
+.pr .sc{font-family:var(--f-num);font-size:22px;font-weight:700;padding:0 8px;border-radius:8px}
+.pr .sc small{font-family:var(--f-body);font-size:12px;font-weight:500;margin-left:1px}
+.pr .sc.hi{background:var(--ok-soft);color:var(--ok)}.pr .sc.md{background:var(--mid-soft);color:var(--mid)}.pr .sc.lo{background:var(--low-soft);color:var(--low)}
+.pr .nm small{display:block;font-size:12.5px;font-weight:400;color:var(--mute)}
+.pr.na{opacity:.6}
 .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:10px}
 .legend span{display:inline-flex;align-items:center;gap:4px}
 .legend em{width:12px;height:12px;border-radius:4px;display:inline-block}
@@ -176,7 +195,8 @@ function parseIndex(html){
     $$('a.card',sec).forEach(function(a){
       var href=a.getAttribute('href'), titleEl=a.querySelector('.card-title'), title=titleEl?titleEl.textContent.trim():'';
       var kind=kindOf(title), role=a.getAttribute('data-role');
-      if(href&&kind&&role) out.push({id:href.replace(/^\.\//,''),year:year,role:role,kind:kind,title:title,href:href});
+      var bd=a.querySelector('.card-badge'), tag=bd?bd.textContent.trim():'';
+      if(href&&kind&&role) out.push({id:href.replace(/^\.\//,''),year:year,role:role,kind:kind,title:title,tag:tag,href:href});
     });
   });
   return out;
@@ -219,7 +239,7 @@ function summary(){
 }
 
 /* ---------- 畫面 ---------- */
-var view='home', fs='all', fp='all';
+var view='home', fs='all', fp='all', fy='all', fk='all';
 function todoState(){return lsGet('tgq.todo',{})}
 function home(){
   var t=today(), dl=dayDiff(EXAM_L,t), dg=dayDiff(EXAM_G,t), s=summary();
@@ -259,25 +279,32 @@ function sched(){
   '<p class="muted" style="margin-top:12px">日程如有異動，以交通部觀光署公告及簡章為準。</p>';
 }
 function prog(){
-  var m=byPaper(), s=summary(), cols=COLS.filter(function(c){return fp==='all'||c[0]===fp}), g=cols.length, yrs=YEARS();
-  var head='<span></span>'+(fp==='all'?'<span class="gh" style="grid-column:span 4">領隊</span><span class="gh" style="grid-column:span 4">導遊</span>':'<span class="gh" style="grid-column:span 4">'+(fp==='leader'?'領隊':'導遊')+'</span>');
-  var rows=yrs.map(function(y){
-    var dn=0, cells=cols.map(function(c){
-      var p=paperAt(y,c); if(!p) return '<span class="cell na" aria-label="'+y+'年沒有這一科">–</span>';
+  var m=byPaper(), s=summary(), yrs=YEARS();
+  function seg(id,arr,cur){return '<div class="seg" id="'+id+'">'+arr.map(function(x){return '<button data-f="'+x[0]+'" class="'+(String(cur)===String(x[0])?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>'}
+  var yopts=[['all','全部']].concat(yrs.map(function(y){return [y,y+'年']}));
+  var shown=PAPERS.filter(function(p){return (fp==='all'||p.role===fp)&&(fy==='all'||p.year===+fy)&&(fk==='all'||p.kind===fk)});
+  var RO={leader:0,guide:1}, KO={P:0,F:1,R:2,E:3};
+  var body=yrs.map(function(y){
+    var items=shown.filter(function(p){return p.year===y}).sort(function(a,b){return (RO[a.role]-RO[b.role])||(KO[a.kind]-KO[b.kind])});
+    if(!items.length) return '';
+    var dn=0;
+    var rows=items.map(function(p){
       var st=stat(m[p.id]); if(st)dn++;
-      if(st) return '<button class="cell d '+band(st.avg)+'" data-p="'+esc(p.id)+'" aria-label="'+y+'年'+esc(p.title)+'，平均 '+Math.round(st.avg)+' 分，作答 '+st.n+' 次">'+Math.round(st.avg)+(st.n>1?'<i>×'+st.n+'</i>':'')+'</button>';
-      if(!isAvail(p.id)) return '<button class="cell na" data-p="'+esc(p.id)+'" aria-label="'+y+'年'+esc(p.title)+'，題庫準備中">備</button>';
-      return '<button class="cell" data-p="'+esc(p.id)+'" aria-label="'+y+'年'+esc(p.title)+'，尚未作答">·</button>';
+      var na=!st&&!isAvail(p.id);
+      var right=st?'<span class="sc '+band(st.avg)+'">'+Math.round(st.avg)+'<small>分</small></span><span class="n">'+(st.n>1?'平均，':'')+'做過 '+st.n+' 次</span>':'<span class="n">'+(na?'準備中':'還沒做')+'</span>';
+      return '<button class="pr '+p.role+(na?' na':'')+'" data-p="'+esc(p.id)+'"><span class="nm">'+esc(p.title)+(p.tag?'<small>'+esc(p.tag)+'</small>':'')+'</span><span class="rt">'+right+'</span></button>';
     }).join('');
-    return '<div class="yr">'+y+'<small>'+dn+'/'+g+'</small></div>'+cells;
+    return '<div class="yh"><span>'+y+' 年</span><small>做過 '+dn+' / '+items.length+' 份</small></div>'+rows;
   }).join('');
   return '<div class="hd"><div class="app-name">考古題進度</div><div class="sub">做過就算完成，每次成績都會保留</div></div>'+
   '<section class="card"><div class="sum"><span class="muted">已上線的試卷，做過幾份</span><span><b>'+s.done+'</b> / '+s.availN+'</span></div><div class="pbar"><i style="width:'+(s.availN?s.done/s.availN*100:0)+'%"></i></div>'+
   '<div class="muted">全部 '+s.total+' 份，其中 '+(s.total-s.availN)+' 份題庫準備中。累計作答 '+s.n+' 次'+(s.n?'，全部平均 '+s.avg.toFixed(1)+' 分':'')+'。</div></section>'+
-  '<div class="seg" id="segP">'+[['all','全部'],['leader','領隊'],['guide','導遊']].map(function(x){return '<button data-f="'+x[0]+'" class="'+(fp===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>'+
-  '<div class="mx" style="grid-template-columns:46px repeat('+g+',minmax(0,1fr))">'+head+'<span></span>'+cols.map(function(c){return '<span class="sh">'+c[3]+'</span>'}).join('')+rows+'</div>'+
-  '<div class="legend"><span><em style="background:var(--ok-soft)"></em>80 分以上</span><span><em style="background:var(--mid-soft)"></em>60～79</span><span><em style="background:var(--low-soft)"></em>未滿 60</span><span><em style="border:1.5px dashed var(--line)"></em>未作答</span><span><em style="background:var(--panel2);border:1.5px solid var(--line)"></em>備＝準備中</span></div>'+
-  '<p class="muted" style="margin-top:8px">格內數字是平均分，×N 是作答次數。實、法、資、英＝執業實務、執業法規、觀光資源概要、英語。點一格看每次成績。</p>';
+  '<div class="frow"><span class="fl">身份</span>'+seg('segP',[['all','全部'],['leader','領隊'],['guide','導遊']],fp)+'</div>'+
+  '<div class="frow"><span class="fl">年份</span>'+seg('segY',yopts,fy)+'</div>'+
+  '<div class="frow"><span class="fl">科別</span>'+seg('segK',[['all','全部'],['P','實務'],['F','法規'],['R','資源'],['E','英語']],fk)+'</div>'+
+  (body||'<p class="muted" style="margin:18px 2px">沒有符合條件的試卷，請換一個篩選。</p>')+
+  '<div class="legend"><span><em style="background:var(--ok-soft)"></em>80 分以上</span><span><em style="background:var(--mid-soft)"></em>60～79</span><span><em style="background:var(--low-soft)"></em>未滿 60</span></div>'+
+  '<p class="muted" style="margin-top:8px">分數是這份試卷的平均分（只做過一次就是那次的分數）。左側藍色是領隊、綠色是導遊。點一份可以看每次成績，或開始作答。</p>';
 }
 function setv(){
   var n=Tracker.load().attempts.length;
@@ -302,7 +329,7 @@ window.addEventListener('hashchange',route);
 function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('on')},2400)}
 function openSheet(id){
   var p=PAPERS.filter(function(x){return x.id===id})[0]; if(!p)return;
-  var l=byPaper()[id]||[], st=stat(l), name=p.year+'年 '+(p.role==='leader'?'領隊':'導遊')+p.title.replace(/^(領隊|導遊)/,'');
+  var l=byPaper()[id]||[], st=stat(l), name=p.year+'年 '+p.title+(p.tag?'（'+p.tag+'）':'');
   var h='<h3>'+esc(name)+'</h3>';
   if(!isAvail(id)&&!l.length){
     h+='<p class="muted">題庫準備中。這份試卷上線後會自動變成可以作答。</p>';
@@ -329,6 +356,8 @@ $('#app').addEventListener('click',function(e){
   var t=e.target;
   var f=t.closest('#segS button'); if(f){fs=f.dataset.f;render();return}
   var g=t.closest('#segP button'); if(g){fp=g.dataset.f;render();return}
+  var gy=t.closest('#segY button'); if(gy){fy=gy.dataset.f;render();return}
+  var gk=t.closest('#segK button'); if(gk){fk=gk.dataset.f;render();return}
   var c=t.closest('[data-p]'); if(c){openSheet(c.dataset.p);return}
   if(t.closest('#bkExport')){exportData();return}
   if(t.closest('#bkImport')){$('#bkFile').click();return}
