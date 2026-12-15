@@ -140,6 +140,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
   <button class="btn-submit" onclick="submitQuiz()">交卷對答案</button>
   <button id="resetBtn" onclick="resetQuiz()">🔄 重新作答</button>
 </div>
+<script src="../tracker.js"></script>
 <script>
 const QUESTIONS = [
   {q:`「初，半線初闢，平原萬頃，溪流分注，而農功未啟，荒穢於鹿豕之鄉。五十八年，世榜集流民，以開東螺之野，並引濁水歧流以溉。」後來開鑿完成的這條水圳為何？`, opts:[`大安圳`, `大甲圳`, `鳳山圳`, `八堡圳`], ans:3, exp:`【資料依據】農業部:八堡圳；師大地理課程文件(非官方)
@@ -609,6 +610,7 @@ function submitQuiz(forced=false){
   document.getElementById('statWrong').textContent=wrong;
   document.getElementById('statSkip').textContent=skip;
   document.getElementById('statTime').textContent=String(em).padStart(2,'0')+':'+String(es).padStart(2,'0');
+  try{if(window.Tracker)Tracker.save({score:score,correct:correct,wrong:wrong,skip:skip,total:QUESTIONS.length,elapsed:elapsed});}catch(e){}
   document.getElementById('score-panel').style.display='block';
   document.getElementById('unansMsg').innerHTML='';
   document.querySelector('.btn-submit').style.display='none';

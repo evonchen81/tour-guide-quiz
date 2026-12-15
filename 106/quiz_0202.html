@@ -140,6 +140,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
   <button class="btn-submit" onclick="submitQuiz()">交卷對答案</button>
   <button id="resetBtn" onclick="resetQuiz()">🔄 重新作答</button>
 </div>
+<script src="../tracker.js"></script>
 <script>
 const QUESTIONS = [
   {q:`依導遊人員管理規則規定，導遊人員執行業務時，其執業證應如何佩掛？`, opts:[`佩掛於衣袖明顯處`, `佩掛於胸前明顯處`, `佩掛於腰際明顯處`, `佩掛於隨身背包`], ans:1, exp:`【法條依據】導遊人員管理規則第38條
@@ -390,6 +391,7 @@ function submitQuiz(forced=false){
   document.getElementById('statWrong').textContent=wrong;
   document.getElementById('statSkip').textContent=skip;
   document.getElementById('statTime').textContent=String(em).padStart(2,'0')+':'+String(es).padStart(2,'0');
+  try{if(window.Tracker)Tracker.save({score:score,correct:correct,wrong:wrong,skip:skip,total:QUESTIONS.length,elapsed:elapsed});}catch(e){}
   document.getElementById('score-panel').style.display='block';
   document.getElementById('unansMsg').innerHTML='';
   document.querySelector('.btn-submit').style.display='none';

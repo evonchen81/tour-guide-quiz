@@ -139,6 +139,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
   <button class="btn-submit" onclick="submitQuiz()">交卷對答案</button>
   <button id="resetBtn" onclick="resetQuiz()">🔄 重新作答</button>
 </div>
+<script src="../tracker.js"></script>
 <script>
 const QUESTIONS = [
   {q:`一位 20 歲的大學生，晴朗的早上在臺灣東北角海域潛水，準備回臺東時稍覺不適，下列何種行程安排，對於減壓病（ decompression illness ）是最危險的？`, opts:[`立即搭車到臺北松山機場，坐飛機回臺東`, `搭客運走蘇花公路，再走花東縱谷回臺東`, `到臺北搭自強號經花蓮回臺東`, `搭台灣高鐵到高雄玩一天後第二天再回臺東`], ans:0, exp:`【資料依據】MSD Manual Professional Version，Decompression Sickness
@@ -510,6 +511,7 @@ function submitQuiz(forced=false){
   document.getElementById('statWrong').textContent=wrong;
   document.getElementById('statSkip').textContent=skip;
   document.getElementById('statTime').textContent=String(em).padStart(2,'0')+':'+String(es).padStart(2,'0');
+  try{if(window.Tracker)Tracker.save({score:score,correct:correct,wrong:wrong,skip:skip,total:QUESTIONS.length,elapsed:elapsed});}catch(e){}
   document.getElementById('score-panel').style.display='block';
   document.getElementById('unansMsg').innerHTML='';
   document.querySelector('.btn-submit').style.display='none';
