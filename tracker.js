@@ -90,6 +90,50 @@
     ask();
   }
 
+  // 以「主畫面 app」全螢幕模式開啟時沒有瀏覽器的返回鍵，
+  // 所以在試卷頁右下角放一顆固定的「☰ 離開」按鈕，可回小秘書或題庫首頁。
+  // 一般瀏覽器（有返回鍵）不顯示。
+  function isStandalone() {
+    try {
+      return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+        window.navigator.standalone === true;
+    } catch (e) { return false; }
+  }
+  function addNav() {
+    if (!isStandalone() || !document.body || document.getElementById('tgq-nav')) return;
+    var wrap = document.createElement('div');
+    wrap.id = 'tgq-nav';
+    wrap.style.cssText = 'position:fixed;right:12px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:2147483000;font:14px/1.4 -apple-system,"PingFang TC","Noto Sans TC",sans-serif;text-align:right;';
+    var menu = document.createElement('div');
+    menu.style.cssText = 'display:none;margin-bottom:8px;background:#fff;border:1px solid #cbd5e0;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.18);overflow:hidden;text-align:left;';
+    var toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.textContent = '☰ 離開';
+    toggle.style.cssText = 'font:inherit;font-weight:700;padding:10px 16px;border-radius:22px;border:0;background:#1d3557;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.3);cursor:pointer;';
+    function go(url) {
+      var panel = document.getElementById('score-panel');
+      var done = panel && panel.style.display === 'block';
+      if (!done && !window.confirm('要離開這份試卷嗎？\n還沒交卷的作答不會保留。')) return;
+      location.href = url;
+    }
+    [['小秘書首頁', '../secretary/'], ['題庫首頁（選試卷）', '../index.html']].forEach(function (it, i) {
+      var a = document.createElement('button');
+      a.type = 'button';
+      a.textContent = it[0];
+      a.style.cssText = 'display:block;width:100%;font:inherit;padding:12px 18px;border:0;background:#fff;color:#1d3557;text-align:left;cursor:pointer;' + (i ? 'border-top:1px solid #e2e8f0;' : '');
+      a.addEventListener('click', function () { go(it[1]); });
+      menu.appendChild(a);
+    });
+    toggle.addEventListener('click', function () {
+      menu.style.display = menu.style.display === 'none' ? 'block' : 'none';
+    });
+    wrap.appendChild(menu);
+    wrap.appendChild(toggle);
+    document.body.appendChild(wrap);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addNav);
+  else addNav();
+
   window.Tracker = {
     KEY: KEY,
     load: load,
