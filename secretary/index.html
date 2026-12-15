@@ -113,8 +113,8 @@ ol.how{margin:6px 0 0;padding-left:18px;font-size:13.5px;color:var(--mute)}
 .att button{border:0;background:transparent;color:var(--mute);font-size:12px;text-decoration:underline;padding:0 0 0 6px}
 .avg{display:flex;gap:10px;align-items:baseline;margin:8px 0 4px}
 .avg b{font-family:var(--f-num);font-size:36px;line-height:1}
-.toast{position:fixed;left:14px;right:14px;max-width:452px;margin:0 auto;top:max(12px,env(safe-area-inset-top));background:var(--fg);color:var(--bg);border-radius:12px;padding:10px 14px;font-size:14px;z-index:30;transform:translateY(-160%);transition:transform .25s}
-.toast.on{transform:none}
+.toast{position:fixed;left:14px;right:14px;max-width:452px;margin:0 auto;top:max(12px,env(safe-area-inset-top));background:var(--fg);color:var(--bg);border-radius:12px;padding:10px 14px;font-size:14px;z-index:30;transform:translateY(calc(-100% - 100px));opacity:0;visibility:hidden;pointer-events:none;transition:transform .25s,opacity .25s,visibility .25s}
+.toast.on{transform:none;opacity:1;visibility:visible}
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){.sheet,.toast,.shade{transition:none}}
 </style>
