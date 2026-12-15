@@ -140,6 +140,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
   <button class="btn-submit" onclick="submitQuiz()">交卷對答案</button>
   <button id="resetBtn" onclick="resetQuiz()">🔄 重新作答</button>
 </div>
+<script src="../tracker.js"></script>
 <script>
 const QUESTIONS = [
   {q:`日治時期那一位醫師作家被稱為「臺灣新文學之父」、「臺灣的魯迅」，且留下「世間未許權存在，勇士當為義鬥爭」、「滿腔碧血吾無吝，付與人間換自由」等慷愾悲歌的漢詩句？`, opts:[`王詩琅`, `吳濁流`, `賴和`, `呂赫若`], ans:2, exp:`【資料依據】國立臺灣文學館辭典(賴和:台灣新文學之父)；教育百科(楊守愚稱臺灣魯迅、醫生)；臺灣文學虛擬博物館(「勇士當為義鬥爭」出自〈吾人〉)
@@ -501,6 +502,7 @@ function submitQuiz(forced=false){
   document.getElementById('statWrong').textContent=wrong;
   document.getElementById('statSkip').textContent=skip;
   document.getElementById('statTime').textContent=String(em).padStart(2,'0')+':'+String(es).padStart(2,'0');
+  try{if(window.Tracker)Tracker.save({score:score,correct:correct,wrong:wrong,skip:skip,total:QUESTIONS.length,elapsed:elapsed});}catch(e){}
   document.getElementById('score-panel').style.display='block';
   document.getElementById('unansMsg').innerHTML='';
   document.querySelector('.btn-submit').style.display='none';

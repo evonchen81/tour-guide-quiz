@@ -140,6 +140,7 @@ body{font-family:'Noto Sans TC',Microsoft JhengHei,sans-serif;background:#f0f4f8
   <button class="btn-submit" onclick="submitQuiz()">交卷對答案</button>
   <button id="resetBtn" onclick="resetQuiz()">🔄 重新作答</button>
 </div>
+<script src="../tracker.js"></script>
 <script>
 const QUESTIONS = [
   {q:`It was so obvious that he was just trying to butter ______ his boss in order to get a raise.`, opts:[`at`, `on`, `over`, `up`], ans:3, exp:`【資料依據】Merriam-Webster 英英字典 butter up 詞條（說明性來源，非主管機關明文） https://www.merriam-webster.com/dictionary/butter%20up
@@ -554,6 +555,7 @@ function submitQuiz(forced=false){
   document.getElementById('statWrong').textContent=wrong;
   document.getElementById('statSkip').textContent=skip;
   document.getElementById('statTime').textContent=String(em).padStart(2,'0')+':'+String(es).padStart(2,'0');
+  try{if(window.Tracker)Tracker.save({score:score,correct:correct,wrong:wrong,skip:skip,total:QUESTIONS.length,elapsed:elapsed});}catch(e){}
   document.getElementById('score-panel').style.display='block';
   document.getElementById('unansMsg').innerHTML='';
   document.querySelector('.btn-submit').style.display='none';
